@@ -87,6 +87,10 @@ dotnet new install Yoyo.Elevator.Templates   # once per machine, or again to upd
 dotnet new elevator -n Acme                  # creates ./Acme
 ```
 
+It then offers to run `git init -b main` in the new folder. `dotnet new` asks before running any command, so answer `Y`. Alternatively, pass `--allow-scripts yes` to skip the question, or `--no-git` to skip git entirely. If git isn't installed, the site is still created, with a note to run `git init` yourself.
+
+> In scripts and CI, always pass `--allow-scripts yes` or `--allow-scripts no`. Without one of them, `dotnet new` waits for an answer and never finishes.
+
 This creates `Acme.slnx` with two projects:
 
 - `src/Acme.Web`: the Umbraco host. It's kept as close to `dotnet new umbraco` as possible, so Umbraco upgrades stay simple.
