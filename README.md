@@ -74,6 +74,14 @@ Published versions are **permanent**. The feed never accepts the same version nu
 
 ### Creating a new site
 
+`dotnet new install` only knows your machine's package sources, not this repo's `nuget.config`. Add the feed to your machine once, after signing in as described above:
+
+```powershell
+dotnet nuget add source https://pkgs.dev.azure.com/yoyodesignltd/Elevator/_packaging/elevator/nuget/v3/index.json -n yoyo-elevator
+```
+
+Then, from any folder:
+
 ```powershell
 dotnet new install Yoyo.Elevator.Templates   # once per machine, or again to update
 dotnet new elevator -n Acme                  # creates ./Acme
