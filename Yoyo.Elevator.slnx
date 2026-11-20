@@ -2,6 +2,10 @@
 	<Folder Name="/src/">
 		<Project Path="src/Yoyo.Elevator.Core/Yoyo.Elevator.Core.csproj" />
 	</Folder>
+	<Folder Name="/template/">
+		<Project Path="template/content/src/ElevatorSite.Core/ElevatorSite.Core.csproj" />
+		<Project Path="template/content/src/ElevatorSite.Web/ElevatorSite.Web.csproj" />
+	</Folder>
 	<Folder Name="/tests/">
 		<Project Path="tests/Yoyo.Elevator.Core.Tests/Yoyo.Elevator.Core.Tests.csproj" />
 	</Folder>

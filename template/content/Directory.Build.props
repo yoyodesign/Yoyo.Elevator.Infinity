@@ -1,0 +1,14 @@
+<Project>
+	<!-- Build settings shared by every project in this solution. -->
+	<PropertyGroup>
+		<TargetFramework>net10.0</TargetFramework>
+		<ImplicitUsings>enable</ImplicitUsings>
+		<Nullable>enable</Nullable>
+
+		<!--
+			NU1608: a package resolved outside another package's supported range, e.g. Umbraco upgraded to a
+			major version that the installed Yoyo.Elevator.Core doesn't support. Fail the build instead of warning.
+		-->
+		<WarningsAsErrors>$(WarningsAsErrors);NU1608</WarningsAsErrors>
+	</PropertyGroup>
+</Project>

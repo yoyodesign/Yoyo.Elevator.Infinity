@@ -1,0 +1,6 @@
+<Solution>
+	<Folder Name="/src/">
+		<Project Path="src/ElevatorSite.Core/ElevatorSite.Core.csproj" />
+		<Project Path="src/ElevatorSite.Web/ElevatorSite.Web.csproj" />
+	</Folder>
+</Solution>

@@ -1,0 +1,20 @@
+<Project Sdk="Microsoft.NET.Sdk">
+	<!--
+		This site's own C#: composers, services and ModelsBuilder models (Models/Generated).
+		Shared Elevator code comes from the Yoyo.Elevator.Core package.
+	-->
+	<ItemGroup>
+		<PackageReference Include="Yoyo.Elevator.Core" />
+	</ItemGroup>
+
+	<!--#if (false) -->
+	<!--
+		Elevator repo only, removed by `dotnet new`: build against the Core source in this repo instead of
+		the published package, so Core changes show up straight away in this site.
+	-->
+	<ItemGroup>
+		<PackageReference Remove="Yoyo.Elevator.Core" />
+		<ProjectReference Include="..\..\..\..\src\Yoyo.Elevator.Core\Yoyo.Elevator.Core.csproj" />
+	</ItemGroup>
+	<!--#endif -->
+</Project>
