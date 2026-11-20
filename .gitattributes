@@ -1,0 +1,7 @@
+# Store and check out text files with LF on every machine, whatever the local git settings.
+# Matches end_of_line = lf in .editorconfig. Binary files are detected and left alone.
+* text=auto eol=lf
+
+# Windows batch scripts need CRLF to run reliably.
+*.bat text eol=crlf
+*.cmd text eol=crlf
