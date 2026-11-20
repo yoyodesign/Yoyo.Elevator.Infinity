@@ -6,7 +6,6 @@
 	<ItemGroup>
 		<PackageReference Include="Yoyo.Elevator.Core" />
 	</ItemGroup>
-
 	<!--#if (false) -->
 	<!--
 		Elevator repo only, removed by `dotnet new`: build against the Core source in this repo instead of

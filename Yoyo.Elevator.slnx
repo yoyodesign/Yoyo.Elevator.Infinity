@@ -5,6 +5,7 @@
 	<Folder Name="/template/">
 		<Project Path="template/content/src/ElevatorSite.Core/ElevatorSite.Core.csproj" />
 		<Project Path="template/content/src/ElevatorSite.Web/ElevatorSite.Web.csproj" />
+		<Project Path="template/Yoyo.Elevator.Templates.csproj" />
 	</Folder>
 	<Folder Name="/tests/">
 		<Project Path="tests/Yoyo.Elevator.Core.Tests/Yoyo.Elevator.Core.Tests.csproj" />

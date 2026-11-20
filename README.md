@@ -3,7 +3,7 @@
 The starting point for Yoyo's Umbraco website builds. This repo produces:
 
 - **Yoyo.Elevator.Core**: a NuGet package with the code, views and backoffice extensions shared by every Elevator site. Sites take bug fixes by updating the package version.
-- **An Elevator project template** (`dotnet new elevator`), planned: a ready-to-go Umbraco site that references Yoyo.Elevator.Core.
+- **Yoyo.Elevator.Templates**: the `dotnet new elevator` template, a ready-to-go Umbraco site that references Yoyo.Elevator.Core.
 
 Built on **Umbraco 17 (LTS)** and **.NET 10**.
 
@@ -13,6 +13,8 @@ Built on **Umbraco 17 (LTS)** and **.NET 10**.
 |---|---|
 | `src/Yoyo.Elevator.Core/` | The Core package (Razor Class Library) |
 | `tests/Yoyo.Elevator.Core.Tests/` | Unit tests for Core (xUnit + Shouldly) |
+| `template/Yoyo.Elevator.Templates.csproj` | Packs `template/content/` as the template package |
+| `template/content/` | Exactly what `dotnet new elevator` produces, runnable in this repo |
 | `artifacts/` | Build output: binaries and `.nupkg` files (git-ignored) |
 | `Directory.Build.props` | Build settings shared by every project |
 | `Directory.Packages.props` | NuGet package versions for every project |
@@ -67,6 +69,43 @@ Publishing is manual for now; it will move to Bitbucket Pipelines.
    (`--api-key az` is a required placeholder; the sign-in is what authorises the push.)
 
 Published versions are **permanent**. The feed never accepts the same version number twice, even after a delete, so a mistake means publishing the next version.
+
+## The Elevator template
+
+### Creating a new site
+
+```powershell
+dotnet new install Yoyo.Elevator.Templates   # once per machine, or again to update
+dotnet new elevator -n Acme                  # creates ./Acme
+```
+
+This creates `Acme.slnx` with two projects:
+
+- `src/Acme.Web`: the Umbraco host. It's kept as close to `dotnet new umbraco` as possible, so Umbraco upgrades stay simple.
+- `src/Acme.Core`: the site's own C# and ModelsBuilder models. It references Yoyo.Elevator.Core.
+
+Each new site gets its own Umbraco `Global:Id`, local ports and development admin password. The password is in `src/Acme.Web/appsettings.Development.json`; the admin email is `development@yoyodesign.com`. The first `dotnet run` installs Umbraco into a local SQLite database.
+
+### Working on the template
+
+`template/content/` is a working site that uses the placeholder name `ElevatorSite`, which `dotnet new` replaces with the client name. Run it from the repo solution like any site. In this repo, `ElevatorSite.Core` builds against the Core **source** in `src/`, so Core changes show up straight away. The `<!--#if (false) -->` block in its `.csproj` does that swap, and `dotnet new` removes the block, so client sites use the published package.
+
+- The Umbraco version for new sites is in `template/content/Directory.Packages.props`. So is the Yoyo.Elevator.Core version. **Update the Core version there after publishing a new Core**, then publish the template.
+- Values regenerated for each site (GUID, ports, password) are listed in `template/content/.template.config/template.json`.
+- Add projects to `ElevatorSite.slnx` by hand. `dotnet sln add` also adds the repo's Core project because of the swap block, and client sites don't have that project.
+
+To try your changes:
+
+```powershell
+dotnet pack template -c Release
+dotnet new uninstall Yoyo.Elevator.Templates
+dotnet new install artifacts/package/release/Yoyo.Elevator.Templates.<version>.nupkg
+dotnet new elevator -n Acme -o C:\Temp\Acme
+```
+
+Uninstall first rather than using `--force`. Reinstalling the same version with `--force` registers a second copy, and `dotnet new elevator` then fails with "Sequence contains more than one matching element".
+
+Publish the template the same way as Core: bump `<Version>` in `template/Yoyo.Elevator.Templates.csproj`, then `dotnet nuget push` the `.nupkg`.
 
 ## Package feed
 
