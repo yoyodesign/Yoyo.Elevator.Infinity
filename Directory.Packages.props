@@ -1,0 +1,21 @@
+<Project>
+	<!--
+		Central package versions for this repo.
+
+		Core is built against the lowest Umbraco version it supports. The range below becomes the package's
+		dependency, so sites can take Umbraco patches and minors without waiting for an Elevator release.
+		Raise the minimum only when Core needs an API from a newer Umbraco.
+	-->
+	<PropertyGroup>
+		<ManagePackageVersionsCentrally>true</ManagePackageVersionsCentrally>
+	</PropertyGroup>
+	<ItemGroup>
+		<PackageVersion Include="Umbraco.Cms.Web.Website" Version="[17.8.0, 18.0.0)" />
+	</ItemGroup>
+	<ItemGroup Label="Tests">
+		<PackageVersion Include="Microsoft.NET.Test.Sdk" Version="18.11.0" />
+		<PackageVersion Include="Shouldly" Version="4.3.0" />
+		<PackageVersion Include="xunit" Version="2.9.3" />
+		<PackageVersion Include="xunit.runner.visualstudio" Version="4.0.1" />
+	</ItemGroup>
+</Project>

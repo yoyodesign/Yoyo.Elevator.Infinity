@@ -1,0 +1,22 @@
+<Project Sdk="Microsoft.NET.Sdk.Razor">
+	<!--
+		Razor Class Library, so this one package can later ship C#, overridable Razor views and
+		backoffice static files (served from /App_Plugins/Yoyo.Elevator/).
+	-->
+	<PropertyGroup>
+		<RootNamespace>Yoyo.Elevator</RootNamespace>
+		<AddRazorSupportForMvc>true</AddRazorSupportForMvc>
+		<StaticWebAssetBasePath>App_Plugins/Yoyo.Elevator</StaticWebAssetBasePath>
+
+		<IsPackable>true</IsPackable>
+		<PackageId>Yoyo.Elevator.Core</PackageId>
+		<!-- Set by hand for now; versioning from git tags is a later step. -->
+		<Version>0.1.0</Version>
+		<Description>Shared code for Yoyo's Elevator Umbraco sites.</Description>
+		<PackageTags>umbraco;elevator;yoyo</PackageTags>
+	</PropertyGroup>
+
+	<ItemGroup>
+		<PackageReference Include="Umbraco.Cms.Web.Website" />
+	</ItemGroup>
+</Project>
