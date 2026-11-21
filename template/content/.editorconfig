@@ -7,3 +7,10 @@ indent_size = 4
 indent_style = tab
 insert_final_newline = true
 trim_trailing_whitespace = true
+
+# Umbraco template views (Views/*.cshtml, not partials or _-prefixed files). Umbraco rewrites these
+# with a BOM and no final newline whenever it saves a template, including when Deploy imports
+# schema into a fresh database, so keep them in that format to avoid spurious git changes.
+[src/*.Web/Views/[!_]*.cshtml]
+charset = utf-8-bom
+insert_final_newline = false

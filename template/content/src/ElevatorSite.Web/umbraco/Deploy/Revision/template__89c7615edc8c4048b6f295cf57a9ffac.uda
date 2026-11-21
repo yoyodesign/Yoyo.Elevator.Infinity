@@ -1,0 +1,15 @@
+{
+  "Name": "Home Page",
+  "Alias": "homePage",
+  "File": "umb://template-file/homePage.cshtml",
+  "Udi": "umb://template/89c7615edc8c4048b6f295cf57a9ffac",
+  "Dependencies": [
+    {
+      "Udi": "umb://template-file/homePage.cshtml",
+      "Ordering": true,
+      "Mode": "Exist"
+    }
+  ],
+  "__type": "Umbraco.Deploy.Infrastructure,Umbraco.Deploy.Infrastructure.Artifacts.TemplateArtifact",
+  "__version": "17.4.0"
+}

@@ -1,0 +1,34 @@
+{
+  "Name": "Home Page",
+  "Alias": "homePage",
+  "DefaultTemplate": "umb://template/89c7615edc8c4048b6f295cf57a9ffac",
+  "AllowedTemplates": [
+    "umb://template/89c7615edc8c4048b6f295cf57a9ffac"
+  ],
+  "HistoryCleanup": {},
+  "Icon": "icon-home",
+  "Thumbnail": "folder.png",
+  "Description": "The site\u0027s home page. There is one per site, at the root of the content tree.",
+  "Permissions": {
+    "AllowedAtRoot": true,
+    "AllowedChildContentTypes": []
+  },
+  "Parent": "umb://document-type-container/300a8c77305745fbac242f7b304eb43a",
+  "CompositionContentTypes": [],
+  "PropertyGroups": [],
+  "PropertyTypes": [],
+  "Udi": "umb://document-type/cbb949288c1d47d684414013205aeaea",
+  "Dependencies": [
+    {
+      "Udi": "umb://document-type-container/300a8c77305745fbac242f7b304eb43a",
+      "Ordering": true
+    },
+    {
+      "Udi": "umb://template/89c7615edc8c4048b6f295cf57a9ffac",
+      "Ordering": true,
+      "Mode": "Exist"
+    }
+  ],
+  "__type": "Umbraco.Deploy.Infrastructure,Umbraco.Deploy.Infrastructure.Artifacts.ContentType.DocumentTypeArtifact",
+  "__version": "17.4.0"
+}

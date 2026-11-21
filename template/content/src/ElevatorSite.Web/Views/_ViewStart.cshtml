@@ -1,0 +1,8 @@
+@*
+	Every page template uses Shared/_Layout.cshtml. It's set here rather than in each template, because
+	Umbraco treats a Layout set in a template as a reference to another Umbraco (master) template.
+	A template that needs no layout (e.g. robots.txt) sets Layout = null.
+*@
+@{
+	Layout = "_Layout";
+}
