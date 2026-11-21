@@ -39,7 +39,12 @@ iex "& { $(irm https://aka.ms/install-artifacts-credprovider.ps1) }"
 dotnet restore --interactive
 ```
 
-After that, a plain `dotnet restore`/`dotnet build` works. If a restore later fails with `401 (Unauthorized)`, your sign-in has expired: run `dotnet restore --interactive` again. Visual Studio handles the sign-in itself.
+After that, a plain `dotnet restore`/`dotnet build` works. Visual Studio handles the sign-in itself.
+
+When the sign-in expires, run any command again with `--interactive`. An expired sign-in doesn't always look like one:
+
+- `dotnet restore` fails with `401 (Unauthorized)`.
+- `dotnet new install` and `dotnet new update` say the package "does not exist" or is "not available in configured NuGet feeds".
 
 ### Build and test
 
@@ -119,14 +124,54 @@ This creates `Acme.slnx` with two projects:
 - `src/Acme.Web`: the Umbraco host. It's kept as close to `dotnet new umbraco` as possible, so Umbraco upgrades stay simple.
 - `src/Acme.Core`: the site's own C# and ModelsBuilder models. It references Yoyo.Elevator.Core.
 
-Each new site gets its own Umbraco `Global:Id`, local ports and development admin password. The password is in `src/Acme.Web/appsettings.Development.json`; the admin email is `development@yoyodesign.com`. The first `dotnet run` installs Umbraco into a local SQLite database.
+Each new site gets its own Umbraco `Global:Id`, image-signing key (`Imaging:HMACSecretKey`), Umbraco Deploy secret and workspace IDs, local ports and development admin password. The password is in `src/Acme.Web/appsettings.Development.json`; the admin email is `development@yoyodesign.com`. The first `dotnet run` installs Umbraco into a local SQLite database and imports the site's schema (see below).
+
+### Umbraco Deploy: git is the source of truth for schema
+
+Elevator sites use [Umbraco Deploy On-Premises](https://docs.umbraco.com/umbraco-deploy/) with one rule: **schema (document types, data types, templates, dictionary items, member groups and so on) only comes from git, and is only ever created on a developer's machine.** Content and media move between environments in the backoffice.
+
+| Environment | Deploy workspace | Schema |
+|---|---|---|
+| Developer machine | `Local` | Created and edited in the backoffice. Each save writes a `.uda` file to `src/Acme.Web/umbraco/Deploy/Revision/`. **Commit these files.** |
+| Internal testing | `QA` | Read-only: imported from git at every startup |
+| Client testing | `UAT` | Read-only: imported from git at every startup |
+| Production | `Live` | Read-only: imported from git at every startup |
+
+**Day to day:**
+
+- **Changing schema:** make the change in your local backoffice, then commit the new or changed `.uda` files with the related code and views.
+- **Picking up other people's schema:** after `git pull`, restart your site. It imports the `.uda` files on startup.
+- **Releasing to a server:** deploy the build (`dotnet publish` includes `umbraco/Deploy/Revision`) and let the site restart. It imports the schema on startup.
+
+**How it's configured** (`src/Acme.Web/appsettings.json`, with overrides in `appsettings.Development.json`):
+
+| Setting | Value | Why |
+|---|---|---|
+| `Deploy:Settings:DiskMode` | `ReadOnly` (Local: `ReadWrite`) | Servers never write `.uda` files, and Deploy **rejects imports that contain schema**. Read-only is the default, so a server that someone forgets to configure is still safe |
+| `Deploy:Settings:StartupOperations` | `DeploySchema` | Imports the `.uda` files at every startup, everywhere. No `deploy` marker file is needed |
+| `Deploy:Settings:Edition` | `Default` | Schema travels as files, content travels through the backoffice. `BackOfficeOnly` would let schema be transferred from the backoffice |
+| `Deploy:Settings:TransferDictionaryAsContent` / `TransferMemberGroupsAsContent` | `false` | Dictionary items and member groups are schema, so they come from git too |
+| `Deploy:Settings:AllowIgnoreDependenciesOperations` | `None` | Users can't skip Deploy's dependency checks on transfers |
+| `Deploy:ImportOnStartup:Enabled` | `false` | Closes the "drop a ZIP on the server" import route |
+
+> **Never enable `CleanSchema`** (as a `StartupOperations` or `PostDeploySchemaOperation` value). It deletes every schema item that has no `.uda` file, including Umbraco's built-in types, and deleting a document type also deletes all its content.
+
+Admins can still edit schema in a server's backoffice; that's accepted. Those edits are never written to git, and the next deployment, or any restart, reverts changes to schema that exists in git. New items created on a server stay there until someone removes them.
+
+**Setting up a server.** In the server's own settings (an untracked `appsettings.Production.json`, or environment variables such as `Umbraco__Deploy__Project__CurrentWorkspaceName`), set:
+
+- `Umbraco:Deploy:Project:CurrentWorkspaceName`: `QA` or `UAT`. Live needs nothing, because `Live` is the default.
+- `Umbraco:Licenses:Products:Umbraco.Deploy.OnPrem`: the site's Deploy licence key. Localhost needs no licence. Without a key, servers log licence warnings.
+- `Umbraco:CMS:WebRouting:UmbracoApplicationUrl`: the site's public URL. Umbraco 17.4 and later need it to validate licences.
+
+Also replace the placeholder workspace URLs (`https://uat.example.com` and `https://www.example.com`) in `appsettings.json` with the site's real URLs. Each environment must be reachable from the others over HTTPS for content transfers. All environments of a site share the same `Deploy:Settings:ApiSecret`, which the template generates.
 
 ### Working on the template
 
 `template/content/` is a working site that uses the placeholder name `ElevatorSite`, which `dotnet new` replaces with the client name. Run it from the repo solution like any site. In this repo, `ElevatorSite.Core` builds against the Core **source** in `src/`, so Core changes show up straight away. The `<!--#if (false) -->` block in its `.csproj` does that swap, and `dotnet new` removes the block, so client sites use the published package.
 
 - The Umbraco version for new sites is in `template/content/Directory.Packages.props`. So is the Yoyo.Elevator.Core version. **Update the Core version there after publishing a new Core**, then publish the template.
-- Values regenerated for each site (GUID, ports, password) are listed in `template/content/.template.config/template.json`.
+- Values regenerated for each site (GUIDs, secrets, ports, password) are listed in `template/content/.template.config/template.json`. Secrets that must be Base64, the Deploy `ApiSecret` and `Imaging:HMACSecretKey`, are four generated GUIDs joined together: 128 hex characters, which is valid Base64. The placeholder values in `content/` are hex for the same reason. Keep `HMACSecretKey` in `appsettings.json`: without it, Umbraco writes one on first boot and re-saves the whole file, which re-indents it and escapes characters in the other secrets.
 - Add projects to `ElevatorSite.slnx` by hand. `dotnet sln add` also adds the repo's Core project because of the swap block, and client sites don't have that project.
 
 To try your changes:
