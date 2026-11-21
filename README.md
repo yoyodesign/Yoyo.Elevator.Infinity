@@ -48,6 +48,20 @@ dotnet build
 dotnet test
 ```
 
+### Commit messages
+
+Use [Conventional Commits](https://www.conventionalcommits.org): `type(scope): summary`, written in lower case and the imperative ("add", not "added"), with no full stop. Nothing enforces this, so keep to it by habit and in reviews.
+
+- **Types:** `feat` (new feature), `fix` (bug fix), `docs`, `style` (formatting only), `refactor`, `test`, `build`, `ci`, `chore`.
+- **Scopes:** `core` for Yoyo.Elevator.Core, `template` for the template. Leave the scope out for repo-wide changes.
+- **Breaking changes:** add `!` after the type or scope, e.g. `feat(core)!: rename StringExtensions`, and explain the change in the body. These mean a new major version of that package.
+
+```text
+feat(core): add IsEmpty and IsNotEmpty string extensions
+fix(template): exclude Umbraco logs from the template package
+docs: explain how to publish the template
+```
+
 ## Yoyo.Elevator.Core
 
 ### Umbraco version support
