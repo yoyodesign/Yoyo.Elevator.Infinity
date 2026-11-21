@@ -12,8 +12,50 @@
 	},
 	"sourceName": "ElevatorSite",
 	"preferNameDirectory": true,
-	"guids": ["b6ece0b7-03ea-49c7-8c09-a6b0f457a284"],
+	"guids": [
+		"b6ece0b7-03ea-49c7-8c09-a6b0f457a284",
+		"5d2b8f3a-9e4c-4a1d-8b7f-6c3e0a9d1f24",
+		"3f1c2a8e-6b4d-4e7a-9c1f-0d2e5b8a7c41",
+		"8a5d7e2b-1c9f-4b3a-a6e4-2f7c0d9b5e12",
+		"c7e9b1d4-5a2f-4c8e-b3d6-9e1a4f7c2b85"
+	],
 	"symbols": {
+		"HmacPart1": { "type": "generated", "generator": "guid", "parameters": { "defaultFormat": "N" } },
+		"HmacPart2": { "type": "generated", "generator": "guid", "parameters": { "defaultFormat": "N" } },
+		"HmacPart3": { "type": "generated", "generator": "guid", "parameters": { "defaultFormat": "N" } },
+		"HmacPart4": { "type": "generated", "generator": "guid", "parameters": { "defaultFormat": "N" } },
+		"ImagingHmacSecretKey": {
+			"type": "generated",
+			"generator": "join",
+			"parameters": {
+				"symbols": [
+					{ "type": "ref", "value": "HmacPart1" },
+					{ "type": "ref", "value": "HmacPart2" },
+					{ "type": "ref", "value": "HmacPart3" },
+					{ "type": "ref", "value": "HmacPart4" }
+				],
+				"separator": ""
+			},
+			"replaces": "4b9f5ad694672b229cbaf1a48a2eb81ef201d5972bc63f0532eb2f63f04baf21ce8ca109ac11f7b070c58878b794d6d9358295acddcf8f72c3376681cb62d2e6"
+		},
+		"DeploySecretPart1": { "type": "generated", "generator": "guid", "parameters": { "defaultFormat": "N" } },
+		"DeploySecretPart2": { "type": "generated", "generator": "guid", "parameters": { "defaultFormat": "N" } },
+		"DeploySecretPart3": { "type": "generated", "generator": "guid", "parameters": { "defaultFormat": "N" } },
+		"DeploySecretPart4": { "type": "generated", "generator": "guid", "parameters": { "defaultFormat": "N" } },
+		"DeployApiSecret": {
+			"type": "generated",
+			"generator": "join",
+			"parameters": {
+				"symbols": [
+					{ "type": "ref", "value": "DeploySecretPart1" },
+					{ "type": "ref", "value": "DeploySecretPart2" },
+					{ "type": "ref", "value": "DeploySecretPart3" },
+					{ "type": "ref", "value": "DeploySecretPart4" }
+				],
+				"separator": ""
+			},
+			"replaces": "2d81d4d3f5e7ea34b5ed24b7f6a7fcac3c7a54bbff5dd7dffbd3201330e0eece3ec2678d7d8ad95c74c668bebc3cd4f1db791e42ad11453d1b10cc2c787b66bf"
+		},
 		"DevAdminPassword": {
 			"type": "generated",
 			"generator": "guid",

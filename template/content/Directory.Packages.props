@@ -12,6 +12,7 @@
 		<!-- To upgrade Umbraco, change this version. -->
 		<PackageVersion Include="Umbraco.Cms" Version="17.8.2" />
 		<PackageVersion Include="Microsoft.ICU.ICU4C.Runtime" Version="$(UmbracoAppLocalIcuVersion)" />
+		<PackageVersion Include="Umbraco.Deploy.OnPrem" Version="17.4.0" />
 
 		<!-- To take Elevator fixes and features, change this version. -->
 		<PackageVersion Include="Yoyo.Elevator.Core" Version="0.1.0" />

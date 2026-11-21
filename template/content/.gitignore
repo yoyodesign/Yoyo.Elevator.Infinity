@@ -483,3 +483,9 @@ umbraco-package-schema.json
 
 # Media files
 **/wwwroot/media/
+
+# Umbraco Deploy marker and status files (keep umbraco/Deploy/Revision, the schema)
+**/umbraco/Deploy/deploy*
+
+# Copied in by the Umbraco.Deploy.OnPrem package on every build
+**/TriggerDeploy.ps1

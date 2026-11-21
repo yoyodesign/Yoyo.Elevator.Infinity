@@ -9,7 +9,7 @@
 		<PackageType>Template</PackageType>
 		<PackageId>Yoyo.Elevator.Templates</PackageId>
 		<!-- Versioned independently of Yoyo.Elevator.Core. -->
-		<Version>0.2.0</Version>
+		<Version>0.3.0</Version>
 		<Title>Yoyo Elevator templates</Title>
 		<Description>`dotnet new elevator`: a new Umbraco website built on Yoyo's Elevator.</Description>
 		<PackageTags>umbraco;elevator;yoyo;dotnet-new;templates</PackageTags>
@@ -28,7 +28,7 @@
 		<!-- Everything in content/ except local build and run-time files (mirrors content/.gitignore). -->
 		<Content
 			Include="content/**/*"
-			Exclude="content/**/bin/**;content/**/obj/**;content/**/.vs/**;content/**/*.user;content/**/appsettings.Local.json;content/**/appsettings-schema*.json;content/**/umbraco-package-schema.json;content/**/umbraco/Data/**;content/**/umbraco/Logs/**;content/**/wwwroot/media/**"
+			Exclude="content/**/bin/**;content/**/obj/**;content/**/.vs/**;content/**/*.user;content/**/appsettings.Local.json;content/**/appsettings-schema*.json;content/**/umbraco-package-schema.json;content/**/TriggerDeploy.ps1;content/**/umbraco/Data/**;content/**/umbraco/Logs/**;content/**/wwwroot/media/**"
 			PackagePath="content/elevator/%(RecursiveDir)%(Filename)%(Extension)" />
 		<Compile Remove="**/*" />
 	</ItemGroup>
