@@ -83,9 +83,18 @@ dotnet nuget add source https://pkgs.dev.azure.com/yoyodesignltd/Elevator/_packa
 Then, from any folder:
 
 ```powershell
-dotnet new install Yoyo.Elevator.Templates   # once per machine, or again to update
+dotnet new install Yoyo.Elevator.Templates   # once per machine
 dotnet new elevator -n Acme                  # creates ./Acme
 ```
+
+To check which sources your machine uses, run `dotnet nuget list source` from outside any repo. To update the template later, pass `--interactive`. Without it, `dotnet new update` doesn't sign in to the feed and reports the template as "not available in configured NuGet feeds":
+
+```powershell
+dotnet new update --check-only --interactive   # list available updates
+dotnet new update --interactive                # apply them
+```
+
+`dotnet new update` updates **every** installed template package. That includes `Umbraco.Templates`, which may move `dotnet new umbraco` to a newer, non-LTS Umbraco version. To update only Elevator, run `dotnet new install Yoyo.Elevator.Templates --interactive`.
 
 It then offers to run `git init -b main` in the new folder. `dotnet new` asks before running any command, so answer `Y`. Alternatively, pass `--allow-scripts yes` to skip the question, or `--no-git` to skip git entirely. If git isn't installed, the site is still created, with a note to run `git init` yourself.
 
