@@ -89,6 +89,8 @@ Publishing is manual for now; it will move to Bitbucket Pipelines.
 
 Published versions are **permanent**. The feed never accepts the same version number twice, even after a delete, so a mistake means publishing the next version.
 
+**A new version takes a few minutes to become installable.** Straight after a push, the feed's search may already list it while `dotnet restore` and `dotnet new install` still report that it doesn't exist. Wait a few minutes and try again.
+
 ## The Elevator template
 
 ### Creating a new site
@@ -128,43 +130,9 @@ Each new site gets its own Umbraco `Global:Id`, image-signing key (`Imaging:HMAC
 
 ### Umbraco Deploy: git is the source of truth for schema
 
-Elevator sites use [Umbraco Deploy On-Premises](https://docs.umbraco.com/umbraco-deploy/) with one rule: **schema (document types, data types, templates, dictionary items, member groups and so on) only comes from git, and is only ever created on a developer's machine.** Content and media move between environments in the backoffice.
+Elevator sites use Umbraco Deploy On-Premises with one rule: **schema only comes from git, and is only ever created on a developer's machine.** QA, UAT and Live are read-only and import the schema from git at every startup. Content and media move between environments in the backoffice.
 
-| Environment | Deploy workspace | Schema |
-|---|---|---|
-| Developer machine | `Local` | Created and edited in the backoffice. Each save writes a `.uda` file to `src/Acme.Web/umbraco/Deploy/Revision/`. **Commit these files.** |
-| Internal testing | `QA` | Read-only: imported from git at every startup |
-| Client testing | `UAT` | Read-only: imported from git at every startup |
-| Production | `Live` | Read-only: imported from git at every startup |
-
-**Day to day:**
-
-- **Changing schema:** make the change in your local backoffice, then commit the new or changed `.uda` files with the related code and views.
-- **Picking up other people's schema:** after `git pull`, restart your site. It imports the `.uda` files on startup.
-- **Releasing to a server:** deploy the build (`dotnet publish` includes `umbraco/Deploy/Revision`) and let the site restart. It imports the schema on startup.
-
-**How it's configured** (`src/Acme.Web/appsettings.json`, with overrides in `appsettings.Development.json`):
-
-| Setting | Value | Why |
-|---|---|---|
-| `Deploy:Settings:DiskMode` | `ReadOnly` (Local: `ReadWrite`) | Servers never write `.uda` files, and Deploy **rejects imports that contain schema**. Read-only is the default, so a server that someone forgets to configure is still safe |
-| `Deploy:Settings:StartupOperations` | `DeploySchema` | Imports the `.uda` files at every startup, everywhere. No `deploy` marker file is needed |
-| `Deploy:Settings:Edition` | `Default` | Schema travels as files, content travels through the backoffice. `BackOfficeOnly` would let schema be transferred from the backoffice |
-| `Deploy:Settings:TransferDictionaryAsContent` / `TransferMemberGroupsAsContent` | `false` | Dictionary items and member groups are schema, so they come from git too |
-| `Deploy:Settings:AllowIgnoreDependenciesOperations` | `None` | Users can't skip Deploy's dependency checks on transfers |
-| `Deploy:ImportOnStartup:Enabled` | `false` | Closes the "drop a ZIP on the server" import route |
-
-> **Never enable `CleanSchema`** (as a `StartupOperations` or `PostDeploySchemaOperation` value). It deletes every schema item that has no `.uda` file, including Umbraco's built-in types, and deleting a document type also deletes all its content.
-
-Admins can still edit schema in a server's backoffice; that's accepted. Those edits are never written to git, and the next deployment, or any restart, reverts changes to schema that exists in git. New items created on a server stay there until someone removes them.
-
-**Setting up a server.** In the server's own settings (an untracked `appsettings.Production.json`, or environment variables such as `Umbraco__Deploy__Project__CurrentWorkspaceName`), set:
-
-- `Umbraco:Deploy:Project:CurrentWorkspaceName`: `QA` or `UAT`. Live needs nothing, because `Live` is the default.
-- `Umbraco:Licenses:Products:Umbraco.Deploy.OnPrem`: the site's Deploy licence key. Localhost needs no licence. Without a key, servers log licence warnings.
-- `Umbraco:CMS:WebRouting:UmbracoApplicationUrl`: the site's public URL. Umbraco 17.4 and later need it to validate licences.
-
-Also replace the placeholder workspace URLs (`https://uat.example.com` and `https://www.example.com`) in `appsettings.json` with the site's real URLs. Each environment must be reachable from the others over HTTPS for content transfers. All environments of a site share the same `Deploy:Settings:ApiSecret`, which the template generates.
+Every generated site has a `README.md` covering the day-to-day workflow, each Deploy setting and why it's set, and how to set up a server. Its source is [template/content/README.md](template/content/README.md), and it's the one place this is documented, so update it there.
 
 ### Working on the template
 
@@ -185,7 +153,7 @@ dotnet new elevator -n Acme -o C:\Temp\Acme
 
 Uninstall first rather than using `--force`. Reinstalling the same version with `--force` registers a second copy, and `dotnet new elevator` then fails with "Sequence contains more than one matching element".
 
-Publish the template the same way as Core: bump `<Version>` in `template/Yoyo.Elevator.Templates.csproj`, then `dotnet nuget push` the `.nupkg`.
+Publish the template the same way as Core: bump `<Version>` in `template/Yoyo.Elevator.Templates.csproj`, then `dotnet nuget push` the `.nupkg`. Allow a few minutes before installing it from the feed. Note that `dotnet new install` uninstalls the old version **before** looking for the new one, so trying too early leaves you with no Elevator template until a retry succeeds.
 
 ## Package feed
 

@@ -1,0 +1,87 @@
+# ElevatorSite
+
+An Umbraco 17 website built by Yoyo on **Elevator**, Yoyo's starting point for Umbraco sites. Shared code comes from the `Yoyo.Elevator.Core` package; everything specific to this site lives in this repo.
+
+## Projects
+
+| Project | What it is |
+|---|---|
+| `src/ElevatorSite.Web` | The Umbraco website: `Program.cs`, configuration, views and the Umbraco Deploy schema files. It's kept as close to a stock `dotnet new umbraco` project as possible, so Umbraco upgrades stay simple |
+| `src/ElevatorSite.Core` | This site's own C#: composers, services, and the ModelsBuilder models in `Models/Generated` (regenerated automatically as you change document types locally) |
+
+## Getting started
+
+### Prerequisites
+
+- [.NET 10 SDK](https://dotnet.microsoft.com/download/dotnet/10.0)
+- Access to Yoyo's Azure Artifacts feed, which `nuget.config` uses for every package. Once per machine, install the sign-in helper, then sign in through the browser on the first restore:
+
+  ```powershell
+  iex "& { $(irm https://aka.ms/install-artifacts-credprovider.ps1) }"
+  dotnet restore --interactive
+  ```
+
+  When the sign-in expires, restores fail with `401 (Unauthorized)`. Run `dotnet restore --interactive` again.
+
+### Run the site
+
+```powershell
+dotnet run --project src/ElevatorSite.Web
+```
+
+The first run installs Umbraco into a local SQLite database (`src/ElevatorSite.Web/umbraco/Data/`, not in git) and imports the site's schema from git. The site's URL is in `src/ElevatorSite.Web/Properties/launchSettings.json`.
+
+Sign in to the backoffice at `/umbraco` with `development@yoyodesign.com` and the password in `src/ElevatorSite.Web/appsettings.Development.json`. That account exists only in your local database.
+
+## Schema and Umbraco Deploy
+
+The site uses [Umbraco Deploy On-Premises](https://docs.umbraco.com/umbraco-deploy/) with one rule: **schema (document types, data types, templates, dictionary items, member groups and so on) only comes from git, and is only ever created on a developer's machine.** Content and media move between environments in the backoffice.
+
+| Environment | Deploy workspace | Schema |
+|---|---|---|
+| Developer machine | `Local` | Created and edited in the backoffice. Each save writes a `.uda` file to `src/ElevatorSite.Web/umbraco/Deploy/Revision/` |
+| Internal testing | `QA` | Read-only: imported from git at every startup |
+| Client testing | `UAT` | Read-only: imported from git at every startup |
+| Production | `Live` | Read-only: imported from git at every startup |
+
+### Day to day
+
+- **Changing schema:** make the change in your local backoffice, then commit the new or changed `.uda` files together with the related code, views and generated models.
+- **Picking up other people's schema:** after `git pull`, restart your site. It imports the `.uda` files on startup.
+- **Releasing:** deploy the build (`dotnet publish` includes `umbraco/Deploy/Revision/`) and let the site restart. It imports the schema on startup.
+- **Moving content and media:** use Deploy's transfer and restore options in the backoffice. Deploy refuses to move schema this way: on the servers, imports that include schema are rejected.
+
+Admins can still change schema in a server's backoffice. Those changes never reach git, and the next deployment, or any restart, reverts changes to schema that exists in git. New items created on a server stay there until someone removes them, so make schema changes locally.
+
+### How it's configured
+
+The settings are in `src/ElevatorSite.Web/appsettings.json`. `appsettings.Development.json` overrides them for your machine.
+
+| Setting | Value | Why |
+|---|---|---|
+| `Deploy:Settings:DiskMode` | `ReadOnly` (Local: `ReadWrite`) | Servers never write `.uda` files and reject imports containing schema. Read-only is the default, so a server that someone forgets to configure is still safe |
+| `Deploy:Settings:StartupOperations` | `DeploySchema` | Imports the `.uda` files at every startup. No `deploy` marker file is needed |
+| `Deploy:Settings:Edition` | `Default` | Schema travels as files, content travels through the backoffice |
+| `Deploy:Settings:TransferDictionaryAsContent` / `TransferMemberGroupsAsContent` | `false` | Dictionary items and member groups are schema, so they come from git too |
+| `Deploy:Settings:AllowIgnoreDependenciesOperations` | `None` | Users can't skip Deploy's dependency checks on transfers |
+| `Deploy:ImportOnStartup:Enabled` | `false` | Closes the "drop a ZIP on the server" import route |
+
+> **Never enable `CleanSchema`** (as a `StartupOperations` or `PostDeploySchemaOperation` value). It deletes every schema item that has no `.uda` file, including Umbraco's built-in types, and deleting a document type also deletes all its content.
+
+## Setting up a server (QA, UAT, Live)
+
+1. **Once, in `appsettings.json`:** replace the placeholder workspace URLs (`https://uat.example.com`, `https://www.example.com`, and the QA URL if it's different) with the real ones. Each environment must be reachable from the others over HTTPS for content transfers.
+2. **On each server**, in its own settings: an untracked `appsettings.Production.json`, or environment variables such as `Umbraco__Deploy__Project__CurrentWorkspaceName`. Set:
+   - `ConnectionStrings:umbracoDbDSN` and `ConnectionStrings:umbracoDbDSN_ProviderName`: the server's database.
+   - `Umbraco:Deploy:Project:CurrentWorkspaceName`: `QA` or `UAT`. Live needs nothing, because `Live` is the default.
+   - `Umbraco:Licenses:Products:Umbraco.Deploy.OnPrem`: the Deploy licence key. Without it, the server logs licence warnings. Localhost needs no licence.
+   - `Umbraco:CMS:WebRouting:UmbracoApplicationUrl`: the site's public URL, which licence validation needs.
+
+All environments share the `Deploy:Settings:ApiSecret` in `appsettings.json`, which was generated when this site was created. Keep it the same everywhere.
+
+## Upgrading
+
+Package versions are in `Directory.Packages.props`:
+
+- **Umbraco:** change the `Umbraco.Cms` version. Umbraco Deploy (`Umbraco.Deploy.OnPrem`) usually moves with it. Read Umbraco's upgrade notes first.
+- **Elevator:** change the `Yoyo.Elevator.Core` version to take fixes and features. If an Umbraco upgrade goes beyond what the installed Elevator version supports, the build fails with `NU1608`, so update Elevator at the same time.
