@@ -33,6 +33,17 @@ The first run installs Umbraco into a local SQLite database (`src/ElevatorSite.W
 
 Sign in to the backoffice at `/umbraco` with `development@yoyodesign.com` and the password in `src/ElevatorSite.Web/appsettings.Development.json`. That account exists only in your local database.
 
+## Views and Elevator tag helpers
+
+Elevator's tag helpers are available in every view (registered in `Views/_ViewImports.cshtml`).
+
+**`<elevator-heading>`** renders a Yoyo Heading property as the element the editor chose. Other attributes, like `class`, are passed through, and nothing is rendered when the heading is empty:
+
+```cshtml
+<elevator-heading value="@Model.Heading" class="text-h2" />
+@* <h3 class="text-h2">Welcome</h3> *@
+```
+
 ## Schema and Umbraco Deploy
 
 The site uses [Umbraco Deploy On-Premises](https://docs.umbraco.com/umbraco-deploy/) with one rule: **schema (document types, data types, templates, dictionary items, member groups and so on) only comes from git, and is only ever created on a developer's machine.** Content and media move between environments in the backoffice.
