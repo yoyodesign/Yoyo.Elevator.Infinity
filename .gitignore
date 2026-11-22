@@ -40,6 +40,9 @@ bld/
 # Uncomment if you have tasks that create the project's static files in wwwroot
 #wwwroot/
 
+# Yoyo.Elevator.Core backoffice build output (built from src/Yoyo.Elevator.Core/Client)
+src/Yoyo.Elevator.Core/wwwroot/
+
 # Visual Studio 2017 auto generated files
 Generated\ Files/
 

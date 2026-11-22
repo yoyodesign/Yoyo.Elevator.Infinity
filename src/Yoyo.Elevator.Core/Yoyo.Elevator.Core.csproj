@@ -1,7 +1,7 @@
 <Project Sdk="Microsoft.NET.Sdk.Razor">
 	<!--
-		Razor Class Library, so this one package can later ship C#, overridable Razor views and
-		backoffice static files (served from /App_Plugins/Yoyo.Elevator/).
+		Razor Class Library, so this one package ships C#, overridable Razor views and the backoffice
+		extensions (built from Client/ into wwwroot/, served from /App_Plugins/Yoyo.Elevator/).
 	-->
 	<PropertyGroup>
 		<RootNamespace>Yoyo.Elevator</RootNamespace>
@@ -11,12 +11,48 @@
 		<IsPackable>true</IsPackable>
 		<PackageId>Yoyo.Elevator.Core</PackageId>
 		<!-- Set by hand for now; versioning from git tags is a later step. -->
-		<Version>0.1.0</Version>
+		<Version>0.2.0</Version>
 		<Description>Shared code for Yoyo's Elevator Umbraco sites.</Description>
 		<PackageTags>umbraco;elevator;yoyo</PackageTags>
+
+		<!-- Keep MSBuild out of node_modules: it's slow to scan and must never be packed. -->
+		<DefaultItemExcludes>$(DefaultItemExcludes);Client\node_modules\**</DefaultItemExcludes>
 	</PropertyGroup>
 
 	<ItemGroup>
 		<PackageReference Include="Umbraco.Cms.Web.Website" />
 	</ItemGroup>
+
+	<ItemGroup>
+		<InternalsVisibleTo Include="Yoyo.Elevator.Core.Tests" />
+	</ItemGroup>
+
+	<!-- Backoffice client: source files only, never Content (Content would be packed). -->
+	<ItemGroup>
+		<Content Remove="Client\**" />
+		<None Remove="Client\**" />
+		<None Include="Client\**" Exclude="Client\node_modules\**" />
+		<ClientBuildInput Include="Client\src\**;Client\package.json;Client\package-lock.json;Client\tsconfig.json;Client\vite.config.ts;$(MSBuildProjectFullPath)" />
+	</ItemGroup>
+
+	<!--
+		Builds the backoffice extensions with npm (Node.js required) whenever their source has changed,
+		before the SDK collects wwwroot/ as static web assets. Elevator developers and CI need Node;
+		sites using the package don't, because the package contains the built files.
+	-->
+	<Target Name="ElevatorClientInstall" Inputs="Client\package.json;Client\package-lock.json" Outputs="Client\node_modules\.package-lock.json">
+		<Exec Command="npm ci --no-audit --no-fund" WorkingDirectory="Client" />
+	</Target>
+
+	<Target Name="ElevatorClientBuild" DependsOnTargets="ElevatorClientInstall" BeforeTargets="ResolveProjectStaticWebAssets" Condition="'$(NoBuild)' != 'true'" Inputs="@(ClientBuildInput)" Outputs="wwwroot\umbraco-package.json">
+		<Exec Command="npm run build" WorkingDirectory="Client" EnvironmentVariables="ELEVATOR_VERSION=$(Version);NO_COLOR=1" />
+	</Target>
+
+	<!-- Files written by the build above didn't exist when the project was evaluated, so add them now. -->
+	<Target Name="ElevatorClientOutput" AfterTargets="ElevatorClientBuild" BeforeTargets="ResolveProjectStaticWebAssets">
+		<ItemGroup>
+			<Content Remove="wwwroot\**" />
+			<Content Include="wwwroot\**" />
+		</ItemGroup>
+	</Target>
 </Project>

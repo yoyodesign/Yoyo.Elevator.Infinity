@@ -1,0 +1,15 @@
+{
+	"name": "yoyo-elevator-core-client",
+	"private": true,
+	"type": "module",
+	"scripts": {
+		"build": "tsc && vite build",
+		"watch": "vite build --watch"
+	},
+	"devDependencies": {
+		"@types/node": "26.6.6",
+		"@umbraco-cms/backoffice": "17.8.0",
+		"typescript": "6.0.3",
+		"vite": "8.3.5"
+	}
+}

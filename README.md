@@ -12,6 +12,7 @@ Built on **Umbraco 17 (LTS)** and **.NET 10**.
 | Path | What it is |
 |---|---|
 | `src/Yoyo.Elevator.Core/` | The Core package (Razor Class Library) |
+| `src/Yoyo.Elevator.Core/Client/` | Core's backoffice extensions (TypeScript, Lit, Vite) |
 | `tests/Yoyo.Elevator.Core.Tests/` | Unit tests for Core (xUnit + Shouldly) |
 | `template/Yoyo.Elevator.Templates.csproj` | Packs `template/content/` as the template package |
 | `template/content/` | Exactly what `dotnet new elevator` produces, runnable in this repo |
@@ -25,6 +26,7 @@ Built on **Umbraco 17 (LTS)** and **.NET 10**.
 ### Prerequisites
 
 - [.NET 10 SDK](https://dotnet.microsoft.com/download/dotnet/10.0)
+- [Node.js](https://nodejs.org) (current LTS or newer), for Core's backoffice extensions. `dotnet build` runs npm for you.
 - Access to the **yoyodesignltd** Azure DevOps organisation. Ask an existing member to add you.
 
 ### Sign in to the package feed (once per machine)
@@ -72,6 +74,15 @@ docs: explain how to publish the template
 ### Umbraco version support
 
 Core is built against the **lowest** Umbraco version it supports, set in `Directory.Packages.props`: currently `[17.8.0, 18.0.0)`. That range becomes the package's dependency, so sites can take Umbraco patches and minor versions without waiting for an Elevator release. Raise the minimum only when Core needs an API from a newer Umbraco.
+
+### Backoffice extensions
+
+Core's backoffice extensions (property editor UIs and so on) are TypeScript in `src/Yoyo.Elevator.Core/Client/`, built with Vite into `src/Yoyo.Elevator.Core/wwwroot/`. Sites serve that folder at `/App_Plugins/Yoyo.Elevator/`. `wwwroot/` is build output: it's git-ignored and emptied on every build, so never edit it.
+
+- `dotnet build` and `dotnet pack` run `npm ci` and `npm run build` when the client source has changed, so the package always contains the built files. Sites using the package don't need Node.
+- Every extension is registered from TypeScript: add a feature's manifests to `Client/src/manifests.ts`. The build generates `umbraco-package.json` with a single `bundle` extension, stamped with the Core version. Umbraco uses that version to bust the browser cache, so a new release reaches editors' browsers.
+- While working on an extension, run `npm run watch` in `Client/` alongside the dev site, then reload the backoffice.
+- `@umbraco-cms/backoffice` in `Client/package.json` is only used for types. Keep it on the same minimum Umbraco version as `Directory.Packages.props`.
 
 ### Publishing a new version
 
