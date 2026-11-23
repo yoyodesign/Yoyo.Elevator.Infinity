@@ -90,7 +90,7 @@ Use the `<partial>` tag helper as shown, not `Html.Partial`, which replaces a nu
 
 Forms renders with its default theme, which ships inside the Forms package. Avoid overriding its views. Where a site really needs to, copy only that view from the [Forms default theme](https://docs.umbraco.com/umbraco-forms/developer/themes) into `Views/Partials/Forms/Themes/default/`, keeping its path. Don't create other themes: a site uses one.
 
-The default settings for new forms are in `appsettings.json` under `Umbraco:Forms`: no Forms stylesheet, entries kept for 30 days, and optional fields marked "(optional)".
+The default settings for new forms are in `appsettings.json` under `Umbraco:Forms`: no Forms stylesheet, entries kept for 30 days, and optional fields marked "(optional)". Old form versions are cleaned up on Forms' default schedule.
 
 ## Schema and Umbraco Deploy
 
