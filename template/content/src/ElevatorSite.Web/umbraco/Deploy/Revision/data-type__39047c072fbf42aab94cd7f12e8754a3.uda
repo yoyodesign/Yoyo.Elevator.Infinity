@@ -1,0 +1,17 @@
+{
+  "Name": "Icon Picker",
+  "EditorAlias": "Yoyo.Elevator.IconPicker",
+  "EditorUiAlias": "Yoyo.Elevator.PropertyEditorUi.IconPicker",
+  "DatabaseType": "Nvarchar",
+  "Configuration": {},
+  "Parent": "umb://data-type-container/4f62181b7bae48ec810e8c75543f0995",
+  "Udi": "umb://data-type/39047c072fbf42aab94cd7f12e8754a3",
+  "Dependencies": [
+    {
+      "Udi": "umb://data-type-container/4f62181b7bae48ec810e8c75543f0995",
+      "Ordering": true
+    }
+  ],
+  "__type": "Umbraco.Deploy.Infrastructure,Umbraco.Deploy.Infrastructure.Artifacts.DataTypeArtifact",
+  "__version": "17.4.0"
+}

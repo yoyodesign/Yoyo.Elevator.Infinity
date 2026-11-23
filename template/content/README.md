@@ -58,6 +58,7 @@ The front end is in `src/ElevatorSite.UI`. `src/main.ts` is the entry point and 
 - **Tailwind finds class names** in `ElevatorSite.Web/Views` and `ElevatorSite.Core`, so changing a view rebuilds the CSS on the next build. Add other places with `@source` in `main.css`.
 - **The layout links `main.css` and `main.js`** with `asp-append-version`, which adds a version to the URL so browsers fetch the file again when it changes. Keep those entry names.
 - **`wwwroot/` is build output.** It's git-ignored and emptied on every build, so never edit it.
+- **Icons are symbols in `static/icons.svg`**, served at `/assets/icons.svg`. Add an icon as a `<symbol>` with an `id` and a `viewBox`, drawn in `currentColor` so text colour classes colour it. Editors pick icons with the Yoyo Icon Picker property editor; see [`<elevator-icon>`](#views-and-elevator-tag-helpers).
 
 ## Backoffice branding
 
@@ -77,6 +78,18 @@ Elevator's tag helpers are available in every view (registered in `Views/_ViewIm
 <elevator-heading value="@Model.Heading" class="text-h2" />
 @* <h3 class="text-h2">Welcome</h3> *@
 ```
+
+**`<elevator-icon>`** renders a Yoyo Icon Picker property as an inline SVG that uses the icon's sprite symbol. Other attributes are passed through, and nothing is rendered when no icon is picked. Icons are hidden from screen readers unless you give a `label`, so add one when the icon is the only thing saying what something is, such as an icon-only link:
+
+```cshtml
+<elevator-icon value="@Model.Icon" class="size-5" />
+@* <svg class="size-5" aria-hidden="true"><use href="/assets/icons.svg#arrow-right"></use></svg> *@
+
+<a href="@linkedInUrl"><elevator-icon value="@Model.SocialIcon" label="LinkedIn" class="size-6" /></a>
+@* <a href="…"><svg role="img" aria-label="LinkedIn" class="size-6"><use href="/assets/social.svg#linkedin"></use></svg></a> *@
+```
+
+A Yoyo Icon Picker data type picks from `/assets/icons.svg` unless its **Sprite** setting names another file, such as a separate `social.svg` for a smaller set of icons. Only the icon's name is saved, so moving a sprite means changing the data type, not the content.
 
 ### Umbraco Forms
 
