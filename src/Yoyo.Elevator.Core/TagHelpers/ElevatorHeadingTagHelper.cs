@@ -11,7 +11,6 @@ namespace Yoyo.Elevator.TagHelpers;
 /// <example>
 /// <code>&lt;elevator-heading value="@Model.Heading" class="text-h2" /&gt;</code>
 /// </example>
-[HtmlTargetElement("elevator-heading", TagStructure = TagStructure.NormalOrSelfClosing)]
 public sealed class ElevatorHeadingTagHelper : TagHelper
 {
 	/// <summary>The heading to render, usually a Yoyo Heading property.</summary>
