@@ -59,6 +59,14 @@ The front end is in `src/ElevatorSite.UI`. `src/main.ts` is the entry point and 
 - **The layout links `main.css` and `main.js`** with `asp-append-version`, which adds a version to the URL so browsers fetch the file again when it changes. Keep those entry names.
 - **`wwwroot/` is build output.** It's git-ignored and emptied on every build, so never edit it.
 
+## Backoffice branding
+
+Brand the backoffice with the files in `src/ElevatorSite.Web/wwwroot/umbraco/branding/`. No settings need to change.
+
+- **Header colours:** set the `--uui-color-header-*` variables in `theme.css`. Yoyo.Elevator.Core loads that file into the backoffice and the login screen.
+- **Login screen curves:** `theme.css` hides the curves Umbraco draws over the background image (`--umb-login-curves-display`). To keep them, remove that line, and set their colour with `--umb-login-curves-color`.
+- **Login screen:** replace `login-background.avif`, `logo.svg` (shown on the background) and `logo-alt.svg` (shown on light backgrounds, e.g. on small screens), keeping their names. They're set by `LoginBackgroundImage`, `LoginLogoImage` and `LoginLogoImageAlternative` under `Umbraco:CMS:Content` in `appsettings.json`, as paths relative to `/umbraco/`. To use other file names or formats, change those settings too.
+
 ## Views and Elevator tag helpers
 
 Elevator's tag helpers are available in every view (registered in `Views/_ViewImports.cshtml`).

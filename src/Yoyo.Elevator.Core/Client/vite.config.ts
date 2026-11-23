@@ -17,6 +17,8 @@ function umbracoPackageManifest(): Plugin {
 				name: "Yoyo Elevator",
 				version,
 				allowTelemetry: false,
+				// Public, so the login screen also runs the backoffice theme (see src/backoffice-theme).
+				allowPublicAccess: true,
 				extensions: [
 					{
 						type: "bundle",

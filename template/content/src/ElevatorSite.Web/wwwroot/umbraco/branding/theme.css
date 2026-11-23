@@ -1,0 +1,14 @@
+/*
+	Backoffice branding, loaded into the backoffice and the login screen by Yoyo.Elevator.Core.
+	The login screen's background and logos are the other files in this folder (Umbraco:CMS:Content in appsettings.json, relative to /umbraco/).
+*/
+:root {
+	/* Header */
+	/* --uui-color-header-surface: #1b264f; */ /* Background */
+	/* --uui-color-header-contrast: #ffffffcc; */ /* Text and icons */
+	/* --uui-color-header-contrast-emphasis: #ffffff; */ /* Text and icons when hovered or selected */
+
+	/* Login screen: the curves drawn over the background image */
+	--umb-login-curves-display: none;
+	/* --umb-login-curves-color: #f5c1bc; */
+}
