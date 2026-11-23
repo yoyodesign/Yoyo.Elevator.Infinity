@@ -77,30 +77,6 @@
 			"type": "generated",
 			"generator": "port",
 			"replaces": "19625"
-		},
-		"NoGit": {
-			"type": "parameter",
-			"datatype": "bool",
-			"defaultValue": "false",
-			"description": "Don't initialise a git repository in the new folder."
 		}
-	},
-	"postActions": [
-		{
-			"condition": "(!NoGit)",
-			"description": "Initialise a git repository (git init -b main).",
-			"manualInstructions": [
-				{
-					"text": "Run 'git init -b main' in the new folder."
-				}
-			],
-			"actionId": "3A7C4B45-1F5D-4A30-959A-51B88E82B5D2",
-			"args": {
-				"executable": "git",
-				"args": "init -b main",
-				"redirectStandardOutput": false
-			},
-			"continueOnError": true
-		}
-	]
+	}
 }

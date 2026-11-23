@@ -128,14 +128,13 @@ dotnet new update --interactive                # apply them
 
 `dotnet new update` updates **every** installed template package. That includes `Umbraco.Templates`, which may move `dotnet new umbraco` to a newer, non-LTS Umbraco version. To update only Elevator, run `dotnet new install Yoyo.Elevator.Templates --interactive`.
 
-It then offers to run `git init -b main` in the new folder. `dotnet new` asks before running any command, so answer `Y`. Alternatively, pass `--allow-scripts yes` to skip the question, or `--no-git` to skip git entirely. If git isn't installed, the site is still created, with a note to run `git init` yourself.
-
-> In scripts and CI, always pass `--allow-scripts yes` or `--allow-scripts no`. Without one of them, `dotnet new` waits for an answer and never finishes.
-
-This creates `Acme.slnx` with two projects:
+This creates `Acme.slnx` with three projects:
 
 - `src/Acme.Web`: the Umbraco host. It's kept as close to `dotnet new umbraco` as possible, so Umbraco upgrades stay simple.
 - `src/Acme.Core`: the site's own C# and ModelsBuilder models. It references Yoyo.Elevator.Core.
+- `src/Acme.UI`: the front end (TypeScript and Tailwind CSS, built with Vite).
+
+Run `git init -b main` in the new folder to start its repository.
 
 Each new site gets its own Umbraco `Global:Id`, image-signing key (`Imaging:HMACSecretKey`), Umbraco Deploy secret and workspace IDs, local ports and development admin password. The password is in `src/Acme.Web/appsettings.Development.json`; the admin email is `development@yoyodesign.com`. The first `dotnet run` installs Umbraco into a local SQLite database and imports the site's schema (see below).
 
