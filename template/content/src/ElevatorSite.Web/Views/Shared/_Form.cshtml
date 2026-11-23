@@ -1,0 +1,10 @@
+@*
+	Renders an Umbraco Forms form from its key (e.g. a Form Picker property), or nothing when there isn't one.
+	Use the tag helper, which passes a null model through: <partial name="_Form" model="Model.Form" />
+	Its scripts are rendered at the end of the page by _FormScripts.
+*@
+@model Guid?
+@if (Model is Guid formId)
+{
+	@await Component.InvokeAsync("RenderForm", new { formId, includeScripts = false })
+}

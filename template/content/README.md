@@ -44,6 +44,20 @@ Elevator's tag helpers are available in every view (registered in `Views/_ViewIm
 @* <h3 class="text-h2">Welcome</h3> *@
 ```
 
+### Umbraco Forms
+
+Render a form from a Form Picker property with the `_Form` partial. It renders nothing when no form is picked:
+
+```cshtml
+<partial name="_Form" model="Model.Form" />
+```
+
+Use the `<partial>` tag helper as shown, not `Html.Partial`, which replaces a null model with the page's own. Forms' scripts load only on pages that render a form: `_FormScripts`, at the end of `<body>` in `Shared/_Layout.cshtml`, adds them after every form on the page.
+
+Forms renders with its default theme, which ships inside the Forms package. Avoid overriding its views. Where a site really needs to, copy only that view from the [Forms default theme](https://docs.umbraco.com/umbraco-forms/developer/themes) into `Views/Partials/Forms/Themes/default/`, keeping its path. Don't create other themes: a site uses one.
+
+The default settings for new forms are in `appsettings.json` under `Umbraco:Forms`: no Forms stylesheet, entries kept for 30 days, and optional fields marked "(optional)".
+
 ## Schema and Umbraco Deploy
 
 The site uses [Umbraco Deploy On-Premises](https://docs.umbraco.com/umbraco-deploy/) with one rule: **schema (document types, data types, templates, dictionary items, member groups and so on) only comes from git, and is only ever created on a developer's machine.** Content and media move between environments in the backoffice.
@@ -74,6 +88,7 @@ The settings are in `src/ElevatorSite.Web/appsettings.json`. `appsettings.Develo
 | `Deploy:Settings:StartupOperations` | `DeploySchema` | Imports the `.uda` files at every startup. No `deploy` marker file is needed |
 | `Deploy:Settings:Edition` | `Default` | Schema travels as files, content travels through the backoffice |
 | `Deploy:Settings:TransferDictionaryAsContent` / `TransferMemberGroupsAsContent` | `false` | Dictionary items and member groups are schema, so they come from git too |
+| `Deploy:Settings:TransferFormsAsContent` | `true` | Forms are content: editors build them on any environment and transfer them through the backoffice. No form definitions are written to git |
 | `Deploy:Settings:AllowIgnoreDependenciesOperations` | `None` | Users can't skip Deploy's dependency checks on transfers |
 | `Deploy:ImportOnStartup:Enabled` | `false` | Closes the "drop a ZIP on the server" import route |
 
@@ -86,6 +101,7 @@ The settings are in `src/ElevatorSite.Web/appsettings.json`. `appsettings.Develo
    - `ConnectionStrings:umbracoDbDSN` and `ConnectionStrings:umbracoDbDSN_ProviderName`: the server's database.
    - `Umbraco:Deploy:Project:CurrentWorkspaceName`: `QA` or `UAT`. Live needs nothing, because `Live` is the default.
    - `Umbraco:Licenses:Products:Umbraco.Deploy.OnPrem`: the Deploy licence key. Without it, the server logs licence warnings. Localhost needs no licence.
+   - `Umbraco:Licenses:Products:Umbraco.Forms`: the Forms licence key. Localhost needs no licence.
    - `Umbraco:CMS:WebRouting:UmbracoApplicationUrl`: the site's public URL, which licence validation needs.
 
 All environments share the `Deploy:Settings:ApiSecret` in `appsettings.json`, which was generated when this site was created. Keep it the same everywhere.

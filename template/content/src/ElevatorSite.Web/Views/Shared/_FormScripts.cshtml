@@ -1,0 +1,13 @@
+@*
+	Renders the Umbraco Forms scripts, only on pages that have a form. Forms records each form it renders (see _Form),
+	so this must come after every form on the page: at the end of <body> in _Layout.
+*@
+@using Umbraco.Forms.Web
+@if (Context.Items.TryGetValue("UmbracoForms", out var rendered) && rendered is IEnumerable<Guid> formIds)
+{
+	@Html.RenderUmbracoFormDependencies(Url, new { @async = "async" })
+	foreach (var formId in formIds)
+	{
+		@await Component.InvokeAsync("RenderFormScripts", new { formId })
+	}
+}

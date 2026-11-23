@@ -13,6 +13,9 @@
 		<PackageVersion Include="Umbraco.Cms" Version="17.8.2" />
 		<PackageVersion Include="Microsoft.ICU.ICU4C.Runtime" Version="$(UmbracoAppLocalIcuVersion)" />
 		<PackageVersion Include="Umbraco.Deploy.OnPrem" Version="17.4.0" />
+		<PackageVersion Include="Umbraco.Forms" Version="17.7.1" />
+		<!-- Lets Deploy transfer forms between environments. -->
+		<PackageVersion Include="Umbraco.Forms.Deploy" Version="17.0.1" />
 
 		<!-- To take Elevator fixes and features, change this version. -->
 		<PackageVersion Include="Yoyo.Elevator.Core" Version="0.3.0" />
