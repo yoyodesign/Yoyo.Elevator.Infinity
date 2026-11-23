@@ -46,8 +46,21 @@
 		<Exec Command="npm ci --no-audit --no-fund" WorkingDirectory="Client" />
 	</Target>
 
-	<Target Name="ElevatorClientBuild" DependsOnTargets="ElevatorClientInstall" BeforeTargets="ResolveProjectStaticWebAssets" Condition="'$(NoBuild)' != 'true'" Inputs="@(ClientBuildInput)" Outputs="wwwroot\umbraco-package.json">
-		<Exec Command="npm run build" WorkingDirectory="Client" EnvironmentVariables="ELEVATOR_VERSION=$(Version);NO_COLOR=1" />
+	<!--
+		Debug and Release write the same wwwroot/ but stamp different versions (below), so each configuration tracks its
+		own build in obj/, and a wwwroot written by the other configuration counts as changed.
+	-->
+	<Target Name="ElevatorClientBuild" DependsOnTargets="ElevatorClientInstall" BeforeTargets="ResolveProjectStaticWebAssets" Condition="'$(NoBuild)' != 'true'" Inputs="@(ClientBuildInput);wwwroot\umbraco-package.json" Outputs="$(IntermediateOutputPath)elevator-client.stamp">
+		<!--
+			Umbraco uses the package version to bust the browser's cache. Debug builds add the build time, so a rebuilt
+			bundle reaches the browser without a version bump.
+		-->
+		<PropertyGroup>
+			<ElevatorClientVersion>$(Version)</ElevatorClientVersion>
+			<ElevatorClientVersion Condition="'$(Configuration)' == 'Debug'">$(Version)-dev.$([System.DateTime]::UtcNow.ToString(yyyyMMddHHmmss))</ElevatorClientVersion>
+		</PropertyGroup>
+		<Exec Command="npm run build" WorkingDirectory="Client" EnvironmentVariables="ELEVATOR_VERSION=$(ElevatorClientVersion);NO_COLOR=1" />
+		<Touch Files="$(IntermediateOutputPath)elevator-client.stamp" AlwaysCreate="true" />
 	</Target>
 
 	<!-- Add the files the build above wrote (or left in place, when the client source hasn't changed). -->
