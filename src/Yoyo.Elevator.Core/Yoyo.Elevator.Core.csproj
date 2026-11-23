@@ -30,6 +30,8 @@
 	<!-- Backoffice client: source files only, never Content (Content would be packed). -->
 	<ItemGroup>
 		<Content Remove="Client\**" />
+		<!-- wwwroot is build output that changes during the build (hashed file names), so it's added by ElevatorClientOutput below instead. -->
+		<Content Remove="wwwroot\**" />
 		<None Remove="Client\**" />
 		<None Include="Client\**" Exclude="Client\node_modules\**" />
 		<ClientBuildInput Include="Client\src\**;Client\package.json;Client\package-lock.json;Client\tsconfig.json;Client\vite.config.ts;$(MSBuildProjectFullPath)" />
@@ -48,10 +50,9 @@
 		<Exec Command="npm run build" WorkingDirectory="Client" EnvironmentVariables="ELEVATOR_VERSION=$(Version);NO_COLOR=1" />
 	</Target>
 
-	<!-- Files written by the build above didn't exist when the project was evaluated, so add them now. -->
+	<!-- Add the files the build above wrote (or left in place, when the client source hasn't changed). -->
 	<Target Name="ElevatorClientOutput" AfterTargets="ElevatorClientBuild" BeforeTargets="ResolveProjectStaticWebAssets">
 		<ItemGroup>
-			<Content Remove="wwwroot\**" />
 			<Content Include="wwwroot\**" />
 		</ItemGroup>
 	</Target>
