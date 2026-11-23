@@ -51,5 +51,15 @@
 		<Content Update="appsettings.Local.json" CopyToPublishDirectory="Never" />
 	</ItemGroup>
 
+	<!--
+		Starter content: when there is no local database yet, prepare the files Umbraco Deploy imports on startup (see
+		ImportOnStartup in appsettings.Development.json). Deploy imports them before it deploys the schema from
+		umbraco/Deploy/Revision, so that schema is zipped up and imported first. Deploy deletes both files once imported.
+	-->
+	<Target Name="PrepareStarterContent" AfterTargets="Build" Condition="'$(Configuration)' == 'Debug' And !Exists('umbraco\Data\Umbraco.sqlite.db') And Exists('umbraco\Deploy\starter-content.zip')">
+		<ZipDirectory SourceDirectory="umbraco\Deploy\Revision" DestinationFile="umbraco\Deploy\import-schema-on-startup.zip" Overwrite="true" />
+		<Copy SourceFiles="umbraco\Deploy\starter-content.zip" DestinationFiles="umbraco\Deploy\import-on-startup.zip" />
+	</Target>
+
 
 </Project>

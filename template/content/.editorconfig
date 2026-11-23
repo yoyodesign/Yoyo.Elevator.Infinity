@@ -14,3 +14,7 @@ trim_trailing_whitespace = true
 [src/*.Web/Views/[!_]*.cshtml]
 charset = utf-8-bom
 insert_final_newline = false
+
+# Umbraco Deploy writes these, with CRLF.
+[*.uda]
+end_of_line = crlf

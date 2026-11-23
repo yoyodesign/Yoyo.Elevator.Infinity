@@ -5,3 +5,6 @@
 # Windows batch scripts need CRLF to run reliably.
 *.bat text eol=crlf
 *.cmd text eol=crlf
+
+# Umbraco Deploy writes .uda files with CRLF, so check them out that way (git still stores LF).
+*.uda text eol=crlf

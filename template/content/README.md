@@ -31,9 +31,23 @@ An Umbraco 17 website built by Yoyo on **Elevator**, Yoyo's starting point for U
 dotnet run --project src/ElevatorSite.Web
 ```
 
-The first run installs Umbraco into a local SQLite database (`src/ElevatorSite.Web/umbraco/Data/`, not in git) and imports the site's schema from git. The site's URL is in `src/ElevatorSite.Web/Properties/launchSettings.json`.
+The first run installs Umbraco into a local SQLite database (`src/ElevatorSite.Web/umbraco/Data/`, not in git), imports the site's schema from git, and imports the starter content (see below). The site's URL is in `src/ElevatorSite.Web/Properties/launchSettings.json`.
 
 Sign in to the backoffice at `/umbraco` with `development@yoyodesign.com` and the password in `src/ElevatorSite.Web/appsettings.Development.json`. That account exists only in your local database.
+
+### Starter content
+
+`src/ElevatorSite.Web/umbraco/Deploy/starter-content.zip` holds content, media and forms to start from. Whenever a build finds no local database, it prepares that ZIP for Umbraco Deploy to import on the next startup, so everyone who clones the site gets the same content on their first run. To get it again, delete `umbraco/Data/` and run the site.
+
+This happens only in Debug builds and only with `appsettings.Development.json`, which turns on Deploy's `ImportOnStartup`. Servers never import it. Deploy imports content before it deploys the schema from git, so the build also zips `umbraco/Deploy/Revision` and that's imported first.
+
+Make the starter content this site's own: build it in your local backoffice, then replace `starter-content.zip` with an export.
+
+1. In the content tree, media library and forms, choose **Add to Export Queue** on each item, with its subitems.
+2. Open the Deploy overview and its **Export** tab. Turn on **Include content dependencies** and **Include content file dependencies** (the media files). Leave both **schema** options off: schema only comes from git.
+3. **Export to Zip**, then copy the ZIP from `umbraco/Data/TEMP/Deploy/Export/` over `starter-content.zip`.
+
+If an import fails, Deploy leaves `umbraco/Deploy/import-*.zip` in place and the site fails to start. Check the log, then delete those files.
 
 ## Front end
 
