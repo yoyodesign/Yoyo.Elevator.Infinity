@@ -90,7 +90,7 @@ Use the `<partial>` tag helper as shown, not `Html.Partial`, which replaces a nu
 
 Forms renders with its default theme, which ships inside the Forms package. Avoid overriding its views. Where a site really needs to, copy only that view from the [Forms default theme](https://docs.umbraco.com/umbraco-forms/developer/themes) into `Views/Partials/Forms/Themes/default/`, keeping its path. Don't create other themes: a site uses one.
 
-The default settings for new forms are in `appsettings.json` under `Umbraco:Forms`: no Forms stylesheet, entries kept for 30 days, and optional fields marked "(optional)". Old form versions are cleaned up on Forms' default schedule.
+The default settings for new forms are in `appsettings.json` under `Umbraco:Forms`: no Forms stylesheet, entries kept for 30 days, and optional fields marked "(optional)". Old form versions are deleted after 90 days, matching Umbraco's content history.
 
 ## Schema and Umbraco Deploy
 
@@ -114,17 +114,7 @@ Admins can still change schema in a server's backoffice. Those changes never rea
 
 ### How it's configured
 
-The settings are in `src/ElevatorSite.Web/appsettings.json`. `appsettings.Development.json` overrides them for your machine.
-
-| Setting | Value | Why |
-|---|---|---|
-| `Deploy:Settings:DiskMode` | `ReadOnly` (Local: `ReadWrite`) | Servers never write `.uda` files and reject imports containing schema. Read-only is the default, so a server that someone forgets to configure is still safe |
-| `Deploy:Settings:StartupOperations` | `DeploySchema` | Imports the `.uda` files at every startup. No `deploy` marker file is needed |
-| `Deploy:Settings:Edition` | `Default` | Schema travels as files, content travels through the backoffice |
-| `Deploy:Settings:TransferDictionaryAsContent` / `TransferMemberGroupsAsContent` | `false` | Dictionary items and member groups are schema, so they come from git too |
-| `Deploy:Settings:TransferFormsAsContent` | `true` | Forms are content: editors build them on any environment and transfer them through the backoffice. No form definitions are written to git |
-| `Deploy:Settings:AllowIgnoreDependenciesOperations` | `None` | Users can't skip Deploy's dependency checks on transfers |
-| `Deploy:ImportOnStartup:Enabled` | `false` | Closes the "drop a ZIP on the server" import route |
+The settings are in `src/ElevatorSite.Web/appsettings.json`. `appsettings.Development.json` overrides them for your machine. [APPSETTINGS.md](APPSETTINGS.md#umbraco-deploy-umbracodeploy) lists each one, with its default and why it's set.
 
 > **Never enable `CleanSchema`** (as a `StartupOperations` or `PostDeploySchemaOperation` value). It deletes every schema item that has no `.uda` file, including Umbraco's built-in types, and deleting a document type also deletes all its content.
 
