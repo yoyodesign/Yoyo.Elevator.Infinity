@@ -1,0 +1,37 @@
+<Project Sdk="Microsoft.NET.Sdk.Razor">
+	<!--
+		The site's front end: TypeScript and Tailwind CSS in src/, built with Vite into wwwroot/assets/ and served at
+		/assets/ by ElevatorSite.Web, which references this project.
+	-->
+	<PropertyGroup>
+		<StaticWebAssetBasePath>/</StaticWebAssetBasePath>
+		<!-- Keep MSBuild out of node_modules: it's slow to scan. -->
+		<DefaultItemExcludes>$(DefaultItemExcludes);node_modules\**</DefaultItemExcludes>
+	</PropertyGroup>
+
+	<ItemGroup>
+		<!-- Front-end source and config are not content of the site. -->
+		<Content Remove="*.json" />
+		<!-- wwwroot is build output that changes during the build (hashed file names), so it's added by UIOutput below instead. -->
+		<Content Remove="wwwroot\**" />
+		<!-- A change to any of these rebuilds the front end. Views and C# are included because Tailwind finds class names in them. -->
+		<UIBuildInput Include="src\**;static\**;package.json;package-lock.json;tsconfig.json;vite.config.ts;$(MSBuildProjectFullPath)" />
+		<UIBuildInput Include="..\ElevatorSite.Web\Views\**\*.cshtml;..\ElevatorSite.Core\**\*.cs" Exclude="..\ElevatorSite.Core\bin\**;..\ElevatorSite.Core\obj\**" />
+	</ItemGroup>
+
+	<!-- Builds the front end with npm (Node.js required) whenever its inputs have changed. -->
+	<Target Name="UIInstall" Inputs="package.json;package-lock.json" Outputs="node_modules\.package-lock.json">
+		<Exec Command="npm ci --no-audit --no-fund" />
+	</Target>
+
+	<Target Name="UIBuild" DependsOnTargets="UIInstall" BeforeTargets="ResolveProjectStaticWebAssets" Condition="'$(NoBuild)' != 'true'" Inputs="@(UIBuildInput)" Outputs="wwwroot\assets\main.css">
+		<Exec Command="npm run build" EnvironmentVariables="NO_COLOR=1" />
+	</Target>
+
+	<!-- Add the files the build above wrote (or left in place, when nothing has changed). -->
+	<Target Name="UIOutput" AfterTargets="UIBuild" BeforeTargets="ResolveProjectStaticWebAssets">
+		<ItemGroup>
+			<Content Include="wwwroot\**" />
+		</ItemGroup>
+	</Target>
+</Project>

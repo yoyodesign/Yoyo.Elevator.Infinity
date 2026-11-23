@@ -1,0 +1,15 @@
+{
+	"name": "elevatorsite-ui",
+	"private": true,
+	"type": "module",
+	"scripts": {
+		"build": "tsc && vite build",
+		"watch": "vite build --watch"
+	},
+	"devDependencies": {
+		"@tailwindcss/vite": "4.3.3",
+		"tailwindcss": "4.3.3",
+		"typescript": "6.0.3",
+		"vite": "8.3.5"
+	}
+}

@@ -28,7 +28,7 @@
 		<!-- Everything in content/ except local build and run-time files (mirrors content/.gitignore). -->
 		<Content
 			Include="content/**/*"
-			Exclude="content/**/bin/**;content/**/obj/**;content/**/.vs/**;content/**/*.user;content/**/appsettings.Local.json;content/**/appsettings-schema*.json;content/**/umbraco-package-schema.json;content/**/TriggerDeploy.ps1;content/**/umbraco/Data/**;content/**/umbraco/Deploy/deploy*;content/**/umbraco/Logs/**;content/**/wwwroot/media/**"
+			Exclude="content/**/bin/**;content/**/obj/**;content/**/.vs/**;content/**/*.user;content/**/appsettings.Local.json;content/**/appsettings-schema*.json;content/**/umbraco-package-schema.json;content/**/TriggerDeploy.ps1;content/**/umbraco/Data/**;content/**/umbraco/Deploy/deploy*;content/**/umbraco/Logs/**;content/**/wwwroot/media/**;content/**/node_modules/**;content/**/ElevatorSite.UI/wwwroot/**"
 			PackagePath="content/elevator/%(RecursiveDir)%(Filename)%(Extension)" />
 		<Compile Remove="**/*" />
 	</ItemGroup>

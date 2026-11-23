@@ -152,6 +152,7 @@ Every generated site has a `README.md` covering the day-to-day workflow, each De
 - The Umbraco version for new sites is in `template/content/Directory.Packages.props`. So is the Yoyo.Elevator.Core version. **Update the Core version there after publishing a new Core**, then publish the template.
 - Values regenerated for each site (GUIDs, secrets, ports, password) are listed in `template/content/.template.config/template.json`. Secrets that must be Base64, the Deploy `ApiSecret` and `Imaging:HMACSecretKey`, are four generated GUIDs joined together: 128 hex characters, which is valid Base64. The placeholder values in `content/` are hex for the same reason. Keep `HMACSecretKey` in `appsettings.json`: without it, Umbraco writes one on first boot and re-saves the whole file, which re-indents it and escapes characters in the other secrets.
 - Add projects to `ElevatorSite.slnx` by hand. `dotnet sln add` also adds the repo's Core project because of the swap block, and client sites don't have that project.
+- The site's front end, `src/ElevatorSite.UI` (Vite, Tailwind, TypeScript), is described in the [site README](template/content/README.md#front-end). Its `node_modules` and build output are left out of the template package.
 
 To try your changes:
 

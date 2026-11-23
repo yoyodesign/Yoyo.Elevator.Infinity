@@ -8,12 +8,14 @@ An Umbraco 17 website built by Yoyo on **Elevator**, Yoyo's starting point for U
 |---|---|
 | `src/ElevatorSite.Web` | The Umbraco website: `Program.cs`, configuration, views and the Umbraco Deploy schema files. It's kept as close to a stock `dotnet new umbraco` project as possible, so Umbraco upgrades stay simple |
 | `src/ElevatorSite.Core` | This site's own C#: composers, services, and the ModelsBuilder models in `Models/Generated` (regenerated automatically as you change document types locally) |
+| `src/ElevatorSite.UI` | The front end: TypeScript and Tailwind CSS, built with Vite and served at `/assets/`. See [Front end](#front-end) |
 
 ## Getting started
 
 ### Prerequisites
 
 - [.NET 10 SDK](https://dotnet.microsoft.com/download/dotnet/10.0)
+- [Node.js](https://nodejs.org) (current LTS or newer), for the front end. `dotnet build` and `dotnet run` run npm for you.
 - Access to Yoyo's Azure Artifacts feed, which `nuget.config` uses for every package. Once per machine, install the sign-in helper, then sign in through the browser on the first restore:
 
   ```powershell
@@ -32,6 +34,16 @@ dotnet run --project src/ElevatorSite.Web
 The first run installs Umbraco into a local SQLite database (`src/ElevatorSite.Web/umbraco/Data/`, not in git) and imports the site's schema from git. The site's URL is in `src/ElevatorSite.Web/Properties/launchSettings.json`.
 
 Sign in to the backoffice at `/umbraco` with `development@yoyodesign.com` and the password in `src/ElevatorSite.Web/appsettings.Development.json`. That account exists only in your local database.
+
+## Front end
+
+The front end is in `src/ElevatorSite.UI`. `src/main.ts` is the entry point and imports `src/main.css` (Tailwind CSS). Files in a `static/` folder, such as fonts and SVGs, are copied to `/assets/` as they are.
+
+- **There's no dev server.** `dotnet build` and `dotnet run` build the front end whenever it has changed, so the site always serves real, built files, locally and on servers alike.
+- **While you work on the front end**, run `npm run watch` in `src/ElevatorSite.UI` alongside the site, and refresh the browser to see changes.
+- **Tailwind finds class names** in `ElevatorSite.Web/Views` and `ElevatorSite.Core`, so changing a view rebuilds the CSS on the next build. Add other places with `@source` in `main.css`.
+- **The layout links `main.css` and `main.js`** with `asp-append-version`, which adds a version to the URL so browsers fetch the file again when it changes. Keep those entry names.
+- **`wwwroot/` is build output.** It's git-ignored and emptied on every build, so never edit it.
 
 ## Views and Elevator tag helpers
 

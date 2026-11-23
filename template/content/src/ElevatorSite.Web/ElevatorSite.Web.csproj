@@ -15,6 +15,7 @@
 
 	<ItemGroup>
 		<ProjectReference Include="..\ElevatorSite.Core\ElevatorSite.Core.csproj" />
+		<ProjectReference Include="..\ElevatorSite.UI\ElevatorSite.UI.csproj" />
 	</ItemGroup>
 
 	<PropertyGroup>
