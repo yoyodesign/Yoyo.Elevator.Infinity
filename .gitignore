@@ -433,8 +433,9 @@ test-results/
 .AppleDouble
 .LSOverride
 
-# Icon must end with two \r
-Icon
+# Finder's custom folder icons are named "Icon" plus a carriage return. The brackets below hold a real
+# carriage return: keep it, or this rule ignores every file and folder named Icon.
+Icon[]
 
 
 # Thumbnails
