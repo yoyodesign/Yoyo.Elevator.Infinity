@@ -1,0 +1,47 @@
+{
+  "Name": "Form",
+  "Alias": "formComponent",
+  "AllowedTemplates": [],
+  "HistoryCleanup": {},
+  "Icon": "icon-checkbox color-black",
+  "Thumbnail": "folder.png",
+  "Description": "Shows a form from Umbraco Forms.",
+  "Permissions": {
+    "IsElementType": true,
+    "AllowedChildContentTypes": []
+  },
+  "Parent": "umb://document-type-container/ed5e555086ff441c8bff467fed7898f3",
+  "CompositionContentTypes": [],
+  "PropertyGroups": [
+    {
+      "Key": "39b46309-39bb-49af-a874-18aa04b95a7a",
+      "Name": "Content",
+      "Type": 1,
+      "Alias": "content",
+      "PropertyTypes": [
+        {
+          "Key": "26f374af-c821-4a1a-82b5-b994ad80bdc7",
+          "Alias": "form",
+          "DataType": "umb://data-type/45800299ec0d4093b3c23c01928d18ec",
+          "ValueType": "System.Nullable\u003CSystem.Guid\u003E",
+          "Description": "The form to show.",
+          "Name": "Form"
+        }
+      ]
+    }
+  ],
+  "PropertyTypes": [],
+  "Udi": "umb://document-type/403fd887ae2e492b9620a9d23c5caf6a",
+  "Dependencies": [
+    {
+      "Udi": "umb://data-type/45800299ec0d4093b3c23c01928d18ec",
+      "Ordering": true
+    },
+    {
+      "Udi": "umb://document-type-container/ed5e555086ff441c8bff467fed7898f3",
+      "Ordering": true
+    }
+  ],
+  "__type": "Umbraco.Deploy.Infrastructure,Umbraco.Deploy.Infrastructure.Artifacts.ContentType.DocumentTypeArtifact",
+  "__version": "17.4.0"
+}

@@ -121,9 +121,11 @@ To add a component:
 
 Component Settings gives editors an **Anchor**, which a component's view uses as the `id` of its root element, so a link to `#contact` jumps to it. Settings are optional on a block, so read them as `pageHeadingComponent.cshtml` does.
 
+Properties are never mandatory. A component without enough to show, such as a Form with no form chosen, renders nothing, so its view checks for empty values (as `formComponent.cshtml` does), and its label says what's missing.
+
 #### Block labels
 
-`{elevatorComponent:}` labels a block in the backoffice with its component's name and a preview of its content, e.g. "Page Heading: Welcome". The preview is found by convention, not by the component's type: the text of its `heading` or `text` property, otherwise how many `items` it has. Give a new component's properties those aliases and its label works without any code.
+`{elevatorComponent:}` labels a block in the backoffice with its component's name and a preview of its content, e.g. "Page Heading: Welcome". The preview is found by convention, not by the component's type: the text of its `heading` or `text` property, otherwise the name of its `form` (a Form Picker (Single), looked up from the form's key), otherwise how many `items` it has. Give a new component's properties those aliases and its label works without any code. A component with a `form` property and no form chosen also gets a warning tag, "No form selected", because it won't show anything.
 
 A component whose label needs more than that is handled in one file, `src/ElevatorSite.Web/wwwroot/App_Plugins/ElevatorSite/component-labels.js`. Umbraco loads that folder as a package, so it needs no Node. The file exports a function that switches on the component's element type alias, so adding a component means adding a `case`, and nothing is registered per component:
 
@@ -140,7 +142,7 @@ It gets the component's `alias`, its property values (`component`), the page's n
 
 `umbraco-package.json` in that folder registers the file once, as an `elevatorComponentLabel` extension. Change its `version` when you change `component-labels.js`, so editors' browsers fetch it again.
 
-All of it is schema, so make the changes locally and commit the `.uda` files, the generated models, the view and any label together. `pageHeadingComponent` is the first component: it renders the page's heading, or the page name when the heading is left blank.
+All of it is schema, so make the changes locally and commit the `.uda` files, the generated models, the view and any label together. The components so far are `pageHeadingComponent`, which renders the page's heading, or the page name when the heading is left blank, and `formComponent`, which renders an Umbraco Forms form with the `_Form` partial (see [Umbraco Forms](#umbraco-forms)).
 
 ## Schema and Umbraco Deploy
 
