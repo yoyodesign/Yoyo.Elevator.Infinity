@@ -1,5 +1,10 @@
 @inherits UmbracoViewPage<BlockListItem<PageHeadingComponent>>
 @using Umbraco.Cms.Core.Models.Blocks
 @using Yoyo.Elevator.PropertyEditors
+@{
+	// With no text, show the page name in the element the editor chose.
+	var heading = Model.Content.Heading;
+	var value = heading.IsNotEmpty() ? heading : new Heading(Umbraco.AssignedContentItem.Name, heading?.Element ?? HeadingConfiguration.FallbackElement);
+}
 
-<elevator-heading value="@(Model.Content.Heading ?? new Heading(Umbraco.AssignedContentItem.Name, "h1"))" />
+<elevator-heading value="@value" />
