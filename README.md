@@ -83,6 +83,7 @@ Core's backoffice extensions (property editor UIs and so on) are TypeScript in `
 - Every extension is registered from TypeScript: add a feature's manifests to `Client/src/manifests.ts`. The build generates `umbraco-package.json` with a single `bundle` extension, stamped with the Core version. Umbraco uses that version to bust the browser cache, so a new release reaches editors' browsers.
 - While working on an extension, run `npm run watch` in `Client/` alongside the dev site, then reload the backoffice.
 - `@umbraco-cms/backoffice` in `Client/package.json` is only used for types. Keep it on the same minimum Umbraco version as `Directory.Packages.props`.
+- `@umbraco-forms/backoffice` is also only used for types: the component block label looks up form names with Forms' own module, which it imports when it needs it, so sites without Forms still work. Keep it on the Umbraco Forms version in `template/content/Directory.Packages.props`.
 
 ### Publishing a new version
 

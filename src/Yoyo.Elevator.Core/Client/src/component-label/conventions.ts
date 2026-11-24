@@ -1,11 +1,33 @@
 const MAX_LENGTH = 80;
 
+/** What a label can't read from the block's own values, and so has to look up. */
+export type PreviewLookups = {
+	/** The name of an Umbraco Forms form, from its key. */
+	formName(id: string): Promise<string | undefined>;
+};
+
 /**
  * A preview of a component's content, found by the property aliases Elevator's components share rather than by
- * the component's type: the text of `heading` or `text`, otherwise how many `items` there are.
+ * the component's type: the text of `heading` or `text`, otherwise the name of the `form`, otherwise how many
+ * `items` there are.
  */
-export function previewByConvention(component: Record<string, unknown>): string | undefined {
-	return truncate(textOf(component.heading) || textOf(component.text)) || itemsOf(component.items);
+export async function previewByConvention(
+	component: Record<string, unknown>,
+	lookups: PreviewLookups,
+): Promise<string | undefined> {
+	return (
+		truncate(textOf(component.heading) || textOf(component.text)) ||
+		truncate(await formNameOf(component.form, lookups)) ||
+		itemsOf(component.items)
+	);
+}
+
+/**
+ * What stops a component from showing anything on the page, found the same way: a `form` property with no form
+ * chosen. Properties are never mandatory, so the label says what's missing instead.
+ */
+export function warningByConvention(component: Record<string, unknown>): string | undefined {
+	return "form" in component && !component.form ? "No form selected" : undefined;
 }
 
 /** The plain text of a string, a Yoyo Heading (`{ text, element }`) or a rich text value (`{ markup }`). */
@@ -19,6 +41,11 @@ function textOf(value: unknown): string {
 		if ("markup" in value) return textOf(value.markup);
 	}
 	return "";
+}
+
+/** The name of a form, from a Form Picker (Single) value, which is the form's key. */
+async function formNameOf(value: unknown, lookups: PreviewLookups): Promise<string> {
+	return typeof value === "string" && value ? ((await lookups.formName(value)) ?? "") : "";
 }
 
 /** "3 items" for a block list (`{ contentData }`) or an array with something in it. */

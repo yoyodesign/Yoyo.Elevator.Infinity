@@ -5,11 +5,12 @@ import { umbExtensionsRegistry } from "@umbraco-cms/backoffice/extension-registr
 import { customElement, html, nothing, state } from "@umbraco-cms/backoffice/external/lit";
 import { UmbLitElement } from "@umbraco-cms/backoffice/lit-element";
 import { UMB_UFM_RENDER_CONTEXT } from "@umbraco-cms/backoffice/ufm";
-import { previewByConvention } from "./conventions.js";
+import { previewByConvention, warningByConvention, type PreviewLookups } from "./conventions.js";
 
 /**
- * A block's label: the name of its element type, and a preview of its content, e.g. "Page Heading: Welcome".
- * The preview comes from the conventions, which `elevatorComponentLabel` extensions can override.
+ * A block's label: the name of its element type, and a preview of its content, e.g. "Page Heading: Welcome". The
+ * preview comes from the conventions, which `elevatorComponentLabel` extensions can override. A warning follows it
+ * when the component is missing what it needs to show anything, e.g. "Form <No form selected>".
  */
 @customElement("ufm-elevator-component")
 export class UfmElevatorComponentElement extends UmbLitElement {
@@ -19,10 +20,23 @@ export class UfmElevatorComponentElement extends UmbLitElement {
 	@state()
 	private _preview?: string;
 
+	@state()
+	private _warning?: string;
+
 	#alias = "";
 	#component: Record<string, unknown> = {};
 	#pageName?: string;
 	#update = 0;
+
+	// Kept per label, so the page name changing as the editor types doesn't ask for the form again each time.
+	#formNames = new Map<string, Promise<string | undefined>>();
+	#lookups: PreviewLookups = {
+		formName: (id) => {
+			let name = this.#formNames.get(id);
+			if (!name) this.#formNames.set(id, (name = this.#requestFormName(id)));
+			return name;
+		},
+	};
 
 	constructor() {
 		super();
@@ -63,9 +77,20 @@ export class UfmElevatorComponentElement extends UmbLitElement {
 		});
 	}
 
+	async #requestFormName(id: string): Promise<string | undefined> {
+		try {
+			// Umbraco Forms provides its backoffice module, so it's imported on demand: sites without Forms don't have it.
+			const { FormsFormDetailRepository } = await import("@umbraco-forms/backoffice");
+			const { data } = await new FormsFormDetailRepository(this).requestByUnique(id);
+			return data?.name;
+		} catch {
+			return undefined;
+		}
+	}
+
 	async #updatePreview() {
 		const update = ++this.#update;
-		let preview = previewByConvention(this.#component);
+		let preview = await previewByConvention(this.#component, this.#lookups);
 
 		for (const manifest of umbExtensionsRegistry.getByType("elevatorComponentLabel")) {
 			const module = await loadManifestPlainJs(manifest.js);
@@ -76,10 +101,13 @@ export class UfmElevatorComponentElement extends UmbLitElement {
 		// A newer update started while the overrides loaded, so this one is out of date.
 		if (update !== this.#update) return;
 		this._preview = preview;
+		this._warning = warningByConvention(this.#component);
 	}
 
 	override render() {
-		return html`${this._name}${this._preview ? html`: ${this._preview}` : nothing}`;
+		return html`${this._name}${this._preview ? html`: ${this._preview}` : nothing}${this._warning
+			? html` <uui-tag color="warning">${this._warning}</uui-tag>`
+			: nothing}`;
 	}
 }
 
