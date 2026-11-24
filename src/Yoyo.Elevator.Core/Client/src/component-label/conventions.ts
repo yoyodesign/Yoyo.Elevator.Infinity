@@ -41,7 +41,9 @@ export function headingLevelByConvention(component: Record<string, unknown>): st
 /** The plain text of a string, an Elevator Heading (`{ text, element }`) or a rich text value (`{ markup }`). */
 function textOf(value: unknown): string {
 	if (typeof value === "string") {
-		const text = new DOMParser().parseFromString(value, "text/html").body.textContent ?? "";
+		// Text of separate blocks would run together (<p>One</p><p>Two</p> is "OneTwo"), so a space goes after each.
+		const spaced = value.replace(/<\/(?:p|h[1-6]|li|div|blockquote)>|<br\s*\/?>/gi, "$& ");
+		const text = new DOMParser().parseFromString(spaced, "text/html").body.textContent ?? "";
 		return text.replace(/\s+/g, " ").trim();
 	}
 	if (value && typeof value === "object") {
