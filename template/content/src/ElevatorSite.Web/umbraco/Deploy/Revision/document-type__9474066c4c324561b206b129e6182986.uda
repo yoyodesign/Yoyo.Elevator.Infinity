@@ -1,0 +1,47 @@
+{
+  "Name": "Page Heading",
+  "Alias": "pageHeadingComponent",
+  "AllowedTemplates": [],
+  "HistoryCleanup": {},
+  "Icon": "icon-navigation-top color-black",
+  "Thumbnail": "folder.png",
+  "Description": "Displays the page\u0027s heading. Left blank, it shows the page name.",
+  "Permissions": {
+    "IsElementType": true,
+    "AllowedChildContentTypes": []
+  },
+  "Parent": "umb://document-type-container/ed5e555086ff441c8bff467fed7898f3",
+  "CompositionContentTypes": [],
+  "PropertyGroups": [
+    {
+      "Key": "a796a983-d5a3-4685-9381-6ba1deb28ed7",
+      "Name": "Content",
+      "Type": 1,
+      "Alias": "content",
+      "PropertyTypes": [
+        {
+          "Key": "35cf8b69-9237-442a-b080-2570a0202895",
+          "Alias": "heading",
+          "DataType": "umb://data-type/86e3eae707994b9fac089dda36cee6ff",
+          "ValueType": "Yoyo.Elevator.PropertyEditors.Heading",
+          "Description": "Defaults to the page name if left blank.",
+          "Name": "Heading"
+        }
+      ]
+    }
+  ],
+  "PropertyTypes": [],
+  "Udi": "umb://document-type/9474066c4c324561b206b129e6182986",
+  "Dependencies": [
+    {
+      "Udi": "umb://data-type/86e3eae707994b9fac089dda36cee6ff",
+      "Ordering": true
+    },
+    {
+      "Udi": "umb://document-type-container/ed5e555086ff441c8bff467fed7898f3",
+      "Ordering": true
+    }
+  ],
+  "__type": "Umbraco.Deploy.Infrastructure,Umbraco.Deploy.Infrastructure.Artifacts.ContentType.DocumentTypeArtifact",
+  "__version": "17.4.0"
+}

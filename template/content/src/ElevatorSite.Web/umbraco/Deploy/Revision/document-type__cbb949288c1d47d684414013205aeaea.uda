@@ -14,13 +14,19 @@
     "AllowedChildContentTypes": []
   },
   "Parent": "umb://document-type-container/300a8c77305745fbac242f7b304eb43a",
-  "CompositionContentTypes": [],
+  "CompositionContentTypes": [
+    "umb://document-type/12d8aa0f49ff4a5da0f1a89101fe4417"
+  ],
   "PropertyGroups": [],
   "PropertyTypes": [],
   "Udi": "umb://document-type/cbb949288c1d47d684414013205aeaea",
   "Dependencies": [
     {
       "Udi": "umb://document-type-container/300a8c77305745fbac242f7b304eb43a",
+      "Ordering": true
+    },
+    {
+      "Udi": "umb://document-type/12d8aa0f49ff4a5da0f1a89101fe4417",
       "Ordering": true
     },
     {

@@ -1,0 +1,46 @@
+{
+  "Name": "Components Composition",
+  "Alias": "componentsComposition",
+  "AllowedTemplates": [],
+  "HistoryCleanup": {},
+  "Icon": "icon-thumbnail-list color-black",
+  "Thumbnail": "folder.png",
+  "Description": "Adds the Components Block List, for pages that are built from components.",
+  "Permissions": {
+    "AllowedChildContentTypes": []
+  },
+  "Parent": "umb://document-type-container/fe78add2dbcd41bbaffd84cd4b4b490c",
+  "CompositionContentTypes": [],
+  "PropertyGroups": [
+    {
+      "Key": "328a6c08-030d-4cae-aeca-7cde056c7cdb",
+      "Name": "Content",
+      "Type": 1,
+      "Alias": "content",
+      "PropertyTypes": [
+        {
+          "Key": "2c602eef-06f3-45c3-af94-d7d3254cac1a",
+          "Alias": "components",
+          "DataType": "umb://data-type/a62467af53164788b4705bc6caf13edd",
+          "ValueType": "Umbraco.Cms.Core.Models.Blocks.BlockListModel",
+          "Name": "Components",
+          "LabelOnTop": true
+        }
+      ]
+    }
+  ],
+  "PropertyTypes": [],
+  "Udi": "umb://document-type/12d8aa0f49ff4a5da0f1a89101fe4417",
+  "Dependencies": [
+    {
+      "Udi": "umb://data-type/a62467af53164788b4705bc6caf13edd",
+      "Ordering": true
+    },
+    {
+      "Udi": "umb://document-type-container/fe78add2dbcd41bbaffd84cd4b4b490c",
+      "Ordering": true
+    }
+  ],
+  "__type": "Umbraco.Deploy.Infrastructure,Umbraco.Deploy.Infrastructure.Artifacts.ContentType.DocumentTypeArtifact",
+  "__version": "17.4.0"
+}

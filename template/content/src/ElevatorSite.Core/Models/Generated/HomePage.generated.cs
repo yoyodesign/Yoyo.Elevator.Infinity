@@ -20,7 +20,7 @@ namespace ElevatorSite.Core.Models
 {
 	/// <summary>Home Page</summary>
 	[PublishedModel("homePage")]
-	public partial class HomePage : PublishedContentModel
+	public partial class HomePage : PublishedContentModel, IComponentsComposition
 	{
 		// helpers
 #pragma warning disable 0109 // new is redundant
@@ -48,5 +48,13 @@ namespace ElevatorSite.Core.Models
 		}
 
 		// properties
+
+		///<summary>
+		/// Components
+		///</summary>
+		[global::System.CodeDom.Compiler.GeneratedCodeAttribute("Umbraco.ModelsBuilder.Embedded", "")]
+		[global::System.Diagnostics.CodeAnalysis.MaybeNull]
+		[ImplementPropertyType("components")]
+		public virtual global::Umbraco.Cms.Core.Models.Blocks.BlockListModel Components => global::ElevatorSite.Core.Models.ComponentsComposition.GetComponents(this, _publishedValueFallback);
 	}
 }

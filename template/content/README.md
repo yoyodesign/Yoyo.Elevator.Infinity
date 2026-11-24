@@ -105,6 +105,22 @@ Forms renders with its default theme, which ships inside the Forms package. Avoi
 
 The default settings for new forms are in `appsettings.json` under `Umbraco:Forms`: no Forms stylesheet, entries kept for 30 days, and optional fields marked "(optional)". Old form versions are deleted after 90 days, matching Umbraco's content history.
 
+## Components
+
+Pages are built from **components**: blocks in the **Components** Block List, which a page gets by using the Components Composition (`componentsComposition`). Render it in the page's view:
+
+```cshtml
+@await Html.GetBlockListHtmlAsync(Model.Components)
+```
+
+To add a component:
+
+1. Create an element type in the **Components** folder of Document Types, with the alias `{name}Component`.
+2. Add its view as `src/ElevatorSite.Web/Views/Partials/blocklist/Components/{alias}.cshtml`, inheriting `UmbracoViewPage<BlockListItem<{Name}Component>>`. Name the file exactly like the alias, including its case: Linux servers are case-sensitive.
+3. Add the element type to the allowed blocks of the **Components Block List** data type (in the `Custom` folder of Data Types).
+
+All of it is schema, so make the changes locally and commit the `.uda` files, the generated models and the view together. `pageHeadingComponent` is the first component: it renders the page's heading, or the page name when the heading is left blank.
+
 ## Schema and Umbraco Deploy
 
 The site uses [Umbraco Deploy On-Premises](https://docs.umbraco.com/umbraco-deploy/) with one rule: **schema (document types, data types, templates, dictionary items, member groups and so on) only comes from git, and is only ever created on a developer's machine.** Content and media move between environments in the backoffice.

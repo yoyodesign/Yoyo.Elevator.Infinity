@@ -1,0 +1,5 @@
+@inherits UmbracoViewPage<BlockListItem<PageHeadingComponent>>
+@using Umbraco.Cms.Core.Models.Blocks
+@using Yoyo.Elevator.PropertyEditors
+
+<elevator-heading value="@(Model.Content.Heading ?? new Heading(Umbraco.AssignedContentItem.Name, "h1"))" />
