@@ -1,0 +1,49 @@
+{
+  "Name": "Component Settings",
+  "Alias": "componentSettings",
+  "AllowedTemplates": [],
+  "HistoryCleanup": {},
+  "Icon": "icon-settings color-black",
+  "Thumbnail": "folder.png",
+  "Description": "Settings every component can have. Set it as a block\u0027s settings in the Components Block List.",
+  "Permissions": {
+    "IsElementType": true,
+    "AllowedChildContentTypes": []
+  },
+  "Parent": "umb://document-type-container/ed5e555086ff441c8bff467fed7898f3",
+  "CompositionContentTypes": [],
+  "PropertyGroups": [
+    {
+      "Key": "2d8a8fd2-116a-497d-a21f-bcff7b827b0b",
+      "Name": "Settings",
+      "Type": 1,
+      "Alias": "settings",
+      "PropertyTypes": [
+        {
+          "Key": "39c70fa8-170b-4ea6-b377-ac98d814bc5e",
+          "Alias": "anchor",
+          "DataType": "umb://data-type/0cc0eba1996042c9bf9b60e150b429ae",
+          "ValueType": "System.String",
+          "Description": "Lets links jump to this component: an anchor of \u0022contact\u0022 is linked to as \u0022#contact\u0022. Use lowercase letters, numbers and hyphens, starting with a letter.",
+          "Name": "Anchor",
+          "Validation": "^[a-z][a-z0-9-]*$",
+          "ValidationMessage": "Use lowercase letters, numbers and hyphens, starting with a letter."
+        }
+      ]
+    }
+  ],
+  "PropertyTypes": [],
+  "Udi": "umb://document-type/9e9d92bb641a4cb49e08f954a1a56388",
+  "Dependencies": [
+    {
+      "Udi": "umb://data-type/0cc0eba1996042c9bf9b60e150b429ae",
+      "Ordering": true
+    },
+    {
+      "Udi": "umb://document-type-container/ed5e555086ff441c8bff467fed7898f3",
+      "Ordering": true
+    }
+  ],
+  "__type": "Umbraco.Deploy.Infrastructure,Umbraco.Deploy.Infrastructure.Artifacts.ContentType.DocumentTypeArtifact",
+  "__version": "17.4.0"
+}

@@ -117,7 +117,9 @@ To add a component:
 
 1. Create an element type in the **Components** folder of Document Types, with the alias `{name}Component`.
 2. Add its view as `src/ElevatorSite.Web/Views/Partials/blocklist/Components/{alias}.cshtml`, inheriting `UmbracoViewPage<BlockListItem<{Name}Component>>`. Name the file exactly like the alias, including its case: Linux servers are case-sensitive.
-3. Add the element type to the allowed blocks of the **Components Block List** data type (in the `Custom` folder of Data Types).
+3. Add the element type to the allowed blocks of the **Components Block List** data type (in the `Custom` folder of Data Types), with **Component Settings** (`componentSettings`) as its settings.
+
+Component Settings gives editors an **Anchor**, which a component's view uses as the `id` of its root element, so a link to `#contact` jumps to it. Settings are optional on a block, so read them as `pageHeadingComponent.cshtml` does.
 
 All of it is schema, so make the changes locally and commit the `.uda` files, the generated models and the view together. `pageHeadingComponent` is the first component: it renders the page's heading, or the page name when the heading is left blank.
 

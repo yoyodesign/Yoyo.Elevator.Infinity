@@ -6,6 +6,7 @@
     "blocks": [
       {
         "contentElementTypeKey": "9474066c-4c32-4561-b206-b129e6182986",
+        "settingsElementTypeKey": "9e9d92bb-641a-4cb4-9e08-f954a1a56388",
         "forceHideContentEditorInOverlay": false
       }
     ]
@@ -19,6 +20,9 @@
     },
     {
       "Udi": "umb://document-type/9474066c4c324561b206b129e6182986"
+    },
+    {
+      "Udi": "umb://document-type/9e9d92bb641a4cb49e08f954a1a56388"
     }
   ],
   "__type": "Umbraco.Deploy.Infrastructure,Umbraco.Deploy.Infrastructure.Artifacts.DataTypeArtifact",
