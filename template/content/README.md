@@ -116,10 +116,29 @@ Pages are built from **components**: blocks in the **Components** Block List, wh
 To add a component:
 
 1. Create an element type in the **Components** folder of Document Types, with the alias `{name}Component`.
-2. Add its view as `src/ElevatorSite.Web/Views/Partials/blocklist/Components/{alias}.cshtml`, inheriting `UmbracoViewPage<BlockListItem<{Name}Component>>`. Name the file exactly like the alias, including its case: Linux servers are case-sensitive.
+2. Add its view as `src/ElevatorSite.Web/Views/Partials/blocklist/Components/{alias}.cshtml`, inheriting `UmbracoViewPage<BlockListItem<{Name}Component>>`. Name the file exactly like the alias, including its case: Linux servers are case-sensitive. Wrap its markup in `<elevator-component item="@Model">`, as below.
 3. Add the element type to the allowed blocks of the **Components Block List** data type (in the `Custom` folder of Data Types), with **Component Settings** (`componentSettings`) as its settings and `{elevatorComponent:}` as its label.
 
-Component Settings gives editors an **Anchor**, which a component's view uses as the `id` of its root element, so a link to `#contact` jumps to it. Settings are optional on a block, so read them as `pageHeadingComponent.cshtml` does.
+#### Rendering a component
+
+Every component's view wraps its markup in `<elevator-component item="@Model">`, so they're all rendered the same way:
+
+```cshtml
+<elevator-component item="@Model">
+	<elevator-heading value="@value" />
+</elevator-component>
+```
+
+```html
+<section id="component-3f2b8c1d5a4e4c7b9d6f0e1a2b3c4d5e" class="component component-page-heading">
+	<a class="anchor" id="contact"></a>
+	<h1>Welcome</h1>
+</section>
+```
+
+- **The id** comes from the component's key, and **the classes** from its element type alias: `component`, then `component-` and the alias in kebab case without `Component` (`pageHeadingComponent` becomes `component-page-heading`). Style a component with those. Other attributes pass through, and your `class` is added after Elevator's.
+- **The anchor** is the Component Settings **Anchor**, rendered first as `<a class="anchor" id="…">`, so a link to `#contact` jumps to it. It's read from the settings property with the alias `anchor`, so keep that alias. Settings are optional on a block, and so is the anchor.
+- **A component with nothing to show** renders nothing at all: put `<elevator-component>` inside the check, as `formComponent.cshtml` does.
 
 Properties are never mandatory. A component without enough to show, such as a Form with no form chosen, renders nothing, so its view checks for empty values (as `formComponent.cshtml` does), and its label says what's missing.
 

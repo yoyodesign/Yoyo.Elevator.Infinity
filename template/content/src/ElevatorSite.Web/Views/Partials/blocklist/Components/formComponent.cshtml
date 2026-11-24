@@ -1,13 +1,9 @@
 @inherits UmbracoViewPage<BlockListItem<FormComponent>>
 @using Umbraco.Cms.Core.Models.Blocks
-@{
-	// A block doesn't have to have settings, so they're read from the base type.
-	var anchor = (Model.Settings as ComponentSettings)?.Anchor;
-}
 
 @if (Model.Content.Form is not null)
 {
-	<div id="@(anchor.IsNotEmpty() ? anchor : null)">
+	<elevator-component item="@Model">
 		<partial name="_Form" model="Model.Content.Form" />
-	</div>
+	</elevator-component>
 }

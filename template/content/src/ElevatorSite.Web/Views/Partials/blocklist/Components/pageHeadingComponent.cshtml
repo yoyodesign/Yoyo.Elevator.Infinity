@@ -5,9 +5,8 @@
 	// With no text, show the page name in the element the editor chose.
 	var heading = Model.Content.Heading;
 	var value = heading.IsNotEmpty() ? heading : new Heading(Umbraco.AssignedContentItem.Name, heading?.Element ?? HeadingConfiguration.FallbackElement);
-
-	// A block doesn't have to have settings, so they're read from the base type.
-	var anchor = (Model.Settings as ComponentSettings)?.Anchor;
 }
 
-<elevator-heading value="@value" id="@(anchor.IsNotEmpty() ? anchor : null)" />
+<elevator-component item="@Model">
+	<elevator-heading value="@value" />
+</elevator-component>
