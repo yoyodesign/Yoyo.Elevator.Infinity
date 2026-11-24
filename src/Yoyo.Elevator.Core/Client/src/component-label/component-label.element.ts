@@ -5,12 +5,18 @@ import { umbExtensionsRegistry } from "@umbraco-cms/backoffice/extension-registr
 import { customElement, html, nothing, state } from "@umbraco-cms/backoffice/external/lit";
 import { UmbLitElement } from "@umbraco-cms/backoffice/lit-element";
 import { UMB_UFM_RENDER_CONTEXT } from "@umbraco-cms/backoffice/ufm";
-import { previewByConvention, warningByConvention, type PreviewLookups } from "./conventions.js";
+import {
+	headingLevelByConvention,
+	previewByConvention,
+	warningByConvention,
+	type PreviewLookups,
+} from "./conventions.js";
 
 /**
- * A block's label: the name of its element type, and a preview of its content, e.g. "Page Heading: Welcome". The
- * preview comes from the conventions, which `elevatorComponentLabel` extensions can override. A warning follows it
- * when the component is missing what it needs to show anything, e.g. "Form <No form selected>".
+ * A block's label: the name of its element type, and a preview of its content, e.g. "Page Heading: Welcome (h1)",
+ * with the heading's element when it has one. The preview comes from the conventions, which
+ * `elevatorComponentLabel` extensions can override. A warning follows it when the component is missing what it
+ * needs to show anything, e.g. "Form: <No form selected>".
  */
 @customElement("ufm-elevator-component")
 export class UfmElevatorComponentElement extends UmbLitElement {
@@ -105,9 +111,10 @@ export class UfmElevatorComponentElement extends UmbLitElement {
 	}
 
 	override render() {
-		return html`${this._name}${this._preview ? html`: ${this._preview}` : nothing}${this._warning
-			? html` <uui-tag color="warning">${this._warning}</uui-tag>`
-			: nothing}`;
+		const level = this._preview ? headingLevelByConvention(this.#component) : undefined;
+		return html`${this._name}${this._preview || this._warning ? ": " : nothing}${this._preview ?? nothing}${level
+			? ` (${level})`
+			: nothing}${this._warning ? html` <uui-tag color="warning">${this._warning}</uui-tag>` : nothing}`;
 	}
 }
 
