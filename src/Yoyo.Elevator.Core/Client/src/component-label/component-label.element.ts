@@ -29,6 +29,9 @@ export class UfmElevatorComponentElement extends UmbLitElement {
 	@state()
 	private _warning?: string;
 
+	@state()
+	private _level?: string;
+
 	#alias = "";
 	#component: Record<string, unknown> = {};
 	#pageName?: string;
@@ -107,11 +110,12 @@ export class UfmElevatorComponentElement extends UmbLitElement {
 		// A newer update started while the overrides loaded, so this one is out of date.
 		if (update !== this.#update) return;
 		this._preview = preview;
+		this._level = headingLevelByConvention(this.#component);
 		this._warning = warningByConvention(this.#component);
 	}
 
 	override render() {
-		const level = this._preview ? headingLevelByConvention(this.#component) : undefined;
+		const level = this._preview ? this._level : undefined;
 		return html`${this._name}${this._preview || this._warning ? ": " : nothing}${this._preview ?? nothing}${level
 			? ` (${level})`
 			: nothing}${this._warning ? html` <uui-tag color="warning">${this._warning}</uui-tag>` : nothing}`;
