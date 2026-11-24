@@ -18,7 +18,7 @@ namespace Yoyo.Elevator.TagHelpers;
 /// type needs a property with that alias. Settings are optional on a block, and so is the anchor.
 /// </remarks>
 /// <example>
-/// <code>&lt;elevator-component item="@Model"&gt;…&lt;/elevator-component&gt;</code>
+/// <code>&lt;elevator-component value="@Model"&gt;…&lt;/elevator-component&gt;</code>
 /// </example>
 public sealed partial class ElevatorComponentTagHelper : TagHelper
 {
@@ -26,11 +26,11 @@ public sealed partial class ElevatorComponentTagHelper : TagHelper
 	public const string AnchorAlias = "anchor";
 
 	/// <summary>The block to render, from a block list or block grid: the model of a component's view.</summary>
-	public IBlockReference<IPublishedElement, IPublishedElement>? Item { get; set; }
+	public IBlockReference<IPublishedElement, IPublishedElement>? Value { get; set; }
 
 	public override void Process(TagHelperContext context, TagHelperOutput output)
 	{
-		if (Item is null)
+		if (Value is null)
 		{
 			output.SuppressOutput();
 			return;
@@ -41,14 +41,14 @@ public sealed partial class ElevatorComponentTagHelper : TagHelper
 
 		if (!output.Attributes.ContainsName("id"))
 		{
-			output.Attributes.SetAttribute("id", $"component-{Item.Content.Key:N}");
+			output.Attributes.SetAttribute("id", $"component-{Value.Content.Key:N}");
 		}
 
-		var classes = $"component component-{KebabCase(Item.Content.ContentType.Alias)}";
+		var classes = $"component component-{KebabCase(Value.Content.ContentType.Alias)}";
 		var existing = output.Attributes["class"]?.Value?.ToString();
 		output.Attributes.SetAttribute("class", existing.IsEmpty() ? classes : $"{classes} {existing}");
 
-		if (Item.Settings?.GetProperty(AnchorAlias)?.GetValue() is string anchor && anchor.IsNotEmpty())
+		if (Value.Settings?.GetProperty(AnchorAlias)?.GetValue() is string anchor && anchor.IsNotEmpty())
 		{
 			output.PreContent.SetHtmlContent($"<a class=\"anchor\" id=\"{HtmlEncoder.Default.Encode(anchor.Trim())}\"></a>");
 		}

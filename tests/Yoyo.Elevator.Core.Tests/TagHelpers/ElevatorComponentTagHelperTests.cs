@@ -29,7 +29,7 @@ public class ElevatorComponentTagHelperTests
 			[.. attributes],
 			(_, _) => Task.FromResult<TagHelperContent>(new DefaultTagHelperContent()));
 
-		new ElevatorComponentTagHelper { Item = item }.Process(context, output);
+		new ElevatorComponentTagHelper { Value = item }.Process(context, output);
 		return output;
 	}
 
