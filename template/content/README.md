@@ -117,11 +117,30 @@ To add a component:
 
 1. Create an element type in the **Components** folder of Document Types, with the alias `{name}Component`.
 2. Add its view as `src/ElevatorSite.Web/Views/Partials/blocklist/Components/{alias}.cshtml`, inheriting `UmbracoViewPage<BlockListItem<{Name}Component>>`. Name the file exactly like the alias, including its case: Linux servers are case-sensitive.
-3. Add the element type to the allowed blocks of the **Components Block List** data type (in the `Custom` folder of Data Types), with **Component Settings** (`componentSettings`) as its settings.
+3. Add the element type to the allowed blocks of the **Components Block List** data type (in the `Custom` folder of Data Types), with **Component Settings** (`componentSettings`) as its settings and `{elevatorComponent:}` as its label.
 
 Component Settings gives editors an **Anchor**, which a component's view uses as the `id` of its root element, so a link to `#contact` jumps to it. Settings are optional on a block, so read them as `pageHeadingComponent.cshtml` does.
 
-All of it is schema, so make the changes locally and commit the `.uda` files, the generated models and the view together. `pageHeadingComponent` is the first component: it renders the page's heading, or the page name when the heading is left blank.
+#### Block labels
+
+`{elevatorComponent:}` labels a block in the backoffice with its component's name and a preview of its content, e.g. "Page Heading: Welcome". The preview is found by convention, not by the component's type: the text of its `heading` or `text` property, otherwise how many `items` it has. Give a new component's properties those aliases and its label works without any code.
+
+A component whose label needs more than that is handled in one file, `src/ElevatorSite.Web/wwwroot/App_Plugins/ElevatorSite/component-labels.js`. Umbraco loads that folder as a package, so it needs no Node. The file exports a function that switches on the component's element type alias, so adding a component means adding a `case`, and nothing is registered per component:
+
+```js
+export default ({ alias, preview, pageName }) => {
+	switch (alias) {
+		case "pageHeadingComponent":
+			return preview ?? pageName;
+	}
+};
+```
+
+It gets the component's `alias`, its property values (`component`), the page's name (`pageName`) and what the conventions found (`preview`). Returning nothing keeps `preview`. Page Heading's case shows the page's name when its heading is empty, as its view does.
+
+`umbraco-package.json` in that folder registers the file once, as an `elevatorComponentLabel` extension. Change its `version` when you change `component-labels.js`, so editors' browsers fetch it again.
+
+All of it is schema, so make the changes locally and commit the `.uda` files, the generated models, the view and any label together. `pageHeadingComponent` is the first component: it renders the page's heading, or the page name when the heading is left blank.
 
 ## Schema and Umbraco Deploy
 

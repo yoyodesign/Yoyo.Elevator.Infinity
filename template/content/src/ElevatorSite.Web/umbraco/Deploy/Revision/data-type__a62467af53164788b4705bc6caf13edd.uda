@@ -7,7 +7,8 @@
       {
         "contentElementTypeKey": "9474066c-4c32-4561-b206-b129e6182986",
         "settingsElementTypeKey": "9e9d92bb-641a-4cb4-9e08-f954a1a56388",
-        "forceHideContentEditorInOverlay": false
+        "forceHideContentEditorInOverlay": false,
+        "label": "{elevatorComponent:}"
       }
     ]
   },

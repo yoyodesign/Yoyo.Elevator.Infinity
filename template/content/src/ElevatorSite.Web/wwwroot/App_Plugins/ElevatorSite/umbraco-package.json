@@ -1,0 +1,14 @@
+{
+	"id": "ElevatorSite",
+	"name": "ElevatorSite",
+	"version": "1.0.0",
+	"allowTelemetry": false,
+	"extensions": [
+		{
+			"type": "elevatorComponentLabel",
+			"alias": "ElevatorSite.ComponentLabel",
+			"name": "Component Labels",
+			"js": "/App_Plugins/ElevatorSite/component-labels.js"
+		}
+	]
+}
