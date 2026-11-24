@@ -71,12 +71,12 @@
 				"low": 44300,
 				"high": 44399
 			},
-			"replaces": "44327"
+			"replaces": "44300"
 		},
 		"HttpPort": {
 			"type": "generated",
 			"generator": "port",
-			"replaces": "19625"
+			"replaces": "44301"
 		}
 	}
 }
