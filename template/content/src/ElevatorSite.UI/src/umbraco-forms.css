@@ -1,4 +1,68 @@
-/* Umbraco Forms' honeypot field. Forms' own stylesheet is turned off (Umbraco:Forms:FormDesign:Defaults:DisableStylesheet). */
-.umbraco-forms-hidden {
+/*
+	Umbraco Forms' default theme, which has no classes of ours. Forms' own stylesheet is turned off
+	(Umbraco:Forms:FormDesign:Defaults:DisableStylesheet), and @tailwindcss/forms gives the controls a plain base look
+	(see main.css). This is structure only: spacing and layout, with no colours, fonts or corners, which are the design's.
+	The honeypot field and hidden fields are hidden outright.
+*/
+.umbraco-forms-hidden,
+.umbraco-forms-form .hiddenfield {
 	display: none;
+}
+
+@layer components {
+	.umbraco-forms-field {
+		@apply my-6;
+	}
+
+	/* The legend is the label of a radio or checkbox list. */
+	.umbraco-forms-label,
+	.umbraco-forms-legend {
+		@apply mb-1 block;
+	}
+
+	/* "(optional)" */
+	.umbraco-forms-indicator {
+		@apply ml-1;
+	}
+
+	/* Text, date, file and select controls fill the form. Checkboxes and radios keep their size. */
+	.umbraco-forms-field-wrapper :where(input:not([type="checkbox"], [type="radio"], [type="hidden"]), select, textarea) {
+		@apply w-full;
+	}
+
+	/* Radio and checkbox lists: one option per line, or in a row for the horizontal layout. */
+	.radiobuttonlist,
+	.checkboxlist {
+		@apply flex flex-col gap-2;
+
+		& > div {
+			@apply flex items-center gap-2;
+		}
+	}
+
+	.radiobuttonlist-horizontal,
+	.checkboxlist-horizontal {
+		@apply flex-row flex-wrap gap-x-6;
+	}
+
+	/* A single checkbox, e.g. Data Consent, with its text beside it. */
+	.umbraco-forms-field-wrapper:has(> input[type="checkbox"]) {
+		@apply flex items-center gap-2;
+	}
+
+	.field-validation-error {
+		@apply mt-1 block;
+	}
+
+	.umbraco-forms-error-message {
+		@apply mb-6;
+	}
+
+	.umbraco-forms-navigation {
+		@apply mt-8;
+
+		& .btn {
+			@apply button;
+		}
+	}
 }

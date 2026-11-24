@@ -1,5 +1,8 @@
 @import "tailwindcss" source(none);
 
+/* Gives form controls a consistent base look, so Umbraco Forms' markup, which has no classes of ours, looks right. */
+@plugin "@tailwindcss/forms";
+
 /* The site's styles, one file per topic. */
 @import "./button.css";
 @import "./umbraco-forms.css";
