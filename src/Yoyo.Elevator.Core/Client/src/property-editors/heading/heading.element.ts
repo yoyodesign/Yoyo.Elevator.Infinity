@@ -50,8 +50,9 @@ export class YoyoElevatorHeadingPropertyEditorElement extends UmbLitElement impl
 	}
 
 	#setValue(text: string, element: string) {
-		// No text means no value, so a mandatory heading fails validation.
-		this.value = text.trim() ? { text, element } : undefined;
+		// No text and the default element means nothing to keep, so there's no value (and a mandatory heading fails
+		// validation). A chosen element is kept without text, so a view can fall back to its own text.
+		this.value = text.trim() || element !== this._defaultElement ? { text, element } : undefined;
 		this.dispatchEvent(new UmbChangeEvent());
 	}
 

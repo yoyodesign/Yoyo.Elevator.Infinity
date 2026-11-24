@@ -1,3 +1,4 @@
+using Umbraco.Cms.Core.PropertyEditors;
 using Yoyo.Elevator.PropertyEditors;
 
 namespace Yoyo.Elevator.Core.Tests.PropertyEditors;
@@ -10,13 +11,50 @@ public class HeadingPropertyValueConverterTests
 	[InlineData(null)]
 	[InlineData("")]
 	[InlineData("  ")]
-	[InlineData("""{"text":"","element":"h2"}""")]
-	[InlineData("""{"text":"  ","element":"h2"}""")]
-	[InlineData("""{"element":"h2"}""")]
+	[InlineData("{}")]
+	[InlineData("""{"text":"  ","element":" "}""")]
 	[InlineData("{not json")]
-	public void Parse_NoText_ReturnsNull(string? source)
+	public void Parse_NothingStored_ReturnsNull(string? source)
 	{
 		HeadingPropertyValueConverter.Parse(source, H2ToH4DefaultH3).ShouldBeNull();
+	}
+
+	[Theory]
+	[InlineData("""{"text":"","element":"h4"}""")]
+	[InlineData("""{"text":"  ","element":"h4"}""")]
+	[InlineData("""{"element":"h4"}""")]
+	public void Parse_ElementButNoText_KeepsTheElementWithEmptyText(string source)
+	{
+		var heading = HeadingPropertyValueConverter.Parse(source, H2ToH4DefaultH3);
+
+		heading.ShouldNotBeNull();
+		heading.Element.ShouldBe("h4");
+		heading.Text.ShouldBeNullOrWhiteSpace();
+	}
+
+	[Fact]
+	public void Parse_ElementNotAllowedAndNoText_UsesDefaultWithEmptyText()
+	{
+		HeadingPropertyValueConverter.Parse("""{"text":"","element":"h1"}""", H2ToH4DefaultH3).ShouldBe(new Heading("", "h3"));
+	}
+
+	[Theory]
+	[InlineData("""{"text":"Hello","element":"h2"}""", true)]
+	[InlineData("Hello", true)]
+	[InlineData("""{"text":"","element":"h2"}""", false)]
+	[InlineData("", false)]
+	[InlineData(null, false)]
+	public void IsValue_Source_NeedsText(string? source, bool expected)
+	{
+		new HeadingPropertyValueConverter().IsValue(source, PropertyValueLevel.Source).ShouldBe(expected);
+	}
+
+	[Theory]
+	[InlineData("Hello", true)]
+	[InlineData("", false)]
+	public void IsValue_Object_NeedsText(string text, bool expected)
+	{
+		new HeadingPropertyValueConverter().IsValue(new Heading(text, "h2"), PropertyValueLevel.Inter).ShouldBe(expected);
 	}
 
 	[Fact]

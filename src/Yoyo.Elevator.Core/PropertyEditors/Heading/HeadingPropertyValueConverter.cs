@@ -1,11 +1,12 @@
 using System.Text.Json;
 using Umbraco.Cms.Core.Models.PublishedContent;
 using Umbraco.Cms.Core.PropertyEditors;
+using Yoyo.Elevator.Extensions;
 
 namespace Yoyo.Elevator.PropertyEditors;
 
 /// <summary>
-/// Turns a stored Yoyo Heading value into a <see cref="Heading"/>, or null when there's no text.
+/// Turns a stored Yoyo Heading value into a <see cref="Heading"/>, or null when nothing is stored.
 /// Umbraco finds converters automatically, so this needs no registering.
 /// </summary>
 public sealed class HeadingPropertyValueConverter : PropertyValueConverterBase
@@ -25,13 +26,14 @@ public sealed class HeadingPropertyValueConverter : PropertyValueConverterBase
 	public override object? ConvertIntermediateToObject(IPublishedElement owner, IPublishedPropertyType propertyType, PropertyCacheLevel referenceCacheLevel, object? inter, bool preview) =>
 		inter;
 
+	/// <summary>A heading only counts as a value when it has text, even if an element was chosen.</summary>
 	public override bool? IsValue(object? value, PropertyValueLevel level) =>
-		level == PropertyValueLevel.Source ? Parse(value as string, null) is not null : value is Heading;
+		level == PropertyValueLevel.Source ? Parse(value as string, null).IsNotEmpty() : (value as Heading).IsNotEmpty();
 
 	/// <summary>
-	/// Reads a stored value. Plain text (not JSON) is treated as the heading text, so a property can
-	/// switch to this editor from a textbox. An element that isn't allowed (e.g. after the data type
-	/// changed) becomes the default element.
+	/// Reads a stored value, or null when nothing is stored. The text is empty when only an element was chosen.
+	/// Plain text (not JSON) is treated as the heading text, so a property can switch to this editor from a
+	/// textbox. An element that isn't allowed (e.g. after the data type changed) becomes the default element.
 	/// </summary>
 	internal static Heading? Parse(string? source, HeadingConfiguration? configuration)
 	{
@@ -41,14 +43,14 @@ public sealed class HeadingPropertyValueConverter : PropertyValueConverterBase
 		}
 
 		var stored = source.TrimStart().StartsWith('{') ? Deserialize(source) : new StoredHeading { Text = source };
-		if (string.IsNullOrWhiteSpace(stored?.Text))
+		if (stored is null || (string.IsNullOrWhiteSpace(stored.Text) && string.IsNullOrWhiteSpace(stored.Element)))
 		{
 			return null;
 		}
 
 		var allowed = AllowedElements(configuration);
 		var element = Normalise(stored.Element);
-		return new Heading(stored.Text, allowed.Contains(element) ? element : DefaultElement(configuration, allowed));
+		return new Heading(stored.Text ?? string.Empty, allowed.Contains(element) ? element : DefaultElement(configuration, allowed));
 	}
 
 	private static StoredHeading? Deserialize(string json)
