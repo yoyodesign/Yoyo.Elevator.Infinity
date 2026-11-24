@@ -74,11 +74,14 @@ Brand the backoffice with the files in `src/ElevatorSite.Web/wwwroot/umbraco/bra
 
 Elevator's tag helpers are available in every view (registered in `Views/_ViewImports.cshtml`).
 
-**`<elevator-heading>`** renders an Elevator Heading property as the element the editor chose. Other attributes, like `class`, are passed through, and nothing is rendered when the heading is empty:
+**`<elevator-heading>`** renders an Elevator Heading property as the element the editor chose. Other attributes, like `class`, are passed through, and nothing is rendered when there is no text to show. Put a fallback in the tag, to show when the heading has no text, such as the page's name: it goes in the element the editor chose, or in `h1` when no heading was saved:
 
 ```cshtml
 <elevator-heading value="@Model.Heading" class="text-h2" />
 @* <h3 class="text-h2">Welcome</h3> *@
+
+<elevator-heading value="@Model.Heading">@Umbraco.AssignedContentItem.Name</elevator-heading>
+@* with an empty heading set to h2: <h2>Home</h2> *@
 ```
 
 **`<elevator-icon>`** renders an Elevator Icon Picker property as an inline SVG that uses the icon's sprite symbol. Other attributes are passed through, and nothing is rendered when no icon is picked. Icons are hidden from screen readers unless you give a `label`, so add one when the icon is the only thing saying what something is, such as an icon-only link:
@@ -133,16 +136,16 @@ Pages are built from **components**: blocks in the **Components** Block List, wh
 To add a component:
 
 1. Create an element type in the **Components** folder of Document Types, with the alias `{name}Component`.
-2. Add its view as `src/ElevatorSite.Web/Views/Partials/blocklist/Components/{alias}.cshtml`, inheriting `UmbracoViewPage<BlockListItem<{Name}Component>>`. Name the file exactly like the alias, including its case: Linux servers are case-sensitive. Wrap its markup in `<elevator-component item="@Model">`, as below.
+2. Add its view as `src/ElevatorSite.Web/Views/Partials/blocklist/Components/{alias}.cshtml`, inheriting `UmbracoViewPage<BlockListItem<{Name}Component>>`. Name the file exactly like the alias, including its case: Linux servers are case-sensitive. Wrap its markup in `<elevator-component value="@Model">`, as below.
 3. Add the element type to the allowed blocks of the **Components Block List** data type (in the `Custom` folder of Data Types), with **Component Settings** (`componentSettings`) as its settings and `{elevatorComponent:}` as its label.
 
 #### Rendering a component
 
-Every component's view wraps its markup in `<elevator-component item="@Model">`, so they're all rendered the same way:
+Every component's view wraps its markup in `<elevator-component value="@Model">`, so they're all rendered the same way:
 
 ```cshtml
-<elevator-component item="@Model">
-	<elevator-heading value="@value" />
+<elevator-component value="@Model">
+	<elevator-heading value="@Model.Content.Heading">@Umbraco.AssignedContentItem.Name</elevator-heading>
 </elevator-component>
 ```
 
