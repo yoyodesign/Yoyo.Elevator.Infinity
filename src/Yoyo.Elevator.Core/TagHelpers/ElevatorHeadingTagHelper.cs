@@ -13,7 +13,7 @@ namespace Yoyo.Elevator.TagHelpers;
 /// </example>
 public sealed class ElevatorHeadingTagHelper : TagHelper
 {
-	/// <summary>The heading to render, usually a Yoyo Heading property.</summary>
+	/// <summary>The heading to render, usually an Elevator Heading property.</summary>
 	public Heading? Value { get; set; }
 
 	public override void Process(TagHelperContext context, TagHelperOutput output)

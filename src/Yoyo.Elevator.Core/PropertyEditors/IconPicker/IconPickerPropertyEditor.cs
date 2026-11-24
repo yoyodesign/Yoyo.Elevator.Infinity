@@ -4,7 +4,7 @@ using Umbraco.Cms.Core.PropertyEditors;
 namespace Yoyo.Elevator.PropertyEditors;
 
 /// <summary>
-/// The server side of the Yoyo Icon Picker property editor. It stores only the symbol's name: the sprite comes from the
+/// The server side of the Elevator Icon Picker property editor. It stores only the symbol's name: the sprite comes from the
 /// data type, so moving the sprite doesn't break saved values. The editor UI is
 /// <c>Yoyo.Elevator.PropertyEditorUi.IconPicker</c>, in Client/src/property-editors/icon-picker.
 /// </summary>

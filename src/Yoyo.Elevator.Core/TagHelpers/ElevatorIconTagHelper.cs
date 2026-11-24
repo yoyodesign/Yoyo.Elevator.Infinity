@@ -15,7 +15,7 @@ namespace Yoyo.Elevator.TagHelpers;
 /// </example>
 public sealed class ElevatorIconTagHelper : TagHelper
 {
-	/// <summary>The icon to render, usually a Yoyo Icon Picker property.</summary>
+	/// <summary>The icon to render, usually an Elevator Icon Picker property.</summary>
 	public Icon? Value { get; set; }
 
 	/// <summary>What the icon means, for screen readers. Leave out when the icon is decorative, e.g. next to text.</summary>

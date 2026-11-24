@@ -12,7 +12,7 @@
 		<PackageId>Yoyo.Elevator.Core</PackageId>
 		<!-- Set by hand for now; versioning from git tags is a later step. -->
 		<Version>0.6.0</Version>
-		<Description>Shared code for Yoyo's Elevator Umbraco sites.</Description>
+		<Description>Shared code for Elevator Umbraco sites.</Description>
 		<PackageTags>umbraco;elevator;yoyo</PackageTags>
 
 		<!-- Keep MSBuild out of node_modules: it's slow to scan and must never be packed. -->

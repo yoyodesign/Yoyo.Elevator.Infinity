@@ -4,7 +4,7 @@ using Umbraco.Cms.Core.PropertyEditors;
 namespace Yoyo.Elevator.PropertyEditors;
 
 /// <summary>
-/// Turns a stored Yoyo Icon Picker value (the symbol's name) into an <see cref="Icon"/> with the data type's sprite, or
+/// Turns a stored Elevator Icon Picker value (the symbol's name) into an <see cref="Icon"/> with the data type's sprite, or
 /// null when no icon is picked. Umbraco finds converters automatically, so this needs no registering.
 /// </summary>
 public sealed class IconPickerPropertyValueConverter : PropertyValueConverterBase

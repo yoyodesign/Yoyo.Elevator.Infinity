@@ -7,14 +7,14 @@ import type {
 	UmbPropertyEditorUiElement,
 } from "@umbraco-cms/backoffice/property-editor";
 import { iconCardStyles, iconPreview } from "./icon-card.js";
-import { YOYO_ICON_PICKER_MODAL } from "./icon-picker-modal.token.js";
+import { ELEVATOR_ICON_PICKER_MODAL } from "./icon-picker-modal.token.js";
 
 /** Matches IconPickerConfiguration.DefaultSpritePath on the server. */
 const DEFAULT_SPRITE_PATH = "/assets/icons.svg";
 
 /** The stored value is the symbol's id. Read on the server by IconPickerPropertyValueConverter. */
-@customElement("yoyo-elevator-icon-picker-property-editor")
-export class YoyoElevatorIconPickerPropertyEditorElement extends UmbLitElement implements UmbPropertyEditorUiElement {
+@customElement("elevator-icon-picker-property-editor")
+export class ElevatorIconPickerPropertyEditorElement extends UmbLitElement implements UmbPropertyEditorUiElement {
 	@property()
 	value?: string;
 
@@ -36,7 +36,7 @@ export class YoyoElevatorIconPickerPropertyEditorElement extends UmbLitElement i
 	}
 
 	async #choose() {
-		const result = await umbOpenModal(this, YOYO_ICON_PICKER_MODAL, {
+		const result = await umbOpenModal(this, ELEVATOR_ICON_PICKER_MODAL, {
 			data: { spritePath: this._spritePath },
 			value: { icon: this.value ?? "" },
 		}).catch(() => undefined);
@@ -92,10 +92,10 @@ export class YoyoElevatorIconPickerPropertyEditorElement extends UmbLitElement i
 	];
 }
 
-export default YoyoElevatorIconPickerPropertyEditorElement;
+export default ElevatorIconPickerPropertyEditorElement;
 
 declare global {
 	interface HTMLElementTagNameMap {
-		"yoyo-elevator-icon-picker-property-editor": YoyoElevatorIconPickerPropertyEditorElement;
+		"elevator-icon-picker-property-editor": ElevatorIconPickerPropertyEditorElement;
 	}
 }

@@ -4,12 +4,12 @@ export const manifests: Array<UmbExtensionManifest> = [
 	{
 		type: "propertyEditorUi",
 		alias: "Yoyo.Elevator.PropertyEditorUi.Heading",
-		name: "Yoyo Heading Property Editor UI",
+		name: "Elevator Heading Property Editor UI",
 		element: () => import("./heading.element.js"),
 		meta: {
 			label: "Heading",
 			icon: "icon-heading-1",
-			group: "Yoyo",
+			group: "Elevator",
 			propertyEditorSchemaAlias: "Yoyo.Elevator.Heading",
 			supportsReadOnly: true,
 			settings: {

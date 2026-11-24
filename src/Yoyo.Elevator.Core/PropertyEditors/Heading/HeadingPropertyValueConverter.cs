@@ -6,7 +6,7 @@ using Yoyo.Elevator.Extensions;
 namespace Yoyo.Elevator.PropertyEditors;
 
 /// <summary>
-/// Turns a stored Yoyo Heading value into a <see cref="Heading"/>, or null when nothing is stored.
+/// Turns a stored Elevator Heading value into a <see cref="Heading"/>, or null when nothing is stored.
 /// Umbraco finds converters automatically, so this needs no registering.
 /// </summary>
 public sealed class HeadingPropertyValueConverter : PropertyValueConverterBase

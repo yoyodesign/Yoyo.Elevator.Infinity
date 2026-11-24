@@ -3,7 +3,7 @@ using Umbraco.Cms.Core.PropertyEditors;
 namespace Yoyo.Elevator.PropertyEditors;
 
 /// <summary>
-/// Data type settings for the Yoyo Icon Picker property editor.
+/// Data type settings for the Elevator Icon Picker property editor.
 /// </summary>
 public sealed class IconPickerConfiguration
 {

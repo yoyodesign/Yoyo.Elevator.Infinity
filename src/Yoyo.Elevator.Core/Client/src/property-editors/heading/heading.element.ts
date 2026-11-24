@@ -15,8 +15,8 @@ export type HeadingValue = {
 
 const FALLBACK_ELEMENT = "h1";
 
-@customElement("yoyo-elevator-heading-property-editor")
-export class YoyoElevatorHeadingPropertyEditorElement extends UmbLitElement implements UmbPropertyEditorUiElement {
+@customElement("elevator-heading-property-editor")
+export class ElevatorHeadingPropertyEditorElement extends UmbLitElement implements UmbPropertyEditorUiElement {
 	@property({ attribute: false })
 	value?: HeadingValue;
 
@@ -105,10 +105,10 @@ export class YoyoElevatorHeadingPropertyEditorElement extends UmbLitElement impl
 	`;
 }
 
-export default YoyoElevatorHeadingPropertyEditorElement;
+export default ElevatorHeadingPropertyEditorElement;
 
 declare global {
 	interface HTMLElementTagNameMap {
-		"yoyo-elevator-heading-property-editor": YoyoElevatorHeadingPropertyEditorElement;
+		"elevator-heading-property-editor": ElevatorHeadingPropertyEditorElement;
 	}
 }

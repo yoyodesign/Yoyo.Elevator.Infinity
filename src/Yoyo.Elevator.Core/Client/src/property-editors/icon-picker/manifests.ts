@@ -2,12 +2,12 @@ export const manifests: Array<UmbExtensionManifest> = [
 	{
 		type: "propertyEditorUi",
 		alias: "Yoyo.Elevator.PropertyEditorUi.IconPicker",
-		name: "Yoyo Icon Picker Property Editor UI",
+		name: "Elevator Icon Picker Property Editor UI",
 		element: () => import("./icon-picker.element.js"),
 		meta: {
 			label: "Icon Picker",
 			icon: "icon-favorite",
-			group: "Yoyo",
+			group: "Elevator",
 			propertyEditorSchemaAlias: "Yoyo.Elevator.IconPicker",
 			supportsReadOnly: true,
 			settings: {
@@ -26,7 +26,7 @@ export const manifests: Array<UmbExtensionManifest> = [
 	{
 		type: "modal",
 		alias: "Yoyo.Elevator.Modal.IconPicker",
-		name: "Yoyo Icon Picker Modal",
+		name: "Elevator Icon Picker Modal",
 		element: () => import("./icon-picker-modal.element.js"),
 	},
 ];

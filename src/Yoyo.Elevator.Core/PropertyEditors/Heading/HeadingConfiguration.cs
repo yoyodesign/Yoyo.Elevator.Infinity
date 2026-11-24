@@ -3,7 +3,7 @@ using Umbraco.Cms.Core.PropertyEditors;
 namespace Yoyo.Elevator.PropertyEditors;
 
 /// <summary>
-/// Data type settings for the Yoyo Heading property editor.
+/// Data type settings for the Elevator Heading property editor.
 /// </summary>
 public sealed class HeadingConfiguration
 {

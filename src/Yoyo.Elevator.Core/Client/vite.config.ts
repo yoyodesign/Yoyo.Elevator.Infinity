@@ -14,7 +14,7 @@ function umbracoPackageManifest(): Plugin {
 		generateBundle() {
 			const manifest = {
 				id: "Yoyo.Elevator",
-				name: "Yoyo Elevator",
+				name: "Elevator",
 				version,
 				allowTelemetry: false,
 				// Public, so the login screen also runs the backoffice theme (see src/backoffice-theme).
@@ -23,7 +23,7 @@ function umbracoPackageManifest(): Plugin {
 					{
 						type: "bundle",
 						alias: "Yoyo.Elevator.Bundle",
-						name: "Yoyo Elevator Bundle",
+						name: "Elevator Bundle",
 						js: `${basePath}/elevator.js`,
 					},
 				],

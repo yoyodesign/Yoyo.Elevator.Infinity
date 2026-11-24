@@ -3,8 +3,8 @@
 	"author": "Yoyo",
 	"classifications": ["Web", "CMS", "Umbraco", "Elevator"],
 	"identity": "Yoyo.Elevator.Template",
-	"name": "Yoyo Elevator Umbraco site",
-	"description": "A new Umbraco website built on Yoyo's Elevator: a {Client}.Web Umbraco host and a {Client}.Core library for the site's own code.",
+	"name": "Elevator Umbraco site",
+	"description": "A new Umbraco website built on Elevator: a {Client}.Web Umbraco host and a {Client}.Core library for the site's own code.",
 	"shortName": "elevator",
 	"tags": {
 		"language": "C#",

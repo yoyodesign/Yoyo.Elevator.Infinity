@@ -3,7 +3,7 @@ import type { UUIInputElement } from "@umbraco-cms/backoffice/external/uui";
 import { umbFocus } from "@umbraco-cms/backoffice/lit-element";
 import { UmbModalBaseElement } from "@umbraco-cms/backoffice/modal";
 import { iconCardStyles, iconPreview } from "./icon-card.js";
-import type { YoyoIconPickerModalData, YoyoIconPickerModalValue } from "./icon-picker-modal.token.js";
+import type { ElevatorIconPickerModalData, ElevatorIconPickerModalValue } from "./icon-picker-modal.token.js";
 
 /** Each sprite's symbol ids, fetched once per backoffice session. */
 const sprites = new Map<string, Promise<string[]>>();
@@ -26,8 +26,8 @@ function loadSymbols(spritePath: string): Promise<string[]> {
 	return symbols;
 }
 
-@customElement("yoyo-elevator-icon-picker-modal")
-export class YoyoElevatorIconPickerModalElement extends UmbModalBaseElement<YoyoIconPickerModalData, YoyoIconPickerModalValue> {
+@customElement("elevator-icon-picker-modal")
+export class ElevatorIconPickerModalElement extends UmbModalBaseElement<ElevatorIconPickerModalData, ElevatorIconPickerModalValue> {
 	@state()
 	private _symbols?: string[];
 
@@ -123,10 +123,10 @@ export class YoyoElevatorIconPickerModalElement extends UmbModalBaseElement<Yoyo
 	];
 }
 
-export default YoyoElevatorIconPickerModalElement;
+export default ElevatorIconPickerModalElement;
 
 declare global {
 	interface HTMLElementTagNameMap {
-		"yoyo-elevator-icon-picker-modal": YoyoElevatorIconPickerModalElement;
+		"elevator-icon-picker-modal": ElevatorIconPickerModalElement;
 	}
 }

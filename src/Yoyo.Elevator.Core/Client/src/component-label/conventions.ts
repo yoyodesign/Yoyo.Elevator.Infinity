@@ -30,7 +30,7 @@ export function warningByConvention(component: Record<string, unknown>): string 
 	return "form" in component && !component.form ? "No form selected" : undefined;
 }
 
-/** The element of a Yoyo Heading in the `heading` property, e.g. "h1", when it has one, for the label to show. */
+/** The element of an Elevator Heading in the `heading` property, e.g. "h1", when it has one, for the label to show. */
 export function headingLevelByConvention(component: Record<string, unknown>): string | undefined {
 	const heading = component.heading;
 	return heading && typeof heading === "object" && "element" in heading && typeof heading.element === "string"
@@ -38,7 +38,7 @@ export function headingLevelByConvention(component: Record<string, unknown>): st
 		: undefined;
 }
 
-/** The plain text of a string, a Yoyo Heading (`{ text, element }`) or a rich text value (`{ markup }`). */
+/** The plain text of a string, an Elevator Heading (`{ text, element }`) or a rich text value (`{ markup }`). */
 function textOf(value: unknown): string {
 	if (typeof value === "string") {
 		const text = new DOMParser().parseFromString(value, "text/html").body.textContent ?? "";

@@ -10,8 +10,8 @@
 		<PackageId>Yoyo.Elevator.Templates</PackageId>
 		<!-- Versioned independently of Yoyo.Elevator.Core. -->
 		<Version>0.13.0</Version>
-		<Title>Yoyo Elevator templates</Title>
-		<Description>`dotnet new elevator`: a new Umbraco website built on Yoyo's Elevator.</Description>
+		<Title>Elevator templates</Title>
+		<Description>`dotnet new elevator`: a new Umbraco website built on Elevator.</Description>
 		<PackageTags>umbraco;elevator;yoyo;dotnet-new;templates</PackageTags>
 
 		<IncludeBuildOutput>false</IncludeBuildOutput>
