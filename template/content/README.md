@@ -51,7 +51,7 @@ If an import fails, Deploy leaves `umbraco/Deploy/import-*.zip` in place and the
 
 ## Front end
 
-The front end is in `src/ElevatorSite.UI`. `src/main.ts` is the entry point and imports `src/main.css` (Tailwind CSS). Files in a `static/` folder, such as fonts and SVGs, are copied to `/assets/` as they are.
+The front end is in `src/ElevatorSite.UI`. `src/main.ts` is the entry point and imports `src/main.css`, which sets up Tailwind CSS and imports the site's styles, one file per topic (`typography.css`, `umbraco-forms.css`). Add a file for each new topic and import it in `main.css`. Files in a `static/` folder, such as fonts and SVGs, are copied to `/assets/` as they are.
 
 - **There's no dev server.** `dotnet build` and `dotnet run` build the front end whenever it has changed, so the site always serves real, built files, locally and on servers alike.
 - **While you work on the front end**, run `npm run watch` in `src/ElevatorSite.UI` alongside the site, and refresh the browser to see changes.

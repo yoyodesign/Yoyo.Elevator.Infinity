@@ -1,11 +1,10 @@
 @import "tailwindcss" source(none);
 
+/* The site's styles, one file per topic. */
+@import "./umbraco-forms.css";
+@import "./typography.css";
+
 /* Where Tailwind looks for class names. */
 @source "../../ElevatorSite.Web/Views";
 @source "../../ElevatorSite.Core";
 @source "./";
-
-/* Umbraco Forms' honeypot field. Forms' own stylesheet is turned off (Umbraco:Forms:FormDesign:Defaults:DisableStylesheet). */
-.umbraco-forms-hidden {
-	display: none;
-}

@@ -1,0 +1,20 @@
+/* In the base layer, so Tailwind's utility classes (e.g. text-2xl on an h1) override these. */
+@layer base {
+	h1,
+	h2,
+	h3 {
+		@apply font-bold;
+	}
+
+	h1 {
+		@apply text-6xl;
+	}
+
+	h2 {
+		@apply text-5xl;
+	}
+
+	h3 {
+		@apply text-4xl;
+	}
+}
