@@ -1,6 +1,7 @@
 @import "tailwindcss" source(none);
 
 /* The site's styles, one file per topic. */
+@import "./button.css";
 @import "./umbraco-forms.css";
 @import "./typography.css";
 

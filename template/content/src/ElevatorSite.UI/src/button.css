@@ -1,0 +1,8 @@
+/*
+	A button, for a <button>, an <input type="submit"> or a link: class="button". Other things that look like buttons
+	(Umbraco Forms' submit) use it with @apply button. It's structure only, with no colours, fonts or corners, which are
+	the design's. It's a utility, so other utilities, e.g. bg-brand, add to it.
+*/
+@utility button {
+	@apply inline-block cursor-pointer px-5 py-2.5 text-center border no-underline disabled:cursor-not-allowed;
+}
