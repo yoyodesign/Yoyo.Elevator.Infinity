@@ -37,7 +37,7 @@ Sign in to the backoffice at `/umbraco` with `development@yoyodesign.com` and th
 
 ### Starter content
 
-`src/ElevatorSite.Web/umbraco/Deploy/starter-content.zip` holds content, media and forms to start from. Whenever a build finds no local database, it prepares that ZIP for Umbraco Deploy to import on the next startup, so everyone who clones the site gets the same content on their first run. To get it again, delete `umbraco/Data/` and run the site.
+`src/ElevatorSite.Web/umbraco/Deploy/starter-content.zip` holds content, media and forms to start from. The "Example form" has one of each Umbraco Forms field type, to style and test with, except the three reCAPTCHA types, which show an error until their keys are configured. Whenever a build finds no local database, it prepares that ZIP for Umbraco Deploy to import on the next startup, so everyone who clones the site gets the same content on their first run. To get it again, delete `umbraco/Data/` and run the site.
 
 This happens only in Debug builds and only with `appsettings.Development.json`, which turns on Deploy's `ImportOnStartup`. Servers never import it. Deploy imports content before it deploys the schema from git, so the build also zips `umbraco/Deploy/Revision` and that's imported first.
 
