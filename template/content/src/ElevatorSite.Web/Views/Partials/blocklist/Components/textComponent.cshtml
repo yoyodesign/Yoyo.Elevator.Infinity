@@ -1,0 +1,10 @@
+@inherits UmbracoViewPage<BlockListItem<TextComponent>>
+
+@if (Model.Content.Text.IsEmpty())
+{
+	return;
+}
+
+<elevator-component item="@Model">
+	<elevator-rich-text value="@Model.Content.Text" />
+</elevator-component>

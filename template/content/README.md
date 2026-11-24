@@ -91,7 +91,22 @@ Elevator's tag helpers are available in every view (registered in `Views/_ViewIm
 @* <a href="…"><svg role="img" aria-label="LinkedIn" class="size-6"><use href="/assets/social.svg#linkedin"></use></svg></a> *@
 ```
 
+**`<elevator-rich-text>`** renders a Rich Text Editor property as the editor wrote it, in a `<div class="rich-text">` to style it by. Other attributes are passed through, a `class` is added after `rich-text`, and nothing is rendered when the text is empty, including when it has tags but no words (`<p></p>`):
+
+```cshtml
+<elevator-rich-text value="@Model.Text" class="max-w-prose" />
+@* <div class="rich-text max-w-prose"><h2>About us</h2><p>…</p></div> *@
+```
+
+To check for rich text yourself, use `IsEmpty()` and `IsNotEmpty()`, which work on the property the same way (`@if (Model.Content.Text.IsNotEmpty())`) and treat `<p></p>` and `<p>&nbsp;</p>` as empty. Wrap `<elevator-rich-text>` in that check when other markup around it, such as `<elevator-component>`, should disappear too.
+
 An Elevator Icon Picker data type picks from `/assets/icons.svg` unless its **Sprite** setting names another file, such as a separate `social.svg` for a smaller set of icons. Only the icon's name is saved, so moving a sprite means changing the data type, not the content.
+
+### Writing views
+
+- **Reduce nesting as much as possible.** Return early instead of wrapping the markup in an `@if`: `@if (Model.Content.Text.IsEmpty()) { return; }`, then the markup. Use a `@{ }` block only when a view needs code of its own.
+- **Put common usings in `Views/_ViewImports.cshtml`.** A `@using` stays in a view only when that view alone needs it.
+- **Use the generated models, not alias strings.** Read `Model.Content.Text`, not `Value("text")` or `HasValue("text")`.
 
 ### Umbraco Forms
 
@@ -140,7 +155,7 @@ Every component's view wraps its markup in `<elevator-component item="@Model">`,
 
 - **The id** comes from the component's key, and **the classes** from its element type alias: `component`, then `component-` and the alias in kebab case without `Component` (`pageHeadingComponent` becomes `component-page-heading`). Style a component with those. Other attributes pass through, and your `class` is added after Elevator's.
 - **The anchor** is the Component Settings **Anchor**, rendered first as `<a class="anchor" id="…">`, so a link to `#contact` jumps to it. It's read from the settings property with the alias `anchor`, so keep that alias. Settings are optional on a block, and so is the anchor.
-- **A component with nothing to show** renders nothing at all: put `<elevator-component>` inside the check, as `formComponent.cshtml` does.
+- **A component with nothing to show** renders nothing at all: return before `<elevator-component>`, as `formComponent.cshtml` and `textComponent.cshtml` do.
 
 Properties are never mandatory. A component without enough to show, such as a Form with no form chosen, renders nothing, so its view checks for empty values (as `formComponent.cshtml` does), and its label says what's missing.
 
@@ -163,7 +178,7 @@ It gets the component's `alias`, its property values (`component`), the page's n
 
 `umbraco-package.json` in that folder registers the file once, as an `elevatorComponentLabel` extension. Change its `version` when you change `component-labels.js`, so editors' browsers fetch it again.
 
-All of it is schema, so make the changes locally and commit the `.uda` files, the generated models, the view and any label together. The components so far are `pageHeadingComponent`, which renders the page's heading, or the page name when the heading is left blank, and `formComponent`, which renders an Umbraco Forms form with the `_Form` partial (see [Umbraco Forms](#umbraco-forms)).
+All of it is schema, so make the changes locally and commit the `.uda` files, the generated models, the view and any label together. The components so far are `pageHeadingComponent`, which renders the page's heading, or the page name when the heading is left blank, `formComponent`, which renders an Umbraco Forms form with the `_Form` partial (see [Umbraco Forms](#umbraco-forms)), and `textComponent`, which renders its rich text as the editor wrote it. Its editor is the shared **Rich Text (Basic)** data type (Tiptap: headings H2 to H4, bold, italic, links, and bulleted and numbered lists); change what editors can do there, in the data type's toolbar and extensions.
 
 ## Schema and Umbraco Deploy
 

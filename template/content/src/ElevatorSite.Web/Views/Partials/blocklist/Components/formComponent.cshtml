@@ -1,9 +1,10 @@
 @inherits UmbracoViewPage<BlockListItem<FormComponent>>
-@using Umbraco.Cms.Core.Models.Blocks
 
-@if (Model.Content.Form is not null)
+@if (Model.Content.Form is null)
 {
-	<elevator-component item="@Model">
-		<partial name="_Form" model="Model.Content.Form" />
-	</elevator-component>
+	return;
 }
+
+<elevator-component item="@Model">
+	<partial name="_Form" model="Model.Content.Form" />
+</elevator-component>

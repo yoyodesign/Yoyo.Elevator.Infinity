@@ -1,0 +1,43 @@
+{
+  "Name": "Text",
+  "Alias": "textComponent",
+  "AllowedTemplates": [],
+  "HistoryCleanup": {},
+  "Icon": "icon-font color-black",
+  "Thumbnail": "folder.png",
+  "Description": "Shows rich text: headings, paragraphs, bold, italic, lists and links.",
+  "Permissions": {
+    "IsElementType": true,
+    "AllowedChildContentTypes": []
+  },
+  "CompositionContentTypes": [],
+  "PropertyGroups": [
+    {
+      "Key": "e2f6a9b3-4d18-4c70-b5a2-9c1d8e7f3a64",
+      "Name": "Content",
+      "Type": 1,
+      "Alias": "content",
+      "PropertyTypes": [
+        {
+          "Key": "a4e8c3d6-1f27-4b95-8e60-7d2b9a5c0f31",
+          "Alias": "text",
+          "DataType": "umb://data-type/7c3e5d1a2b4f4a6e9d185f0b2c8a1e47",
+          "ValueType": "Umbraco.Cms.Core.Strings.IHtmlEncodedString",
+          "Description": "The text to show.",
+          "Name": "Text",
+          "LabelOnTop": true
+        }
+      ]
+    }
+  ],
+  "PropertyTypes": [],
+  "Udi": "umb://document-type/5b1d7e926c3a4f08a4d13e9c2b7f6a15",
+  "Dependencies": [
+    {
+      "Udi": "umb://data-type/7c3e5d1a2b4f4a6e9d185f0b2c8a1e47",
+      "Ordering": true
+    }
+  ],
+  "__type": "Umbraco.Deploy.Infrastructure,Umbraco.Deploy.Infrastructure.Artifacts.ContentType.DocumentTypeArtifact",
+  "__version": "17.4.0"
+}

@@ -15,6 +15,12 @@
         "settingsElementTypeKey": "9e9d92bb-641a-4cb4-9e08-f954a1a56388",
         "forceHideContentEditorInOverlay": false,
         "label": "{elevatorComponent:}"
+      },
+      {
+        "contentElementTypeKey": "5b1d7e92-6c3a-4f08-a4d1-3e9c2b7f6a15",
+        "settingsElementTypeKey": "9e9d92bb-641a-4cb4-9e08-f954a1a56388",
+        "forceHideContentEditorInOverlay": false,
+        "label": "{elevatorComponent:}"
       }
     ]
   },
@@ -27,6 +33,9 @@
     },
     {
       "Udi": "umb://document-type/403fd887ae2e492b9620a9d23c5caf6a"
+    },
+    {
+      "Udi": "umb://document-type/5b1d7e926c3a4f08a4d13e9c2b7f6a15"
     },
     {
       "Udi": "umb://document-type/9474066c4c324561b206b129e6182986"

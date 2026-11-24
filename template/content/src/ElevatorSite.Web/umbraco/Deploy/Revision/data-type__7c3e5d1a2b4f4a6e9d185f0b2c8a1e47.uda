@@ -1,0 +1,49 @@
+{
+  "Name": "Rich Text (Basic)",
+  "EditorAlias": "Umbraco.RichText",
+  "EditorUiAlias": "Umb.PropertyEditorUi.Tiptap",
+  "Configuration": {
+    "extensions": [
+      "Umb.Tiptap.RichTextEssentials",
+      "Umb.Tiptap.Heading",
+      "Umb.Tiptap.Bold",
+      "Umb.Tiptap.Italic",
+      "Umb.Tiptap.BulletList",
+      "Umb.Tiptap.OrderedList",
+      "Umb.Tiptap.Link",
+      "Umb.Tiptap.TrailingNode"
+    ],
+    "toolbar": [
+      [
+        [
+          "Umb.Tiptap.Toolbar.Heading2",
+          "Umb.Tiptap.Toolbar.Heading3",
+          "Umb.Tiptap.Toolbar.Heading4"
+        ],
+        [
+          "Umb.Tiptap.Toolbar.Bold",
+          "Umb.Tiptap.Toolbar.Italic"
+        ],
+        [
+          "Umb.Tiptap.Toolbar.BulletList",
+          "Umb.Tiptap.Toolbar.OrderedList"
+        ],
+        [
+          "Umb.Tiptap.Toolbar.Link",
+          "Umb.Tiptap.Toolbar.Unlink"
+        ]
+      ]
+    ],
+    "overlaySize": "medium"
+  },
+  "Parent": "umb://data-type-container/4f62181b7bae48ec810e8c75543f0995",
+  "Udi": "umb://data-type/7c3e5d1a2b4f4a6e9d185f0b2c8a1e47",
+  "Dependencies": [
+    {
+      "Udi": "umb://data-type-container/4f62181b7bae48ec810e8c75543f0995",
+      "Ordering": true
+    }
+  ],
+  "__type": "Umbraco.Deploy.Infrastructure,Umbraco.Deploy.Infrastructure.Artifacts.DataTypeArtifact",
+  "__version": "17.4.0"
+}
