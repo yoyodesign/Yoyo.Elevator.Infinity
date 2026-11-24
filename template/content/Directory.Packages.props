@@ -18,6 +18,6 @@
 		<PackageVersion Include="Umbraco.Forms.Deploy" Version="17.0.1" />
 
 		<!-- To take Elevator fixes and features, change this version. -->
-		<PackageVersion Include="Yoyo.Elevator.Core" Version="0.6.0" />
+		<PackageVersion Include="Yoyo.Elevator.Core" Version="0.7.0" />
 	</ItemGroup>
 </Project>
