@@ -181,7 +181,29 @@ It gets the component's `alias`, its property values (`component`), the page's n
 
 `umbraco-package.json` in that folder registers the file once, as an `elevatorComponentLabel` extension. Change its `version` when you change `component-labels.js`, so editors' browsers fetch it again.
 
-All of it is schema, so make the changes locally and commit the `.uda` files, the generated models, the view and any label together. The components so far are `pageHeadingComponent`, which renders the page's heading, or the page name when the heading is left blank, `formComponent`, which renders an Umbraco Forms form with the `_Form` partial (see [Umbraco Forms](#umbraco-forms)), and `textComponent`, which renders its rich text as the editor wrote it. Its editor is the shared **Rich Text (Basic)** data type (Tiptap: headings H2 to H4, bold, italic, links, and bulleted and numbered lists); change what editors can do there, in the data type's toolbar and extensions.
+All of it is schema, so make the changes locally and commit the `.uda` files, the generated models, the view and any label together. The components so far are `pageHeadingComponent`, which renders the page's heading, or the page name when the heading is left blank, `formComponent`, which renders an Umbraco Forms form with the `_Form` partial (see [Umbraco Forms](#umbraco-forms)), and `textComponent`, which renders its rich text as the editor wrote it. Its editor is the shared **Rich Text (Basic)** data type; see [Rich text](#rich-text).
+
+## Rich text
+
+The Text component's editor is the shared **Rich Text (Basic)** data type, which is Tiptap. Its toolbar has the headings H2 to H4, a **Styles** menu, bold, italic, bulleted and numbered lists, and links. Change what editors can do in the data type's **Extensions** and **Toolbar** settings.
+
+The buttons and the Styles menu do different jobs, so a heading can mean one thing and look like another: **the Heading buttons choose the element** (its meaning, for headings and search engines), and **the Styles menu only adds a class** (its look): `<h2 class="h1">`. Changing a heading's level with the buttons keeps its class.
+
+### Styles
+
+| Style | Added to | Result |
+| --- | --- | --- |
+| Looks like H1 to H4 | a heading | `<h2 class="h1">`; choosing another look replaces it, and choosing the active one removes it |
+| Lead paragraph | a paragraph | `<p class="lead">` |
+| Highlight | the selected text | `<span class="highlight">` |
+
+A style only touches what it's for, so Looks like H1 can't land on the bold text or links inside a heading, or on a paragraph. To add or change a style:
+
+1. **Add it to the menu** in `src/ElevatorSite.Web/wwwroot/App_Plugins/ElevatorSite/umbraco-package.json`, as an item with `"data": { "type": "heading", "class": "h1" }`. The `type` is what the class goes on: a block (`heading`, `paragraph`) or the inline `span`. Styles of the same type in one group are alternatives. Restart the site after changing the file, because Umbraco reads packages at startup.
+2. **Style the class** in `src/ElevatorSite.UI/src/typography.css`. Write it as a plain rule, not a Tailwind utility: Tailwind only generates utilities for class names it finds in the source, and the classes editors save live in content.
+3. **Show it in the editor** with the same look in `src/ElevatorSite.Web/wwwroot/css/rich-text-editor.css`, which the data type's **Stylesheets** setting loads into the editor. It's plain CSS and repeats the sizes from `typography.css`, so keep the two in step.
+
+The Styles menu is the `elevatorStyleMenu` toolbar kind from Yoyo.Elevator.Core. The data type needs the **Html Attribute Class** extension, and **Html Tag Span** for inline styles such as Highlight. Classes in text pasted from elsewhere are kept as written, so they aren't filtered yet.
 
 ## Schema and Umbraco Deploy
 

@@ -11,7 +11,9 @@
       "Umb.Tiptap.BulletList",
       "Umb.Tiptap.OrderedList",
       "Umb.Tiptap.Link",
-      "Umb.Tiptap.TrailingNode"
+      "Umb.Tiptap.TrailingNode",
+      "Umb.Tiptap.HtmlAttributeClass",
+      "Umb.Tiptap.HtmlTagSpan"
     ],
     "toolbar": [
       [
@@ -19,6 +21,9 @@
           "Umb.Tiptap.Toolbar.Heading2",
           "Umb.Tiptap.Toolbar.Heading3",
           "Umb.Tiptap.Toolbar.Heading4"
+        ],
+        [
+          "ElevatorSite.Tiptap.Toolbar.Styles"
         ],
         [
           "Umb.Tiptap.Toolbar.Bold",
@@ -34,7 +39,10 @@
         ]
       ]
     ],
-    "overlaySize": "medium"
+    "overlaySize": "medium",
+    "stylesheets": [
+      "/css/rich-text-editor.css"
+    ]
   },
   "Parent": "umb://data-type-container/4f62181b7bae48ec810e8c75543f0995",
   "Udi": "umb://data-type/7c3e5d1a2b4f4a6e9d185f0b2c8a1e47",
@@ -42,6 +50,10 @@
     {
       "Udi": "umb://data-type-container/4f62181b7bae48ec810e8c75543f0995",
       "Ordering": true
+    },
+    {
+      "Udi": "umb://stylesheet/rich-text-editor.css",
+      "Mode": "Exist"
     }
   ],
   "__type": "Umbraco.Deploy.Infrastructure,Umbraco.Deploy.Infrastructure.Artifacts.DataTypeArtifact",

@@ -9,6 +9,33 @@
 			"alias": "ElevatorSite.ComponentLabel",
 			"name": "Component Labels",
 			"js": "/App_Plugins/ElevatorSite/component-labels.js"
+		},
+		{
+			"type": "tiptapToolbarExtension",
+			"kind": "elevatorStyleMenu",
+			"alias": "ElevatorSite.Tiptap.Toolbar.Styles",
+			"name": "Rich Text Styles",
+			"forExtensions": ["Umb.Tiptap.HtmlAttributeClass", "Umb.Tiptap.HtmlTagSpan"],
+			"meta": { "alias": "elevatorSiteStyles", "icon": "icon-palette", "label": "Styles" },
+			"items": [
+				{
+					"label": "Heading looks",
+					"items": [
+						{ "label": "Looks like H1", "appearance": { "icon": "icon-heading-1" }, "data": { "type": "heading", "class": "h1" } },
+						{ "label": "Looks like H2", "appearance": { "icon": "icon-heading-2" }, "data": { "type": "heading", "class": "h2" } },
+						{ "label": "Looks like H3", "appearance": { "icon": "icon-heading-3" }, "data": { "type": "heading", "class": "h3" } },
+						{ "label": "Looks like H4", "appearance": { "icon": "icon-heading-4" }, "data": { "type": "heading", "class": "h4" } }
+					]
+				},
+				{
+					"label": "Paragraphs",
+					"items": [{ "label": "Lead paragraph", "appearance": { "icon": "icon-paragraph" }, "data": { "type": "paragraph", "class": "lead" } }]
+				},
+				{
+					"label": "Text",
+					"items": [{ "label": "Highlight", "appearance": { "icon": "icon-brush" }, "data": { "type": "span", "class": "highlight" } }]
+				}
+			]
 		}
 	]
 }

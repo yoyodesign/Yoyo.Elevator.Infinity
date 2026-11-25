@@ -1,20 +1,53 @@
+/*
+	The look of text. A heading's look is its own class as well as its element (h2 and .h2), so a heading can keep
+	its element, which is for meaning, and look like another: <h2 class="h1">. The classes are the ones the Rich Text
+	editor's Styles menu adds (see "Rich text styles" in the README), and they're plain rules rather than utilities
+	because Tailwind only generates utilities for class names in the source, not the ones editors save in content.
+	When a style changes here, change it in Web/wwwroot/css/rich-text-editor.css too.
+*/
+
 /* In the base layer, so Tailwind's utility classes (e.g. text-2xl on an h1) override these. */
 @layer base {
 	h1,
+	.h1,
 	h2,
-	h3 {
+	.h2,
+	h3,
+	.h3,
+	h4,
+	.h4 {
 		@apply font-bold;
 	}
 
-	h1 {
+	h1,
+	.h1 {
 		@apply text-6xl;
 	}
 
-	h2 {
+	h2,
+	.h2 {
 		@apply text-5xl;
 	}
 
-	h3 {
+	h3,
+	.h3 {
 		@apply text-4xl;
+	}
+
+	h4,
+	.h4 {
+		@apply text-3xl;
+	}
+}
+
+@layer components {
+	/* An intro paragraph. */
+	.lead {
+		@apply text-xl;
+	}
+
+	/* Text that stands out. Underlined until the design gives it a colour. */
+	.highlight {
+		@apply underline decoration-2 underline-offset-4;
 	}
 }
