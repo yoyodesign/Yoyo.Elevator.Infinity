@@ -1,0 +1,12 @@
+{
+	"name": "yoyo-elevatorforever",
+	"private": true,
+	"scripts": {
+		"build": "dotnet build Yoyo.Elevator.slnx",
+		"test": "dotnet test Yoyo.Elevator.slnx",
+		"ui": "npm --prefix template/content/src/ElevatorSite.UI run build",
+		"ui:watch": "npm --prefix template/content/src/ElevatorSite.UI run watch",
+		"web": "dotnet run --project template/content/src/ElevatorSite.Web",
+		"web:watch": "dotnet watch --project template/content/src/ElevatorSite.Web"
+	}
+}
