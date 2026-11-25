@@ -11,7 +11,7 @@
 		<IsPackable>true</IsPackable>
 		<PackageId>Yoyo.Elevator.Core</PackageId>
 		<!-- Set by hand for now; versioning from git tags is a later step. -->
-		<Version>0.7.0</Version>
+		<Version>0.8.0</Version>
 		<Description>Shared code for Elevator Umbraco sites.</Description>
 		<PackageTags>umbraco;elevator;yoyo</PackageTags>
 
@@ -30,11 +30,13 @@
 	<!-- Backoffice client: source files only, never Content (Content would be packed). -->
 	<ItemGroup>
 		<Content Remove="Client\**" />
-		<!-- wwwroot is build output that changes during the build (hashed file names), so it's added by ElevatorClientOutput below instead. -->
+		<!-- wwwroot is build output that changes during the build (hashed file names), so it's
+		added by ElevatorClientOutput below instead. -->
 		<Content Remove="wwwroot\**" />
 		<None Remove="Client\**" />
 		<None Include="Client\**" Exclude="Client\node_modules\**" />
-		<ClientBuildInput Include="Client\src\**;Client\package.json;Client\package-lock.json;Client\tsconfig.json;Client\vite.config.ts;$(MSBuildProjectFullPath)" />
+		<ClientBuildInput
+			Include="Client\src\**;Client\package.json;Client\package-lock.json;Client\tsconfig.json;Client\vite.config.ts;$(MSBuildProjectFullPath)" />
 	</ItemGroup>
 
 	<!--
@@ -42,29 +44,39 @@
 		before the SDK collects wwwroot/ as static web assets. Elevator developers and CI need Node;
 		sites using the package don't, because the package contains the built files.
 	-->
-	<Target Name="ElevatorClientInstall" Inputs="Client\package.json;Client\package-lock.json" Outputs="Client\node_modules\.package-lock.json">
+	<Target Name="ElevatorClientInstall" Inputs="Client\package.json;Client\package-lock.json"
+		Outputs="Client\node_modules\.package-lock.json">
 		<Exec Command="npm ci --no-audit --no-fund" WorkingDirectory="Client" />
 	</Target>
 
 	<!--
-		Debug and Release write the same wwwroot/ but stamp different versions (below), so each configuration tracks its
+		Debug and Release write the same wwwroot/ but stamp different versions (below), so each
+	configuration tracks its
 		own build in obj/, and a wwwroot written by the other configuration counts as changed.
 	-->
-	<Target Name="ElevatorClientBuild" DependsOnTargets="ElevatorClientInstall" BeforeTargets="ResolveProjectStaticWebAssets" Condition="'$(NoBuild)' != 'true'" Inputs="@(ClientBuildInput);wwwroot\umbraco-package.json" Outputs="$(IntermediateOutputPath)elevator-client.stamp">
+	<Target Name="ElevatorClientBuild" DependsOnTargets="ElevatorClientInstall"
+		BeforeTargets="ResolveProjectStaticWebAssets" Condition="'$(NoBuild)' != 'true'"
+		Inputs="@(ClientBuildInput);wwwroot\umbraco-package.json"
+		Outputs="$(IntermediateOutputPath)elevator-client.stamp">
 		<!--
-			Umbraco uses the package version to bust the browser's cache. Debug builds add the build time, so a rebuilt
+			Umbraco uses the package version to bust the browser's cache. Debug builds add the build time, so a
+		rebuilt
 			bundle reaches the browser without a version bump.
 		-->
 		<PropertyGroup>
 			<ElevatorClientVersion>$(Version)</ElevatorClientVersion>
-			<ElevatorClientVersion Condition="'$(Configuration)' == 'Debug'">$(Version)-dev.$([System.DateTime]::UtcNow.ToString(yyyyMMddHHmmss))</ElevatorClientVersion>
+			<ElevatorClientVersion Condition="'$(Configuration)' == 'Debug'">
+				$(Version)-dev.$([System.DateTime]::UtcNow.ToString(yyyyMMddHHmmss))</ElevatorClientVersion>
 		</PropertyGroup>
-		<Exec Command="npm run build" WorkingDirectory="Client" EnvironmentVariables="ELEVATOR_VERSION=$(ElevatorClientVersion);NO_COLOR=1" />
+		<Exec Command="npm run build" WorkingDirectory="Client"
+			EnvironmentVariables="ELEVATOR_VERSION=$(ElevatorClientVersion);NO_COLOR=1" />
 		<Touch Files="$(IntermediateOutputPath)elevator-client.stamp" AlwaysCreate="true" />
 	</Target>
 
-	<!-- Add the files the build above wrote (or left in place, when the client source hasn't changed). -->
-	<Target Name="ElevatorClientOutput" AfterTargets="ElevatorClientBuild" BeforeTargets="ResolveProjectStaticWebAssets">
+	<!-- Add the files the build above wrote (or left in place, when the client source hasn't
+	changed). -->
+	<Target Name="ElevatorClientOutput" AfterTargets="ElevatorClientBuild"
+		BeforeTargets="ResolveProjectStaticWebAssets">
 		<ItemGroup>
 			<Content Include="wwwroot\**" />
 		</ItemGroup>
