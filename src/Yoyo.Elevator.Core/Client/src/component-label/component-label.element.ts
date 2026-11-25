@@ -1,5 +1,6 @@
 import { UMB_BLOCK_ENTRY_CONTEXT } from "@umbraco-cms/backoffice/block";
 import { UMB_DOCUMENT_WORKSPACE_CONTEXT } from "@umbraco-cms/backoffice/document";
+import { UmbDocumentTypeDetailRepository } from "@umbraco-cms/backoffice/document-type";
 import { loadManifestPlainJs } from "@umbraco-cms/backoffice/extension-api";
 import { umbExtensionsRegistry } from "@umbraco-cms/backoffice/extension-registry";
 import { customElement, html, nothing, state } from "@umbraco-cms/backoffice/external/lit";
@@ -11,6 +12,9 @@ import {
 	warningByConvention,
 	type PreviewLookups,
 } from "./conventions.js";
+
+/** The property aliases of an element type, by its key. */
+const propertyAliasesByType = new Map<string, Promise<string[]>>();
 
 /**
  * A block's label: the name of its element type, and a preview of its content, e.g. "Page Heading: Welcome (h1)",
@@ -34,6 +38,7 @@ export class UfmElevatorComponentElement extends UmbLitElement {
 
 	#alias = "";
 	#component: Record<string, unknown> = {};
+	#typeKey?: string;
 	#pageName?: string;
 	#update = 0;
 
@@ -52,6 +57,14 @@ export class UfmElevatorComponentElement extends UmbLitElement {
 
 		this.consumeContext(UMB_BLOCK_ENTRY_CONTEXT, (context) => {
 			this.observe(context?.contentElementTypeName, (name) => (this._name = name ?? ""), "observeName");
+			this.observe(
+				context?.contentTypeKey,
+				(key) => {
+					this.#typeKey = key;
+					void this.#updatePreview();
+				},
+				"observeTypeKey",
+			);
 			this.observe(
 				context?.contentElementTypeAlias,
 				(alias) => {
@@ -97,21 +110,42 @@ export class UfmElevatorComponentElement extends UmbLitElement {
 		}
 	}
 
+	/**
+	 * The component's values with every property of its element type in them. A block that's never been edited has
+	 * no values at all, so without this the conventions couldn't tell it has an `items` or a `form` that's empty.
+	 */
+	async #withEveryProperty(values: Record<string, unknown>): Promise<Record<string, unknown>> {
+		const key = this.#typeKey;
+		if (!key) return values;
+		let request = propertyAliasesByType.get(key);
+		if (!request) {
+			// Shared by every label of the type, and forgotten if it fails so the next update tries again.
+			request = new UmbDocumentTypeDetailRepository(this).requestByUnique(key).then(({ data }) => {
+				if (!data) throw new Error(`No element type ${key}`);
+				return data.properties.map((property) => property.alias);
+			});
+			propertyAliasesByType.set(key, request);
+			request.catch(() => propertyAliasesByType.delete(key));
+		}
+		const aliases = await request.catch(() => []);
+		return { ...Object.fromEntries(aliases.map((alias) => [alias, undefined])), ...values };
+	}
+
 	async #updatePreview() {
 		const update = ++this.#update;
-		let preview = await previewByConvention(this.#component, this.#lookups);
+		const component = await this.#withEveryProperty(this.#component);
+		let preview = await previewByConvention(component, this.#lookups);
 
 		for (const manifest of umbExtensionsRegistry.getByType("elevatorComponentLabel")) {
 			const module = await loadManifestPlainJs(manifest.js);
-			preview =
-				module?.default({ alias: this.#alias, component: this.#component, pageName: this.#pageName, preview }) ?? preview;
+			preview = module?.default({ alias: this.#alias, component, pageName: this.#pageName, preview }) ?? preview;
 		}
 
 		// A newer update started while the overrides loaded, so this one is out of date.
 		if (update !== this.#update) return;
 		this._preview = preview;
-		this._level = headingLevelByConvention(this.#component);
-		this._warning = warningByConvention(this.#component);
+		this._level = headingLevelByConvention(component);
+		this._warning = warningByConvention(component, preview);
 	}
 
 	override render() {
