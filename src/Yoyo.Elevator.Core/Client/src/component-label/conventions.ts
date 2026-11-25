@@ -2,8 +2,8 @@ const MAX_LENGTH = 80;
 
 /** What a label can't read from the block's own values, and so has to look up. */
 export type PreviewLookups = {
-	/** The name of an Umbraco Forms form, from its key. */
-	formName(id: string): Promise<string | undefined>;
+	/** The name of an Umbraco Forms form, from its key, or nothing if it's not known (yet). */
+	formName(id: string): string | undefined;
 };
 
 /**
@@ -12,13 +12,10 @@ export type PreviewLookups = {
  * the first one's `heading` or `text` and how many more there are, e.g. "Item 1 (+2 items)", or just how many
  * there are when the first has no text.
  */
-export async function previewByConvention(
-	component: Record<string, unknown>,
-	lookups: PreviewLookups,
-): Promise<string | undefined> {
+export function previewByConvention(component: Record<string, unknown>, lookups: PreviewLookups): string | undefined {
 	return (
 		truncate(textOf(component.heading) || textOf(component.text)) ||
-		truncate(await formNameOf(component.form, lookups)) ||
+		truncate(formNameOf(component.form, lookups)) ||
 		itemsPreview(itemsOf(component.items))
 	);
 }
@@ -72,8 +69,8 @@ function textOf(value: unknown): string {
 }
 
 /** The name of a form, from a Form Picker (Single) value, which is the form's key. */
-async function formNameOf(value: unknown, lookups: PreviewLookups): Promise<string> {
-	return typeof value === "string" && value ? ((await lookups.formName(value)) ?? "") : "";
+function formNameOf(value: unknown, lookups: PreviewLookups): string {
+	return typeof value === "string" && value ? (lookups.formName(value) ?? "") : "";
 }
 
 /**

@@ -13,8 +13,33 @@ import {
 	type PreviewLookups,
 } from "./conventions.js";
 
-/** The property aliases of an element type, by its key. */
-const propertyAliasesByType = new Map<string, Promise<string[]>>();
+/**
+ * Things a label looks up, kept once loaded so a label can use them straight away. A block's editor reads its label
+ * a frame after the values change to make its title, which is too soon for anything awaited, so a label works only
+ * from what's loaded, and updates again when something it was waiting for arrives.
+ */
+class Loaded {
+	#values = new Map<string, unknown>();
+	#requests = new Map<string, Promise<void>>();
+
+	/** The value loaded for the key, or nothing yet: it's requested once, and `onLoaded` is called when it arrives. */
+	get<T>(key: string, load: () => Promise<T>, onLoaded: () => void): T | undefined {
+		if (this.#values.has(key)) return this.#values.get(key) as T | undefined;
+		let request = this.#requests.get(key);
+		if (!request) {
+			request = load().then(
+				(value) => void this.#values.set(key, value),
+				() => void this.#values.set(key, undefined),
+			);
+			this.#requests.set(key, request);
+		}
+		void request.then(onLoaded);
+		return undefined;
+	}
+}
+
+/** What's the same for every label: an element type's properties, and the site's label overrides. */
+const shared = new Loaded();
 
 /**
  * A block's label: the name of its element type, and a preview of its content, e.g. "Page Heading: Welcome (h1)",
@@ -40,16 +65,11 @@ export class UfmElevatorComponentElement extends UmbLitElement {
 	#component: Record<string, unknown> = {};
 	#typeKey?: string;
 	#pageName?: string;
-	#update = 0;
 
-	// Kept per label, so the page name changing as the editor types doesn't ask for the form again each time.
-	#formNames = new Map<string, Promise<string | undefined>>();
+	// Kept per label, so a form's name is looked up again when the page is opened again, in case it was renamed.
+	#forms = new Loaded();
 	#lookups: PreviewLookups = {
-		formName: (id) => {
-			let name = this.#formNames.get(id);
-			if (!name) this.#formNames.set(id, (name = this.#requestFormName(id)));
-			return name;
-		},
+		formName: (id) => this.#forms.get(id, () => this.#requestFormName(id), () => this.#updatePreview()),
 	};
 
 	constructor() {
@@ -61,7 +81,7 @@ export class UfmElevatorComponentElement extends UmbLitElement {
 				context?.contentTypeKey,
 				(key) => {
 					this.#typeKey = key;
-					void this.#updatePreview();
+					this.#updatePreview();
 				},
 				"observeTypeKey",
 			);
@@ -69,7 +89,7 @@ export class UfmElevatorComponentElement extends UmbLitElement {
 				context?.contentElementTypeAlias,
 				(alias) => {
 					this.#alias = alias ?? "";
-					void this.#updatePreview();
+					this.#updatePreview();
 				},
 				"observeAlias",
 			);
@@ -80,7 +100,7 @@ export class UfmElevatorComponentElement extends UmbLitElement {
 				context?.value,
 				(value) => {
 					this.#component = (value as Record<string, unknown> | undefined) ?? {};
-					void this.#updatePreview();
+					this.#updatePreview();
 				},
 				"observeValue",
 			);
@@ -92,7 +112,7 @@ export class UfmElevatorComponentElement extends UmbLitElement {
 				context?.name(),
 				(name) => {
 					this.#pageName = name;
-					void this.#updatePreview();
+					this.#updatePreview();
 				},
 				"observePageName",
 			);
@@ -114,35 +134,33 @@ export class UfmElevatorComponentElement extends UmbLitElement {
 	 * The component's values with every property of its element type in them. A block that's never been edited has
 	 * no values at all, so without this the conventions couldn't tell it has an `items` or a `form` that's empty.
 	 */
-	async #withEveryProperty(values: Record<string, unknown>): Promise<Record<string, unknown>> {
+	#withEveryProperty(values: Record<string, unknown>): Record<string, unknown> {
 		const key = this.#typeKey;
 		if (!key) return values;
-		let request = propertyAliasesByType.get(key);
-		if (!request) {
-			// Shared by every label of the type, and forgotten if it fails so the next update tries again.
-			request = new UmbDocumentTypeDetailRepository(this).requestByUnique(key).then(({ data }) => {
-				if (!data) throw new Error(`No element type ${key}`);
-				return data.properties.map((property) => property.alias);
-			});
-			propertyAliasesByType.set(key, request);
-			request.catch(() => propertyAliasesByType.delete(key));
-		}
-		const aliases = await request.catch(() => []);
-		return { ...Object.fromEntries(aliases.map((alias) => [alias, undefined])), ...values };
+		const aliases = shared.get(
+			`type:${key}`,
+			async () => {
+				const { data } = await new UmbDocumentTypeDetailRepository(this).requestByUnique(key);
+				return data?.properties.map((property) => property.alias) ?? [];
+			},
+			() => this.#updatePreview(),
+		);
+		return { ...Object.fromEntries((aliases ?? []).map((alias) => [alias, undefined])), ...values };
 	}
 
-	async #updatePreview() {
-		const update = ++this.#update;
-		const component = await this.#withEveryProperty(this.#component);
-		let preview = await previewByConvention(component, this.#lookups);
+	#updatePreview() {
+		const component = this.#withEveryProperty(this.#component);
+		let preview = previewByConvention(component, this.#lookups);
 
 		for (const manifest of umbExtensionsRegistry.getByType("elevatorComponentLabel")) {
-			const module = await loadManifestPlainJs(manifest.js);
+			const module = shared.get(
+				`js:${manifest.alias}`,
+				() => loadManifestPlainJs(manifest.js),
+				() => this.#updatePreview(),
+			);
 			preview = module?.default({ alias: this.#alias, component, pageName: this.#pageName, preview }) ?? preview;
 		}
 
-		// A newer update started while the overrides loaded, so this one is out of date.
-		if (update !== this.#update) return;
 		this._preview = preview;
 		this._level = headingLevelByConvention(component);
 		this._warning = warningByConvention(component, preview);
