@@ -1,0 +1,23 @@
+{
+  "Name": "Heading H2-H4 (default H3)",
+  "EditorAlias": "Yoyo.Elevator.Heading",
+  "EditorUiAlias": "Yoyo.Elevator.PropertyEditorUi.Heading",
+  "Configuration": {
+    "allowedElements": [
+      "h2",
+      "h3",
+      "h4"
+    ],
+    "defaultElement": "h3"
+  },
+  "Parent": "umb://data-type-container/4f62181b7bae48ec810e8c75543f0995",
+  "Udi": "umb://data-type/66d0bb4aace34033bdc486e2f94b694c",
+  "Dependencies": [
+    {
+      "Udi": "umb://data-type-container/4f62181b7bae48ec810e8c75543f0995",
+      "Ordering": true
+    }
+  ],
+  "__type": "Umbraco.Deploy.Infrastructure,Umbraco.Deploy.Infrastructure.Artifacts.DataTypeArtifact",
+  "__version": "17.4.0"
+}

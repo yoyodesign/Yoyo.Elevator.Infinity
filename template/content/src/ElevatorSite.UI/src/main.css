@@ -4,6 +4,7 @@
 @plugin "@tailwindcss/forms";
 
 /* The site's styles, one file per topic. */
+@import "./accordion.css";
 @import "./button.css";
 @import "./umbraco-forms.css";
 @import "./typography.css";

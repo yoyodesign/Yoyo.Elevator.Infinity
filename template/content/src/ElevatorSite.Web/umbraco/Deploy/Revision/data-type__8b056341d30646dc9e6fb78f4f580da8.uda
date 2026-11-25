@@ -1,0 +1,28 @@
+{
+  "Name": "Accordion Items Block List",
+  "EditorAlias": "Umbraco.BlockList",
+  "EditorUiAlias": "Umb.PropertyEditorUi.BlockList",
+  "Configuration": {
+    "blocks": [
+      {
+        "contentElementTypeKey": "8ae48dad-9362-4254-9a5e-3bee12e23a21",
+        "settingsElementTypeKey": null,
+        "forceHideContentEditorInOverlay": false,
+        "label": "{elevatorComponent:}"
+      }
+    ]
+  },
+  "Parent": "umb://data-type-container/4f62181b7bae48ec810e8c75543f0995",
+  "Udi": "umb://data-type/8b056341d30646dc9e6fb78f4f580da8",
+  "Dependencies": [
+    {
+      "Udi": "umb://data-type-container/4f62181b7bae48ec810e8c75543f0995",
+      "Ordering": true
+    },
+    {
+      "Udi": "umb://document-type/8ae48dad936242549a5e3bee12e23a21"
+    }
+  ],
+  "__type": "Umbraco.Deploy.Infrastructure,Umbraco.Deploy.Infrastructure.Artifacts.DataTypeArtifact",
+  "__version": "17.4.0"
+}

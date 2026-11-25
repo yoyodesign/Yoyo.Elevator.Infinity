@@ -6,7 +6,7 @@
 */
 .umbraco-forms-hidden,
 .umbraco-forms-form .hiddenfield {
-	display: none;
+	@apply hidden;
 }
 
 @layer components {

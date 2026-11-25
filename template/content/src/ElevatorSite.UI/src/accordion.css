@@ -1,0 +1,33 @@
+/*
+	The Accordion component: a <details> (.accordion) with a <summary> (.accordion__summary) and a wrapper for the
+	content (.accordion__content). It's structure and animation only, with no colours, fonts or spacing, which are the
+	design's. Opening and closing animates the height of the content with CSS, so it needs no script; a browser without
+	::details-content opens and closes without animating.
+*/
+@layer components {
+	.accordion {
+		/* Lets the height animate to and from auto. */
+		@apply [interpolate-size:allow-keywords];
+	}
+
+	.accordion::details-content {
+		@apply h-0 overflow-clip transition-[height,content-visibility] transition-discrete duration-300;
+	}
+
+	.accordion[open]::details-content {
+		@apply h-auto;
+	}
+
+	.accordion__summary {
+		@apply flex cursor-pointer select-none items-center justify-between;
+	}
+
+	/* The chevron turns over while the accordion is open. */
+	.accordion__summary svg {
+		@apply transition-transform;
+	}
+
+	.accordion[open] > .accordion__summary svg {
+		@apply rotate-180;
+	}
+}

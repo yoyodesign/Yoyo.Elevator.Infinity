@@ -1,0 +1,33 @@
+@inherits UmbracoViewPage<BlockListItem<AccordionComponent>>
+
+@{
+	var items = Model.Content.Items?
+		.Select(block => block.Content)
+		.OfType<AccordionItem>()
+		.Where(item => item.Heading.IsNotEmpty() && item.Text.IsNotEmpty())
+		.ToList() ?? [];
+}
+
+@if (Model.Content.Text.IsEmpty() && items.Count == 0)
+{
+	return;
+}
+
+<elevator-component value="@Model">
+	<elevator-rich-text value="@Model.Content.Text" />
+
+	@foreach (var item in items)
+	{
+		<details class="accordion">
+			<summary class="accordion__summary">
+				<elevator-heading value="@item.Heading" />
+				<svg width="10" height="5">
+					<polyline points="0,0 10,0 5,5" fill="currentColor" />
+				</svg>
+			</summary>
+			<div class="accordion__content">
+				<elevator-rich-text value="@item.Text" />
+			</div>
+		</details>
+	}
+</elevator-component>

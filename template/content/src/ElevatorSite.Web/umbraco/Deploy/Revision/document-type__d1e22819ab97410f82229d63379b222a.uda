@@ -1,0 +1,57 @@
+{
+  "Name": "Accordion",
+  "Alias": "accordionComponent",
+  "AllowedTemplates": [],
+  "HistoryCleanup": {},
+  "Icon": "icon-list color-black",
+  "Thumbnail": "folder.png",
+  "Description": "Items that open and close to show their text, with optional text above.",
+  "Permissions": {
+    "IsElementType": true,
+    "AllowedChildContentTypes": []
+  },
+  "CompositionContentTypes": [],
+  "PropertyGroups": [
+    {
+      "Key": "f9b4f46c-492c-47e9-b41d-bb1651894bce",
+      "Name": "Content",
+      "Type": 1,
+      "Alias": "content",
+      "PropertyTypes": [
+        {
+          "Key": "7b7577de-c8b1-48fa-a02f-a615293643d9",
+          "Alias": "items",
+          "DataType": "umb://data-type/8b056341d30646dc9e6fb78f4f580da8",
+          "ValueType": "Umbraco.Cms.Core.Models.Blocks.BlockListModel",
+          "Description": "The accordion items.",
+          "Name": "Items",
+          "SortOrder": 1,
+          "LabelOnTop": true
+        },
+        {
+          "Key": "c8a901ab-555b-44e2-82e6-107123f1a81a",
+          "Alias": "text",
+          "DataType": "umb://data-type/7c3e5d1a2b4f4a6e9d185f0b2c8a1e47",
+          "ValueType": "Umbraco.Cms.Core.Strings.IHtmlEncodedString",
+          "Description": "Text shown above the items, e.g. Frequently asked questions.",
+          "Name": "Text",
+          "LabelOnTop": true
+        }
+      ]
+    }
+  ],
+  "PropertyTypes": [],
+  "Udi": "umb://document-type/d1e22819ab97410f82229d63379b222a",
+  "Dependencies": [
+    {
+      "Udi": "umb://data-type/7c3e5d1a2b4f4a6e9d185f0b2c8a1e47",
+      "Ordering": true
+    },
+    {
+      "Udi": "umb://data-type/8b056341d30646dc9e6fb78f4f580da8",
+      "Ordering": true
+    }
+  ],
+  "__type": "Umbraco.Deploy.Infrastructure,Umbraco.Deploy.Infrastructure.Artifacts.ContentType.DocumentTypeArtifact",
+  "__version": "17.4.0"
+}

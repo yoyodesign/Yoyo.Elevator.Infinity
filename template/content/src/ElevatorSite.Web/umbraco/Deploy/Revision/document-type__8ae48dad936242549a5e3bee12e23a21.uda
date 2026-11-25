@@ -1,0 +1,57 @@
+{
+  "Name": "Accordion Item",
+  "Alias": "accordionItem",
+  "AllowedTemplates": [],
+  "HistoryCleanup": {},
+  "Icon": "icon-list color-black",
+  "Thumbnail": "folder.png",
+  "Description": "One heading that opens to show its text.",
+  "Permissions": {
+    "IsElementType": true,
+    "AllowedChildContentTypes": []
+  },
+  "CompositionContentTypes": [],
+  "PropertyGroups": [
+    {
+      "Key": "7b3042bc-b4d6-4ed9-9ccc-5480405bf275",
+      "Name": "Content",
+      "Type": 1,
+      "Alias": "content",
+      "PropertyTypes": [
+        {
+          "Key": "2c7e4abc-ed73-40b9-a102-e09516deeab3",
+          "Alias": "heading",
+          "DataType": "umb://data-type/66d0bb4aace34033bdc486e2f94b694c",
+          "ValueType": "Yoyo.Elevator.PropertyEditors.Heading",
+          "Description": "The heading that is shown whether the item is open or closed.",
+          "Name": "Heading",
+          "LabelOnTop": true
+        },
+        {
+          "Key": "5f8d7b2c-1db2-4426-9358-ba5195342839",
+          "Alias": "text",
+          "DataType": "umb://data-type/7c3e5d1a2b4f4a6e9d185f0b2c8a1e47",
+          "ValueType": "Umbraco.Cms.Core.Strings.IHtmlEncodedString",
+          "Description": "The text that is shown when the item is open.",
+          "Name": "Text",
+          "SortOrder": 1,
+          "LabelOnTop": true
+        }
+      ]
+    }
+  ],
+  "PropertyTypes": [],
+  "Udi": "umb://document-type/8ae48dad936242549a5e3bee12e23a21",
+  "Dependencies": [
+    {
+      "Udi": "umb://data-type/66d0bb4aace34033bdc486e2f94b694c",
+      "Ordering": true
+    },
+    {
+      "Udi": "umb://data-type/7c3e5d1a2b4f4a6e9d185f0b2c8a1e47",
+      "Ordering": true
+    }
+  ],
+  "__type": "Umbraco.Deploy.Infrastructure,Umbraco.Deploy.Infrastructure.Artifacts.ContentType.DocumentTypeArtifact",
+  "__version": "17.4.0"
+}
