@@ -9,7 +9,7 @@
 		<PackageType>Template</PackageType>
 		<PackageId>Yoyo.Elevator.Templates</PackageId>
 		<!-- Versioned independently of Yoyo.Elevator.Core. -->
-		<Version>0.14.0</Version>
+		<Version>0.15.0</Version>
 		<Title>Elevator templates</Title>
 		<Description>`dotnet new elevator`: a new Umbraco website built on Elevator.</Description>
 		<PackageTags>umbraco;elevator;yoyo;dotnet-new;templates</PackageTags>
@@ -18,14 +18,16 @@
 		<IncludeContentInPack>true</IncludeContentInPack>
 		<ContentTargetFolders>content</ContentTargetFolders>
 		<EnableDefaultItems>false</EnableDefaultItems>
-		<!-- Keep dotfiles (.gitignore, .editorconfig, .template.config) that NuGet leaves out by default. -->
+		<!-- Keep dotfiles (.gitignore, .editorconfig, .template.config) that NuGet leaves out by
+		default. -->
 		<NoDefaultExcludes>true</NoDefaultExcludes>
 		<!-- NU5128: a template package has no lib/ folder, by design. -->
 		<NoWarn>$(NoWarn);NU5128</NoWarn>
 	</PropertyGroup>
 
 	<ItemGroup>
-		<!-- Everything in content/ except local build and run-time files (mirrors content/.gitignore). -->
+		<!-- Everything in content/ except local build and run-time files (mirrors
+		content/.gitignore). -->
 		<Content
 			Include="content/**/*"
 			Exclude="content/**/bin/**;content/**/obj/**;content/**/.vs/**;content/**/*.user;content/**/appsettings.Local.json;content/**/appsettings-schema*.json;content/**/umbraco-package-schema.json;content/**/TriggerDeploy.ps1;content/**/umbraco/Data/**;content/**/umbraco/Deploy/deploy*;content/**/umbraco/Deploy/import-*.zip;content/**/umbraco/Logs/**;content/**/wwwroot/media/**;content/**/node_modules/**;content/**/ElevatorSite.UI/wwwroot/**"

@@ -2,9 +2,12 @@
 	<PropertyGroup>
 		<ManagePackageVersionsCentrally>true</ManagePackageVersionsCentrally>
 		<!--
-			Default must match UmbracoAppLocalIcuVersion in ElevatorSite.Web.csproj. Defined here too because this file
-			is imported before the main project's own PropertyGroup runs, so under CPM the PackageVersion below needs
-			its own fallback to stay in sync with the RuntimeHostConfigurationOption value set from the same property.
+			Default must match UmbracoAppLocalIcuVersion in ElevatorSite.Web.csproj. Defined here too because
+		this file
+			is imported before the main project's own PropertyGroup runs, so under CPM the PackageVersion below
+		needs
+			its own fallback to stay in sync with the RuntimeHostConfigurationOption value set from the same
+		property.
 		-->
 		<UmbracoAppLocalIcuVersion Condition="'$(UmbracoAppLocalIcuVersion)' == ''">72.1.0.3</UmbracoAppLocalIcuVersion>
 	</PropertyGroup>
@@ -18,6 +21,6 @@
 		<PackageVersion Include="Umbraco.Forms.Deploy" Version="17.0.1" />
 
 		<!-- To take Elevator fixes and features, change this version. -->
-		<PackageVersion Include="Yoyo.Elevator.Core" Version="0.7.0" />
+		<PackageVersion Include="Yoyo.Elevator.Core" Version="0.8.0" />
 	</ItemGroup>
 </Project>
