@@ -1,0 +1,64 @@
+# Checks every pull request and every push to main. Publishing is a tag: core-v<version> publishes Yoyo.Elevator.Core,
+# template-v<version> publishes Yoyo.Elevator.Templates, and the version must be the one in the project's csproj.
+# Needs the secured repository variable AZURE_ARTIFACTS_PAT. See "Publishing a new version" in the README.
+
+image: mcr.microsoft.com/dotnet/sdk:10.0
+
+definitions:
+  steps:
+    - step: &check
+        name: Build and test
+        size: 2x
+        caches:
+          - dotnetcore
+        script:
+          - bash build/ci-setup.sh
+          - dotnet build Yoyo.Elevator.slnx -c Release
+          - dotnet test Yoyo.Elevator.slnx -c Release --no-build
+
+pipelines:
+  pull-requests:
+    '**':
+      - step: *check
+  branches:
+    main:
+      - step: *check
+  tags:
+    core-v*:
+      - step:
+          name: Publish Yoyo.Elevator.Core
+          size: 2x
+          caches:
+            - dotnetcore
+          script:
+            - |
+              set -euo pipefail
+              VERSION="${BITBUCKET_TAG#core-v}"
+              grep -q "<Version>$VERSION</Version>" src/Yoyo.Elevator.Core/Yoyo.Elevator.Core.csproj \
+                || { echo "The tag is $VERSION, but the Core csproj has another <Version>."; exit 1; }
+              bash build/ci-setup.sh
+              dotnet build Yoyo.Elevator.slnx -c Release
+              dotnet test Yoyo.Elevator.slnx -c Release --no-build
+              dotnet pack src/Yoyo.Elevator.Core -c Release
+              dotnet nuget push "artifacts/package/release/Yoyo.Elevator.Core.$VERSION.nupkg" --source yoyo-elevator --api-key az
+    template-v*:
+      - step:
+          name: Publish Yoyo.Elevator.Templates
+          size: 2x
+          caches:
+            - dotnetcore
+          script:
+            - |
+              set -euo pipefail
+              VERSION="${BITBUCKET_TAG#template-v}"
+              grep -q "<Version>$VERSION</Version>" template/Yoyo.Elevator.Templates.csproj \
+                || { echo "The tag is $VERSION, but the template csproj has another <Version>."; exit 1; }
+              bash build/ci-setup.sh
+              dotnet build Yoyo.Elevator.slnx -c Release
+              dotnet test Yoyo.Elevator.slnx -c Release --no-build
+              dotnet pack template -c Release
+              # A site made from the package has to restore and build, which also proves the Core version it names is on the feed.
+              dotnet new install "artifacts/package/release/Yoyo.Elevator.Templates.$VERSION.nupkg"
+              dotnet new elevator -n Acme -o /tmp/Acme
+              (cd /tmp/Acme && dotnet build -c Release)
+              dotnet nuget push "artifacts/package/release/Yoyo.Elevator.Templates.$VERSION.nupkg" --source yoyo-elevator --api-key az

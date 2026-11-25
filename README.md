@@ -87,17 +87,30 @@ Core's backoffice extensions (property editor UIs and so on) are TypeScript in `
 
 ### Publishing a new version
 
-Publishing is manual for now; it will move to Bitbucket Pipelines.
+Bitbucket Pipelines publishes from a **tag**. It also builds and tests every pull request and every push to `main` (`bitbucket-pipelines.yml`).
 
-1. Bump `<Version>` in `src/Yoyo.Elevator.Core/Yoyo.Elevator.Core.csproj`, following [SemVer](https://semver.org): patch for fixes, minor for new features, major for breaking changes.
-2. Pack and push:
+1. Bump `<Version>` in `src/Yoyo.Elevator.Core/Yoyo.Elevator.Core.csproj`, following [SemVer](https://semver.org): patch for fixes, minor for new features, major for breaking changes. Commit it and merge it to `main`.
+2. Tag that commit and push the tag:
 
    ```powershell
-   dotnet pack src/Yoyo.Elevator.Core -c Release
-   dotnet nuget push artifacts/package/release/Yoyo.Elevator.Core.<version>.nupkg --source yoyo-elevator --api-key az
+   git tag core-v<version>
+   git push origin core-v<version>
    ```
 
-   (`--api-key az` is a required placeholder; the sign-in is what authorises the push.)
+   The pipeline builds, runs the tests, checks that the tag's version is the csproj's `<Version>`, then packs and pushes the package to the feed. The template is the same with `template-v<version>` and the version in `template/Yoyo.Elevator.Templates.csproj`.
+
+Publish Core first, then update the Core version in `template/content/Directory.Packages.props`, then publish the template. Before it pushes, the template's pipeline makes a site from the new package and builds it, so it fails if the Core version the template names isn't installable yet: wait a few minutes after publishing Core (see below).
+
+**Setting up Pipelines (once per repository):** in Bitbucket, turn on **Repository settings > Pipelines > Settings**, then add a **secured** repository variable `AZURE_ARTIFACTS_PAT` (**Repository settings > Repository variables**): an Azure DevOps personal access token with **Packaging > Read & write** for the `yoyodesignltd` organisation (create it at https://aex.dev.azure.com/me, under **User settings > Personal access tokens**). A token expires, at most a year after it is made, and then every pipeline fails to restore with a 401: make a new one and replace the variable.
+
+To publish by hand instead, pack and push from your machine, signed in to the feed as described above:
+
+```powershell
+dotnet pack src/Yoyo.Elevator.Core -c Release
+dotnet nuget push artifacts/package/release/Yoyo.Elevator.Core.<version>.nupkg --source yoyo-elevator --api-key az
+```
+
+(`--api-key az` is a required placeholder; the sign-in is what authorises the push.)
 
 Published versions are **permanent**. The feed never accepts the same version number twice, even after a delete, so a mistake means publishing the next version.
 
@@ -166,7 +179,7 @@ dotnet new elevator -n Acme -o C:\Temp\Acme
 
 Uninstall first rather than using `--force`. Reinstalling the same version with `--force` registers a second copy, and `dotnet new elevator` then fails with "Sequence contains more than one matching element".
 
-Publish the template the same way as Core: bump `<Version>` in `template/Yoyo.Elevator.Templates.csproj`, then `dotnet nuget push` the `.nupkg`. Allow a few minutes before installing it from the feed. Note that `dotnet new install` uninstalls the old version **before** looking for the new one, so trying too early leaves you with no Elevator template until a retry succeeds.
+Publish the template the same way as Core: bump `<Version>` in `template/Yoyo.Elevator.Templates.csproj`, then push a `template-v<version>` tag (or `dotnet nuget push` the `.nupkg` by hand). Allow a few minutes before installing it from the feed. Note that `dotnet new install` uninstalls the old version **before** looking for the new one, so trying too early leaves you with no Elevator template until a retry succeeds.
 
 ## Package feed
 
