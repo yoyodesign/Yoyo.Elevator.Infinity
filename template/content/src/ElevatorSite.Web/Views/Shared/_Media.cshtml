@@ -1,0 +1,21 @@
+@*
+	Renders a media item from a Media Picker: an image, an SVG or a video. Anything else renders nothing.
+	<partial name="_Media" model="media" />
+*@
+@using Umbraco.Cms.Core.Models
+@model MediaWithCrops
+
+@switch (Model.Content)
+{
+	case Image image:
+		<img src="@Model.MediaUrl()" alt="@image.Name" width="@image.UmbracoWidth" height="@image.UmbracoHeight" loading="lazy" />
+		break;
+
+	case UmbracoMediaVectorGraphics svg:
+		<img src="@Model.MediaUrl()" alt="@svg.Name" loading="lazy" />
+		break;
+
+	case UmbracoMediaVideo:
+		<video src="@Model.MediaUrl()" controls preload="metadata"></video>
+		break;
+}

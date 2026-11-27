@@ -1,0 +1,15 @@
+@inherits UmbracoViewPage<BlockListItem<EmbedComponent>>
+
+@if (Model.Content.EmbedCode.IsEmpty())
+{
+	return;
+}
+
+@* The embed code is the editor's own markup, so it's rendered as it is. The name only helps find it in the page source. *@
+<elevator-component value="@Model">
+	@if (Model.Content.EmbedName.IsNotEmpty())
+	{
+		<text><!-- Embed: @Model.Content.EmbedName --></text>
+	}
+	@Html.Raw(Model.Content.EmbedCode)
+</elevator-component>

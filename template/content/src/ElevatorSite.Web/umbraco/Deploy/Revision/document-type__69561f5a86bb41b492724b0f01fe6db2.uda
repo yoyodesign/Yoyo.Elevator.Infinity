@@ -1,0 +1,48 @@
+{
+  "Name": "Media",
+  "Alias": "mediaComponent",
+  "AllowedTemplates": [],
+  "HistoryCleanup": {},
+  "Icon": "icon-umb-media color-black",
+  "Thumbnail": "folder.png",
+  "Description": "Shows images and videos.",
+  "Permissions": {
+    "IsElementType": true,
+    "AllowedChildContentTypes": []
+  },
+  "Parent": "umb://document-type-container/ed5e555086ff441c8bff467fed7898f3",
+  "CompositionContentTypes": [],
+  "PropertyGroups": [
+    {
+      "Key": "09dca657-92ba-4b9f-b144-9d8ad912e1d4",
+      "Name": "Content",
+      "Type": 1,
+      "Alias": "content",
+      "PropertyTypes": [
+        {
+          "Key": "a873be44-b22c-43dd-8dbc-a1d38ea6c4f7",
+          "Alias": "media",
+          "DataType": "umb://data-type/1b661f4022424b44b9cb3990ee2b13c0",
+          "ValueType": "System.Collections.Generic.IEnumerable\u003CUmbraco.Cms.Core.Models.MediaWithCrops\u003E",
+          "Description": "The images and videos to show.",
+          "Name": "Media",
+          "LabelOnTop": true
+        }
+      ]
+    }
+  ],
+  "PropertyTypes": [],
+  "Udi": "umb://document-type/69561f5a86bb41b492724b0f01fe6db2",
+  "Dependencies": [
+    {
+      "Udi": "umb://data-type/1b661f4022424b44b9cb3990ee2b13c0",
+      "Ordering": true
+    },
+    {
+      "Udi": "umb://document-type-container/ed5e555086ff441c8bff467fed7898f3",
+      "Ordering": true
+    }
+  ],
+  "__type": "Umbraco.Deploy.Infrastructure,Umbraco.Deploy.Infrastructure.Artifacts.ContentType.DocumentTypeArtifact",
+  "__version": "17.4.0"
+}

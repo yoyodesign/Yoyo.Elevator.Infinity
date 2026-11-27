@@ -1,0 +1,13 @@
+@inherits UmbracoViewPage<BlockListItem<MediaComponent>>
+
+@if (Model.Content.Media?.Any() != true)
+{
+	return;
+}
+
+<elevator-component value="@Model">
+	@foreach (var media in Model.Content.Media)
+	{
+		<partial name="_Media" model="media" />
+	}
+</elevator-component>

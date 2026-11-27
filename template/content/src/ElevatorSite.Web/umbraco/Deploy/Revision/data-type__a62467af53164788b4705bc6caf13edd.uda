@@ -5,7 +5,13 @@
   "Configuration": {
     "blocks": [
       {
-        "contentElementTypeKey": "9474066c-4c32-4561-b206-b129e6182986",
+        "contentElementTypeKey": "d1e22819-ab97-410f-8222-9d63379b222a",
+        "settingsElementTypeKey": "9e9d92bb-641a-4cb4-9e08-f954a1a56388",
+        "forceHideContentEditorInOverlay": false,
+        "label": "{elevatorComponent:}"
+      },
+      {
+        "contentElementTypeKey": "5d9db9e1-5faa-44b6-ae92-8e39462974ac",
         "settingsElementTypeKey": "9e9d92bb-641a-4cb4-9e08-f954a1a56388",
         "forceHideContentEditorInOverlay": false,
         "label": "{elevatorComponent:}"
@@ -17,13 +23,25 @@
         "label": "{elevatorComponent:}"
       },
       {
-        "contentElementTypeKey": "5b1d7e92-6c3a-4f08-a4d1-3e9c2b7f6a15",
+        "contentElementTypeKey": "339a94ca-a36b-41b8-bdc4-6815c249a8bc",
         "settingsElementTypeKey": "9e9d92bb-641a-4cb4-9e08-f954a1a56388",
         "forceHideContentEditorInOverlay": false,
         "label": "{elevatorComponent:}"
       },
       {
-        "contentElementTypeKey": "d1e22819-ab97-410f-8222-9d63379b222a",
+        "contentElementTypeKey": "69561f5a-86bb-41b4-9272-4b0f01fe6db2",
+        "settingsElementTypeKey": "9e9d92bb-641a-4cb4-9e08-f954a1a56388",
+        "forceHideContentEditorInOverlay": false,
+        "label": "{elevatorComponent:}"
+      },
+      {
+        "contentElementTypeKey": "9474066c-4c32-4561-b206-b129e6182986",
+        "settingsElementTypeKey": "9e9d92bb-641a-4cb4-9e08-f954a1a56388",
+        "forceHideContentEditorInOverlay": false,
+        "label": "{elevatorComponent:}"
+      },
+      {
+        "contentElementTypeKey": "5b1d7e92-6c3a-4f08-a4d1-3e9c2b7f6a15",
         "settingsElementTypeKey": "9e9d92bb-641a-4cb4-9e08-f954a1a56388",
         "forceHideContentEditorInOverlay": false,
         "label": "{elevatorComponent:}"
@@ -38,10 +56,19 @@
       "Ordering": true
     },
     {
+      "Udi": "umb://document-type/339a94caa36b41b8bdc46815c249a8bc"
+    },
+    {
       "Udi": "umb://document-type/403fd887ae2e492b9620a9d23c5caf6a"
     },
     {
       "Udi": "umb://document-type/5b1d7e926c3a4f08a4d13e9c2b7f6a15"
+    },
+    {
+      "Udi": "umb://document-type/5d9db9e15faa44b6ae928e39462974ac"
+    },
+    {
+      "Udi": "umb://document-type/69561f5a86bb41b492724b0f01fe6db2"
     },
     {
       "Udi": "umb://document-type/9474066c4c324561b206b129e6182986"

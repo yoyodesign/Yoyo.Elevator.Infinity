@@ -103,6 +103,18 @@ Elevator's tag helpers are available in every view (registered in `Views/_ViewIm
 
 To check for rich text yourself, use `IsEmpty()` and `IsNotEmpty()`, which work on the property the same way (`@if (Model.Content.Text.IsNotEmpty())`) and treat `<p></p>` and `<p>&nbsp;</p>` as empty. Wrap `<elevator-rich-text>` in that check when other markup around it, such as `<elevator-component>`, should disappear too.
 
+**`<elevator-link>`** renders one of a Multi URL Picker's links (Umbraco's `Link`) as an `<a>` with its URL and target. The link's name is its text, unless the tag has content of its own. A link that opens in a new tab gets `rel="noopener noreferrer"`, unless you give a `rel`. Other attributes are passed through, and nothing is rendered when the link has no URL, such as a page that has since been unpublished:
+
+```cshtml
+@foreach (var link in Model.Links)
+{
+	<elevator-link value="@link" class="button" />
+}
+@* <a class="button" href="https://example.com" target="_blank" rel="noopener noreferrer">Example</a> *@
+
+<elevator-link value="@link"><elevator-icon value="@Model.Icon" /> Read more</elevator-link>
+```
+
 An Elevator Icon Picker data type picks from `/assets/icons.svg` unless its **Sprite** setting names another file, such as a separate `social.svg` for a smaller set of icons. Only the icon's name is saved, so moving a sprite means changing the data type, not the content.
 
 ### Writing views
@@ -137,7 +149,7 @@ To add a component:
 
 1. Create an element type in the **Components** folder of Document Types, with the alias `{name}Component`.
 2. Add its view as `src/ElevatorSite.Web/Views/Partials/blocklist/Components/{alias}.cshtml`, inheriting `UmbracoViewPage<BlockListItem<{Name}Component>>`. Name the file exactly like the alias, including its case: Linux servers are case-sensitive. Wrap its markup in `<elevator-component value="@Model">`, as below.
-3. Add the element type to the allowed blocks of the **Components Block List** data type (in the `Custom` folder of Data Types), with **Component Settings** (`componentSettings`) as its settings and `{elevatorComponent:}` as its label.
+3. Add the element type to the allowed blocks of the **Components Block List** data type (in the `Custom` folder of Data Types), with **Component Settings** (`componentSettings`) as its settings and `{elevatorComponent:}` as its label. Keep the allowed blocks in alphabetical order by name, which is the order editors see them in.
 
 #### Rendering a component
 
@@ -164,7 +176,7 @@ Properties are never mandatory. A component without enough to show, such as a Fo
 
 #### Block labels
 
-`{elevatorComponent:}` labels a block in the backoffice with its component's name and a preview of its content, e.g. "Page Heading: Welcome". The preview is found by convention, not by the component's type: the text of its `heading` or `text` property, otherwise the name of its `form` (a Form Picker (Single), looked up from the form's key), otherwise its `items`: the first one's `heading` or `text` and how many more there are, e.g. "Accordion: Item 1 (+2 items)", or how many there are when the first has no text. Give a new component's properties those aliases and its label works without any code. A component also gets a warning tag when it won't show anything: "No form selected" for a `form` property with no form, and "No content" when every property is empty (no text, no heading, no items), which includes an Accordion Item with neither.
+`{elevatorComponent:}` labels a block in the backoffice with its component's name and a preview of its content, e.g. "Page Heading: Welcome". The preview is found by convention, not by the component's type: the text of its `heading` or `text` property, otherwise the name of its `form` (a Form Picker (Single), looked up from the form's key), otherwise the first of its `links` (its name, or its URL when it has no name) and how many more there are, e.g. "Hero: Contact (+1 link)", otherwise the name of the first of its `media` and how many more there are, e.g. "Media: Logo (+2 items)", otherwise its `items`: the first one's `heading` or `text` and how many more there are, e.g. "Accordion: Item 1 (+2 items)", or how many there are when the first has no text. Give a new component's properties those aliases and its label works without any code. A component also gets a warning tag when it won't show anything: "No form selected" for a `form` property with no form, and "No content" when every property is empty (no text, no heading, no items), which includes an Accordion Item with neither.
 
 A component whose label needs more than that is handled in one file, `src/ElevatorSite.Web/wwwroot/App_Plugins/ElevatorSite/component-labels.js`. Umbraco loads that folder as a package, so it needs no Node. The file exports a function that switches on the component's element type alias, so adding a component means adding a `case`, and nothing is registered per component:
 
@@ -177,11 +189,11 @@ export default ({ alias, preview, pageName }) => {
 };
 ```
 
-It gets the component's `alias`, its property values (`component`), the page's name (`pageName`) and what the conventions found (`preview`). Returning nothing keeps `preview`. Page Heading's case shows the page's name when its heading is empty, as its view does.
+It gets the component's `alias`, its property values (`component`), the page's name (`pageName`) and what the conventions found (`preview`). Returning nothing keeps `preview`, and returning a string replaces it. Returning `{ preview, warning }` can also change the warning: `warning: null` shows none, which the embed case uses when it has neither a name nor code, so an empty embed isn't marked "No content". Page Heading's case shows the page's name when its heading is empty, as its view does.
 
 `umbraco-package.json` in that folder registers the file once, as an `elevatorComponentLabel` extension. Change its `version` when you change `component-labels.js`, so editors' browsers fetch it again.
 
-All of it is schema, so make the changes locally and commit the `.uda` files, the generated models, the view and any label together. The components so far are `pageHeadingComponent`, which renders the page's heading, or the page name when the heading is left blank, `formComponent`, which renders an Umbraco Forms form with the `_Form` partial (see [Umbraco Forms](#umbraco-forms)), and `textComponent`, which renders its rich text as the editor wrote it. Its editor is the shared **Rich Text (Basic)** data type; see [Rich text](#rich-text). `accordionComponent` has optional text above a block list of `accordionItem`s (a heading and rich text each), and renders each item as a `<details>` element, so it opens and closes without any script. Each item's heading is an Elevator Heading limited to H2 to H4 (the **Heading H2-H4 (default H3)** data type), so editors choose its element. An item without a heading or without text is left out. Its structure and animation are in `src/ElevatorSite.UI/src/accordion.css` (`.accordion`, `.accordion__summary` and `.accordion__content`), with no colours or spacing, which are the design's. The height animation uses CSS (`::details-content`), so a browser without it opens and closes without animating.
+All of it is schema, so make the changes locally and commit the `.uda` files, the generated models, the view and any label together. The components so far are `pageHeadingComponent`, which renders the page's heading, or the page name when the heading is left blank, `formComponent`, which renders an Umbraco Forms form with the `_Form` partial (see [Umbraco Forms](#umbraco-forms)), and `textComponent`, which renders its rich text as the editor wrote it. Its editor is the shared **Rich Text (Basic)** data type; see [Rich text](#rich-text). `accordionComponent` has optional text above a block list of `accordionItem`s (a heading and rich text each), and renders each item as a `<details>` element, so it opens and closes without any script. Each item's heading is an Elevator Heading limited to H2 to H4 (the **Heading H2-H4 (default H3)** data type), so editors choose its element. An item without a heading or without text is left out. Its structure and animation are in `src/ElevatorSite.UI/src/accordion.css` (`.accordion`, `.accordion__summary` and `.accordion__content`), with no colours or spacing, which are the design's. The height animation uses CSS (`::details-content`), so a browser without it opens and closes without animating. `embedComponent` renders its **Embed code** (a Textarea) exactly as pasted, so it can hold a video, map or widget; its **Name** appears as an HTML comment and is its block label. With no name, the label shows the start of the embed code, and with neither, the label has no warning (both are overrides in `component-labels.js`). `mediaComponent` renders each of its images, SVGs and videos with the `_Media` partial (`<partial name="_Media" model="media" />`), which you can use for any Media Picker. `heroComponent` has rich text, links shown as `button`s, and one background image or video, which fills the component behind the text (an image has no alt text and a video plays silently on a loop). Its structure is in `src/ElevatorSite.UI/src/hero.css` (`.component-hero`, `.hero__content` and `.hero__media`), with no colours, sizes or spacing, which are the design's.
 
 ## Rich text
 

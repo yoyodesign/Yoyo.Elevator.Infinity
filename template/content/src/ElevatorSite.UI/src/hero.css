@@ -1,0 +1,13 @@
+/*
+	The Hero component: the content (.hero__content) over a background image or video (.hero__media), which fills
+	the whole component. It's structure only, with no colours, fonts, sizes or spacing, which are the design's.
+*/
+@layer components {
+	.component-hero {
+		@apply relative isolate;
+	}
+
+	.hero__media {
+		@apply absolute inset-0 -z-10 size-full object-cover;
+	}
+}

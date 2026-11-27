@@ -1,0 +1,33 @@
+@inherits UmbracoViewPage<BlockListItem<HeroComponent>>
+
+@{
+	var links = Model.Content.Links?.Where(link => link.Url.IsNotEmpty()).ToList() ?? [];
+}
+
+@if (Model.Content.Text.IsEmpty() && links.Count == 0 && Model.Content.Media is null)
+{
+	return;
+}
+
+<elevator-component value="@Model">
+	<div class="hero__content">
+		<elevator-rich-text value="@Model.Content.Text" />
+
+		@foreach (var link in links)
+		{
+			<elevator-link value="@link" class="button" />
+		}
+	</div>
+
+	@* The background is decorative, so an image has no alt text and a video plays silently on a loop. *@
+	@switch (Model.Content.Media?.Content)
+	{
+		case Image or UmbracoMediaVectorGraphics:
+			<img class="hero__media" src="@Model.Content.Media.MediaUrl()" alt="" />
+			break;
+
+		case UmbracoMediaVideo:
+			<video class="hero__media" src="@Model.Content.Media.MediaUrl()" autoplay loop muted playsinline></video>
+			break;
+	}
+</elevator-component>

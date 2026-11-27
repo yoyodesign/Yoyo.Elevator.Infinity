@@ -1,0 +1,76 @@
+{
+  "Name": "Hero",
+  "Alias": "heroComponent",
+  "AllowedTemplates": [],
+  "HistoryCleanup": {},
+  "Icon": "icon-award color-black",
+  "Thumbnail": "folder.png",
+  "Description": "Shows a key message and links over a background image or video, typically at the top of a landing page.",
+  "Permissions": {
+    "IsElementType": true,
+    "AllowedChildContentTypes": []
+  },
+  "Parent": "umb://document-type-container/ed5e555086ff441c8bff467fed7898f3",
+  "CompositionContentTypes": [],
+  "PropertyGroups": [
+    {
+      "Key": "a7575869-6230-4d0c-a44a-00b3fe6cbd1e",
+      "Name": "Content",
+      "Type": 1,
+      "Alias": "content",
+      "PropertyTypes": [
+        {
+          "Key": "13c762d0-729c-4da1-8472-24b66973c41e",
+          "Alias": "links",
+          "DataType": "umb://data-type/b4e3535a175347e28568602cf8cfee6f",
+          "ValueType": "System.Collections.Generic.IEnumerable\u003CUmbraco.Cms.Core.Models.Link\u003E",
+          "Description": "The links, shown as buttons.",
+          "Name": "Links",
+          "SortOrder": 1,
+          "LabelOnTop": true
+        },
+        {
+          "Key": "5e10994c-8fe9-4bf0-abf3-4afb090402bf",
+          "Alias": "text",
+          "DataType": "umb://data-type/7c3e5d1a2b4f4a6e9d185f0b2c8a1e47",
+          "ValueType": "Umbraco.Cms.Core.Strings.IHtmlEncodedString",
+          "Description": "The key message.",
+          "Name": "Text",
+          "LabelOnTop": true
+        },
+        {
+          "Key": "fbaaa3bf-e37c-4d8b-88b1-0520c49f391e",
+          "Alias": "media",
+          "DataType": "umb://data-type/4309a3ea0d784329a06cc80b036af19a",
+          "ValueType": "Umbraco.Cms.Core.Models.MediaWithCrops",
+          "Description": "The background image or video.",
+          "Name": "Media",
+          "SortOrder": 2,
+          "LabelOnTop": true
+        }
+      ]
+    }
+  ],
+  "PropertyTypes": [],
+  "Udi": "umb://document-type/339a94caa36b41b8bdc46815c249a8bc",
+  "Dependencies": [
+    {
+      "Udi": "umb://data-type/4309a3ea0d784329a06cc80b036af19a",
+      "Ordering": true
+    },
+    {
+      "Udi": "umb://data-type/7c3e5d1a2b4f4a6e9d185f0b2c8a1e47",
+      "Ordering": true
+    },
+    {
+      "Udi": "umb://data-type/b4e3535a175347e28568602cf8cfee6f",
+      "Ordering": true
+    },
+    {
+      "Udi": "umb://document-type-container/ed5e555086ff441c8bff467fed7898f3",
+      "Ordering": true
+    }
+  ],
+  "__type": "Umbraco.Deploy.Infrastructure,Umbraco.Deploy.Infrastructure.Artifacts.ContentType.DocumentTypeArtifact",
+  "__version": "17.4.0"
+}
