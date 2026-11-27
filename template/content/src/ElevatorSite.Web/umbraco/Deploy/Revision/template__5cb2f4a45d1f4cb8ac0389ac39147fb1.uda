@@ -1,0 +1,15 @@
+{
+  "Name": "Content Page",
+  "Alias": "contentPage",
+  "File": "umb://template-file/contentPage.cshtml",
+  "Udi": "umb://template/5cb2f4a45d1f4cb8ac0389ac39147fb1",
+  "Dependencies": [
+    {
+      "Udi": "umb://template-file/contentPage.cshtml",
+      "Ordering": true,
+      "Mode": "Exist"
+    }
+  ],
+  "__type": "Umbraco.Deploy.Infrastructure,Umbraco.Deploy.Infrastructure.Artifacts.TemplateArtifact",
+  "__version": "17.4.0"
+}
