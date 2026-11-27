@@ -1,10 +1,11 @@
-import { UMB_BLOCK_ENTRY_CONTEXT } from "@umbraco-cms/backoffice/block";
+import { UMB_BLOCK_ENTRY_CONTEXT, UMB_BLOCK_WORKSPACE_CONTEXT } from "@umbraco-cms/backoffice/block";
 import { UMB_DOCUMENT_WORKSPACE_CONTEXT } from "@umbraco-cms/backoffice/document";
 import { UmbDocumentTypeDetailRepository } from "@umbraco-cms/backoffice/document-type";
 import { loadManifestPlainJs } from "@umbraco-cms/backoffice/extension-api";
 import { umbExtensionsRegistry } from "@umbraco-cms/backoffice/extension-registry";
 import { customElement, html, nothing, state } from "@umbraco-cms/backoffice/external/lit";
 import { UmbLitElement } from "@umbraco-cms/backoffice/lit-element";
+import { UmbMediaItemRepository } from "@umbraco-cms/backoffice/media";
 import { UMB_UFM_RENDER_CONTEXT } from "@umbraco-cms/backoffice/ufm";
 import {
 	headingLevelByConvention,
@@ -12,6 +13,9 @@ import {
 	warningByConvention,
 	type PreviewLookups,
 } from "./conventions.js";
+
+/** What a label override returns: a string replaces the preview; an object can also replace the warning, with null for none. */
+type LabelOverride = string | undefined | { preview?: string; warning?: string | null };
 
 /**
  * Things a label looks up, kept once loaded so a label can use them straight away. A block's editor reads its label
@@ -64,12 +68,16 @@ export class UfmElevatorComponentElement extends UmbLitElement {
 	#alias = "";
 	#component: Record<string, unknown> = {};
 	#typeKey?: string;
+	// The element type as the block's editor has it: the label in the editor's title has no block entry, so this is its source.
+	#workspaceTypeKey?: string;
 	#pageName?: string;
 
-	// Kept per label, so a form's name is looked up again when the page is opened again, in case it was renamed.
+	// Kept per label, so a form's or media item's name is looked up again when the page is opened again, in case it was renamed.
 	#forms = new Loaded();
+	#media = new Loaded();
 	#lookups: PreviewLookups = {
 		formName: (id) => this.#forms.get(id, () => this.#requestFormName(id), () => this.#updatePreview()),
+		mediaName: (id) => this.#media.get(id, () => this.#requestMediaName(id), () => this.#updatePreview()),
 	};
 
 	constructor() {
@@ -106,6 +114,17 @@ export class UfmElevatorComponentElement extends UmbLitElement {
 			);
 		});
 
+		this.consumeContext(UMB_BLOCK_WORKSPACE_CONTEXT, (context) => {
+			this.observe(
+				context?.content.contentTypeId,
+				(key) => {
+					this.#workspaceTypeKey = key;
+					this.#updatePreview();
+				},
+				"observeWorkspaceTypeKey",
+			);
+		});
+
 		// Only there when the block is on a page, and it follows the name as the editor types it.
 		this.consumeContext(UMB_DOCUMENT_WORKSPACE_CONTEXT, (context) => {
 			this.observe(
@@ -130,12 +149,17 @@ export class UfmElevatorComponentElement extends UmbLitElement {
 		}
 	}
 
+	async #requestMediaName(id: string): Promise<string | undefined> {
+		const { data } = await new UmbMediaItemRepository(this).requestItems([id]);
+		return data?.[0]?.name;
+	}
+
 	/**
 	 * The component's values with every property of its element type in them. A block that's never been edited has
 	 * no values at all, so without this the conventions couldn't tell it has an `items` or a `form` that's empty.
 	 */
 	#withEveryProperty(values: Record<string, unknown>): Record<string, unknown> {
-		const key = this.#typeKey;
+		const key = this.#typeKey ?? this.#workspaceTypeKey;
 		if (!key) return values;
 		const aliases = shared.get(
 			`type:${key}`,
@@ -148,9 +172,26 @@ export class UfmElevatorComponentElement extends UmbLitElement {
 		return { ...Object.fromEntries((aliases ?? []).map((alias) => [alias, undefined])), ...values };
 	}
 
+	/** The element type's alias, which the overrides switch on: from the block entry, or looked up from its key when there's no entry. */
+	#aliasOf(key: string | undefined): string {
+		if (this.#alias || !key) return this.#alias;
+		return (
+			shared.get(
+				`alias:${key}`,
+				async () => {
+					const { data } = await new UmbDocumentTypeDetailRepository(this).requestByUnique(key);
+					return data?.alias ?? "";
+				},
+				() => this.#updatePreview(),
+			) ?? ""
+		);
+	}
+
 	#updatePreview() {
 		const component = this.#withEveryProperty(this.#component);
+		const alias = this.#aliasOf(this.#typeKey ?? this.#workspaceTypeKey);
 		let preview = previewByConvention(component, this.#lookups);
+		let warning: string | null | undefined;
 
 		for (const manifest of umbExtensionsRegistry.getByType("elevatorComponentLabel")) {
 			const module = shared.get(
@@ -158,12 +199,19 @@ export class UfmElevatorComponentElement extends UmbLitElement {
 				() => loadManifestPlainJs(manifest.js),
 				() => this.#updatePreview(),
 			);
-			preview = module?.default({ alias: this.#alias, component, pageName: this.#pageName, preview }) ?? preview;
+			const override = module?.default({ alias, component, pageName: this.#pageName, preview }) as LabelOverride;
+			if (typeof override === "string") {
+				preview = override;
+			} else if (override) {
+				preview = override.preview ?? preview;
+				if ("warning" in override) warning = override.warning;
+			}
 		}
 
 		this._preview = preview;
 		this._level = headingLevelByConvention(component);
-		this._warning = warningByConvention(component, preview);
+		// An override can replace the warning, with null for none, e.g. an embed with neither a name nor code.
+		this._warning = (warning === undefined ? warningByConvention(component, preview) : warning) ?? undefined;
 	}
 
 	override render() {

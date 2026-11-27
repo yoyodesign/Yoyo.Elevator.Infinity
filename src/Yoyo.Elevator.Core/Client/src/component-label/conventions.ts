@@ -4,18 +4,24 @@ const MAX_LENGTH = 80;
 export type PreviewLookups = {
 	/** The name of an Umbraco Forms form, from its key, or nothing if it's not known (yet). */
 	formName(id: string): string | undefined;
+	/** The name of a media item, from its key, or nothing if it's not known (yet). */
+	mediaName(id: string): string | undefined;
 };
 
 /**
  * A preview of a component's content, found by the property aliases Elevator's components share rather than by
- * the component's type: the text of `heading` or `text`, otherwise the name of the `form`, otherwise its `items`:
- * the first one's `heading` or `text` and how many more there are, e.g. "Item 1 (+2 items)", or just how many
- * there are when the first has no text.
+ * the component's type: the text of `heading` or `text`, otherwise the name of the `form`, otherwise the first of its `links`,
+ * its name or else its URL, and how many more there are, e.g. "Contact (+1 link)", otherwise the name of the first of
+ * its `media` and how many more there are, e.g. "Logo (+2 items)", otherwise its `items`: the first
+ * one's `heading` or `text` and how many more there are, e.g. "Item 1 (+2 items)", or just how many there are when
+ * the first has no text.
  */
 export function previewByConvention(component: Record<string, unknown>, lookups: PreviewLookups): string | undefined {
 	return (
 		truncate(textOf(component.heading) || textOf(component.text)) ||
 		truncate(formNameOf(component.form, lookups)) ||
+		truncate(linksPreview(component.links ?? component.link)) ||
+		truncate(mediaPreview(component.media, lookups)) ||
 		itemsPreview(itemsOf(component.items))
 	);
 }
@@ -33,10 +39,14 @@ export function warningByConvention(component: Record<string, unknown>, preview?
 	return !preview && values.length && values.every(isEmpty) ? "No content" : undefined;
 }
 
-/** Whether a property has nothing in it: no value, no text, no items. Anything else, e.g. a picked media item, counts. */
+/**
+ * Whether a property has nothing in it: no value, no text, no items. Anything else, e.g. a picked media item, counts.
+ * A plain string (a text box or text area) counts by its characters, not its text, so embed code with no words in it
+ * still counts.
+ */
 function isEmpty(value: unknown): boolean {
 	if (value === undefined || value === null) return true;
-	if (typeof value === "string") return !textOf(value);
+	if (typeof value === "string") return !value.trim();
 	if (Array.isArray(value)) return !value.length;
 	if (typeof value === "object") {
 		if ("text" in value || "markup" in value) return !textOf(value);
@@ -73,6 +83,15 @@ function formNameOf(value: unknown, lookups: PreviewLookups): string {
 	return typeof value === "string" && value ? (lookups.formName(value) ?? "") : "";
 }
 
+/** "Logo (+2 items)", from the first picked media item's name: a Media Picker's value is a list of `{ mediaKey }`. */
+function mediaPreview(value: unknown, lookups: PreviewLookups): string {
+	if (!Array.isArray(value)) return "";
+	const keys = value.map((item) => item?.mediaKey).filter((key): key is string => typeof key === "string");
+	const first = keys.length ? lookups.mediaName(keys[0]) : undefined;
+	if (!first) return "";
+	return keys.length > 1 ? `${first} (+${count(keys.length - 1)})` : first;
+}
+
 /**
  * The items of a block list (`{ layout, contentData }`) or an array. A block list keeps its items in the order they
  * were created (`contentData`) and their order on the page in `layout`, which dragging an item changes, so the layout
@@ -101,8 +120,23 @@ function propertyOf(block: unknown, alias: string): unknown {
 	return block.values.find((property) => property?.alias === alias)?.value;
 }
 
-function count(items: number): string {
-	return `${items} ${items === 1 ? "item" : "items"}`;
+/** "Link (+1 link)", from the first link's name, or its URL when it has no name, of a Multi URL Picker's value. */
+function linksPreview(value: unknown): string {
+	const links = (Array.isArray(value) ? value : [value]).map(linkTextOf).filter(Boolean);
+	if (!links.length) return "";
+	return links.length > 1 ? `${links[0]} (+${count(links.length - 1, "link")})` : links[0];
+}
+
+/** A link's name, or its URL when it has no name, trimmed. */
+function linkTextOf(value: unknown): string {
+	if (!value || typeof value !== "object") return "";
+	const link = value as { name?: unknown; url?: unknown };
+	const text = [link.name, link.url].find((part) => typeof part === "string" && part.trim());
+	return typeof text === "string" ? text.trim() : "";
+}
+
+function count(items: number, noun = "item"): string {
+	return `${items} ${items === 1 ? noun : `${noun}s`}`;
 }
 
 function truncate(text: string): string {
