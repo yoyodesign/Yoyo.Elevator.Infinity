@@ -10,6 +10,7 @@
     "IsElementType": true,
     "AllowedChildContentTypes": []
   },
+  "Parent": "umb://document-type-container/ed5e555086ff441c8bff467fed7898f3",
   "CompositionContentTypes": [],
   "PropertyGroups": [
     {
@@ -49,6 +50,10 @@
     },
     {
       "Udi": "umb://data-type/7c3e5d1a2b4f4a6e9d185f0b2c8a1e47",
+      "Ordering": true
+    },
+    {
+      "Udi": "umb://document-type-container/ed5e555086ff441c8bff467fed7898f3",
       "Ordering": true
     }
   ],
