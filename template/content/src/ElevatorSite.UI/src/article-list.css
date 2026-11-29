@@ -1,10 +1,27 @@
 /*
-	The Article List component: a grid of cards (.article-card), each with the article's name (.article-card__name),
+	The Article List component: an optional tag filter, then a grid of cards (.article-card), each with the article's name (.article-card__name),
 	which links to it, its date (.article-card__date) and its tags (.article-card__tags, .article-card__tag). The
 	whole card is the link's target. Its colours come from the text colour, and the fonts and sizes are placeholders
 	for the design's.
 */
 @layer components {
+	/* The tag filter above the cards (.article-filter): a link per tag, with the selected one (aria-current) filled in. */
+	.article-filter {
+		@apply mb-6;
+	}
+
+	.article-filter__tags {
+		@apply flex flex-wrap gap-2;
+	}
+
+	.article-filter__tag {
+		@apply block rounded-full border border-current/20 px-4 py-1 transition-colors hover:border-current/60;
+	}
+
+	.article-filter__tag[aria-current] {
+		@apply border-current bg-current/10;
+	}
+
 	.article-list {
 		@apply grid gap-6 sm:grid-cols-2 lg:grid-cols-3;
 	}

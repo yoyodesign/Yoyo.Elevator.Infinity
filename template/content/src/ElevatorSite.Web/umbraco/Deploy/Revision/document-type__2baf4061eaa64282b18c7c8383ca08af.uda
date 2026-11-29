@@ -47,6 +47,16 @@
           "Name": "Tags",
           "SortOrder": 1,
           "LabelOnTop": true
+        },
+        {
+          "Key": "f2fa564b-7fbd-4340-be6c-3d1c0e557502",
+          "Alias": "filterTags",
+          "DataType": "umb://data-type/b549d6e37e544b04a25c2009a732395b",
+          "ValueType": "System.Collections.Generic.IEnumerable\u003CUmbraco.Cms.Core.Models.PublishedContent.IPublishedContent\u003E",
+          "Description": "The tags visitors can filter the articles by, shown as links above them. Pick a Tag Folder to offer all the tags in it. Leave empty for no filter.",
+          "Name": "Filter tags",
+          "SortOrder": 3,
+          "LabelOnTop": true
         }
       ]
     }
@@ -56,6 +66,10 @@
   "Dependencies": [
     {
       "Udi": "umb://data-type/2e6d3631066e44b8aec496f09099b2b5",
+      "Ordering": true
+    },
+    {
+      "Udi": "umb://data-type/b549d6e37e544b04a25c2009a732395b",
       "Ordering": true
     },
     {

@@ -57,6 +57,14 @@ namespace ElevatorSite.Core.Models
 		public virtual int Count => this.Value<int>(_publishedValueFallback, "count");
 
 		///<summary>
+		/// Filter tags: The tags visitors can filter the articles by, shown as links above them. Pick a Tag Folder to offer all the tags in it. Leave empty for no filter.
+		///</summary>
+		[global::System.CodeDom.Compiler.GeneratedCodeAttribute("Umbraco.ModelsBuilder.Embedded", "")]
+		[global::System.Diagnostics.CodeAnalysis.MaybeNull]
+		[ImplementPropertyType("filterTags")]
+		public virtual global::System.Collections.Generic.IEnumerable<global::Umbraco.Cms.Core.Models.PublishedContent.IPublishedContent> FilterTags => this.Value<global::System.Collections.Generic.IEnumerable<global::Umbraco.Cms.Core.Models.PublishedContent.IPublishedContent>>(_publishedValueFallback, "filterTags");
+
+		///<summary>
 		/// Article listings: The Article Listing Pages to show articles from. Leave empty on an Article Listing Page to show its own articles.
 		///</summary>
 		[global::System.CodeDom.Compiler.GeneratedCodeAttribute("Umbraco.ModelsBuilder.Embedded", "")]

@@ -10,38 +10,72 @@
 	}
 
 	var tags = Model.Content.Tags?.OfType<Tag>() ?? [];
-	var articles = await ArticleSearch.GetArticlesAsync(listings, tags, Model.Content.Count);
+
+	// The tags visitors can filter by: the ones picked, and all the ones in the Tag Folders picked. The selected one
+	// comes from the query string, and only a tag on offer counts.
+	var filterTags = (Model.Content.FilterTags ?? [])
+		.SelectMany(item => item switch
+		{
+			TagFolder folder => folder.Descendants<Tag>(),
+			Tag tag => [tag],
+			_ => [],
+		})
+		.DistinctBy(tag => tag.Key)
+		.ToList();
+	var selectedTag = filterTags.FirstOrDefault(tag => tag.UrlSegment == Context.Request.Query["tag"]);
+
+	var articles = await ArticleSearch.GetArticlesAsync(listings, tags, selectedTag, Model.Content.Count);
 }
 
-@if (articles.Count == 0)
+@if (articles.Count == 0 && selectedTag is null)
 {
 	return;
 }
 
 <elevator-component value="@Model">
-	<ul class="article-list">
-		@foreach (var article in articles)
-		{
-			var articleTags = article.Tags?.OfType<Tag>().ToList() ?? [];
-
-			<li class="article-card">
-				<h2 class="article-card__name"><a href="@article.Url()">@article.Name</a></h2>
-
-				@if (article.Date != default)
+	@if (filterTags.Count > 0)
+	{
+		<nav class="article-filter" aria-label="Filter by tag">
+			<ul class="article-filter__tags">
+				<li><a class="article-filter__tag" href="@Context.Request.Path" aria-current="@(selectedTag is null ? "page" : null)">All</a></li>
+				@foreach (var tag in filterTags)
 				{
-					<time class="article-card__date" datetime="@article.Date.ToString("yyyy-MM-dd")">@article.Date.ToString("d MMMM yyyy")</time>
+					<li><a class="article-filter__tag" href="?tag=@tag.UrlSegment" aria-current="@(tag.Key == selectedTag?.Key ? "page" : null)">@tag.Name</a></li>
 				}
+			</ul>
+		</nav>
+	}
 
-				@if (articleTags.Count > 0)
-				{
-					<ul class="article-card__tags">
-						@foreach (var tag in articleTags)
-						{
-							<li class="article-card__tag">@tag.Name</li>
-						}
-					</ul>
-				}
-			</li>
-		}
-	</ul>
+	@if (articles.Count == 0)
+	{
+		<p class="article-filter__empty">There are no articles tagged @selectedTag!.Name.</p>
+	}
+	else
+	{
+		<ul class="article-list">
+			@foreach (var article in articles)
+			{
+				var articleTags = article.Tags?.OfType<Tag>().ToList() ?? [];
+
+				<li class="article-card">
+					<h2 class="article-card__name"><a href="@article.Url()">@article.Name</a></h2>
+
+					@if (article.Date != default)
+					{
+						<time class="article-card__date" datetime="@article.Date.ToString("yyyy-MM-dd")">@article.Date.ToString("d MMMM yyyy")</time>
+					}
+
+					@if (articleTags.Count > 0)
+					{
+						<ul class="article-card__tags">
+							@foreach (var tag in articleTags)
+							{
+								<li class="article-card__tag">@tag.Name</li>
+							}
+						</ul>
+					}
+				</li>
+			}
+		</ul>
+	}
 </elevator-component>

@@ -22,11 +22,11 @@ public sealed class ArticleSearch(ISearcher searcher, IPublishedContentCache con
 	private const string TagsField = "tags";
 
 	/// <summary>
-	/// The newest articles of the listings, combined. With tags, only the articles with any of them. A count of 0 or less
-	/// means all of them.
+	/// The newest articles of the listings, combined. With tags, only the articles with any of them, and with a selected
+	/// tag (a visitor's filter), only the ones with that tag as well. A count of 0 or less means all of them.
 	/// </summary>
 	public async Task<IReadOnlyList<ArticlePage>> GetArticlesAsync(
-		IEnumerable<ArticleListingPage> listings, IEnumerable<Tag> tags, int count = 0)
+		IEnumerable<ArticleListingPage> listings, IEnumerable<Tag> tags, Tag? selectedTag = null, int count = 0)
 	{
 		var listingKeys = listings.Select(listing => listing.Key.ToString()).ToArray();
 		if (listingKeys.Length == 0)
@@ -41,6 +41,12 @@ public sealed class ArticleSearch(ISearcher searcher, IPublishedContentCache con
 		if (tagKeys.Length > 0)
 		{
 			filters.Add(new KeywordFilter(TagsField, tagKeys, Negate: false));
+		}
+
+		// A second filter on the same field, so an article needs the selected tag too.
+		if (selectedTag is not null)
+		{
+			filters.Add(new KeywordFilter(TagsField, [selectedTag.Key.ToString()], Negate: false));
 		}
 
 		var result = await searcher.SearchAsync(
