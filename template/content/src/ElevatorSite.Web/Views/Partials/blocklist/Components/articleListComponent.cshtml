@@ -22,7 +22,26 @@
 	<ul class="article-list">
 		@foreach (var article in articles)
 		{
-			<li><a href="@article.Url()">@article.Name</a></li>
+			var articleTags = article.Tags?.OfType<Tag>().ToList() ?? [];
+
+			<li class="article-card">
+				<h2 class="article-card__name"><a href="@article.Url()">@article.Name</a></h2>
+
+				@if (article.Date != default)
+				{
+					<time class="article-card__date" datetime="@article.Date.ToString("yyyy-MM-dd")">@article.Date.ToString("d MMMM yyyy")</time>
+				}
+
+				@if (articleTags.Count > 0)
+				{
+					<ul class="article-card__tags">
+						@foreach (var tag in articleTags)
+						{
+							<li class="article-card__tag">@tag.Name</li>
+						}
+					</ul>
+				}
+			</li>
 		}
 	</ul>
 </elevator-component>

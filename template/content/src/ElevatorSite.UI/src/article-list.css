@@ -1,0 +1,41 @@
+/*
+	The Article List component: a grid of cards (.article-card), each with the article's name (.article-card__name),
+	which links to it, its date (.article-card__date) and its tags (.article-card__tags, .article-card__tag). The
+	whole card is the link's target. Its colours come from the text colour, and the fonts and sizes are placeholders
+	for the design's.
+*/
+@layer components {
+	.article-list {
+		@apply grid gap-6 sm:grid-cols-2 lg:grid-cols-3;
+	}
+
+	.article-card {
+		@apply relative flex flex-col gap-3 rounded-lg border border-current/20 p-6 transition-colors;
+	}
+
+	.article-card:hover,
+	.article-card:focus-within {
+		@apply border-current/60;
+	}
+
+	.article-card__name {
+		@apply text-2xl;
+	}
+
+	/* Stretches the link over the whole card, so anywhere on it opens the article. */
+	.article-card__name a::after {
+		@apply absolute inset-0 rounded-lg content-[''];
+	}
+
+	.article-card__date {
+		@apply text-sm opacity-70;
+	}
+
+	.article-card__tags {
+		@apply mt-auto flex flex-wrap gap-2;
+	}
+
+	.article-card__tag {
+		@apply rounded-full border border-current/20 px-3 py-1 text-sm;
+	}
+}
