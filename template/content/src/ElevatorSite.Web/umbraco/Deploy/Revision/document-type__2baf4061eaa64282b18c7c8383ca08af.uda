@@ -1,0 +1,76 @@
+{
+  "Name": "Article List",
+  "Alias": "articleListComponent",
+  "AllowedTemplates": [],
+  "HistoryCleanup": {},
+  "Icon": "icon-thumbnail-list color-black",
+  "Thumbnail": "folder.png",
+  "Description": "Lists the newest Article Pages from one or more Article Listing Pages.",
+  "Permissions": {
+    "IsElementType": true,
+    "AllowedChildContentTypes": []
+  },
+  "Parent": "umb://document-type-container/ed5e555086ff441c8bff467fed7898f3",
+  "CompositionContentTypes": [],
+  "PropertyGroups": [
+    {
+      "Key": "8a1e0c55-2222-4c3e-9a51-0b5f5a1d0001",
+      "Name": "Content",
+      "Type": 1,
+      "Alias": "content",
+      "PropertyTypes": [
+        {
+          "Key": "8a1e0c55-2222-4c3e-9a51-0b5f5a1d0002",
+          "Alias": "listings",
+          "DataType": "umb://data-type/cb52748ce4cc4f72950846596cc26d07",
+          "ValueType": "System.Collections.Generic.IEnumerable\u003CUmbraco.Cms.Core.Models.PublishedContent.IPublishedContent\u003E",
+          "Description": "The Article Listing Pages to show articles from. Leave empty on an Article Listing Page to show its own articles.",
+          "Name": "Article listings",
+          "LabelOnTop": true
+        },
+        {
+          "Key": "8a1e0c55-2222-4c3e-9a51-0b5f5a1d0003",
+          "Alias": "count",
+          "DataType": "umb://data-type/2e6d3631066e44b8aec496f09099b2b5",
+          "ValueType": "System.Int32",
+          "Description": "How many of the newest articles to show. Leave empty to show them all.",
+          "Name": "Number of articles",
+          "SortOrder": 2,
+          "LabelOnTop": true
+        },
+        {
+          "Key": "dd31fbee-53af-4603-a40c-e3bbc707945c",
+          "Alias": "tags",
+          "DataType": "umb://data-type/bcd895bad466480ca7eb350016cc4f9d",
+          "ValueType": "System.Collections.Generic.IEnumerable\u003CUmbraco.Cms.Core.Models.PublishedContent.IPublishedContent\u003E",
+          "Description": "Show only the articles with any of these tags. Leave empty for all of them.",
+          "Name": "Tags",
+          "SortOrder": 1,
+          "LabelOnTop": true
+        }
+      ]
+    }
+  ],
+  "PropertyTypes": [],
+  "Udi": "umb://document-type/2baf4061eaa64282b18c7c8383ca08af",
+  "Dependencies": [
+    {
+      "Udi": "umb://data-type/2e6d3631066e44b8aec496f09099b2b5",
+      "Ordering": true
+    },
+    {
+      "Udi": "umb://data-type/bcd895bad466480ca7eb350016cc4f9d",
+      "Ordering": true
+    },
+    {
+      "Udi": "umb://data-type/cb52748ce4cc4f72950846596cc26d07",
+      "Ordering": true
+    },
+    {
+      "Udi": "umb://document-type-container/ed5e555086ff441c8bff467fed7898f3",
+      "Ordering": true
+    }
+  ],
+  "__type": "Umbraco.Deploy.Infrastructure,Umbraco.Deploy.Infrastructure.Artifacts.ContentType.DocumentTypeArtifact",
+  "__version": "17.4.0"
+}

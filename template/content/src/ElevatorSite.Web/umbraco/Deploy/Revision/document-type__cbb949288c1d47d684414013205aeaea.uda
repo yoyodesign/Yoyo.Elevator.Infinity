@@ -12,7 +12,8 @@
   "Permissions": {
     "AllowedAtRoot": true,
     "AllowedChildContentTypes": [
-      "umb://document-type/8edd6a2c2b5c4e9399937af0316e4f11"
+      "umb://document-type/8edd6a2c2b5c4e9399937af0316e4f11",
+      "umb://document-type/ab26fe2609b84bfbbb984f1b0bb60336"
     ]
   },
   "Parent": "umb://document-type-container/300a8c77305745fbac242f7b304eb43a",
@@ -33,6 +34,10 @@
     },
     {
       "Udi": "umb://document-type/8edd6a2c2b5c4e9399937af0316e4f11",
+      "Mode": "Exist"
+    },
+    {
+      "Udi": "umb://document-type/ab26fe2609b84bfbbb984f1b0bb60336",
       "Mode": "Exist"
     },
     {

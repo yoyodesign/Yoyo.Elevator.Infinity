@@ -5,6 +5,8 @@
 	-->
 	<ItemGroup>
 		<PackageReference Include="Yoyo.Elevator.Core" />
+		<PackageReference Include="Umbraco.Cms.Search.Core" />
+		<PackageReference Include="Umbraco.Cms.Search.Provider.Examine" />
 	</ItemGroup>
 	<!--#if (false) -->
 	<!--

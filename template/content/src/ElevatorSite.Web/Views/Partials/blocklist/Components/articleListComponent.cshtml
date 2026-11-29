@@ -1,0 +1,28 @@
+@inherits UmbracoViewPage<BlockListItem<ArticleListComponent>>
+@using ElevatorSite.Core.Articles
+@inject ArticleSearch ArticleSearch
+@{
+	// With no listings picked, an Article List on an Article Listing Page shows that page's own articles.
+	IEnumerable<ArticleListingPage> listings = Model.Content.Listings?.OfType<ArticleListingPage>().ToList() ?? [];
+	if (!listings.Any() && Umbraco.AssignedContentItem is ArticleListingPage page)
+	{
+		listings = [page];
+	}
+
+	var tags = Model.Content.Tags?.OfType<Tag>() ?? [];
+	var articles = await ArticleSearch.GetArticlesAsync(listings, tags, Model.Content.Count);
+}
+
+@if (articles.Count == 0)
+{
+	return;
+}
+
+<elevator-component value="@Model">
+	<ul class="article-list">
+		@foreach (var article in articles)
+		{
+			<li><a href="@article.Url()">@article.Name</a></li>
+		}
+	</ul>
+</elevator-component>

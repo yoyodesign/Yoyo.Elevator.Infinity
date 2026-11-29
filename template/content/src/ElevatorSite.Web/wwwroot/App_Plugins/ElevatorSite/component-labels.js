@@ -14,6 +14,16 @@ const oneLine = (text) => {
 
 export default ({ alias, component, preview, pageName }) => {
 	switch (alias) {
+		case "articleListComponent": {
+			// How many articles it shows, and how many tags they're filtered by. With no listings picked it shows its own
+			// Article Listing Page's articles, so that's not a warning.
+			const count = Number(component.count) || 0;
+			const tags = Array.isArray(component.tags) ? component.tags.length : 0;
+			const articles = count > 0 ? `Latest ${count}` : "All articles";
+			const filter = tags > 0 ? ` with ${tags === 1 ? "1 tag" : `${tags} tags`}` : "";
+			return { preview: articles + filter, warning: null };
+		}
+
 		case "embedComponent": {
 			// A name is what the editor gave the embed, so it's the label. Without one, the start of the code is, since
 			// that's the only thing about the embed the label can show. With neither, there's nothing to show and nothing
