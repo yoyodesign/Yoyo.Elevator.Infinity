@@ -1,0 +1,37 @@
+{
+  "Name": "Shared Folder",
+  "Alias": "sharedFolder",
+  "AllowedTemplates": [],
+  "HistoryCleanup": {},
+  "Icon": "icon-folder",
+  "Thumbnail": "folder.png",
+  "Description": "Content shared across the site, such as people and tags. It sits at the root, next to Home.",
+  "Permissions": {
+    "AllowedAtRoot": true,
+    "AllowedChildContentTypes": [
+      "umb://document-type/06a69892080447a490cb8088c9131523",
+      "umb://document-type/4b4125079ae74b10bc621dccd8ee2e46"
+    ]
+  },
+  "Parent": "umb://document-type-container/70f6954756404a0982c6f2c8eb57f8db",
+  "CompositionContentTypes": [],
+  "PropertyGroups": [],
+  "PropertyTypes": [],
+  "Udi": "umb://document-type/493c1794101b4133853a336dd953fbad",
+  "Dependencies": [
+    {
+      "Udi": "umb://document-type-container/70f6954756404a0982c6f2c8eb57f8db",
+      "Ordering": true
+    },
+    {
+      "Udi": "umb://document-type/06a69892080447a490cb8088c9131523",
+      "Mode": "Exist"
+    },
+    {
+      "Udi": "umb://document-type/4b4125079ae74b10bc621dccd8ee2e46",
+      "Mode": "Exist"
+    }
+  ],
+  "__type": "Umbraco.Deploy.Infrastructure,Umbraco.Deploy.Infrastructure.Artifacts.ContentType.DocumentTypeArtifact",
+  "__version": "17.4.0"
+}

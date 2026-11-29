@@ -1,0 +1,28 @@
+{
+  "Name": "Tag Picker",
+  "EditorAlias": "Umbraco.MultiNodeTreePicker",
+  "EditorUiAlias": "Umb.PropertyEditorUi.ContentPicker",
+  "Configuration": {
+    "startNode": {
+      "type": "content"
+    },
+    "filter": "83a70213-e2e5-4e87-858f-7d210424eab5",
+    "minNumber": 0,
+    "maxNumber": 0,
+    "ignoreUserStartNodes": false
+  },
+  "Parent": "umb://data-type-container/4f62181b7bae48ec810e8c75543f0995",
+  "Udi": "umb://data-type/bcd895bad466480ca7eb350016cc4f9d",
+  "Dependencies": [
+    {
+      "Udi": "umb://data-type-container/4f62181b7bae48ec810e8c75543f0995",
+      "Ordering": true
+    },
+    {
+      "Udi": "umb://document-type/83a70213e2e54e87858f7d210424eab5",
+      "Mode": "Exist"
+    }
+  ],
+  "__type": "Umbraco.Deploy.Infrastructure,Umbraco.Deploy.Infrastructure.Artifacts.DataTypeArtifact",
+  "__version": "17.4.0"
+}

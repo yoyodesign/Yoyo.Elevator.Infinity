@@ -1,0 +1,25 @@
+{
+  "Name": "Person",
+  "Alias": "person",
+  "AllowedTemplates": [],
+  "HistoryCleanup": {},
+  "Icon": "icon-user",
+  "Thumbnail": "folder.png",
+  "Description": "A person, such as an article author. People sit in a People Folder under Shared.",
+  "Permissions": {
+    "AllowedChildContentTypes": []
+  },
+  "Parent": "umb://document-type-container/70f6954756404a0982c6f2c8eb57f8db",
+  "CompositionContentTypes": [],
+  "PropertyGroups": [],
+  "PropertyTypes": [],
+  "Udi": "umb://document-type/b09daa309c5d43d3aee3c7ec3d5ac657",
+  "Dependencies": [
+    {
+      "Udi": "umb://document-type-container/70f6954756404a0982c6f2c8eb57f8db",
+      "Ordering": true
+    }
+  ],
+  "__type": "Umbraco.Deploy.Infrastructure,Umbraco.Deploy.Infrastructure.Artifacts.ContentType.DocumentTypeArtifact",
+  "__version": "17.4.0"
+}

@@ -1,0 +1,36 @@
+{
+  "Name": "Tag Folder",
+  "Alias": "tagFolder",
+  "AllowedTemplates": [],
+  "HistoryCleanup": {},
+  "Icon": "icon-tags",
+  "Thumbnail": "folder.png",
+  "Description": "Holds Tags, and Tag Folders to group them, such as Article tags.",
+  "Permissions": {
+    "AllowedChildContentTypes": [
+      "umb://document-type/4b4125079ae74b10bc621dccd8ee2e46",
+      "umb://document-type/83a70213e2e54e87858f7d210424eab5"
+    ]
+  },
+  "Parent": "umb://document-type-container/70f6954756404a0982c6f2c8eb57f8db",
+  "CompositionContentTypes": [],
+  "PropertyGroups": [],
+  "PropertyTypes": [],
+  "Udi": "umb://document-type/4b4125079ae74b10bc621dccd8ee2e46",
+  "Dependencies": [
+    {
+      "Udi": "umb://document-type-container/70f6954756404a0982c6f2c8eb57f8db",
+      "Ordering": true
+    },
+    {
+      "Udi": "umb://document-type/4b4125079ae74b10bc621dccd8ee2e46",
+      "Mode": "Exist"
+    },
+    {
+      "Udi": "umb://document-type/83a70213e2e54e87858f7d210424eab5",
+      "Mode": "Exist"
+    }
+  ],
+  "__type": "Umbraco.Deploy.Infrastructure,Umbraco.Deploy.Infrastructure.Artifacts.ContentType.DocumentTypeArtifact",
+  "__version": "17.4.0"
+}

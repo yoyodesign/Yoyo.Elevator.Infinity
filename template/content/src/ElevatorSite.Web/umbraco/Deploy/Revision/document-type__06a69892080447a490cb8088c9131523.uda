@@ -1,0 +1,31 @@
+{
+  "Name": "People Folder",
+  "Alias": "peopleFolder",
+  "AllowedTemplates": [],
+  "HistoryCleanup": {},
+  "Icon": "icon-users",
+  "Thumbnail": "folder.png",
+  "Description": "Holds People.",
+  "Permissions": {
+    "AllowedChildContentTypes": [
+      "umb://document-type/b09daa309c5d43d3aee3c7ec3d5ac657"
+    ]
+  },
+  "Parent": "umb://document-type-container/70f6954756404a0982c6f2c8eb57f8db",
+  "CompositionContentTypes": [],
+  "PropertyGroups": [],
+  "PropertyTypes": [],
+  "Udi": "umb://document-type/06a69892080447a490cb8088c9131523",
+  "Dependencies": [
+    {
+      "Udi": "umb://document-type-container/70f6954756404a0982c6f2c8eb57f8db",
+      "Ordering": true
+    },
+    {
+      "Udi": "umb://document-type/b09daa309c5d43d3aee3c7ec3d5ac657",
+      "Mode": "Exist"
+    }
+  ],
+  "__type": "Umbraco.Deploy.Infrastructure,Umbraco.Deploy.Infrastructure.Artifacts.ContentType.DocumentTypeArtifact",
+  "__version": "17.4.0"
+}
