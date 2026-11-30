@@ -1,7 +1,7 @@
 /*
-	The Article List component: an optional tag filter, then a grid of cards (.article-card), each with the article's name (.article-card__name),
-	which links to it, its date (.article-card__date) and its tags (.article-card__tags, .article-card__tag). The
-	whole card is the link's target. Its colours come from the text colour, and the fonts and sizes are placeholders
+	The Article List component: an optional tag filter, a grid of cards (.article-card), then optional page links. Each
+	card has the article's name (.article-card__name), which links to it, its date (.article-card__date) and its tags
+	(.article-card__tags, .article-card__tag). The whole card is the link's target. Its colours come from the text colour, and the fonts and sizes are placeholders
 	for the design's.
 */
 @layer components {
@@ -54,5 +54,37 @@
 
 	.article-card__tag {
 		@apply rounded-full border border-current/20 px-3 py-1 text-sm;
+	}
+
+	/*
+		The page links below the cards (.article-pagination), with the current page (aria-current) filled in. On small
+		screens, the page numbers give way to "Page 2 of 4" (.article-pagination__status) between Previous and Next.
+	*/
+	.article-pagination {
+		@apply mt-8;
+	}
+
+	.article-pagination__pages {
+		@apply flex flex-wrap items-center gap-2;
+	}
+
+	.article-pagination__page {
+		@apply max-sm:hidden;
+	}
+
+	.article-pagination__gap {
+		@apply px-1;
+	}
+
+	.article-pagination__status {
+		@apply px-2 sm:hidden;
+	}
+
+	.article-pagination__link {
+		@apply block min-w-10 rounded-full border border-current/20 px-3 py-1 text-center transition-colors hover:border-current/60;
+	}
+
+	.article-pagination__link[aria-current] {
+		@apply border-current bg-current/10;
 	}
 }

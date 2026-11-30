@@ -37,6 +37,15 @@
           "SortOrder": 2
         },
         {
+          "Key": "9766638d-0c79-462b-9f97-5548c57ce93e",
+          "Alias": "pageSize",
+          "DataType": "umb://data-type/2e6d3631066e44b8aec496f09099b2b5",
+          "ValueType": "System.Int32",
+          "Description": "How many articles to show on each page, with links to the other pages. Leave empty to show them all on one page.",
+          "Name": "Page size",
+          "SortOrder": 3
+        },
+        {
           "Key": "dd31fbee-53af-4603-a40c-e3bbc707945c",
           "Alias": "tags",
           "DataType": "umb://data-type/bcd895bad466480ca7eb350016cc4f9d",
@@ -52,7 +61,7 @@
           "ValueType": "System.Collections.Generic.IEnumerable\u003CUmbraco.Cms.Core.Models.PublishedContent.IPublishedContent\u003E",
           "Description": "The tags visitors can filter the articles by, shown as links above them. Pick a Tag Folder to offer all the tags in it. Leave empty for no filter.",
           "Name": "Filter tags",
-          "SortOrder": 3
+          "SortOrder": 4
         }
       ]
     }

@@ -23,15 +23,21 @@ public sealed class ArticleSearch(ISearcher searcher, IPublishedContentCache con
 
 	/// <summary>
 	/// The newest articles of the listings, combined. With tags, only the articles with any of them, and with a selected
-	/// tag (a visitor's filter), only the ones with that tag as well. A count of 0 or less means all of them.
+	/// tag (a visitor's filter), only the ones with that tag as well. A count of 0 or less means all of them. With a page
+	/// size, only that page's articles (pages start at 1); the total is of all the pages.
 	/// </summary>
-	public async Task<IReadOnlyList<ArticlePage>> GetArticlesAsync(
-		IEnumerable<ArticleListingPage> listings, IEnumerable<Tag> tags, Tag? selectedTag = null, int count = 0)
+	public async Task<ArticleResults> GetArticlesAsync(
+		IEnumerable<ArticleListingPage> listings,
+		IEnumerable<Tag> tags,
+		Tag? selectedTag = null,
+		int count = 0,
+		int page = 1,
+		int pageSize = 0)
 	{
 		var listingKeys = listings.Select(listing => listing.Key.ToString()).ToArray();
 		if (listingKeys.Length == 0)
 		{
-			return [];
+			return new([], 0);
 		}
 
 		List<Filter> filters = [new KeywordFilter(SearchConstants.FieldNames.ParentId, listingKeys, Negate: false)];
@@ -49,6 +55,11 @@ public sealed class ArticleSearch(ISearcher searcher, IPublishedContentCache con
 			filters.Add(new KeywordFilter(TagsField, [selectedTag.Key.ToString()], Negate: false));
 		}
 
+		// The count caps all the pages together, so the last page may be cut short.
+		var limit = count > 0 ? count : MaxArticles;
+		var skip = pageSize > 0 ? (Math.Max(page, 1) - 1) * pageSize : 0;
+		var take = Math.Min(pageSize > 0 ? pageSize : limit, limit - skip);
+
 		var result = await searcher.SearchAsync(
 			indexAlias: SearchConstants.IndexAliases.PublishedContent,
 			filters: filters,
@@ -58,8 +69,14 @@ public sealed class ArticleSearch(ISearcher searcher, IPublishedContentCache con
 				new DateTimeOffsetSorter(DateField, Direction.Descending),
 				new DateTimeOffsetSorter(SearchConstants.FieldNames.CreateDate, Direction.Descending),
 			],
-			take: count > 0 ? count : MaxArticles);
+			skip: skip,
+			take: Math.Max(take, 0));
 
-		return [.. result.Documents.Select(document => contentCache.GetById(document.Id)).OfType<ArticlePage>()];
+		return new(
+			[.. result.Documents.Select(document => contentCache.GetById(document.Id)).OfType<ArticlePage>()],
+			(int)Math.Min(result.Total, limit));
 	}
 }
+
+/// <summary>A page of articles, and how many there are on all the pages.</summary>
+public sealed record ArticleResults(IReadOnlyList<ArticlePage> Articles, int Total);
