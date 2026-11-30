@@ -9,7 +9,7 @@
 		<PackageType>Template</PackageType>
 		<PackageId>Yoyo.Elevator.Templates</PackageId>
 		<!-- Versioned independently of Yoyo.Elevator.Core. -->
-		<Version>0.15.0</Version>
+		<Version>0.16.0</Version>
 		<Title>Elevator templates</Title>
 		<Description>`dotnet new elevator`: a new Umbraco website built on Elevator.</Description>
 		<PackageTags>umbraco;elevator;yoyo;dotnet-new;templates</PackageTags>
