@@ -41,7 +41,7 @@
 
 	/* Stretches the link over the whole card, so anywhere on it opens the article. */
 	.article-card__name a::after {
-		@apply absolute inset-0 rounded-lg content-[''];
+		@apply absolute inset-0 z-1 rounded-lg content-[''];
 	}
 
 	.article-card__date {
