@@ -1,0 +1,17 @@
+@*
+	Renders cards in a grid, each with the _Card partial and the list's heading element. Renders nothing without cards.
+	<partial name="_CardList" model="new CardListViewModel(cards, HeadingElement: "h3")" />
+*@
+@model CardListViewModel
+
+@if (Model.Cards.Count == 0)
+{
+	return;
+}
+
+<ul class="card-list">
+	@foreach (var card in Model.Cards)
+	{
+		<li><partial name="_Card" model="card with { HeadingElement = Model.HeadingElement }" /></li>
+	}
+</ul>

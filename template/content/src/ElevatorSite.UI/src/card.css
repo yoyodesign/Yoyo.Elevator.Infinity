@@ -1,0 +1,44 @@
+/*
+	A grid of cards (the _CardList partial, .card-list), and a card (the _Card partial, .card): a heading
+	(.card__heading) with a link, and optionally a description (.card__description), a date (.card__date) and tags
+	(.card__tags, .card__tag). The whole card is the link's target. Its colours come from the text colour, and the fonts
+	and sizes are placeholders for the design's.
+*/
+@layer components {
+	.card-list {
+		@apply grid gap-6 sm:grid-cols-2 lg:grid-cols-3;
+	}
+
+	.card {
+		@apply relative flex h-full flex-col gap-3 rounded-lg border border-current/20 p-6 transition-colors;
+	}
+
+	.card:hover,
+	.card:focus-within {
+		@apply border-current/60;
+	}
+
+	.card__heading {
+		@apply text-2xl;
+	}
+
+	/*
+		Stretches the link over the whole card, so anywhere on it opens the link. It sits above the rest of the card, which
+		could otherwise cover it: anything with an opacity, like the date, is painted on top.
+	*/
+	.card__heading a::after {
+		@apply absolute inset-0 z-1 rounded-lg content-[''];
+	}
+
+	.card__date {
+		@apply text-sm opacity-70;
+	}
+
+	.card__tags {
+		@apply mt-auto flex flex-wrap gap-2;
+	}
+
+	.card__tag {
+		@apply rounded-full border border-current/20 px-3 py-1 text-sm;
+	}
+}

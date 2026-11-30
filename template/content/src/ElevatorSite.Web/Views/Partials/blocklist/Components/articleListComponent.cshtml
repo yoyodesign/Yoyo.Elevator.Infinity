@@ -31,6 +31,15 @@
 	var (articles, total) = await ArticleSearch.GetArticlesAsync(listings, tags, selectedTag, Model.Content.Count, page, pageSize);
 	var pageCount = pageSize > 0 ? (total + pageSize - 1) / pageSize : 1;
 
+	var cards = new CardListViewModel(
+	[
+		.. articles.Select(article => new Card(article.Name, article.Url())
+		{
+			Date = article.Date == default ? null : article.Date,
+			Tags = [.. article.Tags?.OfType<Tag>().Select(tag => tag.Name) ?? []],
+		}),
+	]);
+
 	string PageUrl(int pageNumber)
 	{
 		List<string> query = [];
@@ -101,34 +110,8 @@
 	{
 		<p class="article-filter__empty">There are no articles tagged @selectedTag!.Name.</p>
 	}
-	else
-	{
-		<ul class="article-list">
-			@foreach (var article in articles)
-			{
-				var articleTags = article.Tags?.OfType<Tag>().ToList() ?? [];
 
-				<li class="article-card">
-					<h2 class="article-card__name"><a href="@article.Url()">@article.Name</a></h2>
-
-					@if (article.Date != default)
-					{
-						<time class="article-card__date" datetime="@article.Date.ToString("yyyy-MM-dd")">@article.Date.ToString("d MMMM yyyy")</time>
-					}
-
-					@if (articleTags.Count > 0)
-					{
-						<ul class="article-card__tags">
-							@foreach (var tag in articleTags)
-							{
-								<li class="article-card__tag">@tag.Name</li>
-							}
-						</ul>
-					}
-				</li>
-			}
-		</ul>
-	}
+	<partial name="_CardList" model="cards" />
 
 	@if (pageCount > 1)
 	{
