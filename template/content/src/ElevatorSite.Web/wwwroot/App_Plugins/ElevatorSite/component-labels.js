@@ -15,13 +15,18 @@ const oneLine = (text) => {
 export default ({ alias, component, preview, pageName }) => {
 	switch (alias) {
 		case "articleListComponent": {
-			// How many articles it shows, and how many tags they're filtered by. With no listings picked it shows its own
+			// How many articles it shows, how many tags they're limited to, and whether visitors can filter them and page
+			// through them, e.g. "Latest 12 with 1 tag, tag filter, 6 per page". With no listings picked it shows its own
 			// Article Listing Page's articles, so that's not a warning.
 			const count = Number(component.count) || 0;
 			const tags = Array.isArray(component.tags) ? component.tags.length : 0;
-			const articles = count > 0 ? `Latest ${count}` : "All articles";
-			const filter = tags > 0 ? ` with ${tags === 1 ? "1 tag" : `${tags} tags`}` : "";
-			return { preview: articles + filter, warning: null };
+			const pageSize = Number(component.pageSize) || 0;
+			const parts = [
+				(count > 0 ? `Latest ${count}` : "All articles") + (tags > 0 ? ` with ${tags === 1 ? "1 tag" : `${tags} tags`}` : ""),
+				Array.isArray(component.filterTags) && component.filterTags.length > 0 ? "tag filter" : "",
+				pageSize > 0 ? `${pageSize} per page` : "",
+			];
+			return { preview: parts.filter(Boolean).join(", "), warning: null };
 		}
 
 		case "embedComponent": {
