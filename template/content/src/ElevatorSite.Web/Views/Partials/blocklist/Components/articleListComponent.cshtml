@@ -22,11 +22,11 @@
 		})
 		.DistinctBy(tag => tag.Key)
 		.ToList();
-	var selectedTag = filterTags.FirstOrDefault(tag => tag.UrlSegment == Context.Request.Query["tag"]);
+	var selectedTag = filterTags.FirstOrDefault(tag => tag.UrlSegment == Context.Request.Query[ArticleListQuery.Tag]);
 
 	// With a page size, the page comes from the query string too, and the links keep the selected tag.
 	var pageSize = Model.Content.PageSize;
-	var page = int.TryParse(Context.Request.Query["page"], out var number) && number > 1 ? number : 1;
+	var page = int.TryParse(Context.Request.Query[ArticleListQuery.Page], out var number) && number > 1 ? number : 1;
 
 	var (articles, total) = await ArticleSearch.GetArticlesAsync(listings, tags, selectedTag, Model.Content.Count, page, pageSize);
 	var pageCount = pageSize > 0 ? (total + pageSize - 1) / pageSize : 1;
@@ -45,11 +45,11 @@
 		List<string> query = [];
 		if (selectedTag is not null)
 		{
-			query.Add($"tag={selectedTag.UrlSegment}");
+			query.Add($"{ArticleListQuery.Tag}={selectedTag.UrlSegment}");
 		}
 		if (pageNumber > 1)
 		{
-			query.Add($"page={pageNumber}");
+			query.Add($"{ArticleListQuery.Page}={pageNumber}");
 		}
 
 		return query.Count > 0 ? $"?{string.Join("&", query)}" : Context.Request.Path;
@@ -100,7 +100,7 @@
 				<li><a class="article-filter__tag" href="@Context.Request.Path" aria-current="@(selectedTag is null ? "page" : null)">All</a></li>
 				@foreach (var tag in filterTags)
 				{
-					<li><a class="article-filter__tag" href="?tag=@tag.UrlSegment" aria-current="@(tag.Key == selectedTag?.Key ? "page" : null)">@tag.Name</a></li>
+					<li><a class="article-filter__tag" href="?@ArticleListQuery.Tag=@tag.UrlSegment" aria-current="@(tag.Key == selectedTag?.Key ? "page" : null)">@tag.Name</a></li>
 				}
 			</ul>
 		</nav>
