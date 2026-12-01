@@ -1,0 +1,46 @@
+{
+  "Name": "Settings",
+  "Alias": "settings",
+  "AllowedTemplates": [],
+  "HistoryCleanup": {},
+  "Icon": "icon-settings",
+  "Thumbnail": "folder.png",
+  "Description": "The site\u0027s own settings, such as its name, read by every page. One sits under each Home, and it has no page of its own.",
+  "Permissions": {
+    "AllowedChildContentTypes": []
+  },
+  "Parent": "umb://document-type-container/90d08c5503034ac8b60a2eab5508a2d1",
+  "CompositionContentTypes": [],
+  "PropertyGroups": [
+    {
+      "Key": "7cebe54e-335f-4ef4-bf95-5ccf6c79fe03",
+      "Name": "General",
+      "Type": 1,
+      "Alias": "general",
+      "PropertyTypes": [
+        {
+          "Key": "f1e40ac4-66a9-47ee-9b8e-3758d8abaf7a",
+          "Alias": "siteName",
+          "DataType": "umb://data-type/0cc0eba1996042c9bf9b60e150b429ae",
+          "ValueType": "System.String",
+          "Description": "The site\u0027s name, such as in page titles, the logo\u0027s alt text and the footer.",
+          "Name": "Site name"
+        }
+      ]
+    }
+  ],
+  "PropertyTypes": [],
+  "Udi": "umb://document-type/0a8918f7efe94dbcb409a45345364072",
+  "Dependencies": [
+    {
+      "Udi": "umb://data-type/0cc0eba1996042c9bf9b60e150b429ae",
+      "Ordering": true
+    },
+    {
+      "Udi": "umb://document-type-container/90d08c5503034ac8b60a2eab5508a2d1",
+      "Ordering": true
+    }
+  ],
+  "__type": "Umbraco.Deploy.Infrastructure,Umbraco.Deploy.Infrastructure.Artifacts.ContentType.DocumentTypeArtifact",
+  "__version": "17.4.0"
+}
