@@ -36,7 +36,7 @@
 		<None Remove="Client\**" />
 		<None Include="Client\**" Exclude="Client\node_modules\**" />
 		<ClientBuildInput
-			Include="Client\src\**;Client\package.json;Client\package-lock.json;Client\tsconfig.json;Client\vite.config.ts;$(MSBuildProjectFullPath)" />
+			Include="Client\src\**;Client\public\**;Client\package.json;Client\package-lock.json;Client\tsconfig.json;Client\vite.config.ts;$(MSBuildProjectFullPath)" />
 	</ItemGroup>
 
 	<!--
