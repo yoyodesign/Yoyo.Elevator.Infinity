@@ -25,8 +25,7 @@
           "DataType": "umb://data-type/1b661f4022424b44b9cb3990ee2b13c0",
           "ValueType": "System.Collections.Generic.IEnumerable\u003CUmbraco.Cms.Core.Models.MediaWithCrops\u003E",
           "Description": "The images and videos to show.",
-          "Name": "Media",
-          "LabelOnTop": true
+          "Name": "Media"
         }
       ]
     }

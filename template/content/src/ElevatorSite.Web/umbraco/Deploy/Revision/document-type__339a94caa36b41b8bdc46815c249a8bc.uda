@@ -26,8 +26,7 @@
           "ValueType": "System.Collections.Generic.IEnumerable\u003CUmbraco.Cms.Core.Models.Link\u003E",
           "Description": "The links, shown as buttons.",
           "Name": "Links",
-          "SortOrder": 1,
-          "LabelOnTop": true
+          "SortOrder": 1
         },
         {
           "Key": "5e10994c-8fe9-4bf0-abf3-4afb090402bf",
@@ -45,8 +44,7 @@
           "ValueType": "Umbraco.Cms.Core.Models.MediaWithCrops",
           "Description": "The background image or video.",
           "Name": "Media",
-          "SortOrder": 2,
-          "LabelOnTop": true
+          "SortOrder": 2
         }
       ]
     }

@@ -166,7 +166,7 @@ Pages are built from **components**: blocks in the **Components** Block List, wh
 
 To add a component:
 
-1. Create an element type in the **Components** folder of Document Types, with the alias `{name}Component`.
+1. Create an element type in the **Components** folder of Document Types, with the alias `{name}Component`. Leave each property's label on the left, except a Block List's or Rich Text's, which go on top (**Label above** in the property's settings) for the width. This goes for every document type.
 2. Add its view as `src/ElevatorSite.Web/Views/Partials/blocklist/Components/{alias}.cshtml`, inheriting `UmbracoViewPage<BlockListItem<{Name}Component>>`. Name the file exactly like the alias, including its case: Linux servers are case-sensitive. Wrap its markup in `<elevator-component value="@Model">`, as below.
 3. Add the element type to the allowed blocks of the **Components Block List** data type (in the `Custom` folder of Data Types), with **Component Settings** (`componentSettings`) as its settings and `{elevatorComponent:}` as its label. Keep the allowed blocks in alphabetical order by name, which is the order editors see them in.
 

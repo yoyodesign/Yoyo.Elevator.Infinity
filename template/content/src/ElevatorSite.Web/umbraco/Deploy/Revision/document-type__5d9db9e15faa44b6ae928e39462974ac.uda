@@ -25,8 +25,7 @@
           "DataType": "umb://data-type/c6bac0dd4ab945b18e30e4b619ee5da3",
           "ValueType": "System.String",
           "Description": "Paste the embed code here.",
-          "Name": "Embed code",
-          "LabelOnTop": true
+          "Name": "Embed code"
         },
         {
           "Key": "aae98f69-5ddc-4963-a62d-bf249da6c513",
@@ -35,8 +34,7 @@
           "ValueType": "System.String",
           "Description": "A name for this embed, to help find it later. It isn\u0027t shown on the page.",
           "Name": "Name",
-          "SortOrder": 1,
-          "LabelOnTop": true
+          "SortOrder": 1
         }
       ]
     }

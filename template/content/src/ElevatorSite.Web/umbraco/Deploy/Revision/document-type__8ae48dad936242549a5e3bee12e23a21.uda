@@ -25,8 +25,7 @@
           "DataType": "umb://data-type/66d0bb4aace34033bdc486e2f94b694c",
           "ValueType": "Yoyo.Elevator.PropertyEditors.Heading",
           "Description": "The heading that is shown whether the item is open or closed.",
-          "Name": "Heading",
-          "LabelOnTop": true
+          "Name": "Heading"
         },
         {
           "Key": "5f8d7b2c-1db2-4426-9358-ba5195342839",
