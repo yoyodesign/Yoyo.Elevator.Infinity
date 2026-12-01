@@ -11,8 +11,8 @@ namespace ElevatorSite.Core.Seo;
 
 /// <summary>
 /// Serves /sitemap.xml: every published page of the requested site with a template, except those hidden from search
-/// engines, with when it was last updated. The site is the one with a domain for the request's host, or the first home
-/// page without one, such as on localhost. It's empty when <see cref="SeoOptions.AllowIndexing"/> is off.
+/// engines and Error Pages, with when it was last updated. The site is the one with a domain for the request's host, or
+/// the first home page without one, such as on localhost. It's empty when <see cref="SeoOptions.AllowIndexing"/> is off.
 /// </summary>
 public sealed class Sitemap(IUmbracoContextFactory umbracoContextFactory, IDocumentNavigationQueryService navigation, IOptions<SeoOptions> options)
 {
@@ -33,8 +33,12 @@ public sealed class Sitemap(IUmbracoContextFactory umbracoContextFactory, IDocum
 		return Results.Text($"<?xml version=\"1.0\" encoding=\"UTF-8\"?>\n{urlset}", "application/xml");
 	}
 
-	/// <summary>A page is listed when it has a template, so it can be visited, and isn't hidden from search engines.</summary>
-	private static bool Listed(IPublishedContent page) => page.TemplateId > 0 && page is not ISeoComposition { NoIndex: true };
+	/// <summary>
+	/// A page is listed when it has a template, so it can be visited, and isn't hidden from search engines or an Error
+	/// Page.
+	/// </summary>
+	private static bool Listed(IPublishedContent page) =>
+		page.TemplateId > 0 && page is not (ISeoComposition { NoIndex: true } or ErrorPage);
 
 	/// <summary>The home page with a domain for the request's host, or the first one without a domain.</summary>
 	private IPublishedContent? Home(IUmbracoContext context, HttpRequest request)

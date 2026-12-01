@@ -1,0 +1,39 @@
+{
+  "Name": "Error Page",
+  "Alias": "errorPage",
+  "DefaultTemplate": "umb://template/eec76545eedb417b909bfee8f5ebbc45",
+  "AllowedTemplates": [
+    "umb://template/eec76545eedb417b909bfee8f5ebbc45"
+  ],
+  "HistoryCleanup": {},
+  "Icon": "icon-alert",
+  "Thumbnail": "folder.png",
+  "Description": "A page shown when something goes wrong, such as the page not found page, picked in Settings. It\u0027s built from components like a Content Page, and is never shown to search engines.",
+  "Permissions": {
+    "AllowedChildContentTypes": []
+  },
+  "Parent": "umb://document-type-container/300a8c77305745fbac242f7b304eb43a",
+  "CompositionContentTypes": [
+    "umb://document-type/12d8aa0f49ff4a5da0f1a89101fe4417"
+  ],
+  "PropertyGroups": [],
+  "PropertyTypes": [],
+  "Udi": "umb://document-type/38e7141a15b34bf29613cbde6159c619",
+  "Dependencies": [
+    {
+      "Udi": "umb://document-type-container/300a8c77305745fbac242f7b304eb43a",
+      "Ordering": true
+    },
+    {
+      "Udi": "umb://document-type/12d8aa0f49ff4a5da0f1a89101fe4417",
+      "Ordering": true
+    },
+    {
+      "Udi": "umb://template/eec76545eedb417b909bfee8f5ebbc45",
+      "Ordering": true,
+      "Mode": "Exist"
+    }
+  ],
+  "__type": "Umbraco.Deploy.Infrastructure,Umbraco.Deploy.Infrastructure.Artifacts.ContentType.DocumentTypeArtifact",
+  "__version": "17.4.0"
+}

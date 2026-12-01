@@ -36,7 +36,7 @@ public sealed class PageMetadataBuilder(IOptions<SeoOptions> options)
 			Title: format.Replace("{page_name}", name).Replace("{site_name}", siteName),
 			Description: description,
 			CanonicalUrl: CanonicalUrl(page, request),
-			Robots: Robots(seo),
+			Robots: Robots(page),
 			SharingTitle: seo?.SharingTitle.IsNotEmpty() == true ? seo.SharingTitle : name,
 			SharingDescription: seo?.SharingDescription.IsNotEmpty() == true ? seo.SharingDescription : description,
 			SharingImage: SharingImage(page) ?? settings?.DefaultSharingImage,
@@ -89,11 +89,16 @@ public sealed class PageMetadataBuilder(IOptions<SeoOptions> options)
 		return page.Url(mode: UrlMode.Absolute) + QueryString.Create(kept);
 	}
 
-	/// <summary>noindex when the page is hidden or indexing is off, and nofollow when its links aren't to be followed.</summary>
-	private string? Robots(ISeoComposition? seo)
+	/// <summary>
+	/// noindex when indexing is off, the page is hidden or it's an Error Page, which is never indexed, and nofollow when
+	/// its links aren't to be followed.
+	/// </summary>
+	private string? Robots(IPublishedContent page)
 	{
+		var seo = page as ISeoComposition;
+
 		List<string> robots = [];
-		if (!options.Value.AllowIndexing || seo?.NoIndex == true)
+		if (!options.Value.AllowIndexing || seo?.NoIndex == true || page is ErrorPage)
 		{
 			robots.Add("noindex");
 		}

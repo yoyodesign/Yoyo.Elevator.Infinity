@@ -1,0 +1,15 @@
+{
+  "Name": "Error Page",
+  "Alias": "errorPage",
+  "File": "umb://template-file/errorPage.cshtml",
+  "Udi": "umb://template/eec76545eedb417b909bfee8f5ebbc45",
+  "Dependencies": [
+    {
+      "Udi": "umb://template-file/errorPage.cshtml",
+      "Ordering": true,
+      "Mode": "Exist"
+    }
+  ],
+  "__type": "Umbraco.Deploy.Infrastructure,Umbraco.Deploy.Infrastructure.Artifacts.TemplateArtifact",
+  "__version": "17.4.0"
+}

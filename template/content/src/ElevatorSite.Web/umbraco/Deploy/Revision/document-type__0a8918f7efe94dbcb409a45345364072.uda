@@ -13,6 +13,23 @@
   "CompositionContentTypes": [],
   "PropertyGroups": [
     {
+      "Key": "24bb707b-2603-435b-85e5-55da5587d069",
+      "Name": "Errors",
+      "SortOrder": 4,
+      "Type": 1,
+      "Alias": "errors",
+      "PropertyTypes": [
+        {
+          "Key": "cb090718-31ee-4622-bd90-8a46a23c17f4",
+          "Alias": "notFoundPage",
+          "DataType": "umb://data-type/07b75c89e0734c878bc3737b356ccffb",
+          "ValueType": "Umbraco.Cms.Core.Models.PublishedContent.IPublishedContent",
+          "Description": "The Error Page shown, with a 404 status, when nothing is at the address someone asked for. Leave empty for Umbraco\u0027s own.",
+          "Name": "Not found page"
+        }
+      ]
+    },
+    {
       "Key": "264d8d3c-45e5-4613-90f1-cc3ddeba0c7c",
       "Name": "Footer",
       "SortOrder": 2,
@@ -160,6 +177,10 @@
   "Dependencies": [
     {
       "Udi": "umb://data-type/0660ca786e054e8296ac992e32740169",
+      "Ordering": true
+    },
+    {
+      "Udi": "umb://data-type/07b75c89e0734c878bc3737b356ccffb",
       "Ordering": true
     },
     {
