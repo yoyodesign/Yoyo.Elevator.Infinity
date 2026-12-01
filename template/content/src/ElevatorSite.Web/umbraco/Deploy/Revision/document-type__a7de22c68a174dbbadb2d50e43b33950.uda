@@ -32,7 +32,8 @@
           "DataType": "umb://data-type/5046194e4237453ca54715db3a07c4e1",
           "ValueType": "System.DateTime",
           "Description": "When the article was published, as shown to readers.",
-          "Name": "Date"
+          "Name": "Date",
+          "SortOrder": 1
         },
         {
           "Key": "5ba14e72-55e6-40bd-a1cc-f4fe038cb3cf",
@@ -41,7 +42,7 @@
           "ValueType": "System.Collections.Generic.IEnumerable\u003CUmbraco.Cms.Core.Models.PublishedContent.IPublishedContent\u003E",
           "Description": "People from Shared \u003E People.",
           "Name": "Authors",
-          "SortOrder": 1
+          "SortOrder": 2
         },
         {
           "Key": "8b923295-46b9-4f67-b1dd-f10c772a2da8",
@@ -50,7 +51,15 @@
           "ValueType": "System.Collections.Generic.IEnumerable\u003CUmbraco.Cms.Core.Models.PublishedContent.IPublishedContent\u003E",
           "Description": "Tags from Shared \u003E Tags.",
           "Name": "Tags",
-          "SortOrder": 2
+          "SortOrder": 3
+        },
+        {
+          "Key": "b026c35e-7dde-4419-aae6-5fe5a59ecb40",
+          "Alias": "articleTitle",
+          "DataType": "umb://data-type/0cc0eba1996042c9bf9b60e150b429ae",
+          "ValueType": "System.String",
+          "Description": "The article\u0027s title, shown at the top of the article, in lists and in search results. Leave empty to use the page\u0027s name.",
+          "Name": "Article title"
         }
       ]
     }
@@ -58,6 +67,10 @@
   "PropertyTypes": [],
   "Udi": "umb://document-type/a7de22c68a174dbbadb2d50e43b33950",
   "Dependencies": [
+    {
+      "Udi": "umb://data-type/0cc0eba1996042c9bf9b60e150b429ae",
+      "Ordering": true
+    },
     {
       "Udi": "umb://data-type/5046194e4237453ca54715db3a07c4e1",
       "Ordering": true

@@ -1,0 +1,23 @@
+/*
+	The Article Page's header (.article-header), above its components: the title (.article-header__title), then its date
+	(.article-header__date), authors (.article-header__authors) and tags (.article-header__tags, .article-header__tag),
+	which look like a card's. Its colours come from the text colour, and the sizes are placeholders for the design's.
+*/
+@layer components {
+	.article-header {
+		@apply mb-8 flex flex-col items-start gap-3;
+	}
+
+	.article-header__date,
+	.article-header__authors {
+		@apply text-sm opacity-70;
+	}
+
+	.article-header__tags {
+		@apply flex flex-wrap gap-2;
+	}
+
+	.article-header__tag {
+		@apply rounded-full border border-current/20 px-3 py-1 text-sm;
+	}
+}

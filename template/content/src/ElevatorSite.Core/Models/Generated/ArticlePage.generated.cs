@@ -50,6 +50,14 @@ namespace ElevatorSite.Core.Models
 		// properties
 
 		///<summary>
+		/// Article title: The article's title, shown at the top of the article, in lists and in search results. Leave empty to use the page's name.
+		///</summary>
+		[global::System.CodeDom.Compiler.GeneratedCodeAttribute("Umbraco.ModelsBuilder.Embedded", "")]
+		[global::System.Diagnostics.CodeAnalysis.MaybeNull]
+		[ImplementPropertyType("articleTitle")]
+		public virtual string ArticleTitle => this.Value<string>(_publishedValueFallback, "articleTitle");
+
+		///<summary>
 		/// Authors: People from Shared } People.
 		///</summary>
 		[global::System.CodeDom.Compiler.GeneratedCodeAttribute("Umbraco.ModelsBuilder.Embedded", "")]

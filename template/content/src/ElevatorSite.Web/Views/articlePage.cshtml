@@ -1,3 +1,32 @@
 ﻿@inherits UmbracoViewPage<ArticlePage>
+@{
+	var authors = Model.Authors?.Select(author => author.Name).ToList() ?? [];
+	var tags = Model.Tags?.OfType<Tag>().ToList() ?? [];
+}
+
+@* The article's header, from its Article tab: its title, date, authors and tags, then its components. *@
+<header class="article-header">
+	<h1 class="article-header__title">@Model.Title</h1>
+
+	@if (Model.Date != default)
+	{
+		<time class="article-header__date" datetime="@Model.Date.ToString("yyyy-MM-dd")">@Model.Date.ToString("d MMMM yyyy")</time>
+	}
+
+	@if (authors.Count > 0)
+	{
+		<p class="article-header__authors">By @string.Join(", ", authors.SkipLast(1))@(authors.Count > 1 ? " and " : "")@authors.Last()</p>
+	}
+
+	@if (tags.Count > 0)
+	{
+		<ul class="article-header__tags">
+			@foreach (var tag in tags)
+			{
+				<li class="article-header__tag">@tag.Name</li>
+			}
+		</ul>
+	}
+</header>
 
 @await Html.GetBlockListHtmlAsync(Model.Components)

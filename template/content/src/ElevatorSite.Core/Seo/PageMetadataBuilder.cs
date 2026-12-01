@@ -46,10 +46,14 @@ public sealed class PageMetadataBuilder(IOptions<SeoOptions> options)
 
 	// The fallbacks, one method per field: the SEO tab's value, then any page type's own, in order.
 
-	/// <summary>The title, before the Title format: the Meta title, or the page's name.</summary>
+	/// <summary>
+	/// The title, before the Title format: the Meta title, then an Article Page's title (its Article title or name), or
+	/// the page's name.
+	/// </summary>
 	private static string Title(IPublishedContent page) => page switch
 	{
 		ISeoComposition { MetaTitle: var title } when title.IsNotEmpty() => title,
+		ArticlePage article => article.Title,
 		_ => page.Name,
 	};
 

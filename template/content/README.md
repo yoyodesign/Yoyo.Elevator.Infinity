@@ -182,7 +182,7 @@ A **Back to top** link (`href="#top"`, which browsers treat as the top of the pa
 Every page type has two compositions, from the Compositions folder under Pages: the **Listing Composition** and the [SEO Composition](#seo-and-sharing). The **Listing** tab is how a page appears in lists elsewhere on the site, such as [cards](#cards): a **Listing heading** (or the page's name), a **Listing image** and a **Listing summary**. The image and summary also fill in the page's sharing image and meta description when its SEO tab leaves them empty.
 
 - **Content Page** (`contentPage`) is a page built from components. It can sit under the home page and under other Content Pages, to any depth.
-- **Article Listing Page** (`articleListingPage`), such as News, holds **Article Pages** (`articlePage`), which the backoffice shows as a list view. An Article Page has a **Date** (shown to readers, and the order articles are listed in), **Authors** and **Tags**. The listing page shows its articles with an [Article List](#article-list) component.
+- **Article Listing Page** (`articleListingPage`), such as News, holds **Article Pages** (`articlePage`), which the backoffice shows as a list view. An Article Page has an **Article title** (its title wherever it's shown, or the page's name when empty, from `ArticlePage.Title`), a **Date** (shown to readers, and the order articles are listed in), **Authors** and **Tags**. Its view starts with a fixed header showing all four, the title as the page's `h1`, so articles don't need a Page Heading component. The header's structure is in `src/ElevatorSite.UI/src/article.css`. The listing page shows its articles with an [Article List](#article-list) component.
 - **Settings** (`settings`), under Home, holds the site's own settings, such as its **Site name**, in tabs by feature. It has no page of its own. Read it from any page with `GetSettings()` (in `ElevatorSite.Core/Models/SettingsExtensions.cs`), which finds the first Settings under that page's Home, so each site in a multi-site install has its own: `Umbraco.AssignedContentItem.GetSettings()?.SiteName`.
 - **Shared** (`sharedFolder`), at the root next to Home, holds content that's used across the site rather than shown as pages: **People** (a People Folder of `person`s, picked as authors) and **Tags** (Tag Folders of `tag`s, which can be nested to group them, such as Tags > Article tags). The Person Picker and Tag Picker data types only pick those types.
 
@@ -290,7 +290,7 @@ The `_Metadata` partial, in the layout's `<head>`, renders the page's `<title>`,
 
 | Field | From |
 |---|---|
-| Title | The Title format (`{page_name} \| {site_name}` when empty), with `{page_name}` the Meta title or the page's name, and `{site_name}` the Site name |
+| Title | The Title format (`{page_name} \| {site_name}` when empty), with `{page_name}` the Meta title, an Article Page's title or the page's name, and `{site_name}` the Site name |
 | Description | Meta description, then the Listing summary, then the Default description |
 | Sharing title | Sharing title, then the Meta title, then the page's name |
 | Sharing description | Sharing description, then the description |
