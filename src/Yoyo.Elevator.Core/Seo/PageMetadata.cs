@@ -1,6 +1,6 @@
 using Umbraco.Cms.Core.Models;
 
-namespace ElevatorSite.Core.Seo;
+namespace Yoyo.Elevator.Seo;
 
 /// <summary>
 /// What the _Metadata partial puts in a page's head, with every fallback already applied by
