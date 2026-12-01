@@ -1,10 +1,12 @@
 @*
 	The site's footer, from the Footer tab of its Settings: the link groups (each heading plain, or a link with a Heading
-	link) and the logos, then the social links and Back to top, then the text, with {year} and {site_name} filled in, and
-	the legal links. Links without a URL, such as unpublished pages, are left out.
+	link) and the logos, then the social links (icons for the usual sites, from SocialIcons) and Back to top, then the
+	text, with {year} and {site_name} filled in, and the legal links. Links without a URL, such as unpublished pages, are
+	left out.
 	<partial name="_Footer" />
 *@
 @inherits UmbracoViewPage
+@using ElevatorSite.Core.Social
 @using Umbraco.Cms.Core.Strings
 @{
 	var settings = Model.GetSettings();
@@ -81,7 +83,21 @@
 			<ul class="site-footer__social">
 				@foreach (var link in socialLinks)
 				{
-					<li><elevator-link value="@link" /></li>
+					// A known site's link is its icon, labelled with the link's name, or the site's. Others are their name.
+					var site = SocialIcons.Find(link.Url);
+
+					<li>
+						@if (site is { } known)
+						{
+							<elevator-link value="@link" class="site-footer__social-icon">
+								<elevator-icon value="@known.Icon" label="@(link.Name.IsNotEmpty() ? link.Name : known.Name)" />
+							</elevator-link>
+						}
+						else
+						{
+							<elevator-link value="@link" />
+						}
+					</li>
 				}
 			</ul>
 		}

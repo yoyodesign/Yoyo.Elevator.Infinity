@@ -1,9 +1,10 @@
 /*
 	The site's footer (.site-footer, the _Footer partial), in three rows. First the link groups (.site-footer__navigation,
 	each .site-footer__group with its .site-footer__heading and .site-footer__links), in columns from md, with the logos
-	(.site-footer__logos) beside them, or below them on small screens. Then the social links (.site-footer__social) and
-	Back to top (.site-footer__back-to-top). Then, under a line, the text and the legal links (.site-footer__legal-links).
-	It's structure only: the logos' height and the headings' size are placeholders for the design's.
+	(.site-footer__logos) beside them, or below them on small screens. Then the social links (.site-footer__social, each
+	a .site-footer__social-icon for the usual sites) and Back to top (.site-footer__back-to-top). Then, under a line, the
+	text and the legal links (.site-footer__legal-links). It's structure only: the logos' height, the headings' size and
+	the icons' size are placeholders for the design's.
 */
 @layer components {
 	.site-footer {
@@ -40,6 +41,15 @@
 
 	.site-footer__social {
 		@apply flex flex-wrap items-center gap-4;
+	}
+
+	/* A known site's icon, in the text colour. */
+	.site-footer__social-icon {
+		@apply block;
+	}
+
+	.site-footer__social-icon svg {
+		@apply size-6;
 	}
 
 	.site-footer__back-to-top {
