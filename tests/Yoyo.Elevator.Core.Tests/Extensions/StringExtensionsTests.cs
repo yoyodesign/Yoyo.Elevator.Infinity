@@ -46,4 +46,27 @@ public class StringExtensionsTests
 	{
 		s.IsNotEmpty().ShouldBeFalse();
 	}
+
+	[Theory]
+	[InlineData(StringWord)]
+	[InlineData(StringPaddedWord)]
+	public void Or_ShouldReturnString_WhenStringHasContent(string s)
+	{
+		s.Or("fallback").ShouldBe(s);
+	}
+
+	[Theory]
+	[InlineData(StringEmpty)]
+	[InlineData(StringNull)]
+	[InlineData(StringWhiteSpace)]
+	public void Or_ShouldReturnFallback_WhenStringIsNullOrWhiteSpace(string? s)
+	{
+		s.Or("fallback").ShouldBe("fallback");
+	}
+
+	[Fact]
+	public void Or_ShouldChain_UntilAStringHasContent()
+	{
+		StringNull.Or(StringWhiteSpace).Or(StringWord).ShouldBe(StringWord);
+	}
 }
