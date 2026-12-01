@@ -1,4 +1,6 @@
 using Yoyo.Elevator.Errors;
+using Yoyo.Elevator.Media;
+using Yoyo.Elevator.Seo;
 
 namespace ElevatorSite.Core.Models;
 
@@ -6,5 +8,20 @@ namespace ElevatorSite.Core.Models;
 // members it already has by name, so Core's features (registered by its own composers) can read the site's content.
 // Renaming one of those properties breaks the build here, rather than a feature quietly at runtime.
 
-/// <summary>The Errors tab's Not found page and Error page, for Core's error pages.</summary>
-public partial class Settings : IErrorSettings;
+/// <summary>The Errors tab's Not found page and Error page, for Core's error pages, and the SEO tab, for its metadata.</summary>
+public partial class Settings : IErrorSettings, ISeoSettings;
+
+/// <summary>Never shown to search engines.</summary>
+public partial class ErrorPage : IErrorPage;
+
+/// <summary>Its title and date, for its metadata.</summary>
+public partial class ArticlePage : IArticlePage;
+
+/// <summary>The SEO tab, on every page type with it.</summary>
+public partial interface ISeoComposition : ISeoPage;
+
+/// <summary>The Listing tab, for description and sharing image fallbacks.</summary>
+public partial interface IListingComposition : IListingPage;
+
+/// <summary>The Alternative text, for the sharing image.</summary>
+public partial interface IMediaDetailsComposition : IMediaDetails;

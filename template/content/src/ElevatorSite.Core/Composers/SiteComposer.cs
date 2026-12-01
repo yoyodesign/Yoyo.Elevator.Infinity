@@ -1,14 +1,11 @@
 using ElevatorSite.Core.Articles;
-using ElevatorSite.Core.Seo;
-using Microsoft.AspNetCore.Builder;
-using Microsoft.AspNetCore.Http;
 using Microsoft.Extensions.DependencyInjection;
 using Umbraco.Cms.Core.Composing;
 using Umbraco.Cms.Core.DependencyInjection;
 using Umbraco.Cms.Search.Core.DependencyInjection;
 using Umbraco.Cms.Search.Provider.Examine.Configuration;
 using Umbraco.Cms.Search.Provider.Examine.DependencyInjection;
-using Umbraco.Cms.Web.Common.ApplicationBuilder;
+using Yoyo.Elevator.Seo;
 
 namespace ElevatorSite.Core.Composers;
 
@@ -35,20 +32,8 @@ public sealed class SiteComposer : IComposer
 
 		builder.Services.AddTransient<ArticleSearch>();
 
-		// Page metadata (titles, descriptions, canonical URLs and sharing), with its settings from Elevator:Seo.
-		builder.Services.Configure<SeoOptions>(builder.Config.GetSection(SeoOptions.Section));
-		builder.Services.AddTransient<PageMetadataBuilder>();
-
-		// /sitemap.xml and /robots.txt, as routes of their own.
-		builder.Services.AddTransient<Sitemap>();
-		builder.Services.AddTransient<RobotsTxt>();
-		builder.Services.Configure<UmbracoPipelineOptions>(options => options.AddFilter(new UmbracoPipelineFilter("Seo")
-		{
-			Endpoints = app => app.UseEndpoints(endpoints =>
-			{
-				endpoints.MapGet("/sitemap.xml", (HttpRequest request, Sitemap sitemap) => sitemap.Get(request));
-				endpoints.MapGet("/robots.txt", (HttpRequest request, RobotsTxt robots) => robots.Get(request));
-			}),
-		}));
+		// Core's page metadata keeps the Article List's page in canonical URLs, so /news/?page=2 is a page of its own. Add a
+		// component's or page type's query string parameter here when it should make a page of its own.
+		builder.Services.Configure<SeoOptions>(options => options.CanonicalQueryParameters.Add(ArticleListQuery.Page));
 	}
 }

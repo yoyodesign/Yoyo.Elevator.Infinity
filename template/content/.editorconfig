@@ -18,3 +18,8 @@ insert_final_newline = false
 # Umbraco Deploy writes these, with CRLF.
 [*.uda]
 end_of_line = crlf
+
+# ModelsBuilder re-declares a composition's properties on its interface, which hides the same properties on the
+# Yoyo.Elevator.Core interfaces it takes on in Models/ElevatorContracts.cs. That's intended: both are the same property.
+[src/*.Core/Models/Generated/*.cs]
+dotnet_diagnostic.CS0108.severity = none

@@ -1,5 +1,4 @@
 using Umbraco.Cms.Core.Models.PublishedContent;
-using Umbraco.Extensions;
 using Yoyo.Elevator.Extensions;
 
 namespace ElevatorSite.Core.Models;
@@ -7,13 +6,9 @@ namespace ElevatorSite.Core.Models;
 public static class SettingsExtensions
 {
 	/// <summary>
-	/// The Settings of the content's site: the first Settings under its Home, or null when there are none.
+	/// The Settings of the content's site: the first Settings under its Home, or null when there are none. For the site's
+	/// name, use Core's <c>GetSiteName()</c>.
 	/// </summary>
 	/// <example><code>var logo = Umbraco.AssignedContentItem.GetSettings()?.Logo;</code></example>
-	public static Settings? GetSettings(this IPublishedContent content) => content.Root().FirstChild<Settings>();
-
-	/// <summary>
-	/// The name of the content's site: the Site name in its Settings, or its Home's name without one.
-	/// </summary>
-	public static string GetSiteName(this IPublishedContent content) => (content.GetSettings()?.SiteName).Or(content.Root().Name);
+	public static Settings? GetSettings(this IPublishedContent content) => content.GetSettings<Settings>();
 }

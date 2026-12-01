@@ -289,41 +289,49 @@ The Styles menu is the `elevatorStyleMenu` toolbar kind from Yoyo.Elevator.Core.
 
 Every page type has the **SEO Composition** (`seoComposition`), which adds an **SEO** tab. Its **Search** group holds the Meta title, Meta description, Hide from search engines and Don't follow links. Its **Sharing** group holds the Sharing title, Sharing description and Sharing image. The **SEO** tab of [Settings](#pages-and-shared-content) holds the site's Title format, Default description and Default sharing image.
 
-The `_Metadata` partial, in the layout's `<head>`, renders the page's `<title>`, meta description, canonical link, robots meta tag and Open Graph tags (with `twitter:card`), leaving out empty ones. `PageMetadataBuilder` (in `ElevatorSite.Core/Seo`) works them out with these fallbacks:
+The `_Metadata` partial, in the layout's `<head>`, renders the page's `<title>`, meta description, canonical link, robots meta tag and Open Graph tags (with `twitter:card`), leaving out empty ones. It all comes from Yoyo.Elevator.Core (see [Core features](#core-features)): its `PageMetadataBuilder` works them out with these fallbacks:
 
 | Field | From |
 |---|---|
 | Title | The Title format (`{page_name} \| {site_name}` when empty), with `{page_name}` the Meta title, an Article Page's title or the page's name, and `{site_name}` the Site name |
 | Description | Meta description, then the Listing summary, then the Default description |
-| Sharing title | Sharing title, then the Meta title, then the page's name |
+| Sharing title | Sharing title, then the title, before the Title format |
 | Sharing description | Sharing description, then the description |
 | Sharing image | Sharing image, then the Listing image, then the Default sharing image, with its Alternative text as `og:image:alt` and `twitter:image:alt` |
-| Canonical URL | The page's own absolute URL, keeping only the query string parameters in `PageMetadataBuilder.CanonicalQueryParameters`: the Article List's `page`. Add a parameter there when a new component's or page type's parameter should make a page of its own. Editors can't change it, because a mistaken canonical URL takes a page out of search results |
+| Canonical URL | The page's own absolute URL, keeping only the query string parameters in `SeoOptions.CanonicalQueryParameters`: the Article List's `page`, added in `SiteComposer`. Add a parameter there when a new component's or page type's parameter should make a page of its own. Editors can't change it, because a mistaken canonical URL takes a page out of search results |
 | Robots | `noindex` when the page is hidden from search engines, is an Error Page, or `Elevator:Seo:AllowIndexing` is off, and `nofollow` when its links aren't to be followed |
 
-Each field's fallbacks are one method in `PageMetadataBuilder`, with a `switch` on the page's model. To make a page type use one of its own properties, such as its heading as its title, add a case before the last one:
+Each field's fallbacks are a method of `PageMetadataBuilder`. To make a page type use one of its own properties, such as its heading as its title, override that method in a subclass, and register the subclass in a composer that composes after Core's:
 
 ```csharp
-private static string Title(IPublishedContent page) => page switch
+public sealed class SitePageMetadataBuilder(IOptions<SeoOptions> options) : PageMetadataBuilder(options)
 {
-	ISeoComposition { MetaTitle: var title } when title.IsNotEmpty() => title,
-	ArticlePage { ArticleHeading: var heading } when heading.IsNotEmpty() => heading,
-	_ => page.Name,
-};
+	protected override string Title(IPublishedContent page) =>
+		page is ArticlePage { ArticleHeading: var heading } && heading.IsNotEmpty() ? heading : base.Title(page);
+}
+
+[ComposeAfter(typeof(SeoComposer))]
+public sealed class SeoOverridesComposer : IComposer
+{
+	public void Compose(IUmbracoBuilder builder) =>
+		builder.Services.AddTransient<PageMetadataBuilder, SitePageMetadataBuilder>();
+}
 ```
+
+To change the markup, add your own `Views/Shared/_Metadata.cshtml`, which replaces Core's. Start from a copy of Core's (`src/Yoyo.Elevator.Core/Views/Shared/_Metadata.cshtml` in the Elevator Forever repo), so you keep its tags.
 
 **Turn off `Elevator:Seo:AllowIndexing` on QA and UAT**, in their own settings or with `Elevator__Seo__AllowIndexing=false`, so test sites stay out of search engines.
 
-**`/sitemap.xml`** lists every published page of the site with a template, so Settings and the Shared folder's people and tags are left out, and so are pages hidden from search engines. Each has its absolute URL and the date it was last updated. It's empty when `AllowIndexing` is off. It's a route, `Sitemap` in `ElevatorSite.Core/Seo`, registered in `SiteComposer`, so it needs no page or template. In a multi-site install, each domain gets its own site's pages.
+**`/sitemap.xml`** lists every published page of the site with a template, so Settings and the Shared folder's people and tags are left out, and so are pages hidden from search engines. Each has its absolute URL and the date it was last updated. It's empty when `AllowIndexing` is off. It's a route, Core's `Sitemap`, so it needs no page or template. In a multi-site install, each domain gets its own site's pages.
 
-**`/robots.txt`** lets search engines crawl everything and points them to `/sitemap.xml` on the same domain. When `AllowIndexing` is off, it disallows everything instead. It's a route too, `RobotsTxt` in `ElevatorSite.Core/Seo`.
+**`/robots.txt`** lets search engines crawl everything and points them to `/sitemap.xml` on the same domain. When `AllowIndexing` is off, it disallows everything instead. It's a route too, Core's `RobotsTxt`.
 
 ## Core features
 
 Elevator's own features live in the Yoyo.Elevator.Core package, so a fix or a change in best practice reaches every site with a package update. Core's composers set them up automatically. Core can't see this site's ModelsBuilder models, so it reads content through small interfaces of its own, and `Models/ElevatorContracts.cs` gives the models those interfaces, one line each:
 
 ```csharp
-public partial class Settings : IErrorSettings;
+public partial class Settings : IErrorSettings, ISeoSettings;
 ```
 
 The model already has the interface's properties by name, so there's nothing to implement. If a property is renamed, the build fails on that line, instead of the feature quietly stopping.
@@ -331,6 +339,14 @@ The model already has the interface's properties by name, so there's nothing to 
 | Feature | Interface | Model |
 |---|---|---|
 | [Error pages](#pages-and-shared-content) | `IErrorSettings` (`NotFoundPage`, `ErrorPage`) | Settings |
+| [SEO and sharing](#seo-and-sharing) | `ISeoSettings` (`SiteName`, `TitleFormat`, `DefaultDescription`, `DefaultSharingImage`) | Settings |
+| | `ISeoPage` (the SEO tab's fields) | `ISeoComposition`, so every page type with the SEO tab |
+| | `IListingPage` (`ListingSummary`, `ListingImage`) | `IListingComposition` |
+| | `IArticlePage` (`Title`, `Date`) | Article Page |
+| | `IErrorPage` (no properties: never indexed) | Error Page |
+| | `IMediaDetails` (`AlternativeText`) | `IMediaDetailsComposition`, so Images and SVGs |
+
+A composition's interface (`ISeoComposition`) re-declares its properties, which "hides" the same ones on Core's interface. That's harmless, since both are the same property, so `.editorconfig` turns off that warning (CS0108) for the generated models.
 
 To change a feature, from lightest to heaviest:
 
