@@ -1,13 +1,14 @@
 @*
 	The site's footer, from the Footer tab of its Settings: the link groups (each heading plain, or a link with a Heading
-	link) and the logos, then the social links (icons for the usual sites, from SocialIcons) and Back to top, then the
-	text, with {year} and {site_name} filled in, and the legal links. Links without a URL, such as unpublished pages, are
-	left out.
+	link) and the logos, then the social links (icons for the usual sites, from Core's SocialIcons) and Back to top,
+	then the text, with {year} and {site_name} filled in, and the legal links. Links without a URL, such as unpublished
+	pages, are left out.
 	<partial name="_Footer" />
 *@
 @inherits UmbracoViewPage
-@using ElevatorSite.Core.Social
 @using Umbraco.Cms.Core.Strings
+@using Yoyo.Elevator.Social
+@inject SocialIcons SocialIcons
 @{
 	var settings = Model.GetSettings();
 	var groups = settings?.LinkGroups?.Select(block => block.Content).OfType<FooterLinkGroup>().ToList() ?? [];

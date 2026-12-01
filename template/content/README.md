@@ -171,7 +171,18 @@ Below `lg`, the same `<nav>` is a full-screen **popover**: a **Menu** button ope
 
 - **Link groups**: a Block List of **Footer Link Groups** (`footerLinkGroup`), shown in columns, each with a **Heading** over its **Links**. Give a group a **Heading link** to make its heading a link: the Heading is then the link's text, or the link's name when the Heading is empty.
 - **Logos**: images or SVGs, such as a regulator's or B Corp's (the **Logos Picker** data type). Each one's alt text is its Alternative text in the media library.
-- **Social links**: links to the site's profiles. A link to Bluesky, Facebook, Instagram, LinkedIn, Pinterest, X (or Twitter) or YouTube shows that site's icon, found by the link's domain in `ElevatorSite.Core/Social/SocialIcons.cs`, with the link's name (or the site's) as its label for screen readers. A link to any other site shows its name. The icons are in `src/ElevatorSite.UI/static/social.svg` (from [Simple Icons](https://simpleicons.org), CC0), served at `/assets/social.svg`: to add a site, add its `<symbol>` there and its domain to `SocialIcons`.
+- **Social links**: links to the site's profiles. A link to Bluesky, Facebook, Instagram, LinkedIn, Pinterest, X (or Twitter) or YouTube shows that site's icon, found by the link's domain by Core's `SocialIcons`, with the link's name (or the site's) as its label for screen readers. A link to any other site shows its name. The icons are Core's sprite (from [Simple Icons](https://simpleicons.org), CC0), served at `/App_Plugins/Yoyo.Elevator/social.svg`. To use your own icons, or add a site, set `SocialIconOptions` in `SiteComposer`:
+
+  ```csharp
+  builder.Services.Configure<SocialIconOptions>(options =>
+  {
+  	// Your own sprite for every site, with the same symbol ids as Core's, such as "linkedin".
+  	options.SpritePath = "/assets/social.svg";
+
+  	// Another site, or a different icon for one, optionally from a sprite of its own.
+  	options.Sites["mastodon.social"] = new("mastodon", "Mastodon", "/assets/more-social.svg");
+  });
+  ```
 - **Text**: rich text at the bottom, such as the copyright and registration details. `{year}` becomes the current year and `{site_name}` the Site name (`GetSiteName()`, which falls back to the home page's name), e.g. "{site_name} © {year}. All rights reserved.".
 - **Legal links**: links below the text, such as the privacy policy.
 
@@ -345,6 +356,7 @@ The model already has the interface's properties by name, so there's nothing to 
 | | `IArticlePage` (`Title`, `Date`) | Article Page |
 | | `IErrorPage` (no properties: never indexed) | Error Page |
 | | `IMediaDetails` (`AlternativeText`) | `IMediaDetailsComposition`, so Images and SVGs |
+| [Social icons](#footer) in the footer | None: set `SocialIconOptions` to change them | |
 
 A composition's interface (`ISeoComposition`) re-declares its properties, which "hides" the same ones on Core's interface. That's harmless, since both are the same property, so `.editorconfig` turns off that warning (CS0108) for the generated models.
 
