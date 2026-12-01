@@ -1,5 +1,6 @@
 using Umbraco.Cms.Core.Models.PublishedContent;
 using Umbraco.Cms.Core.PropertyEditors;
+using Yoyo.Elevator.Extensions;
 
 namespace Yoyo.Elevator.PropertyEditors;
 
@@ -33,7 +34,6 @@ public sealed class IconPickerPropertyValueConverter : PropertyValueConverterBas
 			return null;
 		}
 
-		var spritePath = configuration?.SpritePath?.Trim();
-		return new Icon(source.Trim(), string.IsNullOrEmpty(spritePath) ? IconPickerConfiguration.DefaultSpritePath : spritePath);
+		return new Icon(source.Trim(), (configuration?.SpritePath).Or(IconPickerConfiguration.DefaultSpritePath).Trim());
 	}
 }
