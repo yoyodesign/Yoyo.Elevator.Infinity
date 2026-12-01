@@ -159,7 +159,9 @@ The header's **main navigation** (the `_MainNavigation` partial) is the **Main n
 - **Link**: the item itself, always a link. Its name is its text. An item without a link is left out.
 - **Links**, **Text**, **Text link** and **Promo**: any of them gives the item a panel, opened by a toggle beside its link, with the text and the text link (shown as a `button`), then the links, then the promoted page as a [card](#cards).
 
-The panels are `<details>`, so they open and close without a script, and they share a `name`, so opening one closes the others. Clicking elsewhere or pressing Escape doesn't close one. A link without a URL, such as an unpublished page, is left out. The link to the current page has `aria-current="page"`, and an item's link has `aria-current="true"` on the pages below it. The structure is in `src/ElevatorSite.UI/src/navigation.css`: an open panel spans the header below it, in three columns.
+The panels are `<details>`, so they open and close without a script, and they share a `name`, so opening one closes the others. Clicking elsewhere or pressing Escape doesn't close one. A link without a URL, such as an unpublished page, is left out. The link to the current page has `aria-current="page"`, and an item's link has `aria-current="true"` on the pages below it. The structure is in `src/ElevatorSite.UI/src/navigation.css`: from `lg`, an open panel spans the header below it, in three columns.
+
+Below `lg`, the same `<nav>` is a full-screen **popover**: a **Menu** button opens it, and its **Close** button or Escape closes it, with no script. The items are stacked, the panels open in place under their links, and the page behind doesn't scroll. There's one copy of the navigation's markup for every screen size. To switch at another width, change the `lg` variants in `navigation.css`.
 
 ## Pages and shared content
 

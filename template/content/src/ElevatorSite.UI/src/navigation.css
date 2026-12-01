@@ -1,25 +1,55 @@
 /*
-	The main navigation (.main-navigation, the _MainNavigation partial): a row of items (.main-navigation__item), each a
-	link (.main-navigation__link) and, with a panel, the toggle beside it (.main-navigation__toggle). An open panel's
-	content (.main-navigation__content) spans the header below it, in three columns: the intro (.main-navigation__intro),
-	the links (.main-navigation__links) and the promo (.main-navigation__promo). The current page and section are marked
-	with aria-current. It's structure only: the panel's background is the page's, and the rest is the design's.
+	The main navigation (.main-navigation, the _MainNavigation partial): its items (.main-navigation__item), each a link
+	(.main-navigation__link) and, with a panel (.main-navigation__panel), the toggle beside it (.main-navigation__toggle).
+	A panel's content (.main-navigation__content) has the intro (.main-navigation__intro), the links
+	(.main-navigation__links) and the promo (.main-navigation__promo). The current page and section are marked with
+	aria-current.
+
+	Below lg, the navigation is a full-screen popover, opened by the Menu button (.main-navigation__menu) and closed by
+	its Close button (.main-navigation__close) or Escape, with the items stacked and the panels opening in place. From lg,
+	it's a row in the header, and an open panel spans the header below it, in three columns. Change the lg variants to
+	switch at another width. It's structure only: the backgrounds are the page's, and the rest is the design's.
 */
 @layer components {
-	.main-navigation__items {
-		@apply flex flex-wrap items-center gap-6;
+	.main-navigation__menu,
+	.main-navigation__close {
+		@apply button lg:hidden;
 	}
 
+	.main-navigation__close {
+		@apply self-end;
+	}
+
+	/* A popover until lg. Its display is only set when it's open, so it stays hidden until then. */
+	.main-navigation {
+		@apply fixed inset-0 m-0 size-full max-h-none max-w-none overflow-y-auto overscroll-contain border-0 bg-[Canvas] p-6;
+		@apply lg:static lg:block lg:size-auto lg:overflow-visible lg:bg-transparent lg:p-0;
+	}
+
+	.main-navigation:popover-open {
+		@apply flex flex-col gap-6;
+	}
+
+	.main-navigation__items {
+		@apply flex flex-col gap-4 lg:flex-row lg:flex-wrap lg:items-center lg:gap-6;
+	}
+
+	/* Below lg, a panel takes the item's full width under its link, and the toggle stays beside the link. */
 	.main-navigation__item {
-		@apply flex items-center gap-1;
+		@apply relative flex flex-wrap items-center gap-1 lg:static;
+	}
+
+	.main-navigation__panel {
+		@apply w-full lg:w-auto;
 	}
 
 	.main-navigation__toggle {
-		@apply cursor-pointer;
+		@apply absolute top-0 right-0 cursor-pointer lg:static;
 	}
 
 	.main-navigation__content {
-		@apply absolute inset-x-0 top-full z-40 grid gap-8 bg-[Canvas] p-8 md:grid-cols-3;
+		@apply grid gap-6 pt-4;
+		@apply lg:absolute lg:inset-x-0 lg:top-full lg:z-40 lg:grid-cols-3 lg:gap-8 lg:bg-[Canvas] lg:p-8;
 	}
 
 	.main-navigation__intro {
@@ -28,5 +58,10 @@
 
 	.main-navigation__links {
 		@apply flex flex-col gap-3;
+	}
+
+	/* Stops the page behind the open menu from scrolling. */
+	body:has(.main-navigation:popover-open) {
+		@apply overflow-hidden;
 	}
 }

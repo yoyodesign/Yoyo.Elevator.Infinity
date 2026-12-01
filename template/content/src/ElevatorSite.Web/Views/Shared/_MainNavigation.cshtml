@@ -2,6 +2,7 @@
 	The main navigation, from the Main navigation in Settings. Each item is its link, and when it has links, text, a text
 	link or a promo, a toggle beside it that opens its panel. Panels are <details> with one name, so opening one closes
 	the others. An item without a link is left out, and so is any link without a URL, such as an unpublished page.
+	On small screens, the navigation is a popover, opened by the Menu button and closed by its Close button or Escape.
 	<partial name="_MainNavigation" model="settings?.MainNavigation" />
 *@
 @inherits UmbracoViewPage<BlockListModel>
@@ -20,7 +21,11 @@
 	return;
 }
 
-<nav class="main-navigation" aria-label="Main">
+<button class="main-navigation__menu" type="button" popovertarget="main-navigation">Menu</button>
+
+<nav id="main-navigation" class="main-navigation" aria-label="Main" popover>
+	<button class="main-navigation__close" type="button" popovertarget="main-navigation" popovertargetaction="hide">Close</button>
+
 	<ul class="main-navigation__items">
 		@foreach (var item in items)
 		{
