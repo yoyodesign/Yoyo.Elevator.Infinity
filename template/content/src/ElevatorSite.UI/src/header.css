@@ -1,0 +1,18 @@
+/*
+	The site's header (.site-header, the _Header partial) with its logo (.site-header__logo), and the skip link before it
+	(.skip-link), which stays hidden until it's focused, so keyboard users can jump straight to the main content. It's
+	structure only: the logo's height is a placeholder for the design's.
+*/
+@layer components {
+	.skip-link {
+		@apply sr-only focus:not-sr-only focus:absolute focus:top-0 focus:left-0 focus:z-50 focus:bg-[Canvas] focus:p-4;
+	}
+
+	.site-header {
+		@apply flex items-center justify-between gap-6;
+	}
+
+	.site-header__logo img {
+		@apply block h-12 w-auto;
+	}
+}

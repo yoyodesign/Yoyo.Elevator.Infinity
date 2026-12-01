@@ -27,6 +27,23 @@
           "Name": "Site name"
         }
       ]
+    },
+    {
+      "Key": "ff6fb7cb-799d-48c5-8ae7-a97e84bdd6bb",
+      "Name": "Header",
+      "SortOrder": 1,
+      "Type": 1,
+      "Alias": "header",
+      "PropertyTypes": [
+        {
+          "Key": "8f9095cf-b7ab-4dcd-aebb-de4b1486827f",
+          "Alias": "logo",
+          "DataType": "umb://data-type/bd8e55a484394d55b7704567893bc4d6",
+          "ValueType": "Umbraco.Cms.Core.Models.MediaWithCrops",
+          "Description": "An image or SVG, linking to the home page. Its alt text is the Site name. Leave empty to show the Site name instead.",
+          "Name": "Logo"
+        }
+      ]
     }
   ],
   "PropertyTypes": [],
@@ -34,6 +51,10 @@
   "Dependencies": [
     {
       "Udi": "umb://data-type/0cc0eba1996042c9bf9b60e150b429ae",
+      "Ordering": true
+    },
+    {
+      "Udi": "umb://data-type/bd8e55a484394d55b7704567893bc4d6",
       "Ordering": true
     },
     {

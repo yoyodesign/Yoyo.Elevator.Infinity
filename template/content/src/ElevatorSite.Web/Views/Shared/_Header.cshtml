@@ -1,0 +1,30 @@
+@*
+	The site's header, from its Settings: the logo, linking to the home page, or the Site name in its place. Without a
+	Site name, the home page's name is used.
+	<partial name="_Header" />
+*@
+@inherits UmbracoViewPage
+@{
+	var home = Model.Root();
+	var settings = Model.GetSettings();
+	var siteName = settings?.SiteName.IsNotEmpty() == true ? settings.SiteName : home.Name;
+}
+
+<header class="site-header">
+	<a class="site-header__logo" href="@home.Url()">
+		@switch (settings?.Logo?.Content)
+		{
+			case Image image:
+				<img src="@settings.Logo.MediaUrl()" alt="@siteName" width="@image.UmbracoWidth" height="@image.UmbracoHeight" />
+				break;
+
+			case UmbracoMediaVectorGraphics:
+				<img src="@settings.Logo.MediaUrl()" alt="@siteName" />
+				break;
+
+			default:
+				<text>@siteName</text>
+				break;
+		}
+	</a>
+</header>

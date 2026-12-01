@@ -9,7 +9,13 @@
 	<script type="module" src="~/assets/main.js" asp-append-version="true"></script>
 </head>
 <body>
-	@RenderBody()
+	<a class="skip-link" href="#main">Skip to content</a>
+	<partial name="_Header" />
+
+	<main id="main">
+		@RenderBody()
+	</main>
+
 	<partial name="_FormScripts" />
 </body>
 </html>

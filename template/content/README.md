@@ -150,6 +150,10 @@ Render a card, a heading that links somewhere with an optional description, date
 
 The whole card is its link's target. Their styles are in `src/ElevatorSite.UI/src/card.css` (`.card-list`, `.card` and its `.card__…` parts). `_CardList` renders nothing when there are no cards.
 
+### Layout and header
+
+`Shared/_Layout.cshtml` wraps every page: a "Skip to content" link first, hidden until it's focused, then the `_Header` partial, then the page inside `<main id="main">`, which the skip link jumps to. The header shows the **Logo** from the Header tab of [Settings](#pages-and-shared-content) (an image or SVG, picked with the **Logo Picker** data type), linking to the home page, with the **Site name** as its alt text. Without a logo it shows the Site name as text, and without that, the home page's name. Its structure is in `src/ElevatorSite.UI/src/header.css` (`.skip-link`, `.site-header` and `.site-header__logo`).
+
 ## Pages and shared content
 
 - **Content Page** (`contentPage`) is a page built from components. It can sit under the home page and under other Content Pages, to any depth.
