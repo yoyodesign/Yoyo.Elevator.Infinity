@@ -85,6 +85,12 @@ Core's backoffice extensions (property editor UIs and so on) are TypeScript in `
 - `@umbraco-cms/backoffice` in `Client/package.json` is only used for types. Keep it on the same minimum Umbraco version as `Directory.Packages.props`.
 - `@umbraco-forms/backoffice` is also only used for types: the component block label looks up form names with Forms' own module, which it imports when it needs it, so sites without Forms still work. Keep it on the Umbraco Forms version in `template/content/Directory.Packages.props`.
 
+### Site features and contracts
+
+Core holds as much of Elevator's site logic as it can, such as the error pages in `Errors/`, so fixes reach every site with a package update. Each feature has its own composer, which Umbraco runs automatically, so sites don't register anything.
+
+The schema stays in each site (Umbraco Deploy owns it), and Core can't see a site's ModelsBuilder models. So a feature reads content through a small interface of its own, such as `IErrorSettings`. The site gives its models those interfaces in `Models/ElevatorContracts.cs`, one line each, e.g. `public partial class Settings : IErrorSettings;`. Keep these interfaces small, and name their members exactly as the template's properties, since the template's models must match them. Changing one is a breaking change for every site.
+
 ### Publishing a new version
 
 Bitbucket Pipelines publishes from a **tag**. It also builds and tests every pull request and every push to `main` (`bitbucket-pipelines.yml`).
