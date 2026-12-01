@@ -31,14 +31,7 @@
 	var (articles, total) = await ArticleSearch.GetArticlesAsync(listings, tags, selectedTag, Model.Content.Count, page, pageSize);
 	var pageCount = pageSize > 0 ? (total + pageSize - 1) / pageSize : 1;
 
-	var cards = new CardListViewModel(
-	[
-		.. articles.Select(article => new Card(article.Name, article.Url())
-		{
-			Date = article.Date == default ? null : article.Date,
-			Tags = [.. article.Tags?.OfType<Tag>().Select(tag => tag.Name) ?? []],
-		}),
-	]);
+	var cards = new CardListViewModel([.. articles.Select(article => article.ToCard())]);
 
 	string PageUrl(int pageNumber)
 	{

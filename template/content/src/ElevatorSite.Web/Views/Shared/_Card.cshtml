@@ -1,5 +1,5 @@
 @*
-	Renders a card: a heading that links to the card's URL, and optionally a description, a date and tags. The whole card
+	Renders a card: a heading that links to the card's URL, and optionally an image, a description, a date and tags. The whole card
 	is the link's target.
 	<partial name="_Card" model="card" />
 *@
@@ -7,6 +7,12 @@
 @model Card
 
 <article class="card">
+	@* Resized for a card, and decorative: the heading says where the card goes. *@
+	@if (Model.Image is not null)
+	{
+		<img class="card__image" src="@Model.Image.GetCropUrl(width: 800)" alt="" loading="lazy" />
+	}
+
 	@* A heading with only an element: the tag helper renders the link in it. *@
 	<elevator-heading value="new Heading(string.Empty, Model.HeadingElement)" class="card__heading">
 		<a href="@Model.Url">@Model.Heading</a>

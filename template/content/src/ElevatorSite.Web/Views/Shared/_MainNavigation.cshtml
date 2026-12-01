@@ -76,7 +76,7 @@
 								@if (item.Promo is not null)
 								{
 									// A paragraph, not a heading, so the navigation adds no headings to the page.
-									var promo = new Card(item.Promo.Name, item.Promo.Url()) { HeadingElement = "p" };
+									var promo = item.Promo.ToCard() with { HeadingElement = "p" };
 
 									<div class="main-navigation__promo">
 										<partial name="_Card" model="promo" />

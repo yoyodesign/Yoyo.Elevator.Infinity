@@ -1,0 +1,73 @@
+{
+  "Name": "Listing Composition",
+  "Alias": "listingComposition",
+  "AllowedTemplates": [],
+  "HistoryCleanup": {},
+  "Icon": "icon-thumbnails-small",
+  "Thumbnail": "folder.png",
+  "Description": "The Listing tab: how the page appears in lists of pages elsewhere on the site, such as cards. It also fills in the SEO tab\u0027s description and sharing image when they\u0027re empty.",
+  "Permissions": {
+    "AllowedChildContentTypes": []
+  },
+  "Parent": "umb://document-type-container/fe78add2dbcd41bbaffd84cd4b4b490c",
+  "CompositionContentTypes": [],
+  "PropertyGroups": [
+    {
+      "Key": "097ed97f-554a-43bf-8ded-8f419240dc54",
+      "Name": "Listing",
+      "SortOrder": 9,
+      "Type": 1,
+      "Alias": "listing",
+      "PropertyTypes": [
+        {
+          "Key": "455b1d26-0fed-4e75-8fc0-3292d45c3d0e",
+          "Alias": "listingSummary",
+          "DataType": "umb://data-type/c6bac0dd4ab945b18e30e4b619ee5da3",
+          "ValueType": "System.String",
+          "Description": "A sentence or two about the page, shown in lists. It\u0027s also the meta description when the SEO tab has none.",
+          "Name": "Listing summary",
+          "SortOrder": 2
+        },
+        {
+          "Key": "60b9c2b3-4f41-4e9f-aafa-c991c3d48557",
+          "Alias": "listingHeading",
+          "DataType": "umb://data-type/0cc0eba1996042c9bf9b60e150b429ae",
+          "ValueType": "System.String",
+          "Description": "The page\u0027s heading in lists, such as a shorter one. Leave empty to use the page\u0027s name.",
+          "Name": "Listing heading"
+        },
+        {
+          "Key": "667b7bbb-b796-4548-bc84-cb89e52d2c22",
+          "Alias": "listingImage",
+          "DataType": "umb://data-type/ad9f0cf2bda245d59ea1a63cfc873fd3",
+          "ValueType": "Umbraco.Cms.Core.Models.MediaWithCrops",
+          "Description": "The page\u0027s image in lists, ideally 1200 \u00D7 800. It\u0027s also the sharing image when the SEO tab has none.",
+          "Name": "Listing image",
+          "SortOrder": 1
+        }
+      ]
+    }
+  ],
+  "PropertyTypes": [],
+  "Udi": "umb://document-type/d8b7c546553c4a5f926726ddfea07380",
+  "Dependencies": [
+    {
+      "Udi": "umb://data-type/0cc0eba1996042c9bf9b60e150b429ae",
+      "Ordering": true
+    },
+    {
+      "Udi": "umb://data-type/ad9f0cf2bda245d59ea1a63cfc873fd3",
+      "Ordering": true
+    },
+    {
+      "Udi": "umb://data-type/c6bac0dd4ab945b18e30e4b619ee5da3",
+      "Ordering": true
+    },
+    {
+      "Udi": "umb://document-type-container/fe78add2dbcd41bbaffd84cd4b4b490c",
+      "Ordering": true
+    }
+  ],
+  "__type": "Umbraco.Deploy.Infrastructure,Umbraco.Deploy.Infrastructure.Artifacts.ContentType.DocumentTypeArtifact",
+  "__version": "17.4.0"
+}

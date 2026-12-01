@@ -37,7 +37,7 @@ Sign in to the backoffice at `/umbraco` with `development@yoyodesign.com` and th
 
 ### Starter content
 
-`src/ElevatorSite.Web/umbraco/Deploy/starter-content.zip` holds content, media and forms to start from: the home page and its Settings (with a main navigation, Volunteer and Donate buttons, and a footer with four social links and a B Corp logo), About, Get involved, Contact, Privacy policy and Terms and conditions pages, a News page with 20 articles to list, filter and page through, and the Shared folder's 5 authors and 5 tags (see [Pages and shared content](#pages-and-shared-content)). The "Example form" has one of each Umbraco Forms field type, to style and test with, except the three reCAPTCHA types, which show an error until their keys are configured. Whenever a build finds no local database, it prepares that ZIP for Umbraco Deploy to import on the next startup, so everyone who clones the site gets the same content on their first run. To get it again, delete `umbraco/Data/` and run the site.
+`src/ElevatorSite.Web/umbraco/Deploy/starter-content.zip` holds content, media and forms to start from: the home page and its Settings (with a main navigation, Volunteer and Donate buttons, and a footer with four social links and a B Corp logo), About, Get involved, Contact, Privacy policy and Terms and conditions pages, a News page with 20 articles to list, filter and page through (each with a photo and summary on its Listing tab, from [Picsum](https://picsum.photos), free to use under the Unsplash licence), and the Shared folder's 5 authors and 5 tags (see [Pages and shared content](#pages-and-shared-content)). The "Example form" has one of each Umbraco Forms field type, to style and test with, except the three reCAPTCHA types, which show an error until their keys are configured. Whenever a build finds no local database, it prepares that ZIP for Umbraco Deploy to import on the next startup, so everyone who clones the site gets the same content on their first run. To get it again, delete `umbraco/Data/` and run the site.
 
 This happens only in Debug builds and only with `appsettings.Development.json`, which turns on Deploy's `ImportOnStartup`. Servers never import it. Deploy imports content before it deploys the schema from git, so the build also zips `umbraco/Deploy/Revision` and that's imported first.
 
@@ -139,14 +139,16 @@ The default settings for new forms are in `appsettings.json` under `Umbraco:Form
 
 ### Cards
 
-Render a card, a heading that links somewhere with an optional description, date and tags, with the `_Card` partial, and a grid of them with `_CardList`. Their models are in `ElevatorSite.Core/Cards`: a `Card` for each, and a `CardListViewModel` for the list, whose `HeadingElement` (`"h2"` unless you give one) is used for every card's heading, e.g. `"h3"` under a component's own heading, or `"p"` when the cards shouldn't add headings to the page:
+Render a card, a heading that links somewhere with an optional image, description, date and tags, with the `_Card` partial, and a grid of them with `_CardList`. Their models are in `ElevatorSite.Core/Cards`: a `Card` for each, and a `CardListViewModel` for the list, whose `HeadingElement` (`"h2"` unless you give one) is used for every card's heading, e.g. `"h3"` under a component's own heading, or `"p"` when the cards shouldn't add headings to the page:
 
 ```cshtml
 @{
-	var cards = new CardListViewModel([.. articles.Select(article => new Card(article.Name, article.Url()) { Date = article.Date })], "h3");
+	var cards = new CardListViewModel([.. articles.Select(article => article.ToCard())], "h3");
 }
 <partial name="_CardList" model="cards" />
 ```
+
+`ToCard()` makes a page's card from its [Listing tab](#pages-and-shared-content): its Listing heading (or name), Listing summary and Listing image, with an Article Page's date and tags. The Article List and the main navigation's promos both use it. A card's image is resized to 800 pixels wide, loads lazily, and has empty alt text for now, because the heading already says where the card goes.
 
 The whole card is its link's target. Their styles are in `src/ElevatorSite.UI/src/card.css` (`.card-list`, `.card` and its `.card__…` parts). `_CardList` renders nothing when there are no cards.
 
@@ -176,6 +178,8 @@ Below `lg`, the same `<nav>` is a full-screen **popover**: a **Menu** button ope
 A **Back to top** link (`href="#top"`, which browsers treat as the top of the page) sits beside the social links. Links without a URL, such as unpublished pages, are left out. The structure is in `src/ElevatorSite.UI/src/footer.css`.
 
 ## Pages and shared content
+
+Every page type has two compositions, from the Compositions folder under Pages: the **Listing Composition** and the [SEO Composition](#seo-and-sharing). The **Listing** tab is how a page appears in lists elsewhere on the site, such as [cards](#cards): a **Listing heading** (or the page's name), a **Listing image** and a **Listing summary**. The image and summary also fill in the page's sharing image and meta description when its SEO tab leaves them empty.
 
 - **Content Page** (`contentPage`) is a page built from components. It can sit under the home page and under other Content Pages, to any depth.
 - **Article Listing Page** (`articleListingPage`), such as News, holds **Article Pages** (`articlePage`), which the backoffice shows as a list view. An Article Page has a **Date** (shown to readers, and the order articles are listed in), **Authors** and **Tags**. The listing page shows its articles with an [Article List](#article-list) component.
@@ -287,10 +291,10 @@ The `_Metadata` partial, in the layout's `<head>`, renders the page's `<title>`,
 | Field | From |
 |---|---|
 | Title | The Title format (`{page_name} \| {site_name}` when empty), with `{page_name}` the Meta title or the page's name, and `{site_name}` the Site name |
-| Description | Meta description, then the Default description |
+| Description | Meta description, then the Listing summary, then the Default description |
 | Sharing title | Sharing title, then the Meta title, then the page's name |
 | Sharing description | Sharing description, then the description |
-| Sharing image | Sharing image, then the Default sharing image |
+| Sharing image | Sharing image, then the Listing image, then the Default sharing image |
 | Canonical URL | The page's own absolute URL, keeping only the query string parameters in `PageMetadataBuilder.CanonicalQueryParameters`: the Article List's `page`. Add a parameter there when a new component's or page type's parameter should make a page of its own. Editors can't change it, because a mistaken canonical URL takes a page out of search results |
 | Robots | `noindex` when the page is hidden from search engines or `Elevator:Seo:AllowIndexing` is off, and `nofollow` when its links aren't to be followed |
 

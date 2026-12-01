@@ -20,7 +20,7 @@ namespace ElevatorSite.Core.Models
 {
 	/// <summary>Home Page</summary>
 	[PublishedModel("homePage")]
-	public partial class HomePage : PublishedContentModel, IComponentsComposition, ISeoComposition
+	public partial class HomePage : PublishedContentModel, IComponentsComposition, IListingComposition, ISeoComposition
 	{
 		// helpers
 #pragma warning disable 0109 // new is redundant
@@ -56,6 +56,30 @@ namespace ElevatorSite.Core.Models
 		[global::System.Diagnostics.CodeAnalysis.MaybeNull]
 		[ImplementPropertyType("components")]
 		public virtual global::Umbraco.Cms.Core.Models.Blocks.BlockListModel Components => global::ElevatorSite.Core.Models.ComponentsComposition.GetComponents(this, _publishedValueFallback);
+
+		///<summary>
+		/// Listing heading: The page's heading in lists, such as a shorter one. Leave empty to use the page's name.
+		///</summary>
+		[global::System.CodeDom.Compiler.GeneratedCodeAttribute("Umbraco.ModelsBuilder.Embedded", "")]
+		[global::System.Diagnostics.CodeAnalysis.MaybeNull]
+		[ImplementPropertyType("listingHeading")]
+		public virtual string ListingHeading => global::ElevatorSite.Core.Models.ListingComposition.GetListingHeading(this, _publishedValueFallback);
+
+		///<summary>
+		/// Listing image: The page's image in lists, ideally 1200 × 800. It's also the sharing image when the SEO tab has none.
+		///</summary>
+		[global::System.CodeDom.Compiler.GeneratedCodeAttribute("Umbraco.ModelsBuilder.Embedded", "")]
+		[global::System.Diagnostics.CodeAnalysis.MaybeNull]
+		[ImplementPropertyType("listingImage")]
+		public virtual global::Umbraco.Cms.Core.Models.MediaWithCrops ListingImage => global::ElevatorSite.Core.Models.ListingComposition.GetListingImage(this, _publishedValueFallback);
+
+		///<summary>
+		/// Listing summary: A sentence or two about the page, shown in lists. It's also the meta description when the SEO tab has none.
+		///</summary>
+		[global::System.CodeDom.Compiler.GeneratedCodeAttribute("Umbraco.ModelsBuilder.Embedded", "")]
+		[global::System.Diagnostics.CodeAnalysis.MaybeNull]
+		[ImplementPropertyType("listingSummary")]
+		public virtual string ListingSummary => global::ElevatorSite.Core.Models.ListingComposition.GetListingSummary(this, _publishedValueFallback);
 
 		///<summary>
 		/// Meta description: The page's description in search results. Leave empty to use the Default description in Settings.

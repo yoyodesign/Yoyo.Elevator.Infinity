@@ -18,7 +18,8 @@
   "Parent": "umb://document-type-container/300a8c77305745fbac242f7b304eb43a",
   "CompositionContentTypes": [
     "umb://document-type/12d8aa0f49ff4a5da0f1a89101fe4417",
-    "umb://document-type/3990be95aa784df9a828c2d521923d6c"
+    "umb://document-type/3990be95aa784df9a828c2d521923d6c",
+    "umb://document-type/d8b7c546553c4a5f926726ddfea07380"
   ],
   "PropertyGroups": [],
   "PropertyTypes": [],
@@ -43,6 +44,10 @@
     {
       "Udi": "umb://document-type/a7de22c68a174dbbadb2d50e43b33950",
       "Mode": "Exist"
+    },
+    {
+      "Udi": "umb://document-type/d8b7c546553c4a5f926726ddfea07380",
+      "Ordering": true
     },
     {
       "Udi": "umb://template/c39d60e9f48848d9a9aaf81c18eca08b",

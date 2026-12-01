@@ -53,17 +53,25 @@ public sealed class PageMetadataBuilder(IOptions<SeoOptions> options)
 		_ => page.Name,
 	};
 
-	/// <summary>The description: the Meta description, or none, so the Default description in Settings is used.</summary>
+	/// <summary>
+	/// The description: the Meta description, then the Listing summary, or none, so the Default description in Settings
+	/// is used.
+	/// </summary>
 	private static string? Description(IPublishedContent page) => page switch
 	{
 		ISeoComposition { MetaDescription: var description } when description.IsNotEmpty() => description,
+		IListingComposition { ListingSummary: var summary } when summary.IsNotEmpty() => summary,
 		_ => null,
 	};
 
-	/// <summary>The sharing image: the Sharing image, or none, so the Default sharing image in Settings is used.</summary>
+	/// <summary>
+	/// The sharing image: the Sharing image, then the Listing image, or none, so the Default sharing image in Settings is
+	/// used.
+	/// </summary>
 	private static MediaWithCrops? SharingImage(IPublishedContent page) => page switch
 	{
 		ISeoComposition { SharingImage: { } image } => image,
+		IListingComposition { ListingImage: { } image } => image,
 		_ => null,
 	};
 
