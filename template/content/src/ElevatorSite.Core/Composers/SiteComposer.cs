@@ -39,12 +39,16 @@ public sealed class SiteComposer : IComposer
 		builder.Services.Configure<SeoOptions>(builder.Config.GetSection(SeoOptions.Section));
 		builder.Services.AddTransient<PageMetadataBuilder>();
 
-		// /sitemap.xml, from the published pages, as a route of its own.
+		// /sitemap.xml and /robots.txt, as routes of their own.
 		builder.Services.AddTransient<Sitemap>();
-		builder.Services.Configure<UmbracoPipelineOptions>(options => options.AddFilter(new UmbracoPipelineFilter("Sitemap")
+		builder.Services.AddTransient<RobotsTxt>();
+		builder.Services.Configure<UmbracoPipelineOptions>(options => options.AddFilter(new UmbracoPipelineFilter("Seo")
 		{
 			Endpoints = app => app.UseEndpoints(endpoints =>
-				endpoints.MapGet("/sitemap.xml", (HttpRequest request, Sitemap sitemap) => sitemap.Get(request))),
+			{
+				endpoints.MapGet("/sitemap.xml", (HttpRequest request, Sitemap sitemap) => sitemap.Get(request));
+				endpoints.MapGet("/robots.txt", (HttpRequest request, RobotsTxt robots) => robots.Get(request));
+			}),
 		}));
 	}
 }

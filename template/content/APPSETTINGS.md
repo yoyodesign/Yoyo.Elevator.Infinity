@@ -80,7 +80,7 @@ Elevator's own settings, read by `PageMetadataBuilder` (see "SEO and sharing" in
 
 | Setting | Value | Default | Source | Why |
 |---|---|---|---|---|
-| `AllowIndexing` | `true` | `true` | Elevator | Whether search engines may index the site. Turn it off on QA and UAT, in their own settings or with the environment variable `Elevator__Seo__AllowIndexing=false`: every page then has `<meta name="robots" content="noindex">`. It's on by default because a live site left out of search engines is worse than a test site found in them. |
+| `AllowIndexing` | `true` | `true` | Elevator | Whether search engines may index the site. Turn it off on QA and UAT, in their own settings or with the environment variable `Elevator__Seo__AllowIndexing=false`: every page then has `<meta name="robots" content="noindex">`, `/robots.txt` disallows everything and `/sitemap.xml` is empty. It's on by default because a live site left out of search engines is worse than a test site found in them. |
 
 ## `appsettings.Development.json`
 
