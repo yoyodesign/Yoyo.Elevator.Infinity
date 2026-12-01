@@ -1,0 +1,47 @@
+{
+  "Name": "Media Details",
+  "Alias": "mediaDetailsComposition",
+  "Icon": "icon-info",
+  "Thumbnail": "folder.png",
+  "Description": "The Alternative text and Credit of an Image or SVG, used as a composition.",
+  "Permissions": {
+    "AllowedChildContentTypes": []
+  },
+  "CompositionContentTypes": [],
+  "PropertyGroups": [
+    {
+      "Key": "2b6b2142-aa62-43a6-a9a2-fb3ea8a706b5",
+      "Name": "Details",
+      "Alias": "details",
+      "PropertyTypes": [
+        {
+          "Key": "5ef8683e-5861-4f51-a1a7-ccf48e001288",
+          "Alias": "credit",
+          "DataType": "umb://data-type/0cc0eba1996042c9bf9b60e150b429ae",
+          "ValueType": "System.String",
+          "Description": "Who made or owns the image, shown with it, such as \u0022Photo by Jane Doe on Unsplash\u0022.",
+          "Name": "Credit",
+          "SortOrder": 1
+        },
+        {
+          "Key": "8315fa05-e87b-42a1-ad46-7c94fe2c330a",
+          "Alias": "alternativeText",
+          "DataType": "umb://data-type/0cc0eba1996042c9bf9b60e150b429ae",
+          "ValueType": "System.String",
+          "Description": "Describes the image for people who can\u0027t see it, such as \u0022A volunteer handing out food parcels\u0022. Leave empty when it\u0027s only decorative.",
+          "Name": "Alternative text"
+        }
+      ]
+    }
+  ],
+  "PropertyTypes": [],
+  "Udi": "umb://media-type/2da44a88a91e4c5a9d35e3b12dd2c0f6",
+  "Dependencies": [
+    {
+      "Udi": "umb://data-type/0cc0eba1996042c9bf9b60e150b429ae",
+      "Ordering": true
+    }
+  ],
+  "__type": "Umbraco.Deploy.Infrastructure,Umbraco.Deploy.Infrastructure.Artifacts.ContentType.MediaTypeArtifact",
+  "__version": "17.4.0"
+}

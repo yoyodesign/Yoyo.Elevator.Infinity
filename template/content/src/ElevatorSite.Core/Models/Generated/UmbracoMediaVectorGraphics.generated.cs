@@ -20,7 +20,7 @@ namespace ElevatorSite.Core.Models
 {
 	/// <summary>Vector Graphics (SVG)</summary>
 	[PublishedModel("umbracoMediaVectorGraphics")]
-	public partial class UmbracoMediaVectorGraphics : PublishedContentModel
+	public partial class UmbracoMediaVectorGraphics : PublishedContentModel, IMediaDetailsComposition
 	{
 		// helpers
 #pragma warning disable 0109 // new is redundant
@@ -85,5 +85,21 @@ namespace ElevatorSite.Core.Models
 		[global::System.CodeDom.Compiler.GeneratedCodeAttribute("Umbraco.ModelsBuilder.Embedded", "")]
 		[ImplementPropertyType("umbracoWidth")]
 		public virtual int UmbracoWidth => this.Value<int>(_publishedValueFallback, "umbracoWidth");
+
+		///<summary>
+		/// Alternative text: Describes the image for people who can't see it, such as "A volunteer handing out food parcels". Leave empty when it's only decorative.
+		///</summary>
+		[global::System.CodeDom.Compiler.GeneratedCodeAttribute("Umbraco.ModelsBuilder.Embedded", "")]
+		[global::System.Diagnostics.CodeAnalysis.MaybeNull]
+		[ImplementPropertyType("alternativeText")]
+		public virtual string AlternativeText => global::ElevatorSite.Core.Models.MediaDetailsComposition.GetAlternativeText(this, _publishedValueFallback);
+
+		///<summary>
+		/// Credit: Who made or owns the image, shown with it, such as "Photo by Jane Doe on Unsplash".
+		///</summary>
+		[global::System.CodeDom.Compiler.GeneratedCodeAttribute("Umbraco.ModelsBuilder.Embedded", "")]
+		[global::System.Diagnostics.CodeAnalysis.MaybeNull]
+		[ImplementPropertyType("credit")]
+		public virtual string Credit => global::ElevatorSite.Core.Models.MediaDetailsComposition.GetCredit(this, _publishedValueFallback);
 	}
 }

@@ -1,21 +1,34 @@
 @*
-	Renders a media item from a Media Picker: an image, an SVG or a video. Anything else renders nothing.
+	Renders a media item from a Media Picker in a figure (.media): an image or an SVG, with its Alternative text and,
+	under it, its Credit (.media__credit), or a video. Anything else renders nothing.
 	<partial name="_Media" model="media" />
 *@
 @using Umbraco.Cms.Core.Models
 @model MediaWithCrops
 
-@switch (Model.Content)
+@if (Model.Content is not (IMediaDetailsComposition or UmbracoMediaVideo))
 {
-	case Image image:
-		<img src="@Model.MediaUrl()" alt="@image.Name" width="@image.UmbracoWidth" height="@image.UmbracoHeight" loading="lazy" />
-		break;
-
-	case UmbracoMediaVectorGraphics svg:
-		<img src="@Model.MediaUrl()" alt="@svg.Name" loading="lazy" />
-		break;
-
-	case UmbracoMediaVideo:
-		<video src="@Model.MediaUrl()" controls preload="metadata"></video>
-		break;
+	return;
 }
+
+<figure class="media">
+	@switch (Model.Content)
+	{
+		case Image image:
+			<img src="@Model.MediaUrl()" alt="@(image.AlternativeText ?? "")" width="@image.UmbracoWidth" height="@image.UmbracoHeight" loading="lazy" />
+			break;
+
+		case UmbracoMediaVectorGraphics svg:
+			<img src="@Model.MediaUrl()" alt="@(svg.AlternativeText ?? "")" loading="lazy" />
+			break;
+
+		case UmbracoMediaVideo:
+			<video src="@Model.MediaUrl()" controls preload="metadata"></video>
+			break;
+	}
+
+	@if (Model.Content is IMediaDetailsComposition { Credit: var credit } && credit.IsNotEmpty())
+	{
+		<figcaption class="media__credit">@credit</figcaption>
+	}
+</figure>

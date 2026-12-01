@@ -7,10 +7,10 @@
 @model Card
 
 <article class="card">
-	@* Resized for a card, and decorative: the heading says where the card goes. *@
+	@* Resized for a card, with its Alternative text. *@
 	@if (Model.Image is not null)
 	{
-		<img class="card__image" src="@Model.Image.GetCropUrl(width: 800)" alt="" loading="lazy" />
+		<img class="card__image" src="@Model.Image.GetCropUrl(width: 800)" alt="@((Model.Image.Content as IMediaDetailsComposition)?.AlternativeText ?? "")" loading="lazy" />
 	}
 
 	@* A heading with only an element: the tag helper renders the link in it. *@
