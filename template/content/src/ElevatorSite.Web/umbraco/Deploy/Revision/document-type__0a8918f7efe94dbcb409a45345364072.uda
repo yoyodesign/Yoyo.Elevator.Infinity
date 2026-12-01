@@ -36,6 +36,15 @@
       "Alias": "header",
       "PropertyTypes": [
         {
+          "Key": "47c6241f-9882-47f5-a10a-eb9385d39da9",
+          "Alias": "callToActionLinks",
+          "DataType": "umb://data-type/b4e3535a175347e28568602cf8cfee6f",
+          "ValueType": "System.Collections.Generic.IEnumerable\u003CUmbraco.Cms.Core.Models.Link\u003E",
+          "Description": "Links shown as buttons after the main navigation, such as Sponsor and Donate. The last one stands out.",
+          "Name": "Call to action links",
+          "SortOrder": 2
+        },
+        {
           "Key": "8f9095cf-b7ab-4dcd-aebb-de4b1486827f",
           "Alias": "logo",
           "DataType": "umb://data-type/bd8e55a484394d55b7704567893bc4d6",
@@ -65,6 +74,10 @@
     },
     {
       "Udi": "umb://data-type/0cc0eba1996042c9bf9b60e150b429ae",
+      "Ordering": true
+    },
+    {
+      "Udi": "umb://data-type/b4e3535a175347e28568602cf8cfee6f",
       "Ordering": true
     },
     {

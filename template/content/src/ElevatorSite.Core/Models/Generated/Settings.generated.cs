@@ -50,6 +50,14 @@ namespace ElevatorSite.Core.Models
 		// properties
 
 		///<summary>
+		/// Call to action links: Links shown as buttons after the main navigation, such as Sponsor and Donate. The last one stands out.
+		///</summary>
+		[global::System.CodeDom.Compiler.GeneratedCodeAttribute("Umbraco.ModelsBuilder.Embedded", "")]
+		[global::System.Diagnostics.CodeAnalysis.MaybeNull]
+		[ImplementPropertyType("callToActionLinks")]
+		public virtual global::System.Collections.Generic.IEnumerable<global::Umbraco.Cms.Core.Models.Link> CallToActionLinks => this.Value<global::System.Collections.Generic.IEnumerable<global::Umbraco.Cms.Core.Models.Link>>(_publishedValueFallback, "callToActionLinks");
+
+		///<summary>
 		/// Logo: An image or SVG, linking to the home page. Its alt text is the Site name. Leave empty to show the Site name instead.
 		///</summary>
 		[global::System.CodeDom.Compiler.GeneratedCodeAttribute("Umbraco.ModelsBuilder.Embedded", "")]

@@ -3,12 +3,13 @@
 	(.main-navigation__link) and, with a panel (.main-navigation__panel), the toggle beside it (.main-navigation__toggle).
 	A panel's content (.main-navigation__content) has the intro (.main-navigation__intro), the links
 	(.main-navigation__links) and the promo (.main-navigation__promo). The current page and section are marked with
-	aria-current.
+	aria-current. The call to action buttons (.main-navigation__actions, .main-navigation__action) come with it.
 
 	Below lg, the navigation is a full-screen popover, opened by the Menu button (.main-navigation__menu) and closed by
-	its Close button (.main-navigation__close) or Escape, with the items stacked and the panels opening in place. From lg,
-	it's a row in the header, and an open panel spans the header below it, in three columns. Change the lg variants to
-	switch at another width. It's structure only: the backgrounds are the page's, and the rest is the design's.
+	its Close button (.main-navigation__close) or Escape, with the buttons at its top, the items stacked and the panels
+	opening in place. From lg, it fills the header after the logo, with the items in the middle and the buttons at the
+	end, and an open panel spans the header below it, in three columns. Change the lg variants to switch at another
+	width. It's structure only: the backgrounds are the page's, and the rest is the design's.
 */
 @layer components {
 	.main-navigation__menu,
@@ -23,7 +24,7 @@
 	/* A popover until lg. Its display is only set when it's open, so it stays hidden until then. */
 	.main-navigation {
 		@apply fixed inset-0 m-0 size-full max-h-none max-w-none overflow-y-auto overscroll-contain border-0 bg-[Canvas] p-6;
-		@apply lg:static lg:block lg:size-auto lg:overflow-visible lg:bg-transparent lg:p-0;
+		@apply lg:static lg:flex lg:size-auto lg:flex-1 lg:items-center lg:gap-6 lg:overflow-visible lg:bg-transparent lg:p-0;
 	}
 
 	.main-navigation:popover-open {
@@ -31,7 +32,7 @@
 	}
 
 	.main-navigation__items {
-		@apply flex flex-col gap-4 lg:flex-row lg:flex-wrap lg:items-center lg:gap-6;
+		@apply flex flex-col gap-4 lg:mx-auto lg:flex-row lg:flex-wrap lg:items-center lg:gap-6;
 	}
 
 	/* Below lg, a panel takes the item's full width under its link, and the toggle stays beside the link. */
@@ -50,6 +51,16 @@
 	.main-navigation__content {
 		@apply grid gap-6 pt-4;
 		@apply lg:absolute lg:inset-x-0 lg:top-full lg:z-40 lg:grid-cols-3 lg:gap-8 lg:bg-[Canvas] lg:p-8;
+	}
+
+	/* The call to action buttons: at the top of the menu below lg, and last in the row from lg. */
+	.main-navigation__actions {
+		@apply flex flex-wrap items-center gap-3 lg:order-last;
+	}
+
+	/* The last button, or the only one, stands out, filled with the text colour. */
+	.main-navigation__action:last-child {
+		@apply border-[CanvasText] bg-[CanvasText] text-[Canvas];
 	}
 
 	.main-navigation__intro {
