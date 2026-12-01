@@ -9,8 +9,8 @@ using SearchConstants = Umbraco.Cms.Search.Core.Constants;
 namespace ElevatorSite.Core.Articles;
 
 /// <summary>
-/// Finds the published Article Pages of Article Listing Pages with Umbraco Search, newest Date first, so filters (dates, tags)
-/// and paging can be added to the one query later.
+/// Finds the published Article Pages of Article Listing Pages with Umbraco Search, newest Date first, filtered by tags
+/// and a page at a time, all in one query.
 /// </summary>
 public sealed class ArticleSearch(ISearcher searcher, IPublishedContentCache contentCache)
 {

@@ -8,7 +8,7 @@
   "HistoryCleanup": {},
   "Icon": "icon-thumbnail-list",
   "Thumbnail": "folder.png",
-  "Description": "Lists the Article Pages under it, newest first, below its own components. Its articles are shown as a list view in the backoffice.",
+  "Description": "Holds Article Pages, which are shown as a list view in the backoffice. Add an Article List component to list them on the page: with no listings picked, it lists the page\u0027s own articles.",
   "Permissions": {
     "AllowedChildContentTypes": [
       "umb://document-type/a7de22c68a174dbbadb2d50e43b33950"

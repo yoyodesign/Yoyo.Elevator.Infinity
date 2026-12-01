@@ -37,7 +37,7 @@ Sign in to the backoffice at `/umbraco` with `development@yoyodesign.com` and th
 
 ### Starter content
 
-`src/ElevatorSite.Web/umbraco/Deploy/starter-content.zip` holds content, media and forms to start from. The "Example form" has one of each Umbraco Forms field type, to style and test with, except the three reCAPTCHA types, which show an error until their keys are configured. Whenever a build finds no local database, it prepares that ZIP for Umbraco Deploy to import on the next startup, so everyone who clones the site gets the same content on their first run. To get it again, delete `umbraco/Data/` and run the site.
+`src/ElevatorSite.Web/umbraco/Deploy/starter-content.zip` holds content, media and forms to start from: the home page, a News page with 20 articles to list, filter and page through, and the Shared folder's 5 authors and 5 tags (see [Pages and shared content](#pages-and-shared-content)). The "Example form" has one of each Umbraco Forms field type, to style and test with, except the three reCAPTCHA types, which show an error until their keys are configured. Whenever a build finds no local database, it prepares that ZIP for Umbraco Deploy to import on the next startup, so everyone who clones the site gets the same content on their first run. To get it again, delete `umbraco/Data/` and run the site.
 
 This happens only in Debug builds and only with `appsettings.Development.json`, which turns on Deploy's `ImportOnStartup`. Servers never import it. Deploy imports content before it deploys the schema from git, so the build also zips `umbraco/Deploy/Revision` and that's imported first.
 
@@ -137,6 +137,25 @@ Forms renders with its default theme, which ships inside the Forms package. Avoi
 
 The default settings for new forms are in `appsettings.json` under `Umbraco:Forms`: no Forms stylesheet, entries kept for 30 days, and optional fields marked "(optional)". Old form versions are deleted after 90 days, matching Umbraco's content history.
 
+### Cards
+
+Render a card, a heading that links somewhere with an optional description, date and tags, with the `_Card` partial, and a grid of them with `_CardList`. Their models are in `ElevatorSite.Core/Cards`: a `Card` for each, and a `CardListViewModel` for the list, whose `HeadingElement` (`"h2"` unless you give one) is used for every card's heading, e.g. `"h3"` under a component's own heading, or `"p"` when the cards shouldn't add headings to the page:
+
+```cshtml
+@{
+	var cards = new CardListViewModel([.. articles.Select(article => new Card(article.Name, article.Url()) { Date = article.Date })], "h3");
+}
+<partial name="_CardList" model="cards" />
+```
+
+The whole card is its link's target. Their styles are in `src/ElevatorSite.UI/src/card.css` (`.card-list`, `.card` and its `.card__…` parts). `_CardList` renders nothing when there are no cards.
+
+## Pages and shared content
+
+- **Content Page** (`contentPage`) is a page built from components. It can sit under the home page and under other Content Pages, to any depth.
+- **Article Listing Page** (`articleListingPage`), such as News, holds **Article Pages** (`articlePage`), which the backoffice shows as a list view. An Article Page has a **Date** (shown to readers, and the order articles are listed in), **Authors** and **Tags**. The listing page shows its articles with an [Article List](#article-list) component.
+- **Shared** (`sharedFolder`), at the root next to Home, holds content that's used across the site rather than shown as pages: **People** (a People Folder of `person`s, picked as authors) and **Tags** (Tag Folders of `tag`s, which can be nested to group them, such as Tags > Article tags). The Person Picker and Tag Picker data types only pick those types.
+
 ## Components
 
 Pages are built from **components**: blocks in the **Components** Block List, which a page gets by using the Components Composition (`componentsComposition`). Render it in the page's view:
@@ -194,6 +213,22 @@ It gets the component's `alias`, its property values (`component`), the page's n
 `umbraco-package.json` in that folder registers the file once, as an `elevatorComponentLabel` extension. Change its `version` when you change `component-labels.js`, so editors' browsers fetch it again.
 
 All of it is schema, so make the changes locally and commit the `.uda` files, the generated models, the view and any label together. The components so far are `pageHeadingComponent`, which renders the page's heading, or the page name when the heading is left blank, `formComponent`, which renders an Umbraco Forms form with the `_Form` partial (see [Umbraco Forms](#umbraco-forms)), and `textComponent`, which renders its rich text as the editor wrote it. Its editor is the shared **Rich Text (Basic)** data type; see [Rich text](#rich-text). `accordionComponent` has optional text above a block list of `accordionItem`s (a heading and rich text each), and renders each item as a `<details>` element, so it opens and closes without any script. Each item's heading is an Elevator Heading limited to H2 to H4 (the **Heading H2-H4 (default H3)** data type), so editors choose its element. An item without a heading or without text is left out. Its structure and animation are in `src/ElevatorSite.UI/src/accordion.css` (`.accordion`, `.accordion__summary` and `.accordion__content`), with no colours or spacing, which are the design's. The height animation uses CSS (`::details-content`), so a browser without it opens and closes without animating. `embedComponent` renders its **Embed code** (a Textarea) exactly as pasted, so it can hold a video, map or widget; its **Name** appears as an HTML comment and is its block label. With no name, the label shows the start of the embed code, and with neither, the label has no warning (both are overrides in `component-labels.js`). `mediaComponent` renders each of its images, SVGs and videos with the `_Media` partial (`<partial name="_Media" model="media" />`), which you can use for any Media Picker. `heroComponent` has rich text, links shown as `button`s, and one background image or video, which fills the component behind the text (an image has no alt text and a video plays silently on a loop). Its structure is in `src/ElevatorSite.UI/src/hero.css` (`.component-hero`, `.hero__content` and `.hero__media`), with no colours, sizes or spacing, which are the design's.
+
+#### Article List
+
+`articleListComponent` lists Article Pages as [cards](#cards), newest **Date** first, with each article's date and tags. Its properties:
+
+- **Article listings**: the Article Listing Pages to list the articles of. Left empty on an Article Listing Page, it lists that page's own.
+- **Tags**: only list articles with any of these tags.
+- **Number of articles**: list only the newest so many, e.g. the latest 3 on the home page. Empty lists them all.
+- **Page size**: split the articles into pages of this many, with page links below them (`?page=2`). The links show the first and last pages and the ones around the current page, and on small screens just "Page 2 of 4" between Previous and Next. Empty shows them all on one page.
+- **Filter tags**: tags visitors can filter by, shown as links above the articles (`?tag=design`, by the tag's URL name). Picking a Tag Folder offers every tag in it. Only a tag on offer is accepted, and the page links keep it.
+
+It all happens on the server, with no script: filtering and paging reload the page. The query string is the page's, so two Article Lists with filters or pages on one page would follow the same `?tag=` and `?page=`.
+
+The articles come from **Umbraco Search** (its Examine provider), in one query, through `ArticleSearch` in `ElevatorSite.Core/Articles`. A picker property is indexed by its items' keys, so tags are filtered by key. Sorting by a property's field only works once it's declared sortable, as `SiteComposer` does for the Article Page's `date`. **After changing those field options, rebuild the indexes:** stop the site, delete the `Umb_*` folders in `umbraco/Data/TEMP/ExamineIndexes`, and start it again. New and republished content is indexed about a minute after it's published.
+
+The filter and page links are styled in `src/ElevatorSite.UI/src/article-list.css` (`.article-filter` and `.article-pagination`).
 
 ## Rich text
 
