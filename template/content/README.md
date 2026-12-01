@@ -7,7 +7,7 @@ An Umbraco 17 website built by Yoyo on **Elevator**, Yoyo's starting point for U
 | Project | What it is |
 |---|---|
 | `src/ElevatorSite.Web` | The Umbraco website: `Program.cs`, configuration, views and the Umbraco Deploy schema files. It's kept as close to a stock `dotnet new umbraco` project as possible, so Umbraco upgrades stay simple |
-| `src/ElevatorSite.Core` | This site's own C#: composers, services, and the ModelsBuilder models in `Models/Generated` (regenerated automatically as you change document types locally) |
+| `src/ElevatorSite.Core` | This site's own C#: composers, services, and the ModelsBuilder models in `Models/Generated` (regenerated automatically as you change document types locally). `Models/ElevatorContracts.cs` plugs the models into Yoyo.Elevator.Core (see [Core features](#core-features)) |
 | `src/ElevatorSite.UI` | The front end: TypeScript and Tailwind CSS, built with Vite and served at `/assets/`. See [Front end](#front-end) |
 
 ## Getting started
@@ -184,7 +184,7 @@ Every page type has two compositions, from the Compositions folder under Pages: 
 - **Content Page** (`contentPage`) is a page built from components. It can sit under the home page and under other Content Pages, to any depth.
 - **Article Listing Page** (`articleListingPage`), such as News, holds **Article Pages** (`articlePage`), which the backoffice shows as a list view. An Article Page has an **Article title** (its title wherever it's shown, or the page's name when empty, from `ArticlePage.Title`), a **Date** (shown to readers, and the order articles are listed in), **Authors** and **Tags**. Its view starts with a fixed header showing all four, the title as the page's `h1`, so articles don't need a Page Heading component. The header's structure is in `src/ElevatorSite.UI/src/article.css`. The listing page shows its articles with an [Article List](#article-list) component.
 - **Settings** (`settings`), under Home, holds the site's own settings, such as its **Site name**, in tabs by feature. It has no page of its own. Read it from any page with `GetSettings()` (in `ElevatorSite.Core/Models/SettingsExtensions.cs`), which finds the first Settings under that page's Home, so each site in a multi-site install has its own: `Umbraco.AssignedContentItem.GetSettings()?.SiteName`.
-- **Error Page** (`errorPage`), under Home, is a page built from components, like a Content Page, shown when something goes wrong. It has no Listing or SEO tab: it always has `noindex` and is never in the sitemap. The **Not found page** on Settings' **Errors** tab (the **Error Page Picker** data type, which only picks Error Pages) is shown, with a 404 status, whenever nothing matches the requested URL. `NotFoundContentFinder` in `ElevatorSite.Core/Errors` does that, for the requested domain's site. Without one, Umbraco shows its own "Page Not Found". The **Error page** on the same tab is shown, with a 500 status, when a page fails, such as from a bug in one component: `ErrorPages` handles the failed request again at `/__error` (the address bar keeps the original URL), where `ErrorContentFinder` serves it. When there's no Error page, or it fails too, the static `wwwroot/errors/500.html` is shown instead, so keep that page self-contained. Both only apply outside Development, where ASP.NET Core shows the exception. The starter content's are "Page not found" and "Something went wrong".
+- **Error Page** (`errorPage`), under Home, is a page built from components, like a Content Page, shown when something goes wrong. It has no Listing or SEO tab: it always has `noindex` and is never in the sitemap. The **Not found page** on Settings' **Errors** tab (the **Error Page Picker** data type, which only picks Error Pages) is shown, with a 404 status, whenever nothing matches the requested URL, for the requested domain's site. Without one, Umbraco shows its own "Page Not Found". The **Error page** on the same tab is shown, with a 500 status, when a page fails, such as from a bug in one component. The failed request is handled again at `/__error`, and the address bar keeps the original URL. When there's no Error page, or it fails too, the static `wwwroot/errors/500.html` is shown instead, so keep that page self-contained. Error pages only apply outside Development, where ASP.NET Core shows the exception. All of this comes from Yoyo.Elevator.Core (see [Core features](#core-features)), which reads both pickers through `IErrorSettings`. The starter content's are "Page not found" and "Something went wrong".
 - **Shared** (`sharedFolder`), at the root next to Home, holds content that's used across the site rather than shown as pages: **People** (a People Folder of `person`s, picked as authors) and **Tags** (Tag Folders of `tag`s, which can be nested to group them, such as Tags > Article tags). The Person Picker and Tag Picker data types only pick those types.
 
 Images and SVGs in the media library have the **Media Details** composition (`mediaDetailsComposition`, at the root of Media Types), which adds an **Alternative text** and a **Credit**. The Alternative text is only ever the image's `alt`, and is left empty when it's only decorative. The `_Media` partial shows the Credit under the image, in a `figcaption`. Cards, the Hero and the header logo don't show it.
@@ -317,6 +317,25 @@ private static string Title(IPublishedContent page) => page switch
 **`/sitemap.xml`** lists every published page of the site with a template, so Settings and the Shared folder's people and tags are left out, and so are pages hidden from search engines. Each has its absolute URL and the date it was last updated. It's empty when `AllowIndexing` is off. It's a route, `Sitemap` in `ElevatorSite.Core/Seo`, registered in `SiteComposer`, so it needs no page or template. In a multi-site install, each domain gets its own site's pages.
 
 **`/robots.txt`** lets search engines crawl everything and points them to `/sitemap.xml` on the same domain. When `AllowIndexing` is off, it disallows everything instead. It's a route too, `RobotsTxt` in `ElevatorSite.Core/Seo`.
+
+## Core features
+
+Elevator's own features live in the Yoyo.Elevator.Core package, so a fix or a change in best practice reaches every site with a package update. Core's composers set them up automatically. Core can't see this site's ModelsBuilder models, so it reads content through small interfaces of its own, and `Models/ElevatorContracts.cs` gives the models those interfaces, one line each:
+
+```csharp
+public partial class Settings : IErrorSettings;
+```
+
+The model already has the interface's properties by name, so there's nothing to implement. If a property is renamed, the build fails on that line, instead of the feature quietly stopping.
+
+| Feature | Interface | Model |
+|---|---|---|
+| [Error pages](#pages-and-shared-content) | `IErrorSettings` (`NotFoundPage`, `ErrorPage`) | Settings |
+
+To change a feature, from lightest to heaviest:
+
+- **Replace a part.** Compose after Core's composer and swap in your own class, e.g. `[ComposeAfter(typeof(ErrorsComposer))]` then `builder.SetContentLastChanceFinder<MyNotFoundFinder>()`.
+- **Turn a feature off.** Put `[Disable(typeof(ErrorsComposer))]` on one of this site's composers.
 
 ## Schema and Umbraco Deploy
 

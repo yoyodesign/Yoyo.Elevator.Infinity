@@ -1,5 +1,4 @@
 using ElevatorSite.Core.Articles;
-using ElevatorSite.Core.Errors;
 using ElevatorSite.Core.Seo;
 using Microsoft.AspNetCore.Builder;
 using Microsoft.AspNetCore.Http;
@@ -10,7 +9,6 @@ using Umbraco.Cms.Search.Core.DependencyInjection;
 using Umbraco.Cms.Search.Provider.Examine.Configuration;
 using Umbraco.Cms.Search.Provider.Examine.DependencyInjection;
 using Umbraco.Cms.Web.Common.ApplicationBuilder;
-using Umbraco.Extensions;
 
 namespace ElevatorSite.Core.Composers;
 
@@ -40,14 +38,6 @@ public sealed class SiteComposer : IComposer
 		// Page metadata (titles, descriptions, canonical URLs and sharing), with its settings from Elevator:Seo.
 		builder.Services.Configure<SeoOptions>(builder.Config.GetSection(SeoOptions.Section));
 		builder.Services.AddTransient<PageMetadataBuilder>();
-
-		// The Not found page in Settings, for URLs nothing else matches, and the Error page, for requests that fail.
-		builder.SetContentLastChanceFinder<NotFoundContentFinder>();
-		builder.ContentFinders().Insert<ErrorContentFinder>();
-		builder.Services.Configure<UmbracoPipelineOptions>(options => options.AddFilter(new UmbracoPipelineFilter("Errors")
-		{
-			PrePipeline = ErrorPages.Use,
-		}));
 
 		// /sitemap.xml and /robots.txt, as routes of their own.
 		builder.Services.AddTransient<Sitemap>();
