@@ -34,7 +34,7 @@
 					@foreach (var group in groups)
 					{
 						var links = group.Links?.Where(link => link.Url.IsNotEmpty()).ToList() ?? [];
-						var heading = group.Heading.IsNotEmpty() ? group.Heading : group.HeadingLink?.Name;
+						var heading = group.Heading.Or(group.HeadingLink?.Name);
 
 						<div class="site-footer__group">
 							@if (heading.IsNotEmpty())
@@ -90,7 +90,7 @@
 						@if (site is { } known)
 						{
 							<elevator-link value="@link" class="site-footer__social-icon">
-								<elevator-icon value="@known.Icon" label="@(link.Name.IsNotEmpty() ? link.Name : known.Name)" />
+								<elevator-icon value="@known.Icon" label="@link.Name.Or(known.Name)" />
 							</elevator-link>
 						}
 						else

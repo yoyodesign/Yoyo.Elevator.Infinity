@@ -16,11 +16,11 @@ public static class CardExtensions
 		var listing = page as IListingComposition;
 		var article = page as ArticlePage;
 
-		var heading = listing?.ListingHeading.IsNotEmpty() == true ? listing.ListingHeading : article?.Title ?? page.Name;
+		var heading = (listing?.ListingHeading).Or(article?.Title).Or(page.Name);
 
 		return new Card(heading, page.Url())
 		{
-			Description = listing?.ListingSummary.IsNotEmpty() == true ? listing.ListingSummary : null,
+			Description = listing?.ListingSummary,
 			Image = listing?.ListingImage,
 			Date = article?.Date is { } date && date != default ? date : null,
 			Tags = [.. article?.Tags?.OfType<Tag>().Select(tag => tag.Name) ?? []],

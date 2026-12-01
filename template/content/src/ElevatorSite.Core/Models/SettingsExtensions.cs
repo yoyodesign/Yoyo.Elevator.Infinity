@@ -15,9 +15,5 @@ public static class SettingsExtensions
 	/// <summary>
 	/// The name of the content's site: the Site name in its Settings, or its Home's name without one.
 	/// </summary>
-	public static string GetSiteName(this IPublishedContent content)
-	{
-		var siteName = content.GetSettings()?.SiteName;
-		return siteName.IsNotEmpty() ? siteName : content.Root().Name;
-	}
+	public static string GetSiteName(this IPublishedContent content) => (content.GetSettings()?.SiteName).Or(content.Root().Name);
 }

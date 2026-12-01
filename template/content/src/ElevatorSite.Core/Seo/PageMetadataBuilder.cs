@@ -29,16 +29,16 @@ public sealed class PageMetadataBuilder(IOptions<SeoOptions> options)
 		var seo = page as ISeoComposition;
 
 		var name = Title(page);
-		var format = settings?.TitleFormat.IsNotEmpty() == true ? settings.TitleFormat : DefaultTitleFormat;
-		var description = Description(page) ?? (settings?.DefaultDescription.IsNotEmpty() == true ? settings.DefaultDescription : null);
+		var format = (settings?.TitleFormat).Or(DefaultTitleFormat);
+		var description = Description(page).Or(settings?.DefaultDescription);
 
 		return new PageMetadata(
 			Title: format.Replace("{page_name}", name).Replace("{site_name}", siteName),
 			Description: description,
 			CanonicalUrl: CanonicalUrl(page, request),
 			Robots: Robots(page),
-			SharingTitle: seo?.SharingTitle.IsNotEmpty() == true ? seo.SharingTitle : name,
-			SharingDescription: seo?.SharingDescription.IsNotEmpty() == true ? seo.SharingDescription : description,
+			SharingTitle: (seo?.SharingTitle).Or(name),
+			SharingDescription: (seo?.SharingDescription).Or(description),
 			SharingImage: SharingImage(page) ?? settings?.DefaultSharingImage,
 			Type: page is ArticlePage ? "article" : "website",
 			SiteName: siteName);
