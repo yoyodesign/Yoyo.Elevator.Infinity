@@ -20,6 +20,15 @@
       "Alias": "errors",
       "PropertyTypes": [
         {
+          "Key": "1c0d5b7f-654c-4a3c-be76-9df7a8a29c17",
+          "Alias": "errorPage",
+          "DataType": "umb://data-type/07b75c89e0734c878bc3737b356ccffb",
+          "ValueType": "Umbraco.Cms.Core.Models.PublishedContent.IPublishedContent",
+          "Description": "The Error Page shown, with a 500 status, when a page fails, such as from a bug. Leave empty for a plain page that says something went wrong. Only outside Development, where the error itself is shown instead.",
+          "Name": "Error page",
+          "SortOrder": 1
+        },
+        {
           "Key": "cb090718-31ee-4622-bd90-8a46a23c17f4",
           "Alias": "notFoundPage",
           "DataType": "umb://data-type/07b75c89e0734c878bc3737b356ccffb",

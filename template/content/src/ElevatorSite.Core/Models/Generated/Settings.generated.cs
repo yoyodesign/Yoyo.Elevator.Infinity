@@ -74,6 +74,14 @@ namespace ElevatorSite.Core.Models
 		public virtual global::Umbraco.Cms.Core.Models.MediaWithCrops DefaultSharingImage => this.Value<global::Umbraco.Cms.Core.Models.MediaWithCrops>(_publishedValueFallback, "defaultSharingImage");
 
 		///<summary>
+		/// Error page: The Error Page shown, with a 500 status, when a page fails, such as from a bug. Leave empty for a plain page that says something went wrong. Only outside Development, where the error itself is shown instead.
+		///</summary>
+		[global::System.CodeDom.Compiler.GeneratedCodeAttribute("Umbraco.ModelsBuilder.Embedded", "")]
+		[global::System.Diagnostics.CodeAnalysis.MaybeNull]
+		[ImplementPropertyType("errorPage")]
+		public virtual global::Umbraco.Cms.Core.Models.PublishedContent.IPublishedContent ErrorPage => this.Value<global::Umbraco.Cms.Core.Models.PublishedContent.IPublishedContent>(_publishedValueFallback, "errorPage");
+
+		///<summary>
 		/// Text: Text at the bottom, such as the copyright and registration details. {year} becomes the current year and {site_name} the Site name.
 		///</summary>
 		[global::System.CodeDom.Compiler.GeneratedCodeAttribute("Umbraco.ModelsBuilder.Embedded", "")]

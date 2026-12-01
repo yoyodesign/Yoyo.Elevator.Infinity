@@ -41,8 +41,13 @@ public sealed class SiteComposer : IComposer
 		builder.Services.Configure<SeoOptions>(builder.Config.GetSection(SeoOptions.Section));
 		builder.Services.AddTransient<PageMetadataBuilder>();
 
-		// The Not found page in Settings, for URLs nothing else matches.
+		// The Not found page in Settings, for URLs nothing else matches, and the Error page, for requests that fail.
 		builder.SetContentLastChanceFinder<NotFoundContentFinder>();
+		builder.ContentFinders().Insert<ErrorContentFinder>();
+		builder.Services.Configure<UmbracoPipelineOptions>(options => options.AddFilter(new UmbracoPipelineFilter("Errors")
+		{
+			PrePipeline = ErrorPages.Use,
+		}));
 
 		// /sitemap.xml and /robots.txt, as routes of their own.
 		builder.Services.AddTransient<Sitemap>();
