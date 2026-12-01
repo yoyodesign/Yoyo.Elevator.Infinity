@@ -20,7 +20,7 @@ namespace ElevatorSite.Core.Models
 {
 	/// <summary>Article Page</summary>
 	[PublishedModel("articlePage")]
-	public partial class ArticlePage : PublishedContentModel, IComponentsComposition
+	public partial class ArticlePage : PublishedContentModel, IComponentsComposition, ISeoComposition
 	{
 		// helpers
 #pragma warning disable 0109 // new is redundant
@@ -79,5 +79,59 @@ namespace ElevatorSite.Core.Models
 		[global::System.Diagnostics.CodeAnalysis.MaybeNull]
 		[ImplementPropertyType("components")]
 		public virtual global::Umbraco.Cms.Core.Models.Blocks.BlockListModel Components => global::ElevatorSite.Core.Models.ComponentsComposition.GetComponents(this, _publishedValueFallback);
+
+		///<summary>
+		/// Meta description: The page's description in search results. Leave empty to use the Default description in Settings.
+		///</summary>
+		[global::System.CodeDom.Compiler.GeneratedCodeAttribute("Umbraco.ModelsBuilder.Embedded", "")]
+		[global::System.Diagnostics.CodeAnalysis.MaybeNull]
+		[ImplementPropertyType("metaDescription")]
+		public virtual string MetaDescription => global::ElevatorSite.Core.Models.SeoComposition.GetMetaDescription(this, _publishedValueFallback);
+
+		///<summary>
+		/// Meta title: The page's title in search results, inside the Title format in Settings. Leave empty to use the page's name.
+		///</summary>
+		[global::System.CodeDom.Compiler.GeneratedCodeAttribute("Umbraco.ModelsBuilder.Embedded", "")]
+		[global::System.Diagnostics.CodeAnalysis.MaybeNull]
+		[ImplementPropertyType("metaTitle")]
+		public virtual string MetaTitle => global::ElevatorSite.Core.Models.SeoComposition.GetMetaTitle(this, _publishedValueFallback);
+
+		///<summary>
+		/// Don't follow links: Asks search engines not to follow this page's links.
+		///</summary>
+		[global::System.CodeDom.Compiler.GeneratedCodeAttribute("Umbraco.ModelsBuilder.Embedded", "")]
+		[ImplementPropertyType("noFollow")]
+		public virtual bool NoFollow => global::ElevatorSite.Core.Models.SeoComposition.GetNoFollow(this, _publishedValueFallback);
+
+		///<summary>
+		/// Hide from search engines: Asks search engines not to list this page, and leaves it out of the sitemap.
+		///</summary>
+		[global::System.CodeDom.Compiler.GeneratedCodeAttribute("Umbraco.ModelsBuilder.Embedded", "")]
+		[ImplementPropertyType("noIndex")]
+		public virtual bool NoIndex => global::ElevatorSite.Core.Models.SeoComposition.GetNoIndex(this, _publishedValueFallback);
+
+		///<summary>
+		/// Sharing description: The description when the page is shared. Leave empty to use the Meta description.
+		///</summary>
+		[global::System.CodeDom.Compiler.GeneratedCodeAttribute("Umbraco.ModelsBuilder.Embedded", "")]
+		[global::System.Diagnostics.CodeAnalysis.MaybeNull]
+		[ImplementPropertyType("sharingDescription")]
+		public virtual string SharingDescription => global::ElevatorSite.Core.Models.SeoComposition.GetSharingDescription(this, _publishedValueFallback);
+
+		///<summary>
+		/// Sharing image: The image when the page is shared, ideally 1200 × 630. Leave empty to use the Default sharing image in Settings.
+		///</summary>
+		[global::System.CodeDom.Compiler.GeneratedCodeAttribute("Umbraco.ModelsBuilder.Embedded", "")]
+		[global::System.Diagnostics.CodeAnalysis.MaybeNull]
+		[ImplementPropertyType("sharingImage")]
+		public virtual global::Umbraco.Cms.Core.Models.MediaWithCrops SharingImage => global::ElevatorSite.Core.Models.SeoComposition.GetSharingImage(this, _publishedValueFallback);
+
+		///<summary>
+		/// Sharing title: The title when the page is shared on social media. Leave empty to use the Meta title.
+		///</summary>
+		[global::System.CodeDom.Compiler.GeneratedCodeAttribute("Umbraco.ModelsBuilder.Embedded", "")]
+		[global::System.Diagnostics.CodeAnalysis.MaybeNull]
+		[ImplementPropertyType("sharingTitle")]
+		public virtual string SharingTitle => global::ElevatorSite.Core.Models.SeoComposition.GetSharingTitle(this, _publishedValueFallback);
 	}
 }

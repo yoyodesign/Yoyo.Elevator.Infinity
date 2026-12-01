@@ -58,6 +58,22 @@ namespace ElevatorSite.Core.Models
 		public virtual global::System.Collections.Generic.IEnumerable<global::Umbraco.Cms.Core.Models.Link> CallToActionLinks => this.Value<global::System.Collections.Generic.IEnumerable<global::Umbraco.Cms.Core.Models.Link>>(_publishedValueFallback, "callToActionLinks");
 
 		///<summary>
+		/// Default description: The meta description of pages without their own.
+		///</summary>
+		[global::System.CodeDom.Compiler.GeneratedCodeAttribute("Umbraco.ModelsBuilder.Embedded", "")]
+		[global::System.Diagnostics.CodeAnalysis.MaybeNull]
+		[ImplementPropertyType("defaultDescription")]
+		public virtual string DefaultDescription => this.Value<string>(_publishedValueFallback, "defaultDescription");
+
+		///<summary>
+		/// Default sharing image: The image when a page without its own is shared, ideally 1200 × 630.
+		///</summary>
+		[global::System.CodeDom.Compiler.GeneratedCodeAttribute("Umbraco.ModelsBuilder.Embedded", "")]
+		[global::System.Diagnostics.CodeAnalysis.MaybeNull]
+		[ImplementPropertyType("defaultSharingImage")]
+		public virtual global::Umbraco.Cms.Core.Models.MediaWithCrops DefaultSharingImage => this.Value<global::Umbraco.Cms.Core.Models.MediaWithCrops>(_publishedValueFallback, "defaultSharingImage");
+
+		///<summary>
 		/// Text: Text at the bottom, such as the copyright and registration details. {year} becomes the current year and {site_name} the Site name.
 		///</summary>
 		[global::System.CodeDom.Compiler.GeneratedCodeAttribute("Umbraco.ModelsBuilder.Embedded", "")]
@@ -120,5 +136,13 @@ namespace ElevatorSite.Core.Models
 		[global::System.Diagnostics.CodeAnalysis.MaybeNull]
 		[ImplementPropertyType("socialLinks")]
 		public virtual global::System.Collections.Generic.IEnumerable<global::Umbraco.Cms.Core.Models.Link> SocialLinks => this.Value<global::System.Collections.Generic.IEnumerable<global::Umbraco.Cms.Core.Models.Link>>(_publishedValueFallback, "socialLinks");
+
+		///<summary>
+		/// Title format: Every page's title in search results and browser tabs. {page_name} becomes the page's Meta title (or name) and {site_name} the Site name. Leave empty for "{page_name} | {site_name}".
+		///</summary>
+		[global::System.CodeDom.Compiler.GeneratedCodeAttribute("Umbraco.ModelsBuilder.Embedded", "")]
+		[global::System.Diagnostics.CodeAnalysis.MaybeNull]
+		[ImplementPropertyType("titleFormat")]
+		public virtual string TitleFormat => this.Value<string>(_publishedValueFallback, "titleFormat");
 	}
 }

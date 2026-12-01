@@ -1,6 +1,6 @@
 # App settings
 
-Every Umbraco setting in `src/ElevatorSite.Web/appsettings.json` and `appsettings.Development.json`: what it does, Umbraco's default, and why the site sets it.
+Every setting in `src/ElevatorSite.Web/appsettings.json` and `appsettings.Development.json`, Umbraco's and Elevator's own: what it does, its default, and why the site sets it.
 
 - **`appsettings.json`** applies everywhere. It's the configuration for the servers (QA, UAT, Live), so its values are the safe, production ones.
 - **`appsettings.Development.json`** applies only on a developer's machine (`ASPNETCORE_ENVIRONMENT=Development`) and overrides `appsettings.json`.
@@ -73,6 +73,14 @@ The rule behind these settings: **schema only comes from git, and is only ever c
 |---|---|---|---|---|
 | `Umbraco.Deploy.OnPrem` | Empty | None | Elevator | A placeholder that shows where the Deploy licence key goes. Set the real key in each server's own settings. Localhost needs no licence. |
 | `Umbraco.Forms` | Empty | None | Elevator | A placeholder for the Forms licence key, as above. |
+
+### SEO (`Elevator:Seo`)
+
+Elevator's own settings, read by `PageMetadataBuilder` (see "SEO and sharing" in the [README](README.md#seo-and-sharing)). **Default** is the value when the setting is left out.
+
+| Setting | Value | Default | Source | Why |
+|---|---|---|---|---|
+| `AllowIndexing` | `true` | `true` | Elevator | Whether search engines may index the site. Turn it off on QA and UAT, in their own settings or with the environment variable `Elevator__Seo__AllowIndexing=false`: every page then has `<meta name="robots" content="noindex">`. It's on by default because a live site left out of search engines is worse than a test site found in them. |
 
 ## `appsettings.Development.json`
 

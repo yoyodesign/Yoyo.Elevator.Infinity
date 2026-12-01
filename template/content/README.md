@@ -278,6 +278,35 @@ A style only touches what it's for, so Looks like H1 can't land on the bold text
 
 The Styles menu is the `elevatorStyleMenu` toolbar kind from Yoyo.Elevator.Core. The data type needs the **Html Attribute Class** extension, and **Html Tag Span** for inline styles such as Highlight. Classes in text pasted from elsewhere are kept as written, so they aren't filtered yet.
 
+## SEO and sharing
+
+Every page type has the **SEO Composition** (`seoComposition`), which adds an **SEO** tab. Its **Search** group holds the Meta title, Meta description, Hide from search engines and Don't follow links. Its **Sharing** group holds the Sharing title, Sharing description and Sharing image. The **SEO** tab of [Settings](#pages-and-shared-content) holds the site's Title format, Default description and Default sharing image.
+
+The `_Metadata` partial, in the layout's `<head>`, renders the page's `<title>`, meta description, canonical link, robots meta tag and Open Graph tags (with `twitter:card`), leaving out empty ones. `PageMetadataBuilder` (in `ElevatorSite.Core/Seo`) works them out with these fallbacks:
+
+| Field | From |
+|---|---|
+| Title | The Title format (`{page_name} \| {site_name}` when empty), with `{page_name}` the Meta title or the page's name, and `{site_name}` the Site name |
+| Description | Meta description, then the Default description |
+| Sharing title | Sharing title, then the Meta title, then the page's name |
+| Sharing description | Sharing description, then the description |
+| Sharing image | Sharing image, then the Default sharing image |
+| Canonical URL | The page's own absolute URL, keeping only the query string parameters in `PageMetadataBuilder.CanonicalQueryParameters`: the Article List's `page`. Add a parameter there when a new component's or page type's parameter should make a page of its own. Editors can't change it, because a mistaken canonical URL takes a page out of search results |
+| Robots | `noindex` when the page is hidden from search engines or `Elevator:Seo:AllowIndexing` is off, and `nofollow` when its links aren't to be followed |
+
+Each field's fallbacks are one method in `PageMetadataBuilder`, with a `switch` on the page's model. To make a page type use one of its own properties, such as its heading as its title, add a case before the last one:
+
+```csharp
+private static string Title(IPublishedContent page) => page switch
+{
+	ISeoComposition { MetaTitle: var title } when title.IsNotEmpty() => title,
+	ArticlePage { ArticleHeading: var heading } when heading.IsNotEmpty() => heading,
+	_ => page.Name,
+};
+```
+
+**Turn off `Elevator:Seo:AllowIndexing` on QA and UAT**, in their own settings or with `Elevator__Seo__AllowIndexing=false`, so test sites stay out of search engines.
+
 ## Schema and Umbraco Deploy
 
 The site uses [Umbraco Deploy On-Premises](https://docs.umbraco.com/umbraco-deploy/) with one rule: **schema (document types, data types, templates, dictionary items, member groups and so on) only comes from git, and is only ever created on a developer's machine.** Content and media move between environments in the backoffice.
@@ -313,6 +342,7 @@ The settings are in `src/ElevatorSite.Web/appsettings.json`. `appsettings.Develo
    - `Umbraco:Licenses:Products:Umbraco.Deploy.OnPrem`: the Deploy licence key. Without it, the server logs licence warnings. Localhost needs no licence.
    - `Umbraco:Licenses:Products:Umbraco.Forms`: the Forms licence key. Localhost needs no licence.
    - `Umbraco:CMS:WebRouting:UmbracoApplicationUrl`: the site's public URL, which licence validation needs.
+   - `Elevator:Seo:AllowIndexing`: `false` on QA and UAT, so search engines leave them out. Live needs nothing, because it's on by default.
 
 All environments share the `Deploy:Settings:ApiSecret` in `appsettings.json`, which was generated when this site was created. Keep it the same everywhere.
 

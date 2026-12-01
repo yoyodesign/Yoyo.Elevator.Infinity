@@ -1,4 +1,5 @@
 using ElevatorSite.Core.Articles;
+using ElevatorSite.Core.Seo;
 using Microsoft.Extensions.DependencyInjection;
 using Umbraco.Cms.Core.Composing;
 using Umbraco.Cms.Core.DependencyInjection;
@@ -30,5 +31,9 @@ public sealed class SiteComposer : IComposer
 		]);
 
 		builder.Services.AddTransient<ArticleSearch>();
+
+		// Page metadata (titles, descriptions, canonical URLs and sharing), with its settings from Elevator:Seo.
+		builder.Services.Configure<SeoOptions>(builder.Config.GetSection(SeoOptions.Section));
+		builder.Services.AddTransient<PageMetadataBuilder>();
 	}
 }

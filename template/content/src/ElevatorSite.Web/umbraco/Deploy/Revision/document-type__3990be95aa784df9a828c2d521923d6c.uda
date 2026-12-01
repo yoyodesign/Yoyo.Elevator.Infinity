@@ -1,0 +1,126 @@
+{
+  "Name": "SEO Composition",
+  "Alias": "seoComposition",
+  "AllowedTemplates": [],
+  "HistoryCleanup": {},
+  "Icon": "icon-search",
+  "Thumbnail": "folder.png",
+  "Description": "The SEO tab: how a page appears in search results and when it\u0027s shared. Every field falls back to something sensible when it\u0027s left empty.",
+  "Permissions": {
+    "AllowedChildContentTypes": []
+  },
+  "Parent": "umb://document-type-container/fe78add2dbcd41bbaffd84cd4b4b490c",
+  "CompositionContentTypes": [],
+  "PropertyGroups": [
+    {
+      "Key": "0b87453e-3fdd-4a4c-a433-56aafcb8213d",
+      "Name": "Search",
+      "Alias": "sEO/search",
+      "PropertyTypes": [
+        {
+          "Key": "20fa62ba-48b3-46c3-9196-22b68a659fcd",
+          "Alias": "noIndex",
+          "DataType": "umb://data-type/92897bc6a5f34ffeae27f2e7e33dda49",
+          "ValueType": "System.Boolean",
+          "Description": "Asks search engines not to list this page, and leaves it out of the sitemap.",
+          "Name": "Hide from search engines",
+          "SortOrder": 3
+        },
+        {
+          "Key": "2663db85-5022-427b-a140-ccbcf7c32f6f",
+          "Alias": "metaDescription",
+          "DataType": "umb://data-type/c6bac0dd4ab945b18e30e4b619ee5da3",
+          "ValueType": "System.String",
+          "Description": "The page\u0027s description in search results. Leave empty to use the Default description in Settings.",
+          "Name": "Meta description",
+          "SortOrder": 1
+        },
+        {
+          "Key": "5733fc95-abfb-4a9e-9a7d-31a2b98b3baa",
+          "Alias": "metaTitle",
+          "DataType": "umb://data-type/0cc0eba1996042c9bf9b60e150b429ae",
+          "ValueType": "System.String",
+          "Description": "The page\u0027s title in search results, inside the Title format in Settings. Leave empty to use the page\u0027s name.",
+          "Name": "Meta title"
+        },
+        {
+          "Key": "fe2fb3e5-574d-4b5d-84ad-48f1ea6d45ec",
+          "Alias": "noFollow",
+          "DataType": "umb://data-type/92897bc6a5f34ffeae27f2e7e33dda49",
+          "ValueType": "System.Boolean",
+          "Description": "Asks search engines not to follow this page\u0027s links.",
+          "Name": "Don\u0027t follow links",
+          "SortOrder": 4
+        }
+      ]
+    },
+    {
+      "Key": "984cac2a-c0ab-4f50-9559-3061172c143f",
+      "Name": "SEO",
+      "SortOrder": 10,
+      "Type": 1,
+      "Alias": "sEO",
+      "PropertyTypes": []
+    },
+    {
+      "Key": "fb26085a-5d97-4822-b6d1-f1fb1ba8408d",
+      "Name": "Sharing",
+      "SortOrder": 1,
+      "Alias": "sEO/sharing",
+      "PropertyTypes": [
+        {
+          "Key": "3e6fa27d-dc5f-4b60-b7f7-bac045d2be7d",
+          "Alias": "sharingImage",
+          "DataType": "umb://data-type/ad9f0cf2bda245d59ea1a63cfc873fd3",
+          "ValueType": "Umbraco.Cms.Core.Models.MediaWithCrops",
+          "Description": "The image when the page is shared, ideally 1200 \u00D7 630. Leave empty to use the Default sharing image in Settings.",
+          "Name": "Sharing image",
+          "SortOrder": 2
+        },
+        {
+          "Key": "4aa35d74-4b9c-4073-af10-1452a48a8aef",
+          "Alias": "sharingDescription",
+          "DataType": "umb://data-type/c6bac0dd4ab945b18e30e4b619ee5da3",
+          "ValueType": "System.String",
+          "Description": "The description when the page is shared. Leave empty to use the Meta description.",
+          "Name": "Sharing description",
+          "SortOrder": 1
+        },
+        {
+          "Key": "f68c94c0-72dd-4afd-9d5b-3ff33d596d3a",
+          "Alias": "sharingTitle",
+          "DataType": "umb://data-type/0cc0eba1996042c9bf9b60e150b429ae",
+          "ValueType": "System.String",
+          "Description": "The title when the page is shared on social media. Leave empty to use the Meta title.",
+          "Name": "Sharing title"
+        }
+      ]
+    }
+  ],
+  "PropertyTypes": [],
+  "Udi": "umb://document-type/3990be95aa784df9a828c2d521923d6c",
+  "Dependencies": [
+    {
+      "Udi": "umb://data-type/0cc0eba1996042c9bf9b60e150b429ae",
+      "Ordering": true
+    },
+    {
+      "Udi": "umb://data-type/92897bc6a5f34ffeae27f2e7e33dda49",
+      "Ordering": true
+    },
+    {
+      "Udi": "umb://data-type/ad9f0cf2bda245d59ea1a63cfc873fd3",
+      "Ordering": true
+    },
+    {
+      "Udi": "umb://data-type/c6bac0dd4ab945b18e30e4b619ee5da3",
+      "Ordering": true
+    },
+    {
+      "Udi": "umb://document-type-container/fe78add2dbcd41bbaffd84cd4b4b490c",
+      "Ordering": true
+    }
+  ],
+  "__type": "Umbraco.Deploy.Infrastructure,Umbraco.Deploy.Infrastructure.Artifacts.ContentType.DocumentTypeArtifact",
+  "__version": "17.4.0"
+}
