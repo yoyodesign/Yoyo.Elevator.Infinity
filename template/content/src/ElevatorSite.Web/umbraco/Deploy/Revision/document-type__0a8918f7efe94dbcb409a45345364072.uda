@@ -42,6 +42,16 @@
           "ValueType": "Umbraco.Cms.Core.Models.MediaWithCrops",
           "Description": "An image or SVG, linking to the home page. Its alt text is the Site name. Leave empty to show the Site name instead.",
           "Name": "Logo"
+        },
+        {
+          "Key": "caccbdfa-d8c9-4d75-994a-4424be20ea45",
+          "Alias": "mainNavigation",
+          "DataType": "umb://data-type/0660ca786e054e8296ac992e32740169",
+          "ValueType": "Umbraco.Cms.Core.Models.Blocks.BlockListModel",
+          "Description": "The items in the header\u0027s navigation, in order.",
+          "Name": "Main navigation",
+          "SortOrder": 1,
+          "LabelOnTop": true
         }
       ]
     }
@@ -49,6 +59,10 @@
   "PropertyTypes": [],
   "Udi": "umb://document-type/0a8918f7efe94dbcb409a45345364072",
   "Dependencies": [
+    {
+      "Udi": "umb://data-type/0660ca786e054e8296ac992e32740169",
+      "Ordering": true
+    },
     {
       "Udi": "umb://data-type/0cc0eba1996042c9bf9b60e150b429ae",
       "Ordering": true

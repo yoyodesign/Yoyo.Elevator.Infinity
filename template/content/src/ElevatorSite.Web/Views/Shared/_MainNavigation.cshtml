@@ -1,0 +1,72 @@
+@*
+	The main navigation, from the Main navigation in Settings. Each item is its link, and when it has links, text, a text
+	link or a promo, a toggle beside it that opens its panel. Panels are <details> with one name, so opening one closes
+	the others. An item without a link is left out, and so is any link without a URL, such as an unpublished page.
+	<partial name="_MainNavigation" model="settings?.MainNavigation" />
+*@
+@inherits UmbracoViewPage<BlockListModel>
+@using Umbraco.Cms.Core.Models
+@{
+	var items = Model?.Select(block => block.Content).OfType<NavigationItem>().Where(item => item.Link?.Url.IsNotEmpty() == true).ToList() ?? [];
+
+	// The current page's link is marked as the page, and an item's link as the current section when the page is below it.
+	var currentUrl = Umbraco.AssignedContentItem.Url();
+	string? CurrentPage(Link link) => link.Url == currentUrl ? "page" : null;
+	string? CurrentSection(Link link) => CurrentPage(link) ?? (link.Url!.Length > 1 && currentUrl.StartsWith(link.Url!) ? "true" : null);
+}
+
+@if (items.Count == 0)
+{
+	return;
+}
+
+<nav class="main-navigation" aria-label="Main">
+	<ul class="main-navigation__items">
+		@foreach (var item in items)
+		{
+			var links = item.Links?.Where(link => link.Url.IsNotEmpty()).ToList() ?? [];
+			var hasIntro = item.Text.IsNotEmpty() || item.TextLink?.Url.IsNotEmpty() == true;
+
+			<li class="main-navigation__item">
+				<elevator-link value="@item.Link" class="main-navigation__link" aria-current="@CurrentSection(item.Link!)" />
+
+				@if (links.Count > 0 || hasIntro || item.Promo is not null)
+				{
+					<details class="main-navigation__panel" name="main-navigation">
+						<summary class="main-navigation__toggle"><span class="sr-only">More in @item.Link!.Name</span></summary>
+
+						<div class="main-navigation__content">
+							@if (hasIntro)
+							{
+								<div class="main-navigation__intro">
+									<elevator-rich-text value="@item.Text" />
+									<elevator-link value="@item.TextLink" class="button" />
+								</div>
+							}
+
+							@if (links.Count > 0)
+							{
+								<ul class="main-navigation__links">
+									@foreach (var link in links)
+									{
+										<li><elevator-link value="@link" aria-current="@CurrentPage(link)" /></li>
+									}
+								</ul>
+							}
+
+							@if (item.Promo is not null)
+							{
+								// A paragraph, not a heading, so the navigation adds no headings to the page.
+								var promo = new Card(item.Promo.Name, item.Promo.Url()) { HeadingElement = "p" };
+
+								<div class="main-navigation__promo">
+									<partial name="_Card" model="promo" />
+								</div>
+							}
+						</div>
+					</details>
+				}
+			</li>
+		}
+	</ul>
+</nav>

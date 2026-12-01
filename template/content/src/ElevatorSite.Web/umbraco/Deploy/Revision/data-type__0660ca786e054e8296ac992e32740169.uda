@@ -1,0 +1,28 @@
+{
+  "Name": "Navigation Block List",
+  "EditorAlias": "Umbraco.BlockList",
+  "EditorUiAlias": "Umb.PropertyEditorUi.BlockList",
+  "Configuration": {
+    "blocks": [
+      {
+        "contentElementTypeKey": "caa326a1-6179-4f11-9a63-92d2eb3679f6",
+        "settingsElementTypeKey": null,
+        "forceHideContentEditorInOverlay": false,
+        "label": "{elevatorComponent:}"
+      }
+    ]
+  },
+  "Parent": "umb://data-type-container/4f62181b7bae48ec810e8c75543f0995",
+  "Udi": "umb://data-type/0660ca786e054e8296ac992e32740169",
+  "Dependencies": [
+    {
+      "Udi": "umb://data-type-container/4f62181b7bae48ec810e8c75543f0995",
+      "Ordering": true
+    },
+    {
+      "Udi": "umb://document-type/caa326a161794f119a6392d2eb3679f6"
+    }
+  ],
+  "__type": "Umbraco.Deploy.Infrastructure,Umbraco.Deploy.Infrastructure.Artifacts.DataTypeArtifact",
+  "__version": "17.4.0"
+}

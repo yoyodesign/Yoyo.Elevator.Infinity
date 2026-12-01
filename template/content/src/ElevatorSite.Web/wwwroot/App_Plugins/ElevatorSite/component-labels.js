@@ -39,6 +39,16 @@ export default ({ alias, component, preview, pageName }) => {
 			return code ? { preview: code } : { warning: null };
 		}
 
+		case "navigationItem": {
+			// Its link's name (or URL), and how many links its panel has, e.g. "About (+2 links)". Without a link, the item
+			// isn't shown, so the conventions' preview is kept.
+			const link = Array.isArray(component.link) ? component.link[0] : undefined;
+			const name = link?.name || link?.url;
+			if (!name) return;
+			const count = Array.isArray(component.links) ? component.links.length : 0;
+			return name + (count > 0 ? ` (+${count === 1 ? "1 link" : `${count} links`})` : "");
+		}
+
 		case "pageHeadingComponent":
 			// Its view shows the page's name when the heading is empty, so the label does too.
 			return preview ?? pageName;

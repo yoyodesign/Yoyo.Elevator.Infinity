@@ -1,0 +1,96 @@
+{
+  "Name": "Navigation Item",
+  "Alias": "navigationItem",
+  "AllowedTemplates": [],
+  "HistoryCleanup": {},
+  "Icon": "icon-navigation",
+  "Thumbnail": "folder.png",
+  "Description": "An item in the main navigation: a link, and optionally a panel that opens beside it, with links, text, a link below the text and a promoted page.",
+  "Permissions": {
+    "IsElementType": true,
+    "AllowedChildContentTypes": []
+  },
+  "Parent": "umb://document-type-container/90d08c5503034ac8b60a2eab5508a2d1",
+  "CompositionContentTypes": [],
+  "PropertyGroups": [
+    {
+      "Key": "5b53ca3e-0c6a-4c47-9625-b6ba7ab71ffb",
+      "Name": "Content",
+      "Type": 1,
+      "Alias": "content",
+      "PropertyTypes": [
+        {
+          "Key": "1f1b63b1-edb9-4f6f-b2f6-8aacabf62878",
+          "Alias": "textLink",
+          "DataType": "umb://data-type/d5628cc448b74594ade0d73ac4e7d072",
+          "ValueType": "Umbraco.Cms.Core.Models.Link",
+          "Description": "A link below the text, such as \u0022Find out more\u0022.",
+          "Name": "Text link",
+          "SortOrder": 3
+        },
+        {
+          "Key": "2e7ac2aa-5f5e-4ae7-9028-5a448dcb1b4b",
+          "Alias": "links",
+          "DataType": "umb://data-type/b4e3535a175347e28568602cf8cfee6f",
+          "ValueType": "System.Collections.Generic.IEnumerable\u003CUmbraco.Cms.Core.Models.Link\u003E",
+          "Description": "The links in the item\u0027s panel.",
+          "Name": "Links",
+          "SortOrder": 1
+        },
+        {
+          "Key": "3a4902cd-74fd-4950-bbf5-77216f305407",
+          "Alias": "promo",
+          "DataType": "umb://data-type/fd1e0da556064862b6795d0cf3a52a59",
+          "ValueType": "Umbraco.Cms.Core.Models.PublishedContent.IPublishedContent",
+          "Description": "A page to promote in the panel, shown as a card.",
+          "Name": "Promo",
+          "SortOrder": 4
+        },
+        {
+          "Key": "6c6333c6-adf8-41c0-a3bd-489358b30205",
+          "Alias": "text",
+          "DataType": "umb://data-type/7c3e5d1a2b4f4a6e9d185f0b2c8a1e47",
+          "ValueType": "Umbraco.Cms.Core.Strings.IHtmlEncodedString",
+          "Description": "Text in the panel, introducing this part of the site.",
+          "Name": "Text",
+          "SortOrder": 2,
+          "LabelOnTop": true
+        },
+        {
+          "Key": "de8f197b-8a32-4c18-807d-e865c5f08ccd",
+          "Alias": "link",
+          "DataType": "umb://data-type/d5628cc448b74594ade0d73ac4e7d072",
+          "ValueType": "Umbraco.Cms.Core.Models.Link",
+          "Description": "The item\u0027s link, shown in the navigation. Its name is the link\u0027s text.",
+          "Name": "Link"
+        }
+      ]
+    }
+  ],
+  "PropertyTypes": [],
+  "Udi": "umb://document-type/caa326a161794f119a6392d2eb3679f6",
+  "Dependencies": [
+    {
+      "Udi": "umb://data-type/7c3e5d1a2b4f4a6e9d185f0b2c8a1e47",
+      "Ordering": true
+    },
+    {
+      "Udi": "umb://data-type/b4e3535a175347e28568602cf8cfee6f",
+      "Ordering": true
+    },
+    {
+      "Udi": "umb://data-type/d5628cc448b74594ade0d73ac4e7d072",
+      "Ordering": true
+    },
+    {
+      "Udi": "umb://data-type/fd1e0da556064862b6795d0cf3a52a59",
+      "Ordering": true
+    },
+    {
+      "Udi": "umb://document-type-container/90d08c5503034ac8b60a2eab5508a2d1",
+      "Ordering": true
+    }
+  ],
+  "__type": "Umbraco.Deploy.Infrastructure,Umbraco.Deploy.Infrastructure.Artifacts.ContentType.DocumentTypeArtifact",
+  "__version": "17.4.0"
+}

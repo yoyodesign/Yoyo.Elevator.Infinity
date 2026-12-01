@@ -1,0 +1,32 @@
+/*
+	The main navigation (.main-navigation, the _MainNavigation partial): a row of items (.main-navigation__item), each a
+	link (.main-navigation__link) and, with a panel, the toggle beside it (.main-navigation__toggle). An open panel's
+	content (.main-navigation__content) spans the header below it, in three columns: the intro (.main-navigation__intro),
+	the links (.main-navigation__links) and the promo (.main-navigation__promo). The current page and section are marked
+	with aria-current. It's structure only: the panel's background is the page's, and the rest is the design's.
+*/
+@layer components {
+	.main-navigation__items {
+		@apply flex flex-wrap items-center gap-6;
+	}
+
+	.main-navigation__item {
+		@apply flex items-center gap-1;
+	}
+
+	.main-navigation__toggle {
+		@apply cursor-pointer;
+	}
+
+	.main-navigation__content {
+		@apply absolute inset-x-0 top-full z-40 grid gap-8 bg-[Canvas] p-8 md:grid-cols-3;
+	}
+
+	.main-navigation__intro {
+		@apply flex flex-col items-start gap-6;
+	}
+
+	.main-navigation__links {
+		@apply flex flex-col gap-3;
+	}
+}

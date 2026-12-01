@@ -1,7 +1,8 @@
 /*
-	The site's header (.site-header, the _Header partial) with its logo (.site-header__logo), and the skip link before it
-	(.skip-link), which stays hidden until it's focused, so keyboard users can jump straight to the main content. It's
-	structure only: the logo's height is a placeholder for the design's.
+	The site's header (.site-header, the _Header partial) with its logo (.site-header__logo) and the main navigation,
+	whose panels it positions, and the skip link before it (.skip-link), which stays hidden until it's focused, so
+	keyboard users can jump straight to the main content. It's structure only: the logo's height is a placeholder for
+	the design's.
 */
 @layer components {
 	.skip-link {
@@ -9,7 +10,7 @@
 	}
 
 	.site-header {
-		@apply flex items-center justify-between gap-6;
+		@apply relative flex items-center justify-between gap-6;
 	}
 
 	.site-header__logo img {

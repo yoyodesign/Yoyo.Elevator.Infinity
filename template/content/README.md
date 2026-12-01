@@ -37,7 +37,7 @@ Sign in to the backoffice at `/umbraco` with `development@yoyodesign.com` and th
 
 ### Starter content
 
-`src/ElevatorSite.Web/umbraco/Deploy/starter-content.zip` holds content, media and forms to start from: the home page and its Settings, a News page with 20 articles to list, filter and page through, and the Shared folder's 5 authors and 5 tags (see [Pages and shared content](#pages-and-shared-content)). The "Example form" has one of each Umbraco Forms field type, to style and test with, except the three reCAPTCHA types, which show an error until their keys are configured. Whenever a build finds no local database, it prepares that ZIP for Umbraco Deploy to import on the next startup, so everyone who clones the site gets the same content on their first run. To get it again, delete `umbraco/Data/` and run the site.
+`src/ElevatorSite.Web/umbraco/Deploy/starter-content.zip` holds content, media and forms to start from: the home page and its Settings (with a main navigation), About, Get involved and Contact pages, a News page with 20 articles to list, filter and page through, and the Shared folder's 5 authors and 5 tags (see [Pages and shared content](#pages-and-shared-content)). The "Example form" has one of each Umbraco Forms field type, to style and test with, except the three reCAPTCHA types, which show an error until their keys are configured. Whenever a build finds no local database, it prepares that ZIP for Umbraco Deploy to import on the next startup, so everyone who clones the site gets the same content on their first run. To get it again, delete `umbraco/Data/` and run the site.
 
 This happens only in Debug builds and only with `appsettings.Development.json`, which turns on Deploy's `ImportOnStartup`. Servers never import it. Deploy imports content before it deploys the schema from git, so the build also zips `umbraco/Deploy/Revision` and that's imported first.
 
@@ -153,6 +153,13 @@ The whole card is its link's target. Their styles are in `src/ElevatorSite.UI/sr
 ### Layout and header
 
 `Shared/_Layout.cshtml` wraps every page: a "Skip to content" link first, hidden until it's focused, then the `_Header` partial, then the page inside `<main id="main">`, which the skip link jumps to. The header shows the **Logo** from the Header tab of [Settings](#pages-and-shared-content) (an image or SVG, picked with the **Logo Picker** data type), linking to the home page, with the **Site name** as its alt text. Without a logo it shows the Site name as text, and without that, the home page's name. Its structure is in `src/ElevatorSite.UI/src/header.css` (`.skip-link`, `.site-header` and `.site-header__logo`).
+
+The header's **main navigation** (the `_MainNavigation` partial) is the **Main navigation** on the Header tab of Settings, a Block List of **Navigation Items** (`navigationItem`, in the Settings folder of Document Types). Each item has:
+
+- **Link**: the item itself, always a link. Its name is its text. An item without a link is left out.
+- **Links**, **Text**, **Text link** and **Promo**: any of them gives the item a panel, opened by a toggle beside its link, with the text and the text link (shown as a `button`), then the links, then the promoted page as a [card](#cards).
+
+The panels are `<details>`, so they open and close without a script, and they share a `name`, so opening one closes the others. Clicking elsewhere or pressing Escape doesn't close one. A link without a URL, such as an unpublished page, is left out. The link to the current page has `aria-current="page"`, and an item's link has `aria-current="true"` on the pages below it. The structure is in `src/ElevatorSite.UI/src/navigation.css`: an open panel spans the header below it, in three columns.
 
 ## Pages and shared content
 
