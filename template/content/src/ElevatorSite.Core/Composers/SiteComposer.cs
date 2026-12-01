@@ -1,11 +1,14 @@
 using ElevatorSite.Core.Articles;
 using ElevatorSite.Core.Seo;
+using Microsoft.AspNetCore.Builder;
+using Microsoft.AspNetCore.Http;
 using Microsoft.Extensions.DependencyInjection;
 using Umbraco.Cms.Core.Composing;
 using Umbraco.Cms.Core.DependencyInjection;
 using Umbraco.Cms.Search.Core.DependencyInjection;
 using Umbraco.Cms.Search.Provider.Examine.Configuration;
 using Umbraco.Cms.Search.Provider.Examine.DependencyInjection;
+using Umbraco.Cms.Web.Common.ApplicationBuilder;
 
 namespace ElevatorSite.Core.Composers;
 
@@ -35,5 +38,13 @@ public sealed class SiteComposer : IComposer
 		// Page metadata (titles, descriptions, canonical URLs and sharing), with its settings from Elevator:Seo.
 		builder.Services.Configure<SeoOptions>(builder.Config.GetSection(SeoOptions.Section));
 		builder.Services.AddTransient<PageMetadataBuilder>();
+
+		// /sitemap.xml, from the published pages, as a route of its own.
+		builder.Services.AddTransient<Sitemap>();
+		builder.Services.Configure<UmbracoPipelineOptions>(options => options.AddFilter(new UmbracoPipelineFilter("Sitemap")
+		{
+			Endpoints = app => app.UseEndpoints(endpoints =>
+				endpoints.MapGet("/sitemap.xml", (HttpRequest request, Sitemap sitemap) => sitemap.Get(request))),
+		}));
 	}
 }

@@ -307,6 +307,8 @@ private static string Title(IPublishedContent page) => page switch
 
 **Turn off `Elevator:Seo:AllowIndexing` on QA and UAT**, in their own settings or with `Elevator__Seo__AllowIndexing=false`, so test sites stay out of search engines.
 
+**`/sitemap.xml`** lists every published page of the site with a template, so Settings and the Shared folder's people and tags are left out, and so are pages hidden from search engines. Each has its absolute URL and the date it was last updated. It's empty when `AllowIndexing` is off. It's a route, `Sitemap` in `ElevatorSite.Core/Seo`, registered in `SiteComposer`, so it needs no page or template. In a multi-site install, each domain gets its own site's pages.
+
 ## Schema and Umbraco Deploy
 
 The site uses [Umbraco Deploy On-Premises](https://docs.umbraco.com/umbraco-deploy/) with one rule: **schema (document types, data types, templates, dictionary items, member groups and so on) only comes from git, and is only ever created on a developer's machine.** Content and media move between environments in the backoffice.
