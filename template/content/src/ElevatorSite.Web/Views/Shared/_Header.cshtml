@@ -8,7 +8,7 @@
 @{
 	var home = Model.Root();
 	var settings = Model.GetSettings();
-	var siteName = settings?.SiteName.IsNotEmpty() == true ? settings.SiteName : home.Name;
+	var siteName = Model.GetSiteName();
 }
 
 <header class="site-header">

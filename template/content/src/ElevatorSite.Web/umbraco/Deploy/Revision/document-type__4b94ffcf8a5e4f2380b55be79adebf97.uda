@@ -1,0 +1,73 @@
+{
+  "Name": "Footer Link Group",
+  "Alias": "footerLinkGroup",
+  "AllowedTemplates": [],
+  "HistoryCleanup": {},
+  "Icon": "icon-link",
+  "Thumbnail": "folder.png",
+  "Description": "A group of links in the footer, under a heading, which can be a link itself.",
+  "Permissions": {
+    "IsElementType": true,
+    "AllowedChildContentTypes": []
+  },
+  "Parent": "umb://document-type-container/90d08c5503034ac8b60a2eab5508a2d1",
+  "CompositionContentTypes": [],
+  "PropertyGroups": [
+    {
+      "Key": "81166be9-3e77-430b-8306-5351fa47f412",
+      "Name": "Content",
+      "Type": 1,
+      "Alias": "content",
+      "PropertyTypes": [
+        {
+          "Key": "2827427d-dd2e-4c6a-84a0-b355e03ba957",
+          "Alias": "heading",
+          "DataType": "umb://data-type/0cc0eba1996042c9bf9b60e150b429ae",
+          "ValueType": "System.String",
+          "Description": "The group\u0027s heading. Leave empty to use the Heading link\u0027s name.",
+          "Name": "Heading"
+        },
+        {
+          "Key": "ccb5efb8-2b12-4da9-aaee-9cf36e4fba3f",
+          "Alias": "links",
+          "DataType": "umb://data-type/b4e3535a175347e28568602cf8cfee6f",
+          "ValueType": "System.Collections.Generic.IEnumerable\u003CUmbraco.Cms.Core.Models.Link\u003E",
+          "Description": "The group\u0027s links.",
+          "Name": "Links",
+          "SortOrder": 2
+        },
+        {
+          "Key": "e1657f28-d0a3-4f55-8315-f56d69c7e411",
+          "Alias": "headingLink",
+          "DataType": "umb://data-type/d5628cc448b74594ade0d73ac4e7d072",
+          "ValueType": "Umbraco.Cms.Core.Models.Link",
+          "Description": "Makes the heading a link. Leave empty for a plain heading.",
+          "Name": "Heading link",
+          "SortOrder": 1
+        }
+      ]
+    }
+  ],
+  "PropertyTypes": [],
+  "Udi": "umb://document-type/4b94ffcf8a5e4f2380b55be79adebf97",
+  "Dependencies": [
+    {
+      "Udi": "umb://data-type/0cc0eba1996042c9bf9b60e150b429ae",
+      "Ordering": true
+    },
+    {
+      "Udi": "umb://data-type/b4e3535a175347e28568602cf8cfee6f",
+      "Ordering": true
+    },
+    {
+      "Udi": "umb://data-type/d5628cc448b74594ade0d73ac4e7d072",
+      "Ordering": true
+    },
+    {
+      "Udi": "umb://document-type-container/90d08c5503034ac8b60a2eab5508a2d1",
+      "Ordering": true
+    }
+  ],
+  "__type": "Umbraco.Deploy.Infrastructure,Umbraco.Deploy.Infrastructure.Artifacts.ContentType.DocumentTypeArtifact",
+  "__version": "17.4.0"
+}

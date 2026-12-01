@@ -37,7 +37,7 @@ Sign in to the backoffice at `/umbraco` with `development@yoyodesign.com` and th
 
 ### Starter content
 
-`src/ElevatorSite.Web/umbraco/Deploy/starter-content.zip` holds content, media and forms to start from: the home page and its Settings (with a main navigation and Volunteer and Donate buttons), About, Get involved and Contact pages, a News page with 20 articles to list, filter and page through, and the Shared folder's 5 authors and 5 tags (see [Pages and shared content](#pages-and-shared-content)). The "Example form" has one of each Umbraco Forms field type, to style and test with, except the three reCAPTCHA types, which show an error until their keys are configured. Whenever a build finds no local database, it prepares that ZIP for Umbraco Deploy to import on the next startup, so everyone who clones the site gets the same content on their first run. To get it again, delete `umbraco/Data/` and run the site.
+`src/ElevatorSite.Web/umbraco/Deploy/starter-content.zip` holds content, media and forms to start from: the home page and its Settings (with a main navigation, Volunteer and Donate buttons and a footer), About, Get involved, Contact, Privacy policy and Terms and conditions pages, a News page with 20 articles to list, filter and page through, and the Shared folder's 5 authors and 5 tags (see [Pages and shared content](#pages-and-shared-content)). The "Example form" has one of each Umbraco Forms field type, to style and test with, except the three reCAPTCHA types, which show an error until their keys are configured. Whenever a build finds no local database, it prepares that ZIP for Umbraco Deploy to import on the next startup, so everyone who clones the site gets the same content on their first run. To get it again, delete `umbraco/Data/` and run the site.
 
 This happens only in Debug builds and only with `appsettings.Development.json`, which turns on Deploy's `ImportOnStartup`. Servers never import it. Deploy imports content before it deploys the schema from git, so the build also zips `umbraco/Deploy/Revision` and that's imported first.
 
@@ -162,6 +162,18 @@ The header's **main navigation** (the `_MainNavigation` partial) is the **Main n
 The panels are `<details>`, so they open and close without a script, and they share a `name`, so opening one closes the others. Clicking elsewhere or pressing Escape doesn't close one. A link without a URL, such as an unpublished page, is left out. The link to the current page has `aria-current="page"`, and an item's link has `aria-current="true"` on the pages below it. The structure is in `src/ElevatorSite.UI/src/navigation.css`: from `lg`, an open panel spans the header below it, in three columns.
 
 Below `lg`, the same `<nav>` is a full-screen **popover**: a **Menu** button opens it, and its **Close** button or Escape closes it, with no script. The call to action buttons come first, the items are stacked, the panels open in place under their links, and the page behind doesn't scroll. There's one copy of the navigation's markup for every screen size. To switch at another width, change the `lg` variants in `navigation.css`.
+
+### Footer
+
+`Shared/_Layout.cshtml` ends every page with the `_Footer` partial, built from the **Footer** tab of [Settings](#pages-and-shared-content):
+
+- **Link groups**: a Block List of **Footer Link Groups** (`footerLinkGroup`), shown in columns, each with a **Heading** over its **Links**. Give a group a **Heading link** to make its heading a link: the Heading is then the link's text, or the link's name when the Heading is empty.
+- **Logos**: images or SVGs, such as a regulator's or B Corp's (the **Logos Picker** data type). Each one's alt text is its name in the media library.
+- **Social links**: links to the site's profiles.
+- **Text**: rich text at the bottom, such as the copyright and registration details. `{year}` becomes the current year and `{site_name}` the Site name (`GetSiteName()`, which falls back to the home page's name), e.g. "{site_name} © {year}. All rights reserved.".
+- **Legal links**: links below the text, such as the privacy policy.
+
+A **Back to top** link (`href="#top"`, which browsers treat as the top of the page) sits beside the social links. Links without a URL, such as unpublished pages, are left out. The structure is in `src/ElevatorSite.UI/src/footer.css`.
 
 ## Pages and shared content
 

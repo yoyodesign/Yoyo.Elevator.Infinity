@@ -1,0 +1,108 @@
+@*
+	The site's footer, from the Footer tab of its Settings: the link groups (each heading plain, or a link with a Heading
+	link) and the logos, then the social links and Back to top, then the text, with {year} and {site_name} filled in, and
+	the legal links. Links without a URL, such as unpublished pages, are left out.
+	<partial name="_Footer" />
+*@
+@inherits UmbracoViewPage
+@using Umbraco.Cms.Core.Strings
+@{
+	var settings = Model.GetSettings();
+	var groups = settings?.LinkGroups?.Select(block => block.Content).OfType<FooterLinkGroup>().ToList() ?? [];
+	var logos = settings?.Logos?.ToList() ?? [];
+	var socialLinks = settings?.SocialLinks?.Where(link => link.Url.IsNotEmpty()).ToList() ?? [];
+	var legalLinks = settings?.LegalLinks?.Where(link => link.Url.IsNotEmpty()).ToList() ?? [];
+
+	// The text's placeholders. The site name is encoded, because the text is HTML.
+	var footerText = settings?.FooterText;
+	var text = footerText.IsNotEmpty() && footerText?.ToHtmlString() is { } html
+		? new HtmlEncodedString(html
+			.Replace("{year}", DateTime.Now.Year.ToString())
+			.Replace("{site_name}", Html.Encode(Model.GetSiteName())))
+		: null;
+}
+
+<footer class="site-footer">
+	@if (groups.Count > 0 || logos.Count > 0)
+	{
+		<div class="site-footer__main">
+			@if (groups.Count > 0)
+			{
+				<nav class="site-footer__navigation" aria-label="Footer">
+					@foreach (var group in groups)
+					{
+						var links = group.Links?.Where(link => link.Url.IsNotEmpty()).ToList() ?? [];
+						var heading = group.Heading.IsNotEmpty() ? group.Heading : group.HeadingLink?.Name;
+
+						<div class="site-footer__group">
+							@if (heading.IsNotEmpty())
+							{
+								<h2 class="site-footer__heading">
+									@if (group.HeadingLink?.Url.IsNotEmpty() == true)
+									{
+										<elevator-link value="@group.HeadingLink">@heading</elevator-link>
+									}
+									else
+									{
+										@heading
+									}
+								</h2>
+							}
+
+							@if (links.Count > 0)
+							{
+								<ul class="site-footer__links">
+									@foreach (var link in links)
+									{
+										<li><elevator-link value="@link" /></li>
+									}
+								</ul>
+							}
+						</div>
+					}
+				</nav>
+			}
+
+			@if (logos.Count > 0)
+			{
+				<ul class="site-footer__logos">
+					@foreach (var logo in logos)
+					{
+						<li><partial name="_Media" model="logo" /></li>
+					}
+				</ul>
+			}
+		</div>
+	}
+
+	<div class="site-footer__bar">
+		@if (socialLinks.Count > 0)
+		{
+			<ul class="site-footer__social">
+				@foreach (var link in socialLinks)
+				{
+					<li><elevator-link value="@link" /></li>
+				}
+			</ul>
+		}
+
+		<a class="site-footer__back-to-top" href="#top">Back to top</a>
+	</div>
+
+	@if (text is not null || legalLinks.Count > 0)
+	{
+		<div class="site-footer__legal">
+			<elevator-rich-text value="@text" />
+
+			@if (legalLinks.Count > 0)
+			{
+				<ul class="site-footer__legal-links">
+					@foreach (var link in legalLinks)
+					{
+						<li><elevator-link value="@link" /></li>
+					}
+				</ul>
+			}
+		</div>
+	}
+</footer>

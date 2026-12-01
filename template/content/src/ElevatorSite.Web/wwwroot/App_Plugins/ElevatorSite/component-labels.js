@@ -39,6 +39,16 @@ export default ({ alias, component, preview, pageName }) => {
 			return code ? { preview: code } : { warning: null };
 		}
 
+		case "footerLinkGroup": {
+			// Its heading, or its heading link's name, and how many links it has, e.g. "About (+2 links)".
+			const headingLink = Array.isArray(component.headingLink) ? component.headingLink[0] : undefined;
+			const heading = (typeof component.heading === "string" && component.heading.trim()) || headingLink?.name;
+			const count = Array.isArray(component.links) ? component.links.length : 0;
+			const links = count > 0 ? `${count === 1 ? "1 link" : `${count} links`}` : "";
+			if (!heading) return links || undefined;
+			return heading + (links ? ` (+${links})` : "");
+		}
+
 		case "navigationItem": {
 			// Its link's name (or URL), and how many links its panel has, e.g. "About (+2 links)". Without a link, the item
 			// isn't shown, so the conventions' preview is kept.
