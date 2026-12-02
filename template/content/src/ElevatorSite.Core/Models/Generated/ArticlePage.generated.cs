@@ -20,7 +20,7 @@ namespace ElevatorSite.Core.Models
 {
 	/// <summary>Article Page</summary>
 	[PublishedModel("articlePage")]
-	public partial class ArticlePage : PublishedContentModel, IComponentsComposition, IListingComposition, ISeoComposition
+	public partial class ArticlePage : PublishedContentModel, IComponentsComposition, IListingComposition, IScriptsComposition, ISeoComposition
 	{
 		// helpers
 #pragma warning disable 0109 // new is redundant
@@ -111,6 +111,14 @@ namespace ElevatorSite.Core.Models
 		[global::System.Diagnostics.CodeAnalysis.MaybeNull]
 		[ImplementPropertyType("listingSummary")]
 		public virtual string ListingSummary => global::ElevatorSite.Core.Models.ListingComposition.GetListingSummary(this, _publishedValueFallback);
+
+		///<summary>
+		/// Scripts: Scripts, or any HTML, to add to this page and, when set to, every page below it. Add the whole site's, such as Google Tag Manager, to the home page, set to apply to descendants.
+		///</summary>
+		[global::System.CodeDom.Compiler.GeneratedCodeAttribute("Umbraco.ModelsBuilder.Embedded", "")]
+		[global::System.Diagnostics.CodeAnalysis.MaybeNull]
+		[ImplementPropertyType("scripts")]
+		public virtual global::Umbraco.Cms.Core.Models.Blocks.BlockListModel Scripts => global::ElevatorSite.Core.Models.ScriptsComposition.GetScripts(this, _publishedValueFallback);
 
 		///<summary>
 		/// Meta description: The page's description in search results. Leave empty to use the Default description in Settings.

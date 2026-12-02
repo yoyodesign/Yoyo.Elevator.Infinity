@@ -337,6 +337,19 @@ To change the markup, add your own `Views/Shared/_Metadata.cshtml`, which replac
 
 **`/robots.txt`** lets search engines crawl everything and points them to `/sitemap.xml` on the same domain. When `AllowIndexing` is off, it disallows everything instead. It's a route too, Core's `RobotsTxt`.
 
+## Scripts
+
+Editors add scripts, or any HTML, such as a Google Tag Manager container or a cookie banner, on a page's **Scripts** tab (the **Scripts Composition**, on Home, Content Page, Article Listing Page and Article Page; Error Pages get the home page's). Each **Script** has a **Name** (shown in the block's label and as a comment around the script in the page's HTML), the **Script** itself, added exactly as it is, a **Position**, and **Apply to descendants**:
+
+- **Position**: the start or end of `<head>` or `<body>`, from the **Script Position** data type. The layout has an `<elevator-scripts position="…" />` for each. A script without a position isn't added, and its label says so.
+- **Apply to descendants**: also adds the script to every page below. Site-wide scripts go on the home page with this on. A page gets its ancestors' scripts first, from the home page down, then its own.
+
+Scripts aren't added locally: `appsettings.Development.json` turns off `Elevator:Scripts:Enabled`, so developers' visits stay out of the client's analytics. To test one, run with `Elevator__Scripts__Enabled=true`. Turn it off on QA and UAT too, unless the client wants their tracking tested there.
+
+**Anyone who can edit the Scripts tab can run any code on the site**, so only trusted users should. To limit it, take the `scripts` property away from other user groups with Umbraco's property value permissions, in each user group's granular permissions.
+
+It all comes from Yoyo.Elevator.Core: `PageScripts` works out a page's scripts, and its `Get` can be overridden like `PageMetadataBuilder` (see [SEO and sharing](#seo-and-sharing)). To rename the positions, change the data type's options and `ScriptOptions.Positions` together.
+
 ## Core features
 
 Elevator's own features live in the Yoyo.Elevator.Core package, so a fix or a change in best practice reaches every site with a package update. Core's composers set them up automatically. Core can't see this site's ModelsBuilder models, so it reads content through small interfaces of its own, and `Models/ElevatorContracts.cs` gives the models those interfaces, one line each:
@@ -357,6 +370,8 @@ The model already has the interface's properties by name, so there's nothing to 
 | | `IErrorPage` (no properties: never indexed) | Error Page |
 | | `IMediaDetails` (`AlternativeText`) | `IMediaDetailsComposition`, so Images and SVGs |
 | [Social icons](#footer) in the footer | None: set `SocialIconOptions` to change them | |
+| [Scripts](#scripts) | `IScript` (`ScriptName`, `ScriptCode`, `ScriptPosition`, `ApplyToDescendants`) | Script |
+| | `IScriptsPage` (`Scripts`) | `IScriptsComposition`, so every page type with the Scripts tab |
 
 A composition's interface (`ISeoComposition`) re-declares its properties, which "hides" the same ones on Core's interface. That's harmless, since both are the same property, so `.editorconfig` turns off that warning (CS0108) for the generated models.
 
@@ -401,6 +416,7 @@ The settings are in `src/ElevatorSite.Web/appsettings.json`. `appsettings.Develo
    - `Umbraco:Licenses:Products:Umbraco.Forms`: the Forms licence key. Localhost needs no licence.
    - `Umbraco:CMS:WebRouting:UmbracoApplicationUrl`: the site's public URL, which licence validation needs.
    - `Elevator:Seo:AllowIndexing`: `false` on QA and UAT, so search engines leave them out. Live needs nothing, because it's on by default.
+   - `Elevator:Scripts:Enabled`: `false` on QA and UAT unless the client wants their tracking tested there, so test visits stay out of their analytics. Live needs nothing.
 
 All environments share the `Deploy:Settings:ApiSecret` in `appsettings.json`, which was generated when this site was created. Keep it the same everywhere.
 

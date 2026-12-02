@@ -82,6 +82,14 @@ Elevator's own settings, read by `PageMetadataBuilder` (see "SEO and sharing" in
 |---|---|---|---|---|
 | `AllowIndexing` | `true` | `true` | Elevator | Whether search engines may index the site. Turn it off on QA and UAT, in their own settings or with the environment variable `Elevator__Seo__AllowIndexing=false`: every page then has `<meta name="robots" content="noindex">`, `/robots.txt` disallows everything and `/sitemap.xml` is empty. It's on by default because a live site left out of search engines is worse than a test site found in them. |
 
+### Scripts (`Elevator:Scripts`)
+
+Elevator's own settings, read by `PageScripts` (see "Scripts" in the [README](README.md#scripts)).
+
+| Setting | Value | Default | Source | Why |
+|---|---|---|---|---|
+| `Enabled` | `true` | `true` | Elevator | Whether the scripts editors add on the Scripts tab are added to pages. Turn it off where they shouldn't run, with the environment variable `Elevator__Scripts__Enabled=false` or in that environment's settings, so tracking doesn't record test visits. `appsettings.Development.json` turns it off locally. |
+
 ## `appsettings.Development.json`
 
 These settings apply only on a developer's machine. Where a setting also appears in `appsettings.json`, this value wins.
@@ -90,6 +98,7 @@ These settings apply only on a developer's machine. Where a setting also appears
 |---|---|---|---|---|
 | `ConnectionStrings:umbracoDbDSN` and `umbracoDbDSN_ProviderName` | SQLite in `umbraco/Data/` | None | Umbraco | Each developer gets a local SQLite database, which isn't in git. Servers set their own connection strings. |
 | `Umbraco:CMS:Global:UseHttps` | `false` | `true` | Umbraco | Lets the site run over plain HTTP locally (the `http` launch profile). |
+| `Elevator:Scripts:Enabled` | `false` | `true` | Elevator | Editors' scripts, such as Google Tag Manager, don't run locally, so developers' visits stay out of the client's analytics. To test a script locally, run with `Elevator__Scripts__Enabled=true`. |
 | `Umbraco:CMS:Unattended:InstallUnattended` | `true` | `false` | Umbraco | The first run creates the database and installs Umbraco without the installer screens. |
 | `Umbraco:CMS:Unattended:UnattendedUserName`, `UnattendedUserEmail` and `UnattendedUserPassword` | `Yoyo`, `development@yoyodesign.com`, a password | None | Umbraco | The admin user the unattended install creates. The password is generated for each new site, and the account exists only in local databases. |
 | `Umbraco:CMS:Unattended:UnattendedTelemetryLevel` | `Minimal` | `Detailed` | Elevator | Development installs send Umbraco only minimal telemetry. |

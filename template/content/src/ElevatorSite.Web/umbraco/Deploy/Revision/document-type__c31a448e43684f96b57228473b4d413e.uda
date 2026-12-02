@@ -1,0 +1,48 @@
+{
+  "Name": "Scripts Composition",
+  "Alias": "scriptsComposition",
+  "AllowedTemplates": [],
+  "HistoryCleanup": {},
+  "Icon": "icon-script",
+  "Thumbnail": "folder.png",
+  "Description": "The Scripts tab: scripts added to the page, such as tracking or a cookie banner. Scripts on the home page set to apply to descendants are added to the whole site.",
+  "Permissions": {
+    "AllowedChildContentTypes": []
+  },
+  "Parent": "umb://document-type-container/fe78add2dbcd41bbaffd84cd4b4b490c",
+  "CompositionContentTypes": [],
+  "PropertyGroups": [
+    {
+      "Key": "efb40ba2-d8d0-4818-81c7-7558189c10a6",
+      "Name": "Scripts",
+      "SortOrder": 11,
+      "Type": 1,
+      "Alias": "scripts",
+      "PropertyTypes": [
+        {
+          "Key": "d046e530-3c34-4304-938f-531579ad877d",
+          "Alias": "scripts",
+          "DataType": "umb://data-type/9f5e841558524a2a92247e3af54d608a",
+          "ValueType": "Umbraco.Cms.Core.Models.Blocks.BlockListModel",
+          "Description": "Scripts, or any HTML, to add to this page and, when set to, every page below it. Add the whole site\u0027s, such as Google Tag Manager, to the home page, set to apply to descendants.",
+          "Name": "Scripts",
+          "LabelOnTop": true
+        }
+      ]
+    }
+  ],
+  "PropertyTypes": [],
+  "Udi": "umb://document-type/c31a448e43684f96b57228473b4d413e",
+  "Dependencies": [
+    {
+      "Udi": "umb://data-type/9f5e841558524a2a92247e3af54d608a",
+      "Ordering": true
+    },
+    {
+      "Udi": "umb://document-type-container/fe78add2dbcd41bbaffd84cd4b4b490c",
+      "Ordering": true
+    }
+  ],
+  "__type": "Umbraco.Deploy.Infrastructure,Umbraco.Deploy.Infrastructure.Artifacts.ContentType.DocumentTypeArtifact",
+  "__version": "17.4.0"
+}

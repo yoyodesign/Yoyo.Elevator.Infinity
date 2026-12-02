@@ -1,5 +1,6 @@
 using Yoyo.Elevator.Errors;
 using Yoyo.Elevator.Media;
+using Yoyo.Elevator.Scripts;
 using Yoyo.Elevator.Seo;
 
 namespace ElevatorSite.Core.Models;
@@ -25,3 +26,9 @@ public partial interface IListingComposition : IListingPage;
 
 /// <summary>The Alternative text, for the sharing image.</summary>
 public partial interface IMediaDetailsComposition : IMediaDetails;
+
+/// <summary>A script on a page's Scripts tab.</summary>
+public partial class Script : IScript;
+
+/// <summary>The Scripts tab, on every page type with it.</summary>
+public partial interface IScriptsComposition : IScriptsPage;

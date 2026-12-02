@@ -1,0 +1,28 @@
+{
+  "Name": "Scripts Block List",
+  "EditorAlias": "Umbraco.BlockList",
+  "EditorUiAlias": "Umb.PropertyEditorUi.BlockList",
+  "Configuration": {
+    "blocks": [
+      {
+        "contentElementTypeKey": "62597975-74c0-4a6b-bc15-75a2c9e883f9",
+        "settingsElementTypeKey": null,
+        "forceHideContentEditorInOverlay": false,
+        "label": "{elevatorComponent:}"
+      }
+    ]
+  },
+  "Parent": "umb://data-type-container/4f62181b7bae48ec810e8c75543f0995",
+  "Udi": "umb://data-type/9f5e841558524a2a92247e3af54d608a",
+  "Dependencies": [
+    {
+      "Udi": "umb://data-type-container/4f62181b7bae48ec810e8c75543f0995",
+      "Ordering": true
+    },
+    {
+      "Udi": "umb://document-type/6259797574c04a6bbc1575a2c9e883f9"
+    }
+  ],
+  "__type": "Umbraco.Deploy.Infrastructure,Umbraco.Deploy.Infrastructure.Artifacts.DataTypeArtifact",
+  "__version": "17.4.0"
+}

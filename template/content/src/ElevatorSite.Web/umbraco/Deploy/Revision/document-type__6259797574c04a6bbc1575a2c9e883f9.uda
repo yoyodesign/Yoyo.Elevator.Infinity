@@ -1,0 +1,85 @@
+{
+  "Name": "Script",
+  "Alias": "script",
+  "AllowedTemplates": [],
+  "HistoryCleanup": {},
+  "Icon": "icon-script",
+  "Thumbnail": "folder.png",
+  "Description": "A script, or any HTML, added to the page, such as a Google Tag Manager container or a cookie banner. Used in the Scripts tab.",
+  "Permissions": {
+    "IsElementType": true,
+    "AllowedChildContentTypes": []
+  },
+  "Parent": "umb://document-type-container/fe78add2dbcd41bbaffd84cd4b4b490c",
+  "CompositionContentTypes": [],
+  "PropertyGroups": [
+    {
+      "Key": "f951966c-0949-4caf-a7ce-c564ecbabfbb",
+      "Name": "Script",
+      "Alias": "script",
+      "PropertyTypes": [
+        {
+          "Key": "5241d25b-36c8-4593-883b-0c75447a1264",
+          "Alias": "scriptName",
+          "DataType": "umb://data-type/0cc0eba1996042c9bf9b60e150b429ae",
+          "ValueType": "System.String",
+          "Description": "What the script is, such as \u0022Google Tag Manager\u0022. It\u0027s only shown here, and as a comment in the page\u0027s HTML.",
+          "Name": "Name"
+        },
+        {
+          "Key": "5368100c-5f3b-4991-a6d1-9c01893da434",
+          "Alias": "scriptCode",
+          "DataType": "umb://data-type/c6bac0dd4ab945b18e30e4b619ee5da3",
+          "ValueType": "System.String",
+          "Description": "The code to add, exactly as the provider gives it, including its \u003Cscript\u003E tags.",
+          "Name": "Script",
+          "SortOrder": 1
+        },
+        {
+          "Key": "58faccf3-66e9-4383-b0ac-c06f63247804",
+          "Alias": "scriptPosition",
+          "DataType": "umb://data-type/97790eb53dc345aabcf6b429e2ceffce",
+          "ValueType": "System.String",
+          "Description": "Where in the page the code goes. Follow the provider\u0027s instructions: Google Tag Manager, for example, has one part for the start of \u003Chead\u003E and one for the start of \u003Cbody\u003E. Without a position, the script isn\u0027t added.",
+          "Name": "Position",
+          "SortOrder": 2
+        },
+        {
+          "Key": "75139872-f9a4-42ce-ad39-66a0ddbeeff9",
+          "Alias": "applyToDescendants",
+          "DataType": "umb://data-type/92897bc6a5f34ffeae27f2e7e33dda49",
+          "ValueType": "System.Boolean",
+          "Description": "Also add the script to every page below this one. On the home page, that\u0027s the whole site.",
+          "Name": "Apply to descendants",
+          "SortOrder": 3
+        }
+      ]
+    }
+  ],
+  "PropertyTypes": [],
+  "Udi": "umb://document-type/6259797574c04a6bbc1575a2c9e883f9",
+  "Dependencies": [
+    {
+      "Udi": "umb://data-type/0cc0eba1996042c9bf9b60e150b429ae",
+      "Ordering": true
+    },
+    {
+      "Udi": "umb://data-type/92897bc6a5f34ffeae27f2e7e33dda49",
+      "Ordering": true
+    },
+    {
+      "Udi": "umb://data-type/97790eb53dc345aabcf6b429e2ceffce",
+      "Ordering": true
+    },
+    {
+      "Udi": "umb://data-type/c6bac0dd4ab945b18e30e4b619ee5da3",
+      "Ordering": true
+    },
+    {
+      "Udi": "umb://document-type-container/fe78add2dbcd41bbaffd84cd4b4b490c",
+      "Ordering": true
+    }
+  ],
+  "__type": "Umbraco.Deploy.Infrastructure,Umbraco.Deploy.Infrastructure.Artifacts.ContentType.DocumentTypeArtifact",
+  "__version": "17.4.0"
+}
