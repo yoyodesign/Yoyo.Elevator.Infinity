@@ -24,6 +24,6 @@
 		<PackageVersion Include="Umbraco.Cms.Search.Provider.Examine" Version="17.2.0" />
 
 		<!-- To take Elevator fixes and features, change this version. -->
-		<PackageVersion Include="Yoyo.Elevator.Core" Version="0.9.0" />
+		<PackageVersion Include="Yoyo.Elevator.Core" Version="0.10.0-preview.1" />
 	</ItemGroup>
 </Project>
