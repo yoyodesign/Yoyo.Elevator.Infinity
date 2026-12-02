@@ -15,6 +15,7 @@
       "umb://document-type/8edd6a2c2b5c4e9399937af0316e4f11",
       "umb://document-type/ab26fe2609b84bfbbb984f1b0bb60336",
       "umb://document-type/0a8918f7efe94dbcb409a45345364072",
+      "umb://document-type/e447e2aa50ce45ac954cc263a19752bf",
       "umb://document-type/38e7141a15b34bf29613cbde6159c619"
     ]
   },
@@ -64,6 +65,10 @@
     {
       "Udi": "umb://document-type/d8b7c546553c4a5f926726ddfea07380",
       "Ordering": true
+    },
+    {
+      "Udi": "umb://document-type/e447e2aa50ce45ac954cc263a19752bf",
+      "Mode": "Exist"
     },
     {
       "Udi": "umb://template/89c7615edc8c4048b6f295cf57a9ffac",

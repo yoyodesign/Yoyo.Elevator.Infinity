@@ -1,0 +1,34 @@
+/*
+	The Search page, below its components: the search form, how many results there are, the results (a heading link and
+	a description each), then page links (the _Pagination partial). Its colours come from the text colour, and the
+	fonts and sizes are placeholders for the design's.
+*/
+@layer components {
+	.search__form {
+		@apply flex flex-wrap items-end gap-2;
+	}
+
+	.search__label {
+		@apply w-full font-bold;
+	}
+
+	.search__input {
+		@apply min-w-0 flex-1;
+	}
+
+	.search__summary {
+		@apply mt-6;
+	}
+
+	.search__results {
+		@apply mt-6 flex flex-col gap-6;
+	}
+
+	.search__heading {
+		@apply text-xl font-bold underline-offset-4 hover:underline;
+	}
+
+	.search__description {
+		@apply mt-1;
+	}
+}

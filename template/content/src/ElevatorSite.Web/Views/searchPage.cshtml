@@ -1,0 +1,53 @@
+﻿@inherits UmbracoViewPage<SearchPage>
+@using Yoyo.Elevator.Search
+@inject SiteSearch SiteSearch
+@{
+	// The form submits to this page, so what's searched for and the page of results are in its query string.
+	var query = Context.Request.Query[SearchQuery.Query].ToString().Trim();
+	var page = int.TryParse(Context.Request.Query[SearchQuery.Page], out var number) && number > 1 ? number : 1;
+	var (results, total, pageCount) = await SiteSearch.SearchAsync(Model, query, page);
+
+	string PageUrl(int pageNumber) =>
+		pageNumber > 1
+			? $"?{SearchQuery.Query}={Uri.EscapeDataString(query)}&{SearchQuery.Page}={pageNumber}"
+			: $"?{SearchQuery.Query}={Uri.EscapeDataString(query)}";
+}
+
+@await Html.GetBlockListHtmlAsync(Model.Components)
+
+<section class="search">
+	<form class="search__form" action="@Model.Url()" method="get" role="search">
+		<label class="search__label" for="search-query">Search the site</label>
+		<input class="search__input" id="search-query" type="search" name="@SearchQuery.Query" value="@query" />
+		<button class="button search__button" type="submit">Search</button>
+	</form>
+
+	@if (query.IsEmpty())
+	{
+		return;
+	}
+
+	<p class="search__summary" role="status">@total @(total == 1 ? "result" : "results") for “@query”</p>
+
+	@if (results.Count > 0)
+	{
+		<ol class="search__results">
+			@foreach (var result in results)
+			{
+				// Its card's heading, and its Meta description or Listing summary, as search engines would show it.
+				var card = result.ToCard();
+				var summary = (result as ISeoComposition)?.MetaDescription.Or(card.Description);
+
+				<li class="search__result">
+					<h2 class="search__heading"><a href="@card.Url">@card.Heading</a></h2>
+					@if (summary.IsNotEmpty())
+					{
+						<p class="search__description">@summary</p>
+					}
+				</li>
+			}
+		</ol>
+	}
+
+	<partial name="_Pagination" model="new PaginationViewModel(page, pageCount, PageUrl)" />
+</section>

@@ -21,13 +21,15 @@ public sealed class SiteComposer : IComposer
 			.AddSearchCore()
 			.AddExamineSearchProvider();
 
-		// The Examine index only sorts a property's field reliably once it's declared sortable: the Article Page's Date.
-		// Existing documents keep the old field until they're indexed again, so after changing these, stop the site,
-		// delete the Umb_* folders in umbraco/Data/TEMP/ExamineIndexes and start it, which rebuilds them.
+		// The Examine index only sorts a property's field reliably once it's declared sortable: the Article Page's Date. It
+		// only filters a number once it's declared one: the SEO tab's "Hide from search engines", which Core's site search
+		// leaves out. Existing documents keep the old field until they're indexed again, so after changing these, stop the
+		// site, delete the Umb_* folders in umbraco/Data/TEMP/ExamineIndexes and start it, which rebuilds them.
 		builder.Services.Configure<FieldOptions>(options => options.Fields =
 		[
 			.. options.Fields ?? [],
 			new() { PropertyName = "date", FieldValues = FieldValues.DateTimeOffsets, Sortable = true },
+			new() { PropertyName = "noIndex", FieldValues = FieldValues.Integers },
 		]);
 
 		builder.Services.AddTransient<ArticleSearch>();

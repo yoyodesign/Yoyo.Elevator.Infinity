@@ -1,6 +1,7 @@
 using Yoyo.Elevator.Errors;
 using Yoyo.Elevator.Media;
 using Yoyo.Elevator.Scripts;
+using Yoyo.Elevator.Search;
 using Yoyo.Elevator.Seo;
 
 namespace ElevatorSite.Core.Models;
@@ -32,3 +33,6 @@ public partial class Script : IScript;
 
 /// <summary>The Scripts tab, on every page type with it.</summary>
 public partial interface IScriptsComposition : IScriptsPage;
+
+/// <summary>Its results per page, for Core's site search; never shown to search engines.</summary>
+public partial class SearchPage : ISearchPage;

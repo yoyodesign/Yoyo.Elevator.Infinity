@@ -1,0 +1,71 @@
+{
+  "Name": "Search Page",
+  "Alias": "searchPage",
+  "DefaultTemplate": "umb://template/9e8d9f7426254693b56e18aa86bb3c8e",
+  "AllowedTemplates": [
+    "umb://template/9e8d9f7426254693b56e18aa86bb3c8e"
+  ],
+  "HistoryCleanup": {},
+  "Icon": "icon-search",
+  "Thumbnail": "folder.png",
+  "Description": "The page that searches the site: a search box, then the pages that match, a page at a time. It\u0027s built from components like a Content Page, and is never shown to search engines or in its own results.",
+  "Permissions": {
+    "AllowedChildContentTypes": []
+  },
+  "Parent": "umb://document-type-container/300a8c77305745fbac242f7b304eb43a",
+  "CompositionContentTypes": [
+    "umb://document-type/12d8aa0f49ff4a5da0f1a89101fe4417",
+    "umb://document-type/3990be95aa784df9a828c2d521923d6c",
+    "umb://document-type/c31a448e43684f96b57228473b4d413e"
+  ],
+  "PropertyGroups": [
+    {
+      "Key": "719d68bd-451c-48db-b690-33877bbbde72",
+      "Name": "Results",
+      "SortOrder": 1,
+      "Type": 1,
+      "Alias": "results",
+      "PropertyTypes": [
+        {
+          "Key": "635a242c-5c20-406a-8334-fb315fc177df",
+          "Alias": "pageSize",
+          "DataType": "umb://data-type/2e6d3631066e44b8aec496f09099b2b5",
+          "ValueType": "System.Int32",
+          "Description": "How many results to show on each page, with links to the other pages. Leave empty for 10.",
+          "Name": "Results per page"
+        }
+      ]
+    }
+  ],
+  "PropertyTypes": [],
+  "Udi": "umb://document-type/e447e2aa50ce45ac954cc263a19752bf",
+  "Dependencies": [
+    {
+      "Udi": "umb://data-type/2e6d3631066e44b8aec496f09099b2b5",
+      "Ordering": true
+    },
+    {
+      "Udi": "umb://document-type-container/300a8c77305745fbac242f7b304eb43a",
+      "Ordering": true
+    },
+    {
+      "Udi": "umb://document-type/12d8aa0f49ff4a5da0f1a89101fe4417",
+      "Ordering": true
+    },
+    {
+      "Udi": "umb://document-type/3990be95aa784df9a828c2d521923d6c",
+      "Ordering": true
+    },
+    {
+      "Udi": "umb://document-type/c31a448e43684f96b57228473b4d413e",
+      "Ordering": true
+    },
+    {
+      "Udi": "umb://template/9e8d9f7426254693b56e18aa86bb3c8e",
+      "Ordering": true,
+      "Mode": "Exist"
+    }
+  ],
+  "__type": "Umbraco.Deploy.Infrastructure,Umbraco.Deploy.Infrastructure.Artifacts.ContentType.DocumentTypeArtifact",
+  "__version": "17.4.0"
+}

@@ -201,12 +201,13 @@ A **Back to top** link (`href="#top"`, which browsers treat as the top of the pa
 
 ## Pages and shared content
 
-Every page type has two compositions, from the Compositions folder under Pages: the **Listing Composition** and the [SEO Composition](#seo-and-sharing). The **Listing** tab is how a page appears in lists elsewhere on the site, such as [cards](#cards): a **Listing heading** (or the page's name), a **Listing image** and a **Listing summary**. The image and summary also fill in the page's sharing image and meta description when its SEO tab leaves them empty.
+Every page type except the Error and Search Pages has two compositions, from the Compositions folder under Pages: the **Listing Composition** and the [SEO Composition](#seo-and-sharing). The **Listing** tab is how a page appears in lists elsewhere on the site, such as [cards](#cards): a **Listing heading** (or the page's name), a **Listing image** and a **Listing summary**. The image and summary also fill in the page's sharing image and meta description when its SEO tab leaves them empty.
 
 - **Content Page** (`contentPage`) is a page built from components. It can sit under the home page and under other Content Pages, to any depth.
 - **Article Listing Page** (`articleListingPage`), such as News, holds **Article Pages** (`articlePage`), which the backoffice shows as a list view. An Article Page has an **Article title** (its title wherever it's shown, or the page's name when empty, from `ArticlePage.Title`), a **Date** (shown to readers, and the order articles are listed in), **Authors** and **Tags**. Its view starts with a fixed header showing all four, the title as the page's `h1`, so articles don't need a Page Heading component. The header's structure is in `src/ElevatorSite.UI/src/article.css`. The listing page shows its articles with an [Article List](#article-list) component.
 - **Settings** (`settings`), under Home, holds the site's own settings, such as its **Site name**, in tabs by feature. It has no page of its own. Read it from any page with `GetSettings()` (in `ElevatorSite.Core/Models/SettingsExtensions.cs`), which finds the first Settings under that page's Home, so each site in a multi-site install has its own: `Umbraco.AssignedContentItem.GetSettings()?.SiteName`.
 - **Error Page** (`errorPage`), under Home, is a page built from components, like a Content Page, shown when something goes wrong. It has no Listing or SEO tab: it always has `noindex` and is never in the sitemap. The **Not found page** on Settings' **Errors** tab (the **Error Page Picker** data type, which only picks Error Pages) is shown, with a 404 status, whenever nothing matches the requested URL, for the requested domain's site. Without one, Umbraco shows its own "Page Not Found". The **Error page** on the same tab is shown, with a 500 status, when a page fails, such as from a bug in one component. The failed request is handled again at `/__error`, and the address bar keeps the original URL. When there's no Error page, or it fails too, the static `wwwroot/errors/500.html` is shown instead, so keep that page self-contained. Error pages only apply outside Development, where ASP.NET Core shows the exception. All of this comes from Yoyo.Elevator.Core (see [Core features](#core-features)), which reads both pickers through `IErrorSettings`. The starter content's are "Page not found" and "Something went wrong".
+- **Search Page** (`searchPage`), under Home, is a page built from components, like a Content Page, with a search form and results below them (see [Search](#search)). It has an SEO tab but no Listing tab, and always has `noindex`. The starter content's is "Search", at `/search/`.
 - **Shared** (`sharedFolder`), at the root next to Home, holds content that's used across the site rather than shown as pages: **People** (a People Folder of `person`s, picked as authors) and **Tags** (Tag Folders of `tag`s, which can be nested to group them, such as Tags > Article tags). The Person Picker and Tag Picker data types only pick those types.
 
 Images and SVGs in the media library have the **Media Details** composition (`mediaDetailsComposition`, at the root of Media Types), which adds an **Alternative text** and a **Credit**. The Alternative text is only ever the image's `alt`, and is left empty when it's only decorative. The `_Media` partial shows the Credit under the image, in a `figcaption`. Cards, the Hero and the header logo don't show it.
@@ -283,7 +284,7 @@ It all happens on the server, with no script: filtering and paging reload the pa
 
 The articles come from **Umbraco Search** (its Examine provider), in one query, through `ArticleSearch` in `ElevatorSite.Core/Articles`. A picker property is indexed by its items' keys, so tags are filtered by key. Sorting by a property's field only works once it's declared sortable, as `SiteComposer` does for the Article Page's `date`. **After changing those field options, rebuild the indexes:** stop the site, delete the `Umb_*` folders in `umbraco/Data/TEMP/ExamineIndexes`, and start it again. New and republished content is indexed about a minute after it's published.
 
-The filter is styled in `src/ElevatorSite.UI/src/article-list.css` (`.article-filter`). The page links are the `_Pagination` partial, styled in `pagination.css` (`.pagination`).
+The filter is styled in `src/ElevatorSite.UI/src/article-list.css` (`.article-filter`). The page links are the `_Pagination` partial, styled in `pagination.css` (`.pagination`), which the Search page uses too.
 
 ## Rich text
 
@@ -361,6 +362,17 @@ Scripts aren't added locally: `appsettings.Development.json` turns off `Elevator
 
 It all comes from Yoyo.Elevator.Core: `PageScripts` works out a page's scripts, and its `Get` can be overridden like `PageMetadataBuilder` (see [SEO and sharing](#seo-and-sharing)). To rename the positions, change the data type's options and `ScriptOptions.Positions` together.
 
+## Search
+
+The **Search Page** searches its site's content. Its form submits to the page itself, with what was searched for in `?q=`, and the results show a page at a time (`?page=2`), with the same page links as the [Article List](#article-list). Its **Results** tab has **Results per page**, 10 when empty. Each result is the page's card heading (its Listing heading, an Article Page's title, or its name), linking to it, and its Meta description or Listing summary. The form and results are styled in `src/ElevatorSite.UI/src/search.css` (`.search`).
+
+- **What's searched**: all of a page's content, including the text in its components. A page needs every word searched for, and each word also finds longer ones that start with it, so "volunt" finds "volunteer". Results are best matches first.
+- **What's found**: published pages under the Search Page's own Home (so each site in a multi-site install searches only itself), of document types with a template. That leaves out Settings, the Shared folder, Error Pages and Search Pages. Pages hidden from search engines (**Hide from search engines** on their SEO tab) are left out too.
+
+The search comes from Yoyo.Elevator.Core: its `SiteSearch` uses **Umbraco Search**, like the Article List. Core filters by the SEO tab's `noIndex`, so `SiteComposer` declares that field a number (`FieldValues.Integers`). Change what's found by overriding `SiteSearch`'s `Filters` or `SearchableContentTypes`, like `PageMetadataBuilder` (see [SEO and sharing](#seo-and-sharing)), and register yours after `SearchComposer`.
+
+New and republished pages are found about a minute after they're published.
+
 ## Core features
 
 Elevator's own features live in the Yoyo.Elevator.Core package, so a fix or a change in best practice reaches every site with a package update. Core's composers set them up automatically. Core can't see this site's ModelsBuilder models, so it reads content through small interfaces of its own, and `Models/ElevatorContracts.cs` gives the models those interfaces, one line each:
@@ -383,6 +395,7 @@ The model already has the interface's properties by name, so there's nothing to 
 | [Social icons](#footer) in the footer | None: set `SocialIconOptions` to change them | |
 | [Scripts](#scripts) | `IScript` (`ScriptName`, `ScriptCode`, `ScriptPosition`, `ApplyToDescendants`) | Script |
 | | `IScriptsPage` (`Scripts`) | `IScriptsComposition`, so every page type with the Scripts tab |
+| [Search](#search) | `ISearchPage` (`PageSize`; never indexed or found) | Search Page |
 
 A composition's interface (`ISeoComposition`) re-declares its properties, which "hides" the same ones on Core's interface. That's harmless, since both are the same property, so `.editorconfig` turns off that warning (CS0108) for the generated models.
 
