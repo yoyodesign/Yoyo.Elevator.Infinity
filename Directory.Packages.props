@@ -11,6 +11,8 @@
 	</PropertyGroup>
 	<ItemGroup>
 		<PackageVersion Include="Umbraco.Cms.Web.Website" Version="[17.8.0, 18.0.0)" />
+		<!-- Umbraco Search (beta): site search. A site adds a provider, e.g. Examine. 18.x is for Umbraco 18. -->
+		<PackageVersion Include="Umbraco.Cms.Search.Core" Version="[17.2.0, 18.0.0)" />
 	</ItemGroup>
 	<ItemGroup Label="Tests">
 		<PackageVersion Include="Microsoft.NET.Test.Sdk" Version="18.11.0" />

@@ -20,6 +20,7 @@
 	</PropertyGroup>
 
 	<ItemGroup>
+		<PackageReference Include="Umbraco.Cms.Search.Core" />
 		<PackageReference Include="Umbraco.Cms.Web.Website" />
 	</ItemGroup>
 

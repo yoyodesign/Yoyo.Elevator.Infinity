@@ -1,5 +1,6 @@
 using Umbraco.Cms.Core.Models.PublishedContent;
 using Yoyo.Elevator.Errors;
+using Yoyo.Elevator.Search;
 using Yoyo.Elevator.Seo;
 using static Yoyo.Elevator.Core.Tests.Seo.SeoStubs;
 
@@ -18,6 +19,10 @@ public class SeoExtensionsTests
 	[Fact]
 	public void IsHiddenFromSearch_ErrorPage_IsTrue() =>
 		Page<IErrorPage>().IsHiddenFromSearch().ShouldBeTrue();
+
+	[Fact]
+	public void IsHiddenFromSearch_SearchPage_IsTrue() =>
+		Page<ISearchPage>().IsHiddenFromSearch().ShouldBeTrue();
 
 	[Fact]
 	public void IsHiddenFromSearch_PageWithoutSeoTab_IsFalse() =>
