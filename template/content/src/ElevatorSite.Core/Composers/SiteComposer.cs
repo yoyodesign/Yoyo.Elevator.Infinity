@@ -44,12 +44,12 @@ public sealed class SiteComposer : IComposer
 		// component's or page type's query string parameter here when it should make a page of its own.
 		builder.Services.Configure<SeoOptions>(options => options.CanonicalQueryParameters.Add(ArticleListQuery.Page));
 
-		// The Search page's filters, one at a time, by document type. A label is a dictionary item's key, or the text itself
-		// when there's no such dictionary item.
+		// The Search page's filters, one at a time, by document type: each one's key, its label's dictionary key, the label
+		// when there's no such dictionary item, and its document types.
 		builder.Services.Configure<SearchOptions>(options => options.Filters.AddRange(
 		[
-			new("articles", "Articles", [ArticlePage.ModelTypeAlias]),
-			new("pages", "Pages", [HomePage.ModelTypeAlias, ContentPage.ModelTypeAlias, ArticleListingPage.ModelTypeAlias]),
+			new("pages", "Search_Filters_Pages", "Pages", [HomePage.ModelTypeAlias, ContentPage.ModelTypeAlias, ArticleListingPage.ModelTypeAlias]),
+			new("articles", "Search_Filters_Articles", "Articles", [ArticlePage.ModelTypeAlias]),
 		]));
 	}
 }

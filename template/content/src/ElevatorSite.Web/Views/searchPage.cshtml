@@ -27,8 +27,8 @@
 		return $"?{string.Join("&", parameters)}";
 	}
 
-	// A filter's label is a dictionary item's key, or the text itself when there's no such dictionary item.
-	string Label(SearchFilter linkFilter) => Umbraco.GetDictionaryValueOrDefault(linkFilter.Label, linkFilter.Label);
+	// A filter's label: its dictionary item, in the request's language, or its label when there's no such item.
+	string Label(SearchFilter linkFilter) => Umbraco.GetDictionaryValueOrDefault(linkFilter.DictionaryKey, linkFilter.Label);
 }
 
 @await Html.GetBlockListHtmlAsync(Model.Components)
