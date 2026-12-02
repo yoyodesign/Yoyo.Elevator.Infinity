@@ -1,0 +1,69 @@
+{
+  "Name": "Quote",
+  "Alias": "quoteComponent",
+  "AllowedTemplates": [],
+  "HistoryCleanup": {},
+  "Icon": "icon-quote color-black",
+  "Thumbnail": "folder.png",
+  "Description": "A quote, with who said it.",
+  "Permissions": {
+    "IsElementType": true,
+    "AllowedChildContentTypes": []
+  },
+  "Parent": "umb://document-type-container/ed5e555086ff441c8bff467fed7898f3",
+  "CompositionContentTypes": [],
+  "PropertyGroups": [
+    {
+      "Key": "f7723c26-cbd3-4183-a26a-ea46a33b5f88",
+      "Name": "Content",
+      "Type": 1,
+      "Alias": "content",
+      "PropertyTypes": [
+        {
+          "Key": "10ec17aa-7c7e-4600-845c-e0e6a3ec5730",
+          "Alias": "text",
+          "DataType": "umb://data-type/c6bac0dd4ab945b18e30e4b619ee5da3",
+          "ValueType": "System.String",
+          "Description": "The words quoted, without quotation marks: they\u0027re added on the page.",
+          "Name": "Quote"
+        },
+        {
+          "Key": "91f66794-4617-4556-9c72-787b2cc68053",
+          "Alias": "attribution",
+          "DataType": "umb://data-type/0cc0eba1996042c9bf9b60e150b429ae",
+          "ValueType": "System.String",
+          "Description": "Who said it, e.g. Jane Smith.",
+          "Name": "Attribution",
+          "SortOrder": 1
+        },
+        {
+          "Key": "fd564f30-54aa-48f8-bdfd-49990dadc68f",
+          "Alias": "role",
+          "DataType": "umb://data-type/0cc0eba1996042c9bf9b60e150b429ae",
+          "ValueType": "System.String",
+          "Description": "Optional: who they are, e.g. Volunteer since 2020.",
+          "Name": "Role",
+          "SortOrder": 2
+        }
+      ]
+    }
+  ],
+  "PropertyTypes": [],
+  "Udi": "umb://document-type/5da905ed3066433985bc63ecb1b8f847",
+  "Dependencies": [
+    {
+      "Udi": "umb://data-type/0cc0eba1996042c9bf9b60e150b429ae",
+      "Ordering": true
+    },
+    {
+      "Udi": "umb://data-type/c6bac0dd4ab945b18e30e4b619ee5da3",
+      "Ordering": true
+    },
+    {
+      "Udi": "umb://document-type-container/ed5e555086ff441c8bff467fed7898f3",
+      "Ordering": true
+    }
+  ],
+  "__type": "Umbraco.Deploy.Infrastructure,Umbraco.Deploy.Infrastructure.Artifacts.ContentType.DocumentTypeArtifact",
+  "__version": "17.4.0"
+}

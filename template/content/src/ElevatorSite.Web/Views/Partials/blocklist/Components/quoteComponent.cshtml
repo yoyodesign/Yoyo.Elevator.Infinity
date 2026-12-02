@@ -1,0 +1,18 @@
+@inherits UmbracoViewPage<BlockListItem<QuoteComponent>>
+
+@if (Model.Content.Text.IsEmpty())
+{
+	return;
+}
+
+<elevator-component value="@Model">
+	<figure class="quote">
+		<blockquote class="quote__text">
+			<p>&ldquo;@Model.Content.Text.Trim()&rdquo;</p>
+		</blockquote>
+		@if (Model.Content.Attribution.IsNotEmpty())
+		{
+			<figcaption class="quote__attribution">@Model.Content.Attribution@(Model.Content.Role.IsNotEmpty() ? $", {Model.Content.Role}" : null)</figcaption>
+		}
+	</figure>
+</elevator-component>

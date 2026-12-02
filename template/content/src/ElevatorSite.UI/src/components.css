@@ -26,4 +26,17 @@
 	.component-embed iframe {
 		@apply max-w-full rounded-xl;
 	}
+
+	/* Quote: large and centred, with who said it in small print below. */
+	.quote {
+		@apply mx-auto max-w-3xl text-center;
+	}
+
+	.quote__text {
+		@apply text-xl font-medium text-ink sm:text-2xl;
+	}
+
+	.quote__attribution {
+		@apply mt-4 text-sm text-subtle;
+	}
 }

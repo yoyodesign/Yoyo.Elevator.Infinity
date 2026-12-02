@@ -59,6 +59,10 @@ export default ({ alias, component, preview, pageName }) => {
 			return name + (count > 0 ? ` (+${count === 1 ? "1 link" : `${count} links`})` : "");
 		}
 
+		case "quoteComponent":
+			// The words quoted, in quotation marks as on the page, e.g. “I came for one volunteer day…”.
+			return preview && `“${preview}”`;
+
 		case "script": {
 			// Its name, or the start of its code, and where it goes, e.g. "Google Tag Manager (Start of <head>, and
 			// below)". Without a position, it isn't added to the page, so that's the warning.
