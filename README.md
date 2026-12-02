@@ -122,8 +122,6 @@ dotnet new update                # apply them
 
 `dotnet new update` updates **every** installed template package. That includes `Umbraco.Templates`, which may move `dotnet new umbraco` to a newer, non-LTS Umbraco version. To update only Elevator, run `dotnet new install Yoyo.Elevator.Templates`.
 
-If you added Yoyo's old Azure Artifacts feed to your machine, remove it, so restores stop asking you to sign in: `dotnet nuget remove source yoyo-elevator`.
-
 This creates `Acme.slnx` with three projects:
 
 - `src/Acme.Web`: the Umbraco host. It's kept as close to `dotnet new umbraco` as possible, so Umbraco upgrades stay simple.
