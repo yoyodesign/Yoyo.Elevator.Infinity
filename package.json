@@ -7,6 +7,7 @@
 		"ui": "npm --prefix template/content/src/ElevatorSite.UI run build",
 		"ui:watch": "npm --prefix template/content/src/ElevatorSite.UI run watch",
 		"web": "dotnet run --project template/content/src/ElevatorSite.Web",
-		"web:watch": "dotnet watch --project template/content/src/ElevatorSite.Web"
+		"web:watch": "dotnet watch --project template/content/src/ElevatorSite.Web",
+		"reset": "node -e \"const fs = require('fs'), d = 'template/content/src/ElevatorSite.Web/umbraco/Data'; fs.rmSync(d + '/Umbraco.sqlite.db', { force: true }); fs.rmSync(d, { recursive: true, force: true })\""
 	}
 }
