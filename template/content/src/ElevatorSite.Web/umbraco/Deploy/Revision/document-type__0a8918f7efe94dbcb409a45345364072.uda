@@ -169,6 +169,15 @@
           "Name": "Logo"
         },
         {
+          "Key": "9983e6f7-3434-4a75-9f47-3afb7a29744b",
+          "Alias": "searchPage",
+          "DataType": "umb://data-type/6804e79e3c2d48f3a2e3a30f2e1e87ca",
+          "ValueType": "Umbraco.Cms.Core.Models.PublishedContent.IPublishedContent",
+          "Description": "The Search Page that the header\u0027s Search button searches with. Leave empty for no Search button.",
+          "Name": "Search page",
+          "SortOrder": 3
+        },
+        {
           "Key": "caccbdfa-d8c9-4d75-994a-4424be20ea45",
           "Alias": "mainNavigation",
           "DataType": "umb://data-type/0660ca786e054e8296ac992e32740169",
@@ -202,6 +211,10 @@
     },
     {
       "Udi": "umb://data-type/2354ef2c1f7143ecbd62b8491d0f1711",
+      "Ordering": true
+    },
+    {
+      "Udi": "umb://data-type/6804e79e3c2d48f3a2e3a30f2e1e87ca",
       "Ordering": true
     },
     {

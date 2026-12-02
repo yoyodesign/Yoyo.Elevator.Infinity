@@ -1,8 +1,8 @@
 /*
-	The site's header (.site-header, the _Header partial) with its logo (.site-header__logo) and the main navigation,
-	whose panels it positions, and the skip link before it (.skip-link), which stays hidden until it's focused, so
-	keyboard users can jump straight to the main content. It's structure only: the logo's height is a placeholder for
-	the design's.
+	The site's header (.site-header, the _Header partial) with its logo (.site-header__logo), the main navigation, whose
+	panels it positions, and the Search button and its popover (the _HeaderSearch partial), and the skip link before it
+	(.skip-link), which stays hidden until it's focused, so keyboard users can jump straight to the main content. It's
+	structure only: the logo's height is a placeholder for the design's.
 */
 @layer components {
 	.skip-link {
@@ -13,7 +13,42 @@
 		@apply relative flex items-center justify-between gap-6;
 	}
 
+	/* The logo pushes the buttons to the end, so on small screens Menu and Search sit together. */
+	.site-header__logo {
+		@apply mr-auto;
+	}
+
 	.site-header__logo img {
 		@apply block h-12 w-auto;
+	}
+
+	/*
+		The Search button (.header-search__open), last in the header, and the popover it opens (.header-search): a panel
+		across the top of the page, with the search form and a Close button (.header-search__close).
+	*/
+	.header-search__open,
+	.header-search__close {
+		@apply button;
+	}
+
+	/* A popover. Its display is only set when it's open, so it stays hidden until then. */
+	.header-search {
+		@apply fixed inset-x-0 top-0 m-0 w-full max-w-none border-0 bg-[Canvas] p-6;
+	}
+
+	.header-search:popover-open {
+		@apply flex items-end gap-2;
+	}
+
+	.header-search__form {
+		@apply flex flex-1 flex-wrap items-end gap-2;
+	}
+
+	.header-search__label {
+		@apply w-full font-bold;
+	}
+
+	.header-search__input {
+		@apply min-w-0 flex-1;
 	}
 }

@@ -1,0 +1,28 @@
+{
+  "Name": "Search Page Picker",
+  "EditorAlias": "Umbraco.MultiNodeTreePicker",
+  "EditorUiAlias": "Umb.PropertyEditorUi.ContentPicker",
+  "Configuration": {
+    "startNode": {
+      "type": "content"
+    },
+    "filter": "e447e2aa-50ce-45ac-954c-c263a19752bf",
+    "minNumber": 0,
+    "maxNumber": 1,
+    "ignoreUserStartNodes": false
+  },
+  "Parent": "umb://data-type-container/4f62181b7bae48ec810e8c75543f0995",
+  "Udi": "umb://data-type/6804e79e3c2d48f3a2e3a30f2e1e87ca",
+  "Dependencies": [
+    {
+      "Udi": "umb://data-type-container/4f62181b7bae48ec810e8c75543f0995",
+      "Ordering": true
+    },
+    {
+      "Udi": "umb://document-type/e447e2aa50ce45ac954cc263a19752bf",
+      "Mode": "Exist"
+    }
+  ],
+  "__type": "Umbraco.Deploy.Infrastructure,Umbraco.Deploy.Infrastructure.Artifacts.DataTypeArtifact",
+  "__version": "17.4.0"
+}

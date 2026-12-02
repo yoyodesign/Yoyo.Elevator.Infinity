@@ -1,0 +1,29 @@
+@*
+	The header's Search button, which opens a popover with a search form for the Search page picked in Settings. The
+	form sends what's searched for to that page, which shows the results. The popover closes with its Close button,
+	Escape or a click outside it. Without a Search page, or with one that isn't published, there's no button.
+	<partial name="_HeaderSearch" model="settings" />
+*@
+@inherits UmbracoViewPage<Settings>
+@using Yoyo.Elevator.Search
+@{
+	var searchPage = Model?.SearchPage;
+}
+
+@if (searchPage is null)
+{
+	return;
+}
+
+<button class="header-search__open" type="button" popovertarget="header-search">Search</button>
+
+<div id="header-search" class="header-search" popover>
+	<form class="header-search__form" action="@searchPage.Url()" method="get" role="search">
+		<label class="header-search__label" for="header-search-query">Search the site</label>
+		@* Focused as soon as the popover opens. *@
+		<input class="header-search__input" id="header-search-query" type="search" name="@SearchQuery.Query" autofocus />
+		<button class="button header-search__button" type="submit">Search</button>
+	</form>
+
+	<button class="header-search__close" type="button" popovertarget="header-search" popovertargetaction="hide">Close</button>
+</div>

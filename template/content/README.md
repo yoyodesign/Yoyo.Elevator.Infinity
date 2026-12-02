@@ -176,6 +176,8 @@ The panels are `<details>`, so they open and close without a script, and they sh
 
 Below `lg`, the same `<nav>` is a full-screen **popover**: a **Menu** button opens it, and its **Close** button or Escape closes it, with no script. The call to action buttons come first, the items are stacked, the panels open in place under their links, and the page behind doesn't scroll. There's one copy of the navigation's markup for every screen size. To switch at another width, change the `lg` variants in `navigation.css`.
 
+Last in the header, after the navigation (and next to the Menu button on small screens), a **Search** button (the `_HeaderSearch` partial) opens a popover across the top of the page with a search form for the **Search page** picked on the Header tab of Settings (the **Search Page Picker** data type, which only picks Search Pages). The form sends what's searched for to that page as `?q=`, which shows the results (see [Search](#search)). The search box is focused as soon as it opens, and the **Close** button, Escape or a click outside closes it, with no script. Without a Search page, or with one that isn't published, there's no Search button. The starter content's is "Search". Its structure is in `header.css` (`.header-search`).
+
 ### Footer
 
 `Shared/_Layout.cshtml` ends every page with the `_Footer` partial, built from the **Footer** tab of [Settings](#pages-and-shared-content):
@@ -364,7 +366,7 @@ It all comes from Yoyo.Elevator.Core: `PageScripts` works out a page's scripts, 
 
 ## Search
 
-The **Search Page** searches its site's content. Its form submits to the page itself, with what was searched for in `?q=`, and the results show a page at a time (`?page=2`), with the same page links as the [Article List](#article-list). Its **Results** tab has **Results per page**, 10 when empty. Each result is the page's card heading (its Listing heading, an Article Page's title, or its name), linking to it, and its Meta description or Listing summary. The form and results are styled in `src/ElevatorSite.UI/src/search.css` (`.search`).
+The **Search Page** searches its site's content. Its form submits to the page itself, as does the header's Search button when it's picked on Settings (see [Layout and header](#layout-and-header)), with what was searched for in `?q=`, and the results show a page at a time (`?page=2`), with the same page links as the [Article List](#article-list). Its **Results** tab has **Results per page**, 10 when empty. Each result is the page's card heading (its Listing heading, an Article Page's title, or its name), linking to it, and its Meta description or Listing summary. The form and results are styled in `src/ElevatorSite.UI/src/search.css` (`.search`).
 
 - **What's searched**: all of a page's content, including the text in its components. A page needs every word searched for, and each word also finds longer ones that start with it, so "volunt" finds "volunteer". Results are best matches first.
 - **What's found**: published pages under the Search Page's own Home (so each site in a multi-site install searches only itself), of document types with a template. That leaves out Settings, the Shared folder, Error Pages and Search Pages. Pages hidden from search engines (**Hide from search engines** on their SEO tab) are left out too.
