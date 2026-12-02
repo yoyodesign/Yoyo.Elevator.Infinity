@@ -1,5 +1,5 @@
 /*
-	The Article List component: an optional tag filter, the cards (the _CardList partial), then optional page links.
+	The Article List component: an optional tag filter, the cards (the _CardList partial), then optional page links (the _Pagination partial, styled in pagination.css).
 	Its colours come from the text colour, and the fonts and sizes are placeholders for the design's.
 */
 @layer components {
@@ -17,38 +17,6 @@
 	}
 
 	.article-filter__tag[aria-current] {
-		@apply border-current bg-current/10;
-	}
-
-	/*
-		The page links below the cards (.article-pagination), with the current page (aria-current) filled in. On small
-		screens, the page numbers give way to "Page 2 of 4" (.article-pagination__status) between Previous and Next.
-	*/
-	.article-pagination {
-		@apply mt-8;
-	}
-
-	.article-pagination__pages {
-		@apply flex flex-wrap items-center gap-2;
-	}
-
-	.article-pagination__page {
-		@apply max-sm:hidden;
-	}
-
-	.article-pagination__gap {
-		@apply px-1;
-	}
-
-	.article-pagination__status {
-		@apply px-2 sm:hidden;
-	}
-
-	.article-pagination__link {
-		@apply block min-w-10 rounded-full border border-current/20 px-3 py-1 text-center transition-colors hover:border-current/60;
-	}
-
-	.article-pagination__link[aria-current] {
 		@apply border-current bg-current/10;
 	}
 }

@@ -283,7 +283,7 @@ It all happens on the server, with no script: filtering and paging reload the pa
 
 The articles come from **Umbraco Search** (its Examine provider), in one query, through `ArticleSearch` in `ElevatorSite.Core/Articles`. A picker property is indexed by its items' keys, so tags are filtered by key. Sorting by a property's field only works once it's declared sortable, as `SiteComposer` does for the Article Page's `date`. **After changing those field options, rebuild the indexes:** stop the site, delete the `Umb_*` folders in `umbraco/Data/TEMP/ExamineIndexes`, and start it again. New and republished content is indexed about a minute after it's published.
 
-The filter and page links are styled in `src/ElevatorSite.UI/src/article-list.css` (`.article-filter` and `.article-pagination`).
+The filter is styled in `src/ElevatorSite.UI/src/article-list.css` (`.article-filter`). The page links are the `_Pagination` partial, styled in `pagination.css` (`.pagination`).
 
 ## Rich text
 

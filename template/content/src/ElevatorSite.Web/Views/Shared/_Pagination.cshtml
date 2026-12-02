@@ -1,0 +1,37 @@
+@model PaginationViewModel
+
+@if (Model.PageCount <= 1)
+{
+	return;
+}
+
+<nav class="pagination" aria-label="Pages">
+	<ul class="pagination__pages">
+		@if (Model.Page > 1 && Model.Page <= Model.PageCount)
+		{
+			<li><a class="pagination__link" href="@Model.PageUrl(Model.Page - 1)" rel="prev">Previous</a></li>
+		}
+
+		@foreach (var pageNumber in Model.PageNumbers())
+		{
+			if (pageNumber is int number)
+			{
+				<li class="pagination__page"><a class="pagination__link" href="@Model.PageUrl(number)" aria-current="@(number == Model.Page ? "page" : null)">@number</a></li>
+			}
+			else
+			{
+				<li class="pagination__page pagination__gap">…</li>
+			}
+		}
+
+		@if (Model.Page <= Model.PageCount)
+		{
+			<li class="pagination__status">Page @(Model.Page) of @Model.PageCount</li>
+		}
+
+		@if (Model.Page < Model.PageCount)
+		{
+			<li><a class="pagination__link" href="@Model.PageUrl(Model.Page + 1)" rel="next">Next</a></li>
+		}
+	</ul>
+</nav>
