@@ -1,43 +1,92 @@
 /*
 	The main navigation (.main-navigation, the _MainNavigation partial): its items (.main-navigation__item), each a link
-	(.main-navigation__link) and, with a panel (.main-navigation__panel), the toggle beside it (.main-navigation__toggle).
-	A panel's content (.main-navigation__content) has the intro (.main-navigation__intro), the links
+	(.main-navigation__link) and, with a panel (.main-navigation__panel), the toggle beside it (.main-navigation__toggle),
+	a chevron. A panel's content (.main-navigation__content) has the intro (.main-navigation__intro), the links
 	(.main-navigation__links) and the promo (.main-navigation__promo). The current page and section are marked with
 	aria-current. The call to action buttons (.main-navigation__actions, .main-navigation__action) come with it.
 
-	Below lg, the navigation is a full-screen popover, opened by the Menu button (.main-navigation__menu) and closed by
-	its Close button (.main-navigation__close) or Escape, with the buttons at its top, the items stacked and the panels
-	opening in place. From lg, it fills the header after the logo, with the items in the middle and the buttons at the
-	end, and an open panel spans the header below it, in three columns. Change the lg variants to switch at another
-	width. It's structure only: the backgrounds are the page's, and the rest is the design's.
+	From lg, it fills the header after the logo: small items in the middle, each with a light background when it's
+	hovered, current or open, and the buttons at the end. An open panel drops below the header, lined up with the page,
+	in three columns: the intro on the page's colour, the links, then the promo.
+
+	Below lg, it's a popover below the header, opened and closed by the Menu button (.main-navigation__menu), which
+	shows a close icon while it's open. The buttons come first, full width, except the last, which stays in the header
+	(a button-primary with lg:hidden). Then the items, one per row, with their panels opening in place. Change the lg
+	variants to switch at another width.
 */
 @layer components {
-	.main-navigation__menu,
-	.main-navigation__close {
-		@apply button lg:hidden;
+	.main-navigation__menu {
+		@apply icon-button order-last lg:hidden;
 	}
 
-	.main-navigation__close {
-		@apply self-end;
+	.main-navigation__menu-close {
+		@apply hidden;
 	}
 
-	/* A popover until lg. Its display is only set when it's open, so it stays hidden until then. */
+	.site-header:has(.main-navigation:popover-open) {
+		& .main-navigation__menu-open {
+			@apply hidden;
+		}
+
+		& .main-navigation__menu-close {
+			@apply block;
+		}
+	}
+
+	/* A popover below the header until lg. Its display is only set when it's open, so it stays hidden until then. */
 	.main-navigation {
-		@apply fixed inset-0 m-0 size-full max-h-none max-w-none overflow-y-auto overscroll-contain border-0 bg-[Canvas] p-6;
-		@apply lg:static lg:flex lg:size-auto lg:flex-1 lg:items-center lg:gap-6 lg:overflow-visible lg:bg-transparent lg:p-0;
+		@apply fixed inset-x-0 top-16 bottom-0 m-0 h-auto w-full max-w-none overflow-y-auto overscroll-contain border-0 bg-surface p-4 text-body sm:px-6;
+		@apply lg:static lg:flex lg:flex-1 lg:items-center lg:gap-6 lg:overflow-visible lg:bg-transparent lg:p-0;
 	}
 
 	.main-navigation:popover-open {
-		@apply flex flex-col gap-6;
+		@apply flex flex-col;
+	}
+
+	/* The call to action buttons: full width at the top of the menu below lg, and last in the row from lg. */
+	.main-navigation__actions {
+		@apply flex flex-col gap-3 border-b border-line pb-4 lg:order-last lg:flex-row lg:items-center lg:border-0 lg:pb-0;
+	}
+
+	.main-navigation__action {
+		@apply max-lg:w-full;
+	}
+
+	/* The last button, or the only one, stands out: it's a primary button, in the header itself below lg. */
+	.main-navigation__action:last-child {
+		@apply button-primary max-lg:hidden!;
+	}
+
+	.main-navigation__actions:has(> :only-child) {
+		@apply max-lg:hidden;
 	}
 
 	.main-navigation__items {
-		@apply flex flex-col gap-4 lg:mx-auto lg:flex-row lg:flex-wrap lg:items-center lg:gap-6;
+		@apply flex flex-col divide-y divide-line lg:mx-auto lg:flex-row lg:items-center lg:gap-1 lg:divide-y-0;
 	}
 
 	/* Below lg, a panel takes the item's full width under its link, and the toggle stays beside the link. */
 	.main-navigation__item {
-		@apply relative flex flex-wrap items-center gap-1 lg:static;
+		@apply relative flex flex-wrap items-center lg:static lg:flex-nowrap lg:rounded-lg lg:transition-colors lg:hover:bg-tint;
+	}
+
+	.main-navigation__item:has(> [aria-current]),
+	.main-navigation__item:has(> [open]) {
+		@apply lg:bg-tint;
+	}
+
+	.main-navigation__link {
+		@apply flex-1 py-3.5 font-medium text-ink;
+		@apply lg:flex-none lg:px-3 lg:py-2 lg:text-sm lg:text-body;
+	}
+
+	.main-navigation__item:has(> [aria-current]) > .main-navigation__link,
+	.main-navigation__item:has(> [open]) > .main-navigation__link {
+		@apply lg:text-ink;
+	}
+
+	.main-navigation__item:has(> .main-navigation__panel) > .main-navigation__link {
+		@apply lg:pr-1;
 	}
 
 	.main-navigation__panel {
@@ -45,30 +94,49 @@
 	}
 
 	.main-navigation__toggle {
-		@apply absolute top-0 right-0 cursor-pointer lg:static;
+		@apply absolute top-1.5 right-0 flex size-10 cursor-pointer list-none items-center justify-center text-ink;
+		@apply lg:static lg:size-auto lg:py-2 lg:pr-3;
+
+		&::-webkit-details-marker {
+			@apply hidden;
+		}
+
+		& svg {
+			@apply size-5 transition-transform lg:size-4;
+		}
+	}
+
+	[open] > .main-navigation__toggle svg {
+		@apply rotate-180;
 	}
 
 	.main-navigation__content {
-		@apply grid gap-6 pt-4;
-		@apply lg:absolute lg:inset-x-0 lg:top-full lg:z-40 lg:grid-cols-3 lg:gap-8 lg:bg-[Canvas] lg:p-8;
-	}
-
-	/* The call to action buttons: at the top of the menu below lg, and last in the row from lg. */
-	.main-navigation__actions {
-		@apply flex flex-wrap items-center gap-3 lg:order-last;
-	}
-
-	/* The last button, or the only one, stands out, filled with the text colour. */
-	.main-navigation__action:last-child {
-		@apply border-[CanvasText] bg-[CanvasText] text-[Canvas];
+		@apply grid gap-6 pb-6;
+		@apply lg:absolute lg:inset-x-8 lg:top-full lg:z-40 lg:mt-2 lg:grid-cols-3 lg:gap-0 lg:overflow-hidden lg:rounded-xl lg:border lg:border-line lg:bg-surface lg:pb-0 lg:shadow-lg;
 	}
 
 	.main-navigation__intro {
-		@apply flex flex-col items-start gap-6;
+		@apply flex flex-col items-start gap-6 lg:bg-page lg:p-8;
+
+		& :is(h2, h3, h4) {
+			@apply text-xl;
+		}
 	}
 
 	.main-navigation__links {
-		@apply flex flex-col gap-3;
+		@apply flex flex-col gap-4 lg:p-8 lg:text-sm lg:font-medium lg:text-ink;
+
+		& a {
+			@apply hover:underline;
+		}
+	}
+
+	.main-navigation__intro + .main-navigation__links {
+		@apply lg:border-l lg:border-line;
+	}
+
+	.main-navigation__promo {
+		@apply lg:border-l lg:border-line lg:p-6;
 	}
 
 	/* Stops the page behind the open menu from scrolling. */

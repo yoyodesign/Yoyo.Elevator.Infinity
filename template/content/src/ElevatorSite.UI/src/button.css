@@ -1,8 +1,57 @@
 /*
 	A button, for a <button>, an <input type="submit"> or a link: class="button". Other things that look like buttons
-	(Umbraco Forms' submit) use it with @apply button. It's structure only, with no colours, fonts or corners, which are
-	the design's. It's a utility, so other utilities, e.g. bg-brand, add to it.
+	(Umbraco Forms' submit) use it with @apply button. On its own it's outlined: white, with a border. Add a variant
+	for the other looks, which only change its colours:
+
+	- button-primary: filled with the primary colour, for the main action, such as a form's submit.
+	- button-light: white, for a dark background, such as the Hero's.
 */
 @utility button {
-	@apply inline-block cursor-pointer px-5 py-2.5 text-center border no-underline disabled:cursor-not-allowed;
+	@apply inline-flex cursor-pointer items-center justify-center gap-2 rounded-lg border px-5 py-2.5 text-center text-sm font-medium no-underline transition-colors disabled:cursor-not-allowed disabled:opacity-50;
+	border-color: var(--button-border, var(--color-line-strong));
+	background-color: var(--button-background, var(--color-surface));
+	color: var(--button-text, var(--color-ink));
+
+	&:hover {
+		background-color: var(--button-hover, var(--color-page));
+	}
+}
+
+@utility button-primary {
+	--button-border: var(--color-primary);
+	--button-background: var(--color-primary);
+	--button-text: var(--color-white);
+	--button-hover: var(--color-primary-hover);
+}
+
+@utility button-light {
+	--button-border: var(--color-white);
+	--button-background: var(--color-white);
+	--button-text: var(--color-ink);
+	--button-hover: var(--color-tint);
+	outline-color: var(--color-white);
+}
+
+/*
+	A pill: a small rounded link, such as a filter's, outlined until it's selected (aria-current), when it's filled
+	with the primary colour.
+*/
+@utility pill {
+	@apply block rounded-full border border-line-strong bg-surface px-3.5 py-1.5 text-xs font-medium text-ink transition-colors hover:bg-page;
+
+	&[aria-current] {
+		@apply border-primary bg-primary text-white hover:bg-primary-hover;
+	}
+}
+
+/*
+	A button that's only an icon, such as the header's Menu and Search: a square with the icon (an <svg>) in the middle.
+	Give it a label for screen readers, e.g. <span class="sr-only">Menu</span>.
+*/
+@utility icon-button {
+	@apply inline-flex size-10 shrink-0 cursor-pointer items-center justify-center rounded-lg text-ink transition-colors hover:bg-tint;
+
+	& svg {
+		@apply size-5;
+	}
 }

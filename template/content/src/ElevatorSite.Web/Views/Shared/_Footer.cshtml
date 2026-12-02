@@ -26,100 +26,102 @@
 }
 
 <footer class="site-footer">
-	@if (groups.Count > 0 || logos.Count > 0)
-	{
-		<div class="site-footer__main">
-			@if (groups.Count > 0)
-			{
-				<nav class="site-footer__navigation" aria-label="Footer">
-					@foreach (var group in groups)
-					{
-						var links = group.Links?.Where(link => link.Url.IsNotEmpty()).ToList() ?? [];
-						var heading = group.Heading.Or(group.HeadingLink?.Name);
-
-						<div class="site-footer__group">
-							@if (heading.IsNotEmpty())
-							{
-								<h2 class="site-footer__heading">
-									@if (group.HeadingLink?.Url.IsNotEmpty() == true)
-									{
-										<elevator-link value="@group.HeadingLink">@heading</elevator-link>
-									}
-									else
-									{
-										@heading
-									}
-								</h2>
-							}
-
-							@if (links.Count > 0)
-							{
-								<ul class="site-footer__links">
-									@foreach (var link in links)
-									{
-										<li><elevator-link value="@link" /></li>
-									}
-								</ul>
-							}
-						</div>
-					}
-				</nav>
-			}
-
-			@if (logos.Count > 0)
-			{
-				<ul class="site-footer__logos">
-					@foreach (var logo in logos)
-					{
-						<li><partial name="_Media" model="logo" /></li>
-					}
-				</ul>
-			}
-		</div>
-	}
-
-	<div class="site-footer__bar">
-		@if (socialLinks.Count > 0)
+	<div class="site-footer__inner">
+		@if (groups.Count > 0 || logos.Count > 0)
 		{
-			<ul class="site-footer__social">
-				@foreach (var link in socialLinks)
+			<div class="site-footer__main">
+				@if (groups.Count > 0)
 				{
-					// A known site's link is its icon, labelled with the link's name, or the site's. Others are their name.
-					var site = SocialIcons.Find(link.Url);
+					<nav class="site-footer__navigation" aria-label="Footer">
+						@foreach (var group in groups)
+						{
+							var links = group.Links?.Where(link => link.Url.IsNotEmpty()).ToList() ?? [];
+							var heading = group.Heading.Or(group.HeadingLink?.Name);
 
-					<li>
-						@if (site is { } known)
-						{
-							<elevator-link value="@link" class="site-footer__social-icon">
-								<elevator-icon value="@known.Icon" label="@link.Name.Or(known.Name)" />
-							</elevator-link>
+							<div class="site-footer__group">
+								@if (heading.IsNotEmpty())
+								{
+									<h2 class="site-footer__heading">
+										@if (group.HeadingLink?.Url.IsNotEmpty() == true)
+										{
+											<elevator-link value="@group.HeadingLink">@heading</elevator-link>
+										}
+										else
+										{
+											@heading
+										}
+									</h2>
+								}
+
+								@if (links.Count > 0)
+								{
+									<ul class="site-footer__links">
+										@foreach (var link in links)
+										{
+											<li><elevator-link value="@link" /></li>
+										}
+									</ul>
+								}
+							</div>
 						}
-						else
-						{
-							<elevator-link value="@link" />
-						}
-					</li>
+					</nav>
 				}
-			</ul>
+
+				@if (logos.Count > 0)
+				{
+					<ul class="site-footer__logos">
+						@foreach (var logo in logos)
+						{
+							<li><partial name="_Media" model="logo" /></li>
+						}
+					</ul>
+				}
+			</div>
 		}
 
-		<a class="site-footer__back-to-top" href="#top">Back to top</a>
-	</div>
-
-	@if (text is not null || legalLinks.Count > 0)
-	{
-		<div class="site-footer__legal">
-			<elevator-rich-text value="@text" />
-
-			@if (legalLinks.Count > 0)
+		<div class="site-footer__bar">
+			@if (socialLinks.Count > 0)
 			{
-				<ul class="site-footer__legal-links">
-					@foreach (var link in legalLinks)
+				<ul class="site-footer__social">
+					@foreach (var link in socialLinks)
 					{
-						<li><elevator-link value="@link" /></li>
+						// A known site's link is its icon, labelled with the link's name, or the site's. Others are their name.
+						var site = SocialIcons.Find(link.Url);
+
+						<li>
+							@if (site is { } known)
+							{
+								<elevator-link value="@link" class="site-footer__social-icon">
+									<elevator-icon value="@known.Icon" label="@link.Name.Or(known.Name)" />
+								</elevator-link>
+							}
+							else
+							{
+								<elevator-link value="@link" />
+							}
+						</li>
 					}
 				</ul>
 			}
+
+			<a class="site-footer__back-to-top" href="#top">Back to top</a>
 		</div>
-	}
+
+		@if (text is not null || legalLinks.Count > 0)
+		{
+			<div class="site-footer__legal">
+				<elevator-rich-text value="@text" />
+
+				@if (legalLinks.Count > 0)
+				{
+					<ul class="site-footer__legal-links">
+						@foreach (var link in legalLinks)
+						{
+							<li><elevator-link value="@link" /></li>
+						}
+					</ul>
+				}
+			</div>
+		}
+	</div>
 </footer>

@@ -2,8 +2,8 @@
 	The main navigation, from Settings: the Main navigation, then the Call to action links as buttons. Each item is its
 	link, and when it has links, text, a text link or a promo, a toggle beside it that opens its panel. Panels are
 	<details> with one name, so opening one closes the others. An item without a link is left out, and so is any link
-	without a URL, such as an unpublished page. On small screens, the navigation is a popover, opened by the Menu button
-	and closed by its Close button or Escape, with the buttons at its top.
+	without a URL, such as an unpublished page. On small screens, the navigation is a popover below the header, opened
+	and closed by the Menu button (or Escape), with the buttons at its top, except the last, which stays in the header.
 	<partial name="_MainNavigation" model="settings" />
 *@
 @inherits UmbracoViewPage<Settings>
@@ -23,11 +23,23 @@
 	return;
 }
 
-<button class="main-navigation__menu" type="button" popovertarget="main-navigation">Menu</button>
+@* On small screens, the last button, which stands out, stays in the header rather than in the menu. *@
+@if (actions.Count > 0)
+{
+	<elevator-link value="@actions[^1]" class="button button-primary lg:hidden" />
+}
+
+@* It opens and closes the menu, so it shows a close icon while the menu is open. *@
+@if (items.Count > 0 || actions.Count > 1)
+{
+	<button class="main-navigation__menu" type="button" popovertarget="main-navigation">
+		<span class="sr-only">Menu</span>
+		<svg class="main-navigation__menu-open" aria-hidden="true"><use href="/assets/icons.svg#menu"></use></svg>
+		<svg class="main-navigation__menu-close" aria-hidden="true"><use href="/assets/icons.svg#close"></use></svg>
+	</button>
+}
 
 <nav id="main-navigation" class="main-navigation" aria-label="Main" popover>
-	<button class="main-navigation__close" type="button" popovertarget="main-navigation" popovertargetaction="hide">Close</button>
-
 	@if (actions.Count > 0)
 	{
 		<div class="main-navigation__actions">
@@ -52,14 +64,17 @@
 					@if (links.Count > 0 || hasIntro || item.Promo is not null)
 					{
 						<details class="main-navigation__panel" name="main-navigation">
-							<summary class="main-navigation__toggle"><span class="sr-only">More in @item.Link!.Name</span></summary>
+							<summary class="main-navigation__toggle">
+								<span class="sr-only">More in @item.Link!.Name</span>
+								<svg aria-hidden="true"><use href="/assets/icons.svg#chevron-down"></use></svg>
+							</summary>
 
 							<div class="main-navigation__content">
 								@if (hasIntro)
 								{
 									<div class="main-navigation__intro">
 										<elevator-rich-text value="@item.Text" />
-										<elevator-link value="@item.TextLink" class="button" />
+										<elevator-link value="@item.TextLink" class="button button-primary" />
 									</div>
 								}
 

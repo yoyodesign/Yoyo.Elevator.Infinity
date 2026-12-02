@@ -1,7 +1,8 @@
 /*
 	Umbraco Forms' default theme, which has no classes of ours. Forms' own stylesheet is turned off
 	(Umbraco:Forms:FormDesign:Defaults:DisableStylesheet), and @tailwindcss/forms gives the controls a plain base look
-	(see main.css). This is structure only: spacing and layout, with no colours, fonts or corners, which are the design's.
+	(see main.css), which layout.css rounds off. This lays it out: a readable width, labels above the controls, spacing,
+	choice lists and where messages go, in the site's colours.
 	The honeypot field and hidden fields are hidden outright.
 */
 .umbraco-forms-hidden,
@@ -10,6 +11,14 @@
 }
 
 @layer components {
+	.component-form {
+		@apply max-w-2xl;
+	}
+
+	.umbraco-forms-caption {
+		@apply mb-2;
+	}
+
 	.umbraco-forms-field {
 		@apply my-6;
 	}
@@ -17,12 +26,12 @@
 	/* The legend is the label of a radio or checkbox list. */
 	.umbraco-forms-label,
 	.umbraco-forms-legend {
-		@apply mb-1 block;
+		@apply mb-2 block text-sm font-medium text-ink;
 	}
 
 	/* "(optional)" */
 	.umbraco-forms-indicator {
-		@apply ml-1;
+		@apply ml-1 font-normal text-subtle;
 	}
 
 	/* Text, date, file and select controls fill the form. Checkboxes and radios keep their size. */
@@ -31,9 +40,14 @@
 	}
 
 	/* Radio and checkbox lists: one option per line, or in a row for the horizontal layout. */
+	/* A field's help text. */
+	.umbraco-forms-tooltip {
+		@apply mb-2 block text-sm text-muted;
+	}
+
 	.radiobuttonlist,
 	.checkboxlist {
-		@apply flex flex-col gap-2;
+		@apply flex flex-col gap-2 text-sm text-body;
 
 		& > div {
 			@apply flex items-center gap-2;
@@ -51,18 +65,18 @@
 	}
 
 	.field-validation-error {
-		@apply mt-1 block;
+		@apply mt-1 block text-sm text-error;
 	}
 
 	.umbraco-forms-error-message {
-		@apply mb-6;
+		@apply mb-6 text-sm text-error;
 	}
 
 	.umbraco-forms-navigation {
 		@apply mt-8;
 
 		& .btn {
-			@apply button;
+			@apply button button-primary;
 		}
 	}
 }

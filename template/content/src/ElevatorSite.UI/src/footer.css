@@ -1,38 +1,47 @@
 /*
-	The site's footer (.site-footer, the _Footer partial), in three rows. First the link groups (.site-footer__navigation,
-	each .site-footer__group with its .site-footer__heading and .site-footer__links), in columns from md, with the logos
-	(.site-footer__logos) beside them, or below them on small screens. Then the social links (.site-footer__social, each
-	a .site-footer__social-icon for the usual sites) and Back to top (.site-footer__back-to-top). Then, under a line, the
-	text and the legal links (.site-footer__legal-links). It's structure only: the logos' height, the headings' size and
-	the icons' size are placeholders for the design's.
+	The site's footer (.site-footer, the _Footer partial): a white band along the bottom of the page, its content
+	(.site-footer__inner) lined up with the page's, in three rows. First the link groups (.site-footer__navigation, each
+	.site-footer__group with its small capitals .site-footer__heading and its .site-footer__links), in columns from md,
+	with the logos (.site-footer__logos) beside them, or below them on small screens. Then the social links
+	(.site-footer__social, each a .site-footer__social-icon for the usual sites) and Back to top
+	(.site-footer__back-to-top). Then, under a line, the small print: the text and the legal links
+	(.site-footer__legal-links).
 */
 @layer components {
 	.site-footer {
-		@apply mt-16 grid gap-8 py-8;
+		@apply border-t border-line bg-surface;
+	}
+
+	.site-footer__inner {
+		@apply mx-auto grid max-w-[1600px] gap-10 px-4 py-12 sm:px-6 lg:px-8;
 	}
 
 	.site-footer__main {
-		@apply flex flex-wrap items-start justify-between gap-8;
+		@apply flex flex-wrap items-start justify-between gap-10;
 	}
 
 	.site-footer__navigation {
-		@apply grid flex-1 gap-8 max-md:basis-full md:grid-cols-[repeat(auto-fit,minmax(12rem,1fr))];
+		@apply grid flex-1 gap-10 max-md:basis-full md:grid-cols-[repeat(auto-fit,minmax(12rem,1fr))];
 	}
 
 	.site-footer__heading {
-		@apply mb-3 text-base font-bold;
+		@apply mb-4 text-xs font-semibold tracking-wide text-subtle uppercase;
 	}
 
 	.site-footer__links {
-		@apply flex flex-col gap-2;
+		@apply flex flex-col gap-3 text-sm text-body;
+
+		& a {
+			@apply transition-colors hover:text-ink;
+		}
 	}
 
 	.site-footer__logos {
-		@apply flex flex-wrap items-center gap-8;
+		@apply flex flex-wrap items-center gap-6;
 	}
 
 	.site-footer__logos img {
-		@apply block h-16 w-auto;
+		@apply block h-12 w-auto;
 	}
 
 	.site-footer__bar {
@@ -40,16 +49,12 @@
 	}
 
 	.site-footer__social {
-		@apply flex flex-wrap items-center gap-4;
+		@apply flex flex-wrap items-center gap-2;
 	}
 
-	/* A known site's icon, in the text colour. */
+	/* A known site's icon, in the muted colour until it's hovered. */
 	.site-footer__social-icon {
-		@apply block;
-	}
-
-	.site-footer__social-icon svg {
-		@apply size-6;
+		@apply icon-button text-muted hover:text-ink;
 	}
 
 	.site-footer__back-to-top {
@@ -57,10 +62,14 @@
 	}
 
 	.site-footer__legal {
-		@apply grid gap-4 border-t border-current/20 pt-8;
+		@apply flex flex-wrap items-center justify-between gap-4 border-t border-line pt-8 text-xs text-subtle;
 	}
 
 	.site-footer__legal-links {
 		@apply flex flex-wrap gap-x-6 gap-y-2;
+
+		& a {
+			@apply transition-colors hover:text-ink;
+		}
 	}
 }

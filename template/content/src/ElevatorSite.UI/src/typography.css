@@ -16,38 +16,59 @@
 	.h3,
 	h4,
 	.h4 {
-		@apply font-bold;
+		@apply font-semibold text-ink;
 	}
 
 	h1,
 	.h1 {
-		@apply text-6xl;
+		@apply text-3xl leading-tight sm:text-4xl lg:text-5xl lg:leading-[1.1];
 	}
 
 	h2,
 	.h2 {
-		@apply text-5xl;
+		@apply text-2xl sm:text-3xl;
 	}
 
 	h3,
 	.h3 {
-		@apply text-4xl;
+		@apply text-xl sm:text-2xl;
 	}
 
 	h4,
 	.h4 {
-		@apply text-3xl;
+		@apply text-lg;
 	}
 }
 
 @layer components {
 	/* An intro paragraph. */
 	.lead {
-		@apply text-xl;
+		@apply text-base text-muted sm:text-lg;
 	}
 
 	/* Text that stands out. Underlined until the design gives it a colour. */
 	.highlight {
 		@apply underline decoration-2 underline-offset-4;
+	}
+
+	/* Rich text (the <elevator-rich-text> tag helper): space between its paragraphs, more before a heading, and lists. */
+	.rich-text > * + * {
+		@apply mt-4;
+	}
+
+	.rich-text > * + :is(h2, h3, h4) {
+		@apply mt-8;
+	}
+
+	.rich-text ul {
+		@apply list-disc pl-5;
+	}
+
+	.rich-text ol {
+		@apply list-decimal pl-5;
+	}
+
+	.rich-text li + li {
+		@apply mt-1;
 	}
 }

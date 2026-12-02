@@ -1,39 +1,48 @@
 /*
 	How the Rich Text (Basic) editor shows the site's text styles while an editor works, loaded by that data type's
-	Stylesheets setting. It repeats the sizes in ElevatorSite.UI/src/typography.css as plain CSS (this file doesn't go
-	through Tailwind), so keep the two in step when a style changes.
+	Stylesheets setting. It repeats the styles in ElevatorSite.UI/src/typography.css as plain CSS (this file doesn't go
+	through Tailwind), at their largest sizes, so keep the two in step when a style changes.
 */
 h1,
+.h1,
+h2,
+.h2,
+h3,
+.h3,
+h4,
+.h4 {
+	font-weight: 600;
+	color: oklch(21% 0.034 264.665);
+}
+
+h1,
 .h1 {
-	font-size: 3.75rem;
+	font-size: 3rem;
 	line-height: 1;
-	font-weight: 700;
 }
 
 h2,
 .h2 {
-	font-size: 3rem;
-	line-height: 1;
-	font-weight: 700;
+	font-size: 1.875rem;
+	line-height: 2.25rem;
 }
 
 h3,
 .h3 {
-	font-size: 2.25rem;
-	line-height: 1.1;
-	font-weight: 700;
+	font-size: 1.5rem;
+	line-height: 2rem;
 }
 
 h4,
 .h4 {
-	font-size: 1.875rem;
-	line-height: 1.2;
-	font-weight: 700;
+	font-size: 1.125rem;
+	line-height: 1.75rem;
 }
 
 .lead {
-	font-size: 1.25rem;
+	font-size: 1.125rem;
 	line-height: 1.75rem;
+	color: oklch(44.6% 0.03 256.802);
 }
 
 .highlight {

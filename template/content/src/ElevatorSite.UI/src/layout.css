@@ -1,0 +1,70 @@
+/*
+	The page: its colours, the container that holds the main content (.site-main, in the layout), the space between
+	components, focus outlines and links in text.
+*/
+@layer base {
+	body {
+		@apply bg-page text-body antialiased;
+	}
+
+	/* Every focusable thing shows the same outline when it's focused from the keyboard. */
+	:focus-visible {
+		@apply outline-2 outline-offset-2 outline-ink;
+	}
+}
+
+@layer components {
+	/* The main content: up to 1600px wide, centred, with gutters that grow with the screen. */
+	.site-main {
+		@apply mx-auto w-full max-w-[1600px] px-4 py-12 sm:px-6 sm:py-16 lg:px-8;
+	}
+
+	/* Space between the things on a page: its components, and an article's or a Search page's own parts. */
+	.site-main > * + *,
+	.umb-block-list > * + * {
+		@apply mt-16;
+	}
+
+	/* Text straight after a page's heading is its introduction, so it sits closer. */
+	.umb-block-list > .component-page-heading + .component-text {
+		@apply mt-6;
+	}
+
+	/* Links in rich text, which have no classes of their own. */
+	.rich-text a:not([class]) {
+		@apply font-medium text-ink underline underline-offset-2 hover:no-underline;
+	}
+
+	/*
+		Form controls, anywhere: on top of the forms plugin's base look (see main.css), rounded, with the line-strong
+		border and the ink colour when they're focused.
+	*/
+	[type="text"],
+	[type="email"],
+	[type="search"],
+	[type="password"],
+	[type="tel"],
+	[type="url"],
+	[type="number"],
+	[type="date"],
+	[type="datetime-local"],
+	[type="time"],
+	select,
+	textarea {
+		@apply rounded-lg border-line-strong bg-surface px-3 py-2.5 text-sm text-ink placeholder:text-subtle focus:border-ink focus:ring-ink;
+	}
+
+	[type="checkbox"],
+	[type="radio"] {
+		@apply border-line-strong text-primary focus:ring-ink;
+	}
+
+	[type="checkbox"] {
+		@apply rounded;
+	}
+
+	/* A file control's button, outlined like a button. */
+	[type="file"] {
+		@apply text-sm text-body file:mr-3 file:cursor-pointer file:rounded-lg file:border file:border-line-strong file:bg-surface file:px-3 file:py-2 file:text-sm file:font-medium file:text-ink hover:file:bg-page;
+	}
+}

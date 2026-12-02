@@ -21,9 +21,7 @@
 		<details class="accordion">
 			<summary class="accordion__summary">
 				<elevator-heading value="@item.Heading" />
-				<svg width="10" height="5">
-					<polyline points="0,0 10,0 5,5" fill="currentColor" />
-				</svg>
+				<svg aria-hidden="true"><use href="/assets/icons.svg#chevron-down"></use></svg>
 			</summary>
 			<div class="accordion__content">
 				<elevator-rich-text value="@item.Text" />

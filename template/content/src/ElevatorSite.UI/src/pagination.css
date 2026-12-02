@@ -1,15 +1,14 @@
 /*
 	Page links (the _Pagination partial), with the current page (aria-current) filled in. On small screens, the page
-	numbers give way to "Page 2 of 4" (.pagination__status) between Previous and Next. Its colours come from the text
-	colour, and the sizes are placeholders for the design's.
+	numbers give way to "Page 2 of 4" (.pagination__status) between Previous and Next.
 */
 @layer components {
 	.pagination {
-		@apply mt-8;
+		@apply mt-10;
 	}
 
 	.pagination__pages {
-		@apply flex flex-wrap items-center gap-2;
+		@apply flex flex-wrap items-center justify-center gap-2;
 	}
 
 	.pagination__page {
@@ -17,18 +16,18 @@
 	}
 
 	.pagination__gap {
-		@apply px-1;
+		@apply px-1 text-subtle;
 	}
 
 	.pagination__status {
-		@apply px-2 sm:hidden;
+		@apply px-2 text-sm text-muted sm:hidden;
 	}
 
 	.pagination__link {
-		@apply block min-w-10 rounded-full border border-current/20 px-3 py-1 text-center transition-colors hover:border-current/60;
+		@apply flex h-10 min-w-10 items-center justify-center rounded-lg border border-line-strong bg-surface px-3 text-sm font-medium text-ink transition-colors hover:bg-page;
 	}
 
 	.pagination__link[aria-current] {
-		@apply border-current bg-current/10;
+		@apply border-primary bg-primary text-white hover:bg-primary-hover;
 	}
 }

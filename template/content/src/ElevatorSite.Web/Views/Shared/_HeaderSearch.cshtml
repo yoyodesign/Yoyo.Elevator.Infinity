@@ -15,15 +15,23 @@
 	return;
 }
 
-<button class="header-search__open" type="button" popovertarget="header-search">Search</button>
+<button class="header-search__open" type="button" popovertarget="header-search">
+	<span class="sr-only">Search</span>
+	<svg aria-hidden="true"><use href="/assets/icons.svg#search"></use></svg>
+</button>
 
 <div id="header-search" class="header-search" popover>
-	<form class="header-search__form" action="@searchPage.Url()" method="get" role="search">
-		<label class="header-search__label" for="header-search-query">Search the site</label>
-		@* Focused as soon as the popover opens. *@
-		<input class="header-search__input" id="header-search-query" type="search" name="@SearchQuery.Query" autofocus />
-		<button class="button header-search__button" type="submit">Search</button>
-	</form>
+	<div class="header-search__inner">
+		<form class="header-search__form" action="@searchPage.Url()" method="get" role="search">
+			<label class="header-search__label" for="header-search-query">Search the site</label>
+			@* Focused as soon as the popover opens. *@
+			<input class="header-search__input" id="header-search-query" type="search" name="@SearchQuery.Query" autofocus />
+			<button class="button button-primary header-search__button" type="submit">Search</button>
+		</form>
 
-	<button class="header-search__close" type="button" popovertarget="header-search" popovertargetaction="hide">Close</button>
+		<button class="header-search__close" type="button" popovertarget="header-search" popovertargetaction="hide">
+			<span class="sr-only">Close</span>
+			<svg aria-hidden="true"><use href="/assets/icons.svg#close"></use></svg>
+		</button>
+	</div>
 </div>

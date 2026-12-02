@@ -1,43 +1,51 @@
 /*
-	The site's header (.site-header, the _Header partial) with its logo (.site-header__logo), the main navigation, whose
-	panels it positions, and the Search button and its popover (the _HeaderSearch partial), and the skip link before it
-	(.skip-link), which stays hidden until it's focused, so keyboard users can jump straight to the main content. It's
-	structure only: the logo's height is a placeholder for the design's.
+	The site's header (.site-header, the _Header partial): a white bar along the top of the page that stays there as
+	the page scrolls. Its content (.site-header__inner) lines up with the page's: the logo (.site-header__logo), the main
+	navigation, whose panels it positions, and the Search button and its popover (the _HeaderSearch partial). The skip
+	link before it (.skip-link) stays hidden until it's focused, so keyboard users can jump straight to the content.
 */
 @layer components {
 	.skip-link {
-		@apply sr-only focus:not-sr-only focus:absolute focus:top-0 focus:left-0 focus:z-50 focus:bg-[Canvas] focus:p-4;
+		@apply sr-only focus:not-sr-only focus:fixed focus:top-2 focus:left-2 focus:z-50 focus:rounded-lg focus:bg-surface focus:px-4 focus:py-2 focus:text-ink;
 	}
 
 	.site-header {
-		@apply relative flex items-center justify-between gap-6;
+		@apply sticky top-0 z-30 border-b border-line bg-surface;
 	}
 
-	/* The logo pushes the buttons to the end, so on small screens Menu and Search sit together. */
+	.site-header__inner {
+		@apply relative mx-auto flex h-16 max-w-[1600px] items-center gap-2 px-4 sm:px-6 lg:gap-6 lg:px-8;
+	}
+
+	/* The logo pushes the rest to the end, so on small screens the buttons sit together. */
 	.site-header__logo {
-		@apply mr-auto;
+		@apply mr-auto font-semibold text-ink;
 	}
 
 	.site-header__logo img {
-		@apply block h-12 w-auto;
+		@apply block h-10 w-auto;
 	}
 
 	/*
 		The Search button (.header-search__open), last in the header, and the popover it opens (.header-search): a panel
-		across the top of the page, with the search form and a Close button (.header-search__close).
+		below the header, with the search form and a Close button (.header-search__close).
 	*/
 	.header-search__open,
 	.header-search__close {
-		@apply button;
+		@apply icon-button;
 	}
 
 	/* A popover. Its display is only set when it's open, so it stays hidden until then. */
 	.header-search {
-		@apply fixed inset-x-0 top-0 m-0 w-full max-w-none border-0 bg-[Canvas] p-6;
+		@apply fixed inset-x-0 top-16 bottom-auto m-0 h-auto w-full max-w-none border-0 border-b border-line bg-surface p-0 text-body shadow-lg;
 	}
 
 	.header-search:popover-open {
-		@apply flex items-end gap-2;
+		@apply block;
+	}
+
+	.header-search__inner {
+		@apply mx-auto flex max-w-[1600px] items-end gap-2 px-4 py-6 sm:px-6 lg:px-8;
 	}
 
 	.header-search__form {
@@ -45,7 +53,7 @@
 	}
 
 	.header-search__label {
-		@apply w-full font-bold;
+		@apply w-full text-sm font-medium text-ink;
 	}
 
 	.header-search__input {

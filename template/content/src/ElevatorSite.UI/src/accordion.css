@@ -1,13 +1,34 @@
 /*
-	The Accordion component: a <details> (.accordion) with a <summary> (.accordion__summary) and a wrapper for the
-	content (.accordion__content). It's structure and animation only, with no colours, fonts or spacing, which are the
-	design's. Opening and closing animates the height of the content with CSS, so it needs no script; a browser without
-	::details-content opens and closes without animating.
+	The Accordion component: its text, then its items, each a <details> (.accordion) with a <summary>
+	(.accordion__summary) and a wrapper for the content (.accordion__content). The items together make one white box
+	with rounded corners and a line between each. Opening and closing animates the height of the content with CSS, so it
+	needs no script; a browser without ::details-content opens and closes without animating.
 */
 @layer components {
+	.component-accordion {
+		@apply max-w-3xl;
+
+		& > .rich-text {
+			@apply mb-6;
+		}
+	}
+
 	.accordion {
+		@apply border-x border-line bg-surface px-5;
 		/* Lets the height animate to and from auto. */
 		@apply [interpolate-size:allow-keywords];
+	}
+
+	.accordion:first-of-type {
+		@apply rounded-t-xl border-t;
+	}
+
+	.accordion:last-of-type {
+		@apply rounded-b-xl border-b;
+	}
+
+	.accordion + .accordion > .accordion__summary {
+		@apply border-t border-line;
 	}
 
 	.accordion::details-content {
@@ -19,15 +40,27 @@
 	}
 
 	.accordion__summary {
-		@apply flex cursor-pointer select-none items-center justify-between;
+		@apply flex cursor-pointer list-none items-center justify-between gap-4 py-4 select-none;
+
+		&::-webkit-details-marker {
+			@apply hidden;
+		}
+
+		& :is(h2, h3, h4, h5, h6, p) {
+			@apply text-base font-medium text-ink;
+		}
 	}
 
 	/* The chevron turns over while the accordion is open. */
 	.accordion__summary svg {
-		@apply transition-transform;
+		@apply size-5 shrink-0 text-ink transition-transform;
 	}
 
 	.accordion[open] > .accordion__summary svg {
 		@apply rotate-180;
+	}
+
+	.accordion__content {
+		@apply pb-5 text-muted;
 	}
 }

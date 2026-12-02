@@ -37,7 +37,7 @@
 	<form class="search__form" action="@Model.Url()" method="get" role="search">
 		<label class="search__label" for="search-query">Search the site</label>
 		<input class="search__input" id="search-query" type="search" name="@SearchQuery.Query" value="@query" />
-		<button class="button search__button" type="submit">Search</button>
+		<button class="button button-primary search__button" type="submit">Search</button>
 
 		@* A new search keeps the filter. *@
 		@if (filter is not null)

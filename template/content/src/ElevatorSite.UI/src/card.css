@@ -1,49 +1,63 @@
 /*
-	A grid of cards (the _CardList partial, .card-list), and a card (the _Card partial, .card): optionally an image
-	(.card__image), then a heading (.card__heading) with a link, and optionally a description (.card__description), a
-	date (.card__date) and tags (.card__tags, .card__tag). The whole card is the link's target. Its colours come from
-	the text colour, and the fonts, sizes and the image's ratio are placeholders for the design's.
+	A grid of cards (the _CardList partial, .card-list), and a card (the _Card partial, .card): a white box with
+	rounded corners and optionally an image (.card__image) filling its top, then a heading (.card__heading) with a
+	link, and optionally a description (.card__description), a date (.card__date) and tags (.card__tags, .card__tag).
+	The whole card is the link's target.
 */
 @layer components {
 	.card-list {
-		@apply grid gap-6 sm:grid-cols-2 lg:grid-cols-3;
+		@apply grid gap-6 sm:grid-cols-2 lg:grid-cols-3 2xl:grid-cols-4;
 	}
 
 	.card {
-		@apply relative flex h-full flex-col gap-3 rounded-lg border border-current/20 p-6 transition-colors;
+		@apply relative flex h-full flex-col gap-2 overflow-hidden rounded-xl border border-line bg-surface pb-5 transition-shadow;
 	}
 
 	.card:hover,
 	.card:focus-within {
-		@apply border-current/60;
+		@apply shadow-md;
+	}
+
+	/* Everything but the image has the card's padding at its sides, and the first thing has it at the top too. */
+	.card > :not(.card__image) {
+		@apply mx-5;
+	}
+
+	.card > :first-child:not(.card__image) {
+		@apply mt-5;
 	}
 
 	/* The image fills the card's width at the same ratio on every card, so the cards in a row line up. */
 	.card__image {
-		@apply aspect-[3/2] w-full object-cover;
+		@apply mb-3 aspect-[16/9] w-full bg-line object-cover;
 	}
 
+	/* Its own weight and colour too, as it may be a paragraph, such as a promo's in the navigation. */
 	.card__heading {
-		@apply text-2xl;
+		@apply text-lg font-semibold text-ink;
 	}
 
 	/*
 		Stretches the link over the whole card, so anywhere on it opens the link. It sits above the rest of the card, which
-		could otherwise cover it: anything with an opacity, like the date, is painted on top.
+		could otherwise cover it.
 	*/
 	.card__heading a::after {
-		@apply absolute inset-0 z-1 rounded-lg content-[''];
+		@apply absolute inset-0 z-1 rounded-xl content-[''];
+	}
+
+	.card__description {
+		@apply text-sm text-muted;
 	}
 
 	.card__date {
-		@apply text-sm opacity-70;
+		@apply text-xs text-subtle;
 	}
 
 	.card__tags {
-		@apply mt-auto flex flex-wrap gap-2;
+		@apply mt-auto flex flex-wrap gap-2 pt-2;
 	}
 
 	.card__tag {
-		@apply rounded-full border border-current/20 px-3 py-1 text-sm;
+		@apply rounded-full bg-tint px-2.5 py-0.5 text-xs font-medium text-muted;
 	}
 }

@@ -1,16 +1,20 @@
 /*
 	The Article Page's header (.article-header), above its components: the title (.article-header__title), then its date
 	(.article-header__date), authors (.article-header__authors) and tags (.article-header__tags, .article-header__tag),
-	which look like a card's. Its colours come from the text colour, and the sizes are placeholders for the design's.
+	which look like a card's.
 */
 @layer components {
 	.article-header {
-		@apply mb-8 flex flex-col items-start gap-3;
+		@apply flex max-w-3xl flex-col items-start gap-3;
+	}
+
+	.article-header__title {
+		@apply mb-1;
 	}
 
 	.article-header__date,
 	.article-header__authors {
-		@apply text-sm opacity-70;
+		@apply text-sm text-subtle;
 	}
 
 	.article-header__tags {
@@ -18,6 +22,6 @@
 	}
 
 	.article-header__tag {
-		@apply rounded-full border border-current/20 px-3 py-1 text-sm;
+		@apply rounded-full bg-tint px-2.5 py-0.5 text-xs font-medium text-muted;
 	}
 }

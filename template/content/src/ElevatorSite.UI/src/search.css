@@ -1,16 +1,19 @@
 /*
-	The Search page, below its components: the search form, filter links (with the selected one, aria-current, filled
-	in), how many results there are, the results (a heading link and a description each), then page links (the
-	_Pagination partial). Its colours come from the text colour, and the fonts and sizes are placeholders for the
-	design's.
+	The Search page, below its components: the search form, filter pills (pill, with the selected one filled in), how
+	many results there are, the results (each a white box with a heading link and a description), then page links (the
+	_Pagination partial).
 */
 @layer components {
+	.search {
+		@apply max-w-3xl;
+	}
+
 	.search__form {
 		@apply flex flex-wrap items-end gap-2;
 	}
 
 	.search__label {
-		@apply w-full font-bold;
+		@apply w-full text-sm font-medium text-ink;
 	}
 
 	.search__input {
@@ -26,26 +29,31 @@
 	}
 
 	.search__filter-link {
-		@apply block rounded-full border border-current/20 px-4 py-1 transition-colors hover:border-current/60;
-	}
-
-	.search__filter-link[aria-current] {
-		@apply border-current bg-current/10;
+		@apply pill;
 	}
 
 	.search__summary {
-		@apply mt-6;
+		@apply mt-6 text-sm text-muted;
 	}
 
 	.search__results {
-		@apply mt-6 flex flex-col gap-6;
+		@apply mt-4 flex flex-col gap-3;
+	}
+
+	.search__result {
+		@apply relative rounded-xl border border-line bg-surface p-5 transition-shadow hover:shadow-md;
 	}
 
 	.search__heading {
-		@apply text-xl font-bold underline-offset-4 hover:underline;
+		@apply text-lg;
+
+		/* The whole result is the link's target. */
+		& a::after {
+			@apply absolute inset-0 rounded-xl content-[''];
+		}
 	}
 
 	.search__description {
-		@apply mt-1;
+		@apply mt-1 text-sm text-muted;
 	}
 }

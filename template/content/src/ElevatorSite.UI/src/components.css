@@ -1,0 +1,29 @@
+/*
+	The simpler components, each wrapped by <elevator-component> in a section with its own class
+	(.component-{alias}). The Hero, Accordion, Article List and Form have files of their own.
+*/
+@layer components {
+	/* Text, at a comfortable reading width. */
+	.component-text .rich-text {
+		@apply max-w-3xl;
+	}
+
+	/* Media: an image, SVG or video at full width, with rounded corners, and its credit as a small caption. */
+	.media img,
+	.media video {
+		@apply block h-auto w-full rounded-xl bg-line;
+	}
+
+	.media + .media {
+		@apply mt-6;
+	}
+
+	.media__credit {
+		@apply mt-2 text-xs text-subtle;
+	}
+
+	/* Embed: an embedded player or map fills the width, with rounded corners. */
+	.component-embed iframe {
+		@apply max-w-full rounded-xl;
+	}
+}

@@ -3,12 +3,33 @@
 /* Gives form controls a consistent base look, so Umbraco Forms' markup, which has no classes of ours, looks right. */
 @plugin "@tailwindcss/forms";
 
+/*
+	The site's colours, by what they're for rather than what they are, each a utility too (bg-page, text-ink,
+	border-line). They start as Tailwind's grays; a design changes them here, and the whole site follows.
+*/
+@theme {
+	--color-page: var(--color-gray-50); /* The page's background. */
+	--color-surface: var(--color-white); /* Cards, panels, the header and footer. */
+	--color-tint: var(--color-gray-100); /* What's hovered or selected, such as a navigation item. */
+	--color-ink: var(--color-gray-900); /* Headings, links and strong text. */
+	--color-body: var(--color-gray-700); /* Body text. */
+	--color-muted: var(--color-gray-600); /* Secondary text, such as intros and descriptions. */
+	--color-subtle: var(--color-gray-500); /* Small print, such as captions and dates. */
+	--color-line: var(--color-gray-200); /* Borders and dividers, and images' placeholder background. */
+	--color-line-strong: var(--color-gray-300); /* Form controls' and outlined buttons' borders. */
+	--color-primary: var(--color-gray-800); /* Primary buttons and other filled things. */
+	--color-primary-hover: var(--color-gray-900);
+	--color-error: var(--color-red-700); /* Validation messages. */
+}
+
 /* The site's styles, one file per topic. */
+@import "./layout.css";
 @import "./accordion.css";
 @import "./article.css";
 @import "./article-list.css";
 @import "./button.css";
 @import "./card.css";
+@import "./components.css";
 @import "./footer.css";
 @import "./header.css";
 @import "./hero.css";
