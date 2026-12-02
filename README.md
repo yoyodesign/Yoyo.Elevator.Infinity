@@ -19,7 +19,8 @@ Built on **Umbraco 17 (LTS)** and **.NET 10**.
 | `artifacts/` | Build output: binaries and `.nupkg` files (git-ignored) |
 | `Directory.Build.props` | Build settings shared by every project |
 | `Directory.Packages.props` | NuGet package versions for every project |
-| `nuget.config` | Package source: Yoyo's Azure Artifacts feed |
+| `nuget.config` | Package source: nuget.org |
+| `LICENSE.txt` | Yoyo's proprietary licence, packed into both packages |
 
 ## Getting started
 
@@ -27,27 +28,6 @@ Built on **Umbraco 17 (LTS)** and **.NET 10**.
 
 - [.NET 10 SDK](https://dotnet.microsoft.com/download/dotnet/10.0)
 - [Node.js](https://nodejs.org) (current LTS or newer), for Core's backoffice extensions. `dotnet build` runs npm for you.
-- Access to the **yoyodesignltd** Azure DevOps organisation. Ask an existing member to add you.
-
-### Sign in to the package feed (once per machine)
-
-All packages, including those from nuget.org, come through Yoyo's Azure Artifacts feed, which needs a sign-in. In PowerShell:
-
-```powershell
-# Install Microsoft's sign-in helper for Azure Artifacts feeds
-iex "& { $(irm https://aka.ms/install-artifacts-credprovider.ps1) }"
-
-# From the repo root: sign in through the browser, then restore
-dotnet restore --interactive
-```
-
-After that, a plain `dotnet restore`/`dotnet build` works. Visual Studio handles the sign-in itself.
-
-When the sign-in expires, run any command again with `--interactive`. An expired sign-in doesn't always look like one:
-
-- `dotnet restore` fails with `401 (Unauthorized)`.
-- `dotnet new install` and `dotnet new update` say the package "does not exist" or is "not available in configured NuGet feeds".
-
 ### Build and test
 
 ```powershell
@@ -103,50 +83,46 @@ Bitbucket Pipelines publishes from a **tag**. It also builds and tests every pul
    git push origin core-v<version>
    ```
 
-   The pipeline builds, runs the tests, checks that the tag's version is the csproj's `<Version>`, then packs and pushes the package to the feed. The template is the same with `template-v<version>` and the version in `template/Yoyo.Elevator.Templates.csproj`.
+   The pipeline builds, runs the tests, checks that the tag's version is the csproj's `<Version>`, then packs and pushes the package to [nuget.org](https://www.nuget.org). The template is the same with `template-v<version>` and the version in `template/Yoyo.Elevator.Templates.csproj`.
 
-Publish Core first, then update the Core version in `template/content/Directory.Packages.props`, then publish the template. Before it pushes, the template's pipeline makes a site from the new package and builds it, so it fails if the Core version the template names isn't installable yet: wait a few minutes after publishing Core (see below).
+Publish Core first, then update the Core version in `template/content/Directory.Packages.props`, then publish the template. Before it pushes, the template's pipeline makes a site from the new package and builds it, so it fails if the Core version the template names isn't installable yet: wait until nuget.org lists the new Core version as installable (see below).
 
-**Setting up Pipelines (once per repository):** in Bitbucket, turn on **Repository settings > Pipelines > Settings**, then add a **secured** repository variable `AZURE_ARTIFACTS_PAT` (**Repository settings > Repository variables**): an Azure DevOps personal access token with **Packaging > Read & write** for the `yoyodesignltd` organisation (create it at https://aex.dev.azure.com/me, under **User settings > Personal access tokens**). A token expires, at most a year after it is made, and then every pipeline fails to restore with a 401: make a new one and replace the variable.
+**Setting up Pipelines (once per repository):** in Bitbucket, turn on **Repository settings > Pipelines > Settings**, then add a **secured** repository variable `NUGET_API_KEY` (**Repository settings > Repository variables**): a nuget.org API key, made by an admin of Yoyo's nuget.org organisation under **API Keys**, with the **Push** scope, for packages matching `Yoyo.Elevator.*`, owned by the organisation. A key expires, at most a year after it's made, and then publishing fails with a 403: make a new one and replace the variable.
 
-To publish by hand instead, pack and push from your machine, signed in to the feed as described above:
+To publish by hand instead, with an API key of your own:
 
 ```powershell
 dotnet pack src/Yoyo.Elevator.Core -c Release
-dotnet nuget push artifacts/package/release/Yoyo.Elevator.Core.<version>.nupkg --source yoyo-elevator --api-key az
+dotnet nuget push artifacts/package/release/Yoyo.Elevator.Core.<version>.nupkg --source https://api.nuget.org/v3/index.json --api-key <key>
 ```
 
-(`--api-key az` is a required placeholder; the sign-in is what authorises the push.)
+Published versions are **permanent**. nuget.org never deletes a version: a mistake can only be **unlisted** (hidden from search, but still installable by its exact version), and fixed by publishing the next version.
 
-Published versions are **permanent**. The feed never accepts the same version number twice, even after a delete, so a mistake means publishing the next version.
+**A new version takes a while to become installable.** nuget.org checks every package before listing it, which usually takes a few minutes and sometimes up to an hour. Until it's done, `dotnet restore` and `dotnet new install` report that the version doesn't exist. The package's page on nuget.org says when it's ready.
 
-**A new version takes a few minutes to become installable.** Straight after a push, the feed's search may already list it while `dotnet restore` and `dotnet new install` still report that it doesn't exist. Wait a few minutes and try again.
+Both packages are under the proprietary licence in `LICENSE.txt`, and each shows its project's `PACKAGE.md` as its readme on nuget.org. They're public, but the source code isn't.
 
 ## The Elevator template
 
 ### Creating a new site
 
-`dotnet new install` only knows your machine's package sources, not this repo's `nuget.config`. Add the feed to your machine once, after signing in as described above:
-
-```powershell
-dotnet nuget add source https://pkgs.dev.azure.com/yoyodesignltd/Elevator/_packaging/elevator/nuget/v3/index.json -n yoyo-elevator
-```
-
-Then, from any folder:
+From any folder:
 
 ```powershell
 dotnet new install Yoyo.Elevator.Templates   # once per machine
 dotnet new elevator -n Acme                  # creates ./Acme
 ```
 
-To check which sources your machine uses, run `dotnet nuget list source` from outside any repo. To update the template later, pass `--interactive`. Without it, `dotnet new update` doesn't sign in to the feed and reports the template as "not available in configured NuGet feeds":
+To update the template later:
 
 ```powershell
-dotnet new update --check-only --interactive   # list available updates
-dotnet new update --interactive                # apply them
+dotnet new update --check-only   # list available updates
+dotnet new update                # apply them
 ```
 
-`dotnet new update` updates **every** installed template package. That includes `Umbraco.Templates`, which may move `dotnet new umbraco` to a newer, non-LTS Umbraco version. To update only Elevator, run `dotnet new install Yoyo.Elevator.Templates --interactive`.
+`dotnet new update` updates **every** installed template package. That includes `Umbraco.Templates`, which may move `dotnet new umbraco` to a newer, non-LTS Umbraco version. To update only Elevator, run `dotnet new install Yoyo.Elevator.Templates`.
+
+If you added Yoyo's old Azure Artifacts feed to your machine, remove it, so restores stop asking you to sign in: `dotnet nuget remove source yoyo-elevator`.
 
 This creates `Acme.slnx` with three projects:
 
@@ -185,10 +161,4 @@ dotnet new elevator -n Acme -o C:\Temp\Acme
 
 Uninstall first rather than using `--force`. Reinstalling the same version with `--force` registers a second copy, and `dotnet new elevator` then fails with "Sequence contains more than one matching element".
 
-Publish the template the same way as Core: bump `<Version>` in `template/Yoyo.Elevator.Templates.csproj`, then push a `template-v<version>` tag (or `dotnet nuget push` the `.nupkg` by hand). Allow a few minutes before installing it from the feed. Note that `dotnet new install` uninstalls the old version **before** looking for the new one, so trying too early leaves you with no Elevator template until a retry succeeds.
-
-## Package feed
-
-`https://pkgs.dev.azure.com/yoyodesignltd/Elevator/_packaging/elevator/nuget/v3/index.json`
-
-In Azure DevOps: organisation **yoyodesignltd**, project **Elevator**, then **Artifacts**, then the **elevator** feed. The feed also proxies nuget.org (an upstream source), and keeps a copy of every public package we've used.
+Publish the template the same way as Core: bump `<Version>` in `template/Yoyo.Elevator.Templates.csproj`, then push a `template-v<version>` tag (or `dotnet nuget push` the `.nupkg` by hand). Wait until nuget.org lists it as installable before installing it. Note that `dotnet new install` uninstalls the old version **before** looking for the new one, so trying too early leaves you with no Elevator template until a retry succeeds.

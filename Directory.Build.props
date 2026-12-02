@@ -16,5 +16,15 @@
 		<Authors>Yoyo</Authors>
 		<Company>Yoyo</Company>
 		<Copyright>Copyright © Yoyo</Copyright>
+
+		<!-- Packages are on nuget.org, under Yoyo's proprietary licence, with a readme from the project's PACKAGE.md. -->
+		<PackageLicenseFile>LICENSE.txt</PackageLicenseFile>
+		<PackageReadmeFile>README.md</PackageReadmeFile>
 	</PropertyGroup>
+
+	<!-- Items are read after every project's properties, so this sees each project's own IsPackable. -->
+	<ItemGroup Condition="'$(IsPackable)' == 'true'">
+		<None Include="$(MSBuildThisFileDirectory)LICENSE.txt" Pack="true" PackagePath="/" Visible="false" />
+		<None Include="$(MSBuildProjectDirectory)/PACKAGE.md" Pack="true" PackagePath="/README.md" Visible="false" />
+	</ItemGroup>
 </Project>

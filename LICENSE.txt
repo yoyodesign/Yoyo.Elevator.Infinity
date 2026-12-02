@@ -1,0 +1,12 @@
+Copyright (c) Yoyo Design Ltd. All rights reserved.
+
+This software is proprietary. You may use it only to build, run and maintain websites built by Yoyo Design Ltd,
+or built for its clients with its permission. The owner of such a website may continue to use, host and maintain
+it with this software. You may not otherwise copy, modify, distribute, sublicense or sell this software, in whole
+or in part.
+
+THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR IMPLIED, INCLUDING BUT NOT LIMITED TO
+THE WARRANTIES OF MERCHANTABILITY, FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER LIABILITY, WHETHER IN AN ACTION OF
+CONTRACT, TORT OR OTHERWISE, ARISING FROM, OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS
+IN THE SOFTWARE.

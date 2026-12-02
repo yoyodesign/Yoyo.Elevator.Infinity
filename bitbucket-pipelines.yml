@@ -1,6 +1,7 @@
 # Checks every pull request and every push to main. Publishing is a tag: core-v<version> publishes Yoyo.Elevator.Core,
 # template-v<version> publishes Yoyo.Elevator.Templates, and the version must be the one in the project's csproj.
-# Needs the secured repository variable AZURE_ARTIFACTS_PAT. See "Publishing a new version" in the README.
+# Publishing pushes to nuget.org with the secured repository variable NUGET_API_KEY. See "Publishing a new version" in
+# the README.
 
 image: mcr.microsoft.com/dotnet/sdk:10.0
 
@@ -40,7 +41,7 @@ pipelines:
               dotnet build Yoyo.Elevator.slnx -c Release
               dotnet test Yoyo.Elevator.slnx -c Release --no-build
               dotnet pack src/Yoyo.Elevator.Core -c Release
-              dotnet nuget push "artifacts/package/release/Yoyo.Elevator.Core.$VERSION.nupkg" --source yoyo-elevator --api-key az
+              dotnet nuget push "artifacts/package/release/Yoyo.Elevator.Core.$VERSION.nupkg" --source https://api.nuget.org/v3/index.json --api-key "$NUGET_API_KEY"
     template-v*:
       - step:
           name: Publish Yoyo.Elevator.Templates
@@ -57,8 +58,8 @@ pipelines:
               dotnet build Yoyo.Elevator.slnx -c Release
               dotnet test Yoyo.Elevator.slnx -c Release --no-build
               dotnet pack template -c Release
-              # A site made from the package has to restore and build, which also proves the Core version it names is on the feed.
+              # A site made from the package has to restore and build, which also proves the Core version it names is on nuget.org.
               dotnet new install "artifacts/package/release/Yoyo.Elevator.Templates.$VERSION.nupkg"
               dotnet new elevator -n Acme -o /tmp/Acme
               (cd /tmp/Acme && dotnet build -c Release)
-              dotnet nuget push "artifacts/package/release/Yoyo.Elevator.Templates.$VERSION.nupkg" --source yoyo-elevator --api-key az
+              dotnet nuget push "artifacts/package/release/Yoyo.Elevator.Templates.$VERSION.nupkg" --source https://api.nuget.org/v3/index.json --api-key "$NUGET_API_KEY"
