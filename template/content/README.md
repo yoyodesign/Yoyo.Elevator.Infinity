@@ -28,8 +28,19 @@ An Umbraco 17 website built by Yoyo on **Elevator**, Yoyo's starting point for U
 ### Run the site
 
 ```powershell
-dotnet run --project src/ElevatorSite.Web
+npm run web
 ```
+
+`package.json` has shortcuts for the commands you'll use most. Each one is a plain `dotnet` or `npm` command, and none of them needs `npm install` first.
+
+| Script | Does |
+|---|---|
+| `npm run web` | Runs the site: `dotnet run --project src/ElevatorSite.Web` |
+| `npm run web:watch` | Runs the site with `dotnet watch`, which restarts it when code changes |
+| `npm run build` | Builds the solution |
+| `npm run ui` | Builds the front end |
+| `npm run ui:watch` | Rebuilds the front end whenever it changes, alongside `npm run web` |
+| `npm run reset` | Deletes the local database, so the next run starts again with the starter content. Stop the site first: while it's running, the database can't be deleted and nothing is removed |
 
 The first run installs Umbraco into a local SQLite database (`src/ElevatorSite.Web/umbraco/Data/`, not in git), imports the site's schema from git, and imports the starter content (see below). The site's URL is in `src/ElevatorSite.Web/Properties/launchSettings.json`.
 
@@ -37,7 +48,7 @@ Sign in to the backoffice at `/umbraco` with `development@yoyodesign.com` and th
 
 ### Starter content
 
-`src/ElevatorSite.Web/umbraco/Deploy/starter-content.zip` holds content, media and forms to start from: the home page and its Settings (with a main navigation, Volunteer and Donate buttons, and a footer with four social links and a B Corp logo), About (with a photo and its credit, in a Media component), Get involved, Contact, Privacy policy and Terms and conditions pages, Page not found and Something went wrong error pages, a News page with 20 articles to list, filter and page through (each with a photo and summary on its Listing tab, from [Picsum](https://picsum.photos), free to use under the Unsplash licence, with its alt text and its photographer's credit), and the Shared folder's 5 authors and 5 tags (see [Pages and shared content](#pages-and-shared-content)). The "Example form" has one of each Umbraco Forms field type, to style and test with, except the three reCAPTCHA types, which show an error until their keys are configured. Whenever a build finds no local database, it prepares that ZIP for Umbraco Deploy to import on the next startup, so everyone who clones the site gets the same content on their first run. To get it again, delete `umbraco/Data/` and run the site.
+`src/ElevatorSite.Web/umbraco/Deploy/starter-content.zip` holds content, media and forms to start from: the home page and its Settings (with a main navigation, Volunteer and Donate buttons, and a footer with four social links and a B Corp logo), About (with a photo and its credit, in a Media component), Get involved, Contact, Privacy policy and Terms and conditions pages, Page not found and Something went wrong error pages, a News page with 20 articles to list, filter and page through (each with a photo and summary on its Listing tab, from [Picsum](https://picsum.photos), free to use under the Unsplash licence, with its alt text and its photographer's credit), and the Shared folder's 5 authors and 5 tags (see [Pages and shared content](#pages-and-shared-content)). The "Example form" has one of each Umbraco Forms field type, to style and test with, except the three reCAPTCHA types, which show an error until their keys are configured. Whenever a build finds no local database, it prepares that ZIP for Umbraco Deploy to import on the next startup, so everyone who clones the site gets the same content on their first run. To get it again, stop the site, run `npm run reset` (which deletes `umbraco/Data/`), and run the site.
 
 This happens only in Debug builds and only with `appsettings.Development.json`, which turns on Deploy's `ImportOnStartup`. Servers never import it. Deploy imports content before it deploys the schema from git, so the build also zips `umbraco/Deploy/Revision` and that's imported first.
 
@@ -54,7 +65,7 @@ If an import fails, Deploy leaves `umbraco/Deploy/import-*.zip` in place and the
 The front end is in `src/ElevatorSite.UI`. `src/main.ts` is the entry point and imports `src/main.css`, which sets up Tailwind CSS and imports the site's styles, one file per topic (`typography.css`, `umbraco-forms.css`). Add a file for each new topic and import it in `main.css`. Files in a `static/` folder, such as fonts and SVGs, are copied to `/assets/` as they are.
 
 - **There's no dev server.** `dotnet build` and `dotnet run` build the front end whenever it has changed, so the site always serves real, built files, locally and on servers alike.
-- **While you work on the front end**, run `npm run watch` in `src/ElevatorSite.UI` alongside the site, and refresh the browser to see changes.
+- **While you work on the front end**, run `npm run ui:watch` alongside the site, and refresh the browser to see changes.
 - **Tailwind finds class names** in `ElevatorSite.Web/Views` and `ElevatorSite.Core`, so changing a view rebuilds the CSS on the next build. Add other places with `@source` in `main.css`.
 - **Form controls** get a consistent base look from Tailwind's forms plugin (`@plugin` in `main.css`), and `umbraco-forms.css` lays out Umbraco Forms' default theme around them: spacing, full-width controls, choice lists, where messages go, and the submit button, which uses `button`. It's structure only: colours, fonts and corners come with the design.
 - **Buttons** share one base, the `button` utility in `button.css`: `class="button"` on a `<button>` or a link, or `@apply button` in CSS, as Forms' submit does. It's structure only (display, padding, cursor and a plain border), so a button has no background, colours or rounded corners until the design adds them, e.g. `class="button bg-red-600"`.

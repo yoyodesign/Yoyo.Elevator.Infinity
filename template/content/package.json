@@ -1,0 +1,12 @@
+{
+	"name": "elevatorsite",
+	"private": true,
+	"scripts": {
+		"build": "dotnet build ElevatorSite.slnx",
+		"ui": "npm --prefix src/ElevatorSite.UI run build",
+		"ui:watch": "npm --prefix src/ElevatorSite.UI run watch",
+		"web": "dotnet run --project src/ElevatorSite.Web",
+		"web:watch": "dotnet watch --project src/ElevatorSite.Web",
+		"reset": "node -e \"const fs = require('fs'), d = 'src/ElevatorSite.Web/umbraco/Data'; fs.rmSync(d + '/Umbraco.sqlite.db', { force: true }); fs.rmSync(d, { recursive: true, force: true })\""
+	}
+}
