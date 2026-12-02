@@ -1,0 +1,56 @@
+{
+  "Name": "Statistics Item",
+  "Alias": "statisticsItem",
+  "AllowedTemplates": [],
+  "HistoryCleanup": {},
+  "Icon": "icon-chart color-black",
+  "Thumbnail": "folder.png",
+  "Description": "One statistic and what it counts.",
+  "Permissions": {
+    "IsElementType": true,
+    "AllowedChildContentTypes": []
+  },
+  "Parent": "umb://document-type-container/ed5e555086ff441c8bff467fed7898f3",
+  "CompositionContentTypes": [],
+  "PropertyGroups": [
+    {
+      "Key": "44ad179f-dd34-412f-889c-a17b98f7f5f3",
+      "Name": "Content",
+      "Type": 1,
+      "Alias": "content",
+      "PropertyTypes": [
+        {
+          "Key": "6e3173df-99bb-42c5-9281-374fdc1a6775",
+          "Alias": "text",
+          "DataType": "umb://data-type/0cc0eba1996042c9bf9b60e150b429ae",
+          "ValueType": "System.String",
+          "Description": "What it counts, e.g. Horses cared for since we began.",
+          "Name": "Label",
+          "SortOrder": 1
+        },
+        {
+          "Key": "7558f774-e29c-415f-882a-092297bf1910",
+          "Alias": "heading",
+          "DataType": "umb://data-type/0cc0eba1996042c9bf9b60e150b429ae",
+          "ValueType": "System.String",
+          "Description": "The number, e.g. 700\u002B or 82%.",
+          "Name": "Statistic"
+        }
+      ]
+    }
+  ],
+  "PropertyTypes": [],
+  "Udi": "umb://document-type/9a8716d834d44f91882a6d1f098ef714",
+  "Dependencies": [
+    {
+      "Udi": "umb://data-type/0cc0eba1996042c9bf9b60e150b429ae",
+      "Ordering": true
+    },
+    {
+      "Udi": "umb://document-type-container/ed5e555086ff441c8bff467fed7898f3",
+      "Ordering": true
+    }
+  ],
+  "__type": "Umbraco.Deploy.Infrastructure,Umbraco.Deploy.Infrastructure.Artifacts.ContentType.DocumentTypeArtifact",
+  "__version": "17.4.0"
+}

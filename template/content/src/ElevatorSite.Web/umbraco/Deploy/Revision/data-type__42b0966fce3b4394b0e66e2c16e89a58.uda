@@ -1,0 +1,28 @@
+{
+  "Name": "Statistics Items Block List",
+  "EditorAlias": "Umbraco.BlockList",
+  "EditorUiAlias": "Umb.PropertyEditorUi.BlockList",
+  "Configuration": {
+    "blocks": [
+      {
+        "contentElementTypeKey": "9a8716d8-34d4-4f91-882a-6d1f098ef714",
+        "settingsElementTypeKey": null,
+        "forceHideContentEditorInOverlay": false,
+        "label": "{elevatorComponent:}"
+      }
+    ]
+  },
+  "Parent": "umb://data-type-container/4f62181b7bae48ec810e8c75543f0995",
+  "Udi": "umb://data-type/42b0966fce3b4394b0e66e2c16e89a58",
+  "Dependencies": [
+    {
+      "Udi": "umb://data-type-container/4f62181b7bae48ec810e8c75543f0995",
+      "Ordering": true
+    },
+    {
+      "Udi": "umb://document-type/9a8716d834d44f91882a6d1f098ef714"
+    }
+  ],
+  "__type": "Umbraco.Deploy.Infrastructure,Umbraco.Deploy.Infrastructure.Artifacts.DataTypeArtifact",
+  "__version": "17.4.0"
+}

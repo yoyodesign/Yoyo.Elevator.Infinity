@@ -39,4 +39,44 @@
 	.quote__attribution {
 		@apply mt-4 text-sm text-subtle;
 	}
+
+	/*
+		Statistics: centred text above a white box of numbers, two to a row on small screens, then one column for each
+		statistic, from three to five.
+	*/
+	.component-statistics .rich-text {
+		@apply text-center;
+	}
+
+	.statistics {
+		@apply grid grid-cols-2 gap-8 rounded-xl border border-line bg-surface p-8 text-center sm:grid-cols-3;
+	}
+
+	.rich-text + .statistics {
+		@apply mt-8;
+	}
+
+	.statistics:has(> :nth-child(4)) {
+		@apply sm:grid-cols-4;
+	}
+
+	.statistics:has(> :nth-child(5)) {
+		@apply sm:grid-cols-5;
+	}
+
+	/*
+		The number above its label, though the label comes first in the markup. Reversed, the end is the top, so
+		justify-end keeps the numbers in a row lined up when their labels wrap differently.
+	*/
+	.statistic {
+		@apply flex flex-col-reverse justify-end gap-1;
+	}
+
+	.statistic__value {
+		@apply text-3xl font-semibold text-ink sm:text-4xl;
+	}
+
+	.statistic__label {
+		@apply text-sm text-subtle;
+	}
 }

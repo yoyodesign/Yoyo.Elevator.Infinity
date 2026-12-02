@@ -12,6 +12,14 @@ const oneLine = (text) => {
 	return flat.length > MAX_LENGTH ? `${flat.slice(0, MAX_LENGTH).trimEnd()}…` : flat;
 };
 
+/** The text of rich text markup, without its tags. */
+const plainText = (markup) =>
+	typeof markup === "string" ? (new DOMParser().parseFromString(markup, "text/html").body.textContent ?? "").trim() : "";
+
+/** A statistic and what it counts, e.g. "700+ Horses cared for", or nothing when both are empty. */
+const statisticText = (statistic, label) =>
+	[statistic, label].map((part) => (typeof part === "string" ? part.trim() : "")).filter(Boolean).join(" ") || undefined;
+
 export default ({ alias, component, preview, pageName }) => {
 	switch (alias) {
 		case "articleListComponent": {
@@ -62,6 +70,24 @@ export default ({ alias, component, preview, pageName }) => {
 		case "quoteComponent":
 			// The words quoted, in quotation marks as on the page, e.g. “I came for one volunteer day…”.
 			return preview && `“${preview}”`;
+
+		case "statisticsComponent": {
+			// Its text, or without any, its first statistic and what it counts, and how many more there are, e.g.
+			// "700+ Horses cared for (+2 items)".
+			if (plainText(component.text?.markup)) return;
+			const items = component.items;
+			const firstKey = items?.layout && Object.values(items.layout)[0]?.[0]?.contentKey;
+			const first = items?.contentData?.find((item) => item.key === firstKey);
+			if (!first) return;
+			const value = (alias) => first.values?.find((property) => property.alias === alias)?.value;
+			const statistic = statisticText(value("heading"), value("text"));
+			const more = items.contentData.length - 1;
+			return statistic && statistic + (more > 0 ? ` (+${more === 1 ? "1 item" : `${more} items`})` : "");
+		}
+
+		case "statisticsItem":
+			// Its number and what it counts, e.g. "700+ Horses cared for".
+			return statisticText(component.heading, component.text);
 
 		case "script": {
 			// Its name, or the start of its code, and where it goes, e.g. "Google Tag Manager (Start of <head>, and

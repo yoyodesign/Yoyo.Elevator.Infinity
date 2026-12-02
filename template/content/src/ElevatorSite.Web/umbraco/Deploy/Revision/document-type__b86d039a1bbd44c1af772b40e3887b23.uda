@@ -1,0 +1,62 @@
+{
+  "Name": "Statistics",
+  "Alias": "statisticsComponent",
+  "AllowedTemplates": [],
+  "HistoryCleanup": {},
+  "Icon": "icon-chart color-black",
+  "Thumbnail": "folder.png",
+  "Description": "Numbers that stand out, each with what it counts, with optional text above.",
+  "Permissions": {
+    "IsElementType": true,
+    "AllowedChildContentTypes": []
+  },
+  "Parent": "umb://document-type-container/ed5e555086ff441c8bff467fed7898f3",
+  "CompositionContentTypes": [],
+  "PropertyGroups": [
+    {
+      "Key": "945ef922-3391-4d82-8523-5906ed92969e",
+      "Name": "Content",
+      "Type": 1,
+      "Alias": "content",
+      "PropertyTypes": [
+        {
+          "Key": "1a61f2ea-408f-4b13-9545-5bd71b73ffc9",
+          "Alias": "items",
+          "DataType": "umb://data-type/42b0966fce3b4394b0e66e2c16e89a58",
+          "ValueType": "Umbraco.Cms.Core.Models.Blocks.BlockListModel",
+          "Description": "The statistics: 3 to 5 look best.",
+          "Name": "Items",
+          "SortOrder": 1,
+          "LabelOnTop": true
+        },
+        {
+          "Key": "417e5983-eab3-45fb-9ace-5ff76368ea05",
+          "Alias": "text",
+          "DataType": "umb://data-type/7c3e5d1a2b4f4a6e9d185f0b2c8a1e47",
+          "ValueType": "Umbraco.Cms.Core.Strings.IHtmlEncodedString",
+          "Description": "Text shown above the statistics, e.g. Our impact.",
+          "Name": "Text",
+          "LabelOnTop": true
+        }
+      ]
+    }
+  ],
+  "PropertyTypes": [],
+  "Udi": "umb://document-type/b86d039a1bbd44c1af772b40e3887b23",
+  "Dependencies": [
+    {
+      "Udi": "umb://data-type/42b0966fce3b4394b0e66e2c16e89a58",
+      "Ordering": true
+    },
+    {
+      "Udi": "umb://data-type/7c3e5d1a2b4f4a6e9d185f0b2c8a1e47",
+      "Ordering": true
+    },
+    {
+      "Udi": "umb://document-type-container/ed5e555086ff441c8bff467fed7898f3",
+      "Ordering": true
+    }
+  ],
+  "__type": "Umbraco.Deploy.Infrastructure,Umbraco.Deploy.Infrastructure.Artifacts.ContentType.DocumentTypeArtifact",
+  "__version": "17.4.0"
+}

@@ -1,0 +1,32 @@
+@inherits UmbracoViewPage<BlockListItem<StatisticsComponent>>
+
+@{
+	var items = Model.Content.Items?
+		.Select(block => block.Content)
+		.OfType<StatisticsItem>()
+		.Where(item => item.Heading.IsNotEmpty() && item.Text.IsNotEmpty())
+		.ToList() ?? [];
+}
+
+@if (Model.Content.Text.IsEmpty() && items.Count == 0)
+{
+	return;
+}
+
+@* Each statistic's label is its term (<dt>) and its number the description (<dd>), so they're read in that order, but the number is shown first. *@
+<elevator-component value="@Model">
+	<elevator-rich-text value="@Model.Content.Text" />
+
+	@if (items.Count > 0)
+	{
+		<dl class="statistics">
+			@foreach (var item in items)
+			{
+				<div class="statistic">
+					<dt class="statistic__label">@item.Text</dt>
+					<dd class="statistic__value">@item.Heading</dd>
+				</div>
+			}
+		</dl>
+	}
+</elevator-component>
