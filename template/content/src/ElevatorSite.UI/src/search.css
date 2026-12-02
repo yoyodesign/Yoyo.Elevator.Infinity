@@ -1,7 +1,8 @@
 /*
-	The Search page, below its components: the search form, how many results there are, the results (a heading link and
-	a description each), then page links (the _Pagination partial). Its colours come from the text colour, and the
-	fonts and sizes are placeholders for the design's.
+	The Search page, below its components: the search form, filter links (with the selected one, aria-current, filled
+	in), how many results there are, the results (a heading link and a description each), then page links (the
+	_Pagination partial). Its colours come from the text colour, and the fonts and sizes are placeholders for the
+	design's.
 */
 @layer components {
 	.search__form {
@@ -14,6 +15,22 @@
 
 	.search__input {
 		@apply min-w-0 flex-1;
+	}
+
+	.search__filter {
+		@apply mt-6;
+	}
+
+	.search__filters {
+		@apply flex flex-wrap gap-2;
+	}
+
+	.search__filter-link {
+		@apply block rounded-full border border-current/20 px-4 py-1 transition-colors hover:border-current/60;
+	}
+
+	.search__filter-link[aria-current] {
+		@apply border-current bg-current/10;
 	}
 
 	.search__summary {

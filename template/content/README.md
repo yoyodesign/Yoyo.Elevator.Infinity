@@ -368,8 +368,9 @@ The **Search Page** searches its site's content. Its form submits to the page it
 
 - **What's searched**: all of a page's content, including the text in its components. A page needs every word searched for, and each word also finds longer ones that start with it, so "volunt" finds "volunteer". Results are best matches first.
 - **What's found**: published pages under the Search Page's own Home (so each site in a multi-site install searches only itself), of document types with a template. That leaves out Settings, the Shared folder, Error Pages and Search Pages. Pages hidden from search engines (**Hide from search engines** on their SEO tab) are left out too.
+- **Filters**: links above the results narrow them to one kind of page at a time: **All**, **Articles** (Article Pages) or **Pages** (Home, Content Pages and Article Listing Pages), with the filter's key in `?type=articles`. Picking one starts again at page 1, and the page links and a new search keep it. They're set in code, in `SiteComposer`, as `SearchOptions.Filters`: each `SearchFilter` has a key, a label and its document types' aliases. Add, change or remove them there, and with none, there are no filter links. Only the filters with results are shown, and only when the results are of more than one, so a search that only finds articles shows no filters. A picked filter is always shown, with All, so there's a way back. A label is a dictionary item's key: with a dictionary item of that name, its value is shown, and without one, the label itself is.
 
-The search comes from Yoyo.Elevator.Core: its `SiteSearch` uses **Umbraco Search**, like the Article List. Core filters by the SEO tab's `noIndex`, so `SiteComposer` declares that field a number (`FieldValues.Integers`). Change what's found by overriding `SiteSearch`'s `Filters` or `SearchableContentTypes`, like `PageMetadataBuilder` (see [SEO and sharing](#seo-and-sharing)), and register yours after `SearchComposer`.
+The search comes from Yoyo.Elevator.Core: its `SiteSearch` uses **Umbraco Search**, like the Article List. Core filters by the SEO tab's `noIndex` and counts results by document type, so `SiteComposer` declares `noIndex` a number (`FieldValues.Integers`) and the document type field facetable. A site without them gets an error from the search. Change what's found by overriding `SiteSearch`'s `IndexFilters` or `SearchableContentTypes`, like `PageMetadataBuilder` (see [SEO and sharing](#seo-and-sharing)), and register yours after `SearchComposer`.
 
 New and republished pages are found about a minute after they're published.
 
@@ -395,7 +396,7 @@ The model already has the interface's properties by name, so there's nothing to 
 | [Social icons](#footer) in the footer | None: set `SocialIconOptions` to change them | |
 | [Scripts](#scripts) | `IScript` (`ScriptName`, `ScriptCode`, `ScriptPosition`, `ApplyToDescendants`) | Script |
 | | `IScriptsPage` (`Scripts`) | `IScriptsComposition`, so every page type with the Scripts tab |
-| [Search](#search) | `ISearchPage` (`PageSize`; never indexed or found) | Search Page |
+| [Search](#search) | `ISearchPage` (`PageSize`; never indexed or found), and `SearchOptions` for its filters | Search Page |
 
 A composition's interface (`ISeoComposition`) re-declares its properties, which "hides" the same ones on Core's interface. That's harmless, since both are the same property, so `.editorconfig` turns off that warning (CS0108) for the generated models.
 
