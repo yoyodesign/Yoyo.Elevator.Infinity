@@ -16,14 +16,8 @@ An Umbraco 17 website built by Yoyo on **Elevator**, Yoyo's starting point for U
 
 - [.NET 10 SDK](https://dotnet.microsoft.com/download/dotnet/10.0)
 - [Node.js](https://nodejs.org) (current LTS or newer), for the front end. `dotnet build` and `dotnet run` run npm for you.
-- Access to Yoyo's Azure Artifacts feed, which `nuget.config` uses for every package. Once per machine, install the sign-in helper, then sign in through the browser on the first restore:
 
-  ```powershell
-  iex "& { $(irm https://aka.ms/install-artifacts-credprovider.ps1) }"
-  dotnet restore --interactive
-  ```
-
-  When the sign-in expires, restores fail with `401 (Unauthorized)`. Run `dotnet restore --interactive` again.
+Every package comes from nuget.org (`nuget.config`), so there's nothing to sign in to.
 
 ### Run the site
 
