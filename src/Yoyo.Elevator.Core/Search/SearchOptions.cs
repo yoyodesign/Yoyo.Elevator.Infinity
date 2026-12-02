@@ -11,6 +11,6 @@ public class SearchOptions
 
 /// <summary>
 /// A filter for search results: only pages of these document types (by alias), picked with <c>?type=</c> and the key.
-/// The label is a dictionary item's key, or the label itself when there's no such dictionary item.
+/// Its label is the dictionary item with the dictionary key, or the label when there's no such item.
 /// </summary>
-public sealed record SearchFilter(string Key, string Label, IReadOnlyCollection<string> ContentTypes);
+public sealed record SearchFilter(string Key, string DictionaryKey, string Label, IReadOnlyCollection<string> ContentTypes);

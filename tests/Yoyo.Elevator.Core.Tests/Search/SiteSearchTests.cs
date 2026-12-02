@@ -57,9 +57,9 @@ public class SiteSearchTests
 
 	private interface IContentPage : IPublishedContent;
 
-	private static readonly SearchFilter Articles = new("articles", "Articles", ["articlePage"]);
+	private static readonly SearchFilter Articles = new("articles", "Search_Filters_Articles", "Articles", ["articlePage"]);
 
-	private static readonly SearchFilter Pages = new("pages", "Pages", ["contentPage", "homePage"]);
+	private static readonly SearchFilter Pages = new("pages", "Search_Filters_Pages", "Pages", ["contentPage", "homePage"]);
 
 	private static SiteSearch Search(Searcher searcher, IContentType[]? types = null, Dictionary<Guid, IPublishedContent>? pages = null)
 	{
