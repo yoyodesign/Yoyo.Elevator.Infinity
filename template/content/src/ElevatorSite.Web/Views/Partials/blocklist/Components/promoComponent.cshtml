@@ -1,0 +1,35 @@
+@inherits UmbracoViewPage<BlockListItem<PromoComponent>>
+
+@{
+	var links = Model.Content.Links?.Where(link => link.Url.IsNotEmpty()).ToList() ?? [];
+}
+
+@if (Model.Content.Text.IsEmpty() && links.Count == 0)
+{
+	return;
+}
+
+<elevator-component value="@Model">
+	<div class="promo@(Model.Content.MediaOnRight ? " promo--media-right" : null)">
+		@if (Model.Content.Media is not null)
+		{
+			<div class="promo__media">
+				<partial name="_Media" model="Model.Content.Media" />
+			</div>
+		}
+
+		<div class="promo__content">
+			<elevator-rich-text value="@Model.Content.Text" />
+
+			@if (links.Count > 0)
+			{
+				<div class="promo__links">
+					@foreach (var link in links)
+					{
+						<elevator-link value="@link" class="button @(link == links[0] ? "button-primary" : null)" />
+					}
+				</div>
+			}
+		</div>
+	</div>
+</elevator-component>

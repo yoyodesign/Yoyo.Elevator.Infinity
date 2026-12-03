@@ -1,0 +1,87 @@
+{
+  "Name": "Promo",
+  "Alias": "promoComponent",
+  "AllowedTemplates": [],
+  "HistoryCleanup": {},
+  "Icon": "icon-megaphone color-black",
+  "Thumbnail": "folder.png",
+  "Description": "Text and buttons beside an image or video, in a box that stands out.",
+  "Permissions": {
+    "IsElementType": true,
+    "AllowedChildContentTypes": []
+  },
+  "Parent": "umb://document-type-container/ed5e555086ff441c8bff467fed7898f3",
+  "CompositionContentTypes": [],
+  "PropertyGroups": [
+    {
+      "Key": "cfd4768e-2fb6-47ca-8c44-96af5b24331e",
+      "Name": "Content",
+      "Type": 1,
+      "Alias": "content",
+      "PropertyTypes": [
+        {
+          "Key": "09abb09c-58be-4782-8519-1c26237b775d",
+          "Alias": "links",
+          "DataType": "umb://data-type/b4e3535a175347e28568602cf8cfee6f",
+          "ValueType": "System.Collections.Generic.IEnumerable\u003CUmbraco.Cms.Core.Models.Link\u003E",
+          "Description": "The links, shown as buttons: the first stands out.",
+          "Name": "Links",
+          "SortOrder": 1
+        },
+        {
+          "Key": "65241307-fc41-462b-b493-aae6fce4407d",
+          "Alias": "text",
+          "DataType": "umb://data-type/7c3e5d1a2b4f4a6e9d185f0b2c8a1e47",
+          "ValueType": "Umbraco.Cms.Core.Strings.IHtmlEncodedString",
+          "Description": "A heading and a short message.",
+          "Name": "Text",
+          "LabelOnTop": true
+        },
+        {
+          "Key": "8c89349e-5518-4644-a30b-c394a70f51ba",
+          "Alias": "media",
+          "DataType": "umb://data-type/4309a3ea0d784329a06cc80b036af19a",
+          "ValueType": "Umbraco.Cms.Core.Models.MediaWithCrops",
+          "Description": "An image or video, filling half of the promo.",
+          "Name": "Media",
+          "SortOrder": 2
+        },
+        {
+          "Key": "f6f407a2-2acb-4675-8012-e67ef20ac372",
+          "Alias": "mediaOnRight",
+          "DataType": "umb://data-type/92897bc6a5f34ffeae27f2e7e33dda49",
+          "ValueType": "System.Boolean",
+          "Description": "Shows the media on the right of the text, rather than the left, on wider screens.",
+          "Name": "Media on the right",
+          "SortOrder": 3
+        }
+      ]
+    }
+  ],
+  "PropertyTypes": [],
+  "Udi": "umb://document-type/047d805950804e638e3bc176626bac2c",
+  "Dependencies": [
+    {
+      "Udi": "umb://data-type/4309a3ea0d784329a06cc80b036af19a",
+      "Ordering": true
+    },
+    {
+      "Udi": "umb://data-type/7c3e5d1a2b4f4a6e9d185f0b2c8a1e47",
+      "Ordering": true
+    },
+    {
+      "Udi": "umb://data-type/92897bc6a5f34ffeae27f2e7e33dda49",
+      "Ordering": true
+    },
+    {
+      "Udi": "umb://data-type/b4e3535a175347e28568602cf8cfee6f",
+      "Ordering": true
+    },
+    {
+      "Udi": "umb://document-type-container/ed5e555086ff441c8bff467fed7898f3",
+      "Ordering": true
+    }
+  ],
+  "__type": "Umbraco.Deploy.Infrastructure,Umbraco.Deploy.Infrastructure.Artifacts.ContentType.DocumentTypeArtifact",
+  "__version": "17.4.0"
+}

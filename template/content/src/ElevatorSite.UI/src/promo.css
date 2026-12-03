@@ -1,0 +1,49 @@
+/*
+	The Promo component: a white box with rounded corners, with its media (.promo__media) filling one half, edge to
+	edge, and its text and buttons (.promo__content) in the other. The media is on the left, or on the right with
+	.promo--media-right, and above the text on small screens. Its first button is a primary button.
+*/
+@layer components {
+	.promo {
+		@apply grid overflow-hidden rounded-xl border border-line bg-surface sm:grid-cols-2;
+	}
+
+	.promo--media-right .promo__media {
+		@apply sm:order-last;
+	}
+
+	/* Without media, the text has the whole box. */
+	.promo__content:only-child {
+		@apply sm:col-span-2;
+	}
+
+	.promo__media {
+		@apply relative;
+
+		& .media {
+			@apply h-full;
+		}
+
+		& img,
+		& video {
+			@apply aspect-[4/3] h-full rounded-none object-cover;
+		}
+
+		/* The credit sits on the media, in its corner, so the media can fill its half. */
+		& .media__credit {
+			@apply absolute right-0 bottom-0 m-0 rounded-tl-lg bg-ink/60 px-2 py-1 text-white;
+		}
+	}
+
+	.promo__content {
+		@apply flex flex-col justify-center gap-5 p-6 sm:p-10;
+
+		& .rich-text p {
+			@apply text-sm text-muted sm:text-base;
+		}
+	}
+
+	.promo__links {
+		@apply flex flex-wrap gap-3;
+	}
+}
