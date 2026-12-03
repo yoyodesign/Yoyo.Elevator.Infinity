@@ -19,7 +19,7 @@ A setting the site doesn't mention keeps Umbraco's default. **Default** is the v
 
 | Setting | Value | Default | Source | Why |
 |---|---|---|---|---|
-| `Global:UseHttps` | `true` | `true` | Umbraco | Umbraco serves the backoffice and its cookies over HTTPS only. This is already the default; Umbraco's template sets it so that `appsettings.Development.json` can turn it off. |
+| `Global:UseHttps` | `true` | `true` | Umbraco | Umbraco serves the backoffice and its cookies over HTTPS only. This is already the default, but setting it keeps Umbraco's security health check happy. Developers use HTTPS too. |
 | `Global:Id` | A GUID | None | Umbraco | Identifies this site in Umbraco's telemetry. Generated for each new site. |
 | `Content:AllowEditInvariantFromNonDefault` | `true` | `false` | Umbraco | On multilingual sites, editors can change properties shared by all languages while editing any language, not only the default one. |
 | `Content:LoginBackgroundImage` | `branding/login-background.avif` | `assets/login.jpg` | Elevator | The login screen's background image. See "Backoffice branding" in the [README](README.md#backoffice-branding). |
@@ -97,7 +97,7 @@ These settings apply only on a developer's machine. Where a setting also appears
 | Setting | Value | Default | Source | Why |
 |---|---|---|---|---|
 | `ConnectionStrings:umbracoDbDSN` and `umbracoDbDSN_ProviderName` | SQLite in `umbraco/Data/` | None | Umbraco | Each developer gets a local SQLite database, which isn't in git. Servers set their own connection strings. |
-| `Umbraco:CMS:Global:UseHttps` | `false` | `true` | Umbraco | Lets the site run over plain HTTP locally (the `http` launch profile). |
+| `Umbraco:CMS:WebRouting:UmbracoApplicationUrl` | `https://localhost:44300/` | None | Umbraco | The local site's address, which Umbraco's health checks and background jobs use. Servers set their own. |
 | `Elevator:Scripts:Enabled` | `false` | `true` | Elevator | Editors' scripts, such as Google Tag Manager, don't run locally, so developers' visits stay out of the client's analytics. To test a script locally, run with `Elevator__Scripts__Enabled=true`. |
 | `Umbraco:CMS:Unattended:InstallUnattended` | `true` | `false` | Umbraco | The first run creates the database and installs Umbraco without the installer screens. |
 | `Umbraco:CMS:Unattended:UnattendedUserName`, `UnattendedUserEmail` and `UnattendedUserPassword` | `Yoyo`, `development@yoyodesign.com`, a password | None | Umbraco | The admin user the unattended install creates. The password is generated for each new site, and the account exists only in local databases. |
