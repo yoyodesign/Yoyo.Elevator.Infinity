@@ -1,0 +1,28 @@
+{
+  "Name": "Timeline Items Block List",
+  "EditorAlias": "Umbraco.BlockList",
+  "EditorUiAlias": "Umb.PropertyEditorUi.BlockList",
+  "Configuration": {
+    "blocks": [
+      {
+        "contentElementTypeKey": "88010518-20ea-4579-9b6e-5877cadb7046",
+        "settingsElementTypeKey": null,
+        "forceHideContentEditorInOverlay": false,
+        "label": "{elevatorComponent:}"
+      }
+    ]
+  },
+  "Parent": "umb://data-type-container/4f62181b7bae48ec810e8c75543f0995",
+  "Udi": "umb://data-type/e7ec0eb82da74501b2431bb826e43efd",
+  "Dependencies": [
+    {
+      "Udi": "umb://data-type-container/4f62181b7bae48ec810e8c75543f0995",
+      "Ordering": true
+    },
+    {
+      "Udi": "umb://document-type/8801051820ea45799b6e5877cadb7046"
+    }
+  ],
+  "__type": "Umbraco.Deploy.Infrastructure,Umbraco.Deploy.Infrastructure.Artifacts.DataTypeArtifact",
+  "__version": "17.4.0"
+}

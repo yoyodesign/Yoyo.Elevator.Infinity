@@ -1,0 +1,38 @@
+@inherits UmbracoViewPage<BlockListItem<TimelineComponent>>
+@using Yoyo.Elevator.PropertyEditors
+
+@{
+	var items = Model.Content.Items?
+		.Select(block => block.Content)
+		.OfType<TimelineItem>()
+		.Where(item => item.Heading.IsNotEmpty())
+		.ToList() ?? [];
+
+	// The items' headings come under the text's heading, if it has one.
+	var headingElement = Model.Content.Text.IsEmpty() ? "h2" : "h3";
+}
+
+@if (items.Count == 0)
+{
+	return;
+}
+
+<elevator-component value="@Model">
+	<elevator-rich-text value="@Model.Content.Text" />
+
+	<ol class="timeline">
+		@foreach (var item in items)
+		{
+			<li class="timeline__item">
+				@if (item.Date.IsNotEmpty())
+				{
+					<p class="timeline__date">@item.Date</p>
+				}
+
+				<elevator-heading value="new Heading(item.Heading!, headingElement)" class="timeline__heading" />
+
+				<elevator-rich-text value="@item.Text" />
+			</li>
+		}
+	</ol>
+</elevator-component>

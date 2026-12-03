@@ -20,6 +20,26 @@ const plainText = (markup) =>
 const statisticText = (statistic, label) =>
 	[statistic, label].map((part) => (typeof part === "string" ? part.trim() : "")).filter(Boolean).join(" ") || undefined;
 
+/** A moment in a timeline, e.g. "1998: Founded", or nothing without both. */
+const timelineText = (date, heading) => {
+	const [when, what] = [date, heading].map((part) => (typeof part === "string" ? part.trim() : ""));
+	return when && what ? `${when}: ${what}` : undefined;
+};
+
+/**
+ * The first of a block list's items in the order they're shown, as a function from a property alias to its value,
+ * and how many more items there are, or nothing without items.
+ */
+const firstItem = (items) => {
+	const firstKey = items?.layout && Object.values(items.layout)[0]?.[0]?.contentKey;
+	const first = items?.contentData?.find((item) => item.key === firstKey);
+	if (!first) return;
+	return { value: (alias) => first.values?.find((property) => property.alias === alias)?.value, more: items.contentData.length - 1 };
+};
+
+/** A first item's preview and how many more there are, e.g. "Founded (+2 items)". */
+const withMore = (text, more) => text && text + (more > 0 ? ` (+${more === 1 ? "1 item" : `${more} items`})` : "");
+
 export default ({ alias, component, preview, pageName }) => {
 	switch (alias) {
 		case "articleListComponent": {
@@ -84,19 +104,25 @@ export default ({ alias, component, preview, pageName }) => {
 			// Its text, or without any, its first statistic and what it counts, and how many more there are, e.g.
 			// "700+ Horses cared for (+2 items)".
 			if (plainText(component.text?.markup)) return;
-			const items = component.items;
-			const firstKey = items?.layout && Object.values(items.layout)[0]?.[0]?.contentKey;
-			const first = items?.contentData?.find((item) => item.key === firstKey);
-			if (!first) return;
-			const value = (alias) => first.values?.find((property) => property.alias === alias)?.value;
-			const statistic = statisticText(value("heading"), value("text"));
-			const more = items.contentData.length - 1;
-			return statistic && statistic + (more > 0 ? ` (+${more === 1 ? "1 item" : `${more} items`})` : "");
+			const first = firstItem(component.items);
+			return first && withMore(statisticText(first.value("heading"), first.value("text")), first.more);
 		}
 
 		case "statisticsItem":
 			// Its number and what it counts, e.g. "700+ Horses cared for".
 			return statisticText(component.heading, component.text);
+
+		case "timelineComponent": {
+			// Its text, or without any, its first item's when and heading, and how many more items there are, e.g.
+			// "1998: Founded (+2 items)". Without both, the conventions' "Founded (+2 items)" is kept.
+			if (plainText(component.text?.markup)) return;
+			const first = firstItem(component.items);
+			return first && withMore(timelineText(first.value("date"), first.value("heading")), first.more);
+		}
+
+		case "timelineItem":
+			// When it happened and its heading, e.g. "1998: Founded", when it has both.
+			return timelineText(component.date, component.heading);
 
 		case "script": {
 			// Its name, or the start of its code, and where it goes, e.g. "Google Tag Manager (Start of <head>, and

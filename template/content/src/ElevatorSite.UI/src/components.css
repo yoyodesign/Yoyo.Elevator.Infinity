@@ -84,4 +84,45 @@
 	.statistic__label {
 		@apply text-sm text-subtle;
 	}
+
+	/*
+		Timeline: at a reading width, the items along a line down the left, each with a dot on the line, then when it
+		happened in small capitals, its heading and its text.
+	*/
+	.component-timeline {
+		@apply max-w-3xl;
+	}
+
+	.component-timeline > .rich-text {
+		@apply mb-8;
+	}
+
+	.timeline {
+		@apply ml-3 border-l border-line sm:ml-4;
+	}
+
+	.timeline__item {
+		@apply relative pb-10 pl-8 last:pb-0;
+	}
+
+	/* The dot, centred on the line, with a ring of the page's colour around it. */
+	.timeline__item::before {
+		@apply absolute top-1 -left-[9px] size-4 rounded-full border-2 border-page bg-primary content-[''];
+	}
+
+	.timeline__date {
+		@apply text-xs font-semibold tracking-wide text-subtle uppercase;
+	}
+
+	.timeline__heading {
+		@apply mt-1 text-lg font-semibold text-ink;
+	}
+
+	.timeline__item .rich-text {
+		@apply mt-1;
+
+		& p {
+			@apply text-sm text-muted;
+		}
+	}
 }

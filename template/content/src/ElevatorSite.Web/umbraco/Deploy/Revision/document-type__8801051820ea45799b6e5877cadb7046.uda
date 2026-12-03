@@ -1,0 +1,70 @@
+{
+  "Name": "Timeline Item",
+  "Alias": "timelineItem",
+  "AllowedTemplates": [],
+  "HistoryCleanup": {},
+  "Icon": "icon-calendar color-black",
+  "Thumbnail": "folder.png",
+  "Description": "One moment in the timeline: when, what happened and a little more about it.",
+  "Permissions": {
+    "IsElementType": true,
+    "AllowedChildContentTypes": []
+  },
+  "Parent": "umb://document-type-container/ed5e555086ff441c8bff467fed7898f3",
+  "CompositionContentTypes": [],
+  "PropertyGroups": [
+    {
+      "Key": "b7505bfb-50a3-4ca6-b2d6-f7e65cc5a3eb",
+      "Name": "Content",
+      "Type": 1,
+      "Alias": "content",
+      "PropertyTypes": [
+        {
+          "Key": "46e32689-2c71-4e1b-b9ce-6f4aab4d1a3a",
+          "Alias": "heading",
+          "DataType": "umb://data-type/0cc0eba1996042c9bf9b60e150b429ae",
+          "ValueType": "System.String",
+          "Description": "What happened.",
+          "Name": "Heading",
+          "SortOrder": 1
+        },
+        {
+          "Key": "85a4d838-a477-4d2f-aacc-5e16a733f6c8",
+          "Alias": "date",
+          "DataType": "umb://data-type/0cc0eba1996042c9bf9b60e150b429ae",
+          "ValueType": "System.String",
+          "Description": "When it happened, as it should read, e.g. 1998, Spring 2024 or Today.",
+          "Name": "When"
+        },
+        {
+          "Key": "e2497c54-f609-46c3-ad53-99f98508d702",
+          "Alias": "text",
+          "DataType": "umb://data-type/7c3e5d1a2b4f4a6e9d185f0b2c8a1e47",
+          "ValueType": "Umbraco.Cms.Core.Strings.IHtmlEncodedString",
+          "Description": "A little more about it.",
+          "Name": "Text",
+          "SortOrder": 2,
+          "LabelOnTop": true
+        }
+      ]
+    }
+  ],
+  "PropertyTypes": [],
+  "Udi": "umb://document-type/8801051820ea45799b6e5877cadb7046",
+  "Dependencies": [
+    {
+      "Udi": "umb://data-type/0cc0eba1996042c9bf9b60e150b429ae",
+      "Ordering": true
+    },
+    {
+      "Udi": "umb://data-type/7c3e5d1a2b4f4a6e9d185f0b2c8a1e47",
+      "Ordering": true
+    },
+    {
+      "Udi": "umb://document-type-container/ed5e555086ff441c8bff467fed7898f3",
+      "Ordering": true
+    }
+  ],
+  "__type": "Umbraco.Deploy.Infrastructure,Umbraco.Deploy.Infrastructure.Artifacts.ContentType.DocumentTypeArtifact",
+  "__version": "17.4.0"
+}

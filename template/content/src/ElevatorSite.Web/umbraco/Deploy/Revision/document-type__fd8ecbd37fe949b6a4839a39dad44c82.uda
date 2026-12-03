@@ -1,0 +1,62 @@
+{
+  "Name": "Timeline",
+  "Alias": "timelineComponent",
+  "AllowedTemplates": [],
+  "HistoryCleanup": {},
+  "Icon": "icon-calendar color-black",
+  "Thumbnail": "folder.png",
+  "Description": "Moments in order, each with when it happened, a heading and text, along a line, with optional text above.",
+  "Permissions": {
+    "IsElementType": true,
+    "AllowedChildContentTypes": []
+  },
+  "Parent": "umb://document-type-container/ed5e555086ff441c8bff467fed7898f3",
+  "CompositionContentTypes": [],
+  "PropertyGroups": [
+    {
+      "Key": "e0e9fbc3-0822-41c9-84d1-cf665bdb73ff",
+      "Name": "Content",
+      "Type": 1,
+      "Alias": "content",
+      "PropertyTypes": [
+        {
+          "Key": "abc40724-d861-42f0-8a72-97aae85723bd",
+          "Alias": "text",
+          "DataType": "umb://data-type/7c3e5d1a2b4f4a6e9d185f0b2c8a1e47",
+          "ValueType": "Umbraco.Cms.Core.Strings.IHtmlEncodedString",
+          "Description": "Text shown above the timeline, e.g. Our journey.",
+          "Name": "Text",
+          "LabelOnTop": true
+        },
+        {
+          "Key": "f2747925-337e-4015-a3db-44e24204eeee",
+          "Alias": "items",
+          "DataType": "umb://data-type/e7ec0eb82da74501b2431bb826e43efd",
+          "ValueType": "Umbraco.Cms.Core.Models.Blocks.BlockListModel",
+          "Description": "The moments, in the order they happened.",
+          "Name": "Items",
+          "SortOrder": 1,
+          "LabelOnTop": true
+        }
+      ]
+    }
+  ],
+  "PropertyTypes": [],
+  "Udi": "umb://document-type/fd8ecbd37fe949b6a4839a39dad44c82",
+  "Dependencies": [
+    {
+      "Udi": "umb://data-type/7c3e5d1a2b4f4a6e9d185f0b2c8a1e47",
+      "Ordering": true
+    },
+    {
+      "Udi": "umb://data-type/e7ec0eb82da74501b2431bb826e43efd",
+      "Ordering": true
+    },
+    {
+      "Udi": "umb://document-type-container/ed5e555086ff441c8bff467fed7898f3",
+      "Ordering": true
+    }
+  ],
+  "__type": "Umbraco.Deploy.Infrastructure,Umbraco.Deploy.Infrastructure.Artifacts.ContentType.DocumentTypeArtifact",
+  "__version": "17.4.0"
+}

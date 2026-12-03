@@ -75,6 +75,12 @@
         "settingsElementTypeKey": "9e9d92bb-641a-4cb4-9e08-f954a1a56388",
         "forceHideContentEditorInOverlay": false,
         "label": "{elevatorComponent:}"
+      },
+      {
+        "contentElementTypeKey": "fd8ecbd3-7fe9-49b6-a483-9a39dad44c82",
+        "settingsElementTypeKey": "9e9d92bb-641a-4cb4-9e08-f954a1a56388",
+        "forceHideContentEditorInOverlay": false,
+        "label": "{elevatorComponent:}"
       }
     ]
   },
@@ -123,6 +129,9 @@
     },
     {
       "Udi": "umb://document-type/d1e22819ab97410f82229d63379b222a"
+    },
+    {
+      "Udi": "umb://document-type/fd8ecbd37fe949b6a4839a39dad44c82"
     }
   ],
   "__type": "Umbraco.Deploy.Infrastructure,Umbraco.Deploy.Infrastructure.Artifacts.DataTypeArtifact",
