@@ -54,17 +54,13 @@ A language switcher for sites in more than one language, alongside the `hreflang
 
 Decide what to cache beyond Umbraco's published content cache, such as the header, navigation and footer, or whole responses.
 
-## 13. Security middleware
-
-Security headers on every response: `X-Frame-Options`, `X-Content-Type-Options`, `Referrer-Policy`, and `Strict-Transport-Security` in production. Elevator Next set the first two and HSTS with NWebsec.
-
-## 14. Content Security Policy
+## 13. Content Security Policy
 
 A CSP package, so a site can set its Content Security Policy, including what editors' scripts (Google Tag Manager, cookie banners) need. Choose the package, such as Umbraco.Community.CSPManager, which lets admins manage the policy in the backoffice.
 
-## 15. Release
+## 14. Release
 
-- Release Yoyo.Elevator.Core 0.10.0. Generated sites need it for `Or`, Errors, SEO, social icons, scripts, site search and the block label change for single-type block lists.
+- Release Yoyo.Elevator.Core 0.10.0. Generated sites need it for `Or`, Errors, SEO, social icons, scripts, site search, security headers and the block label change for single-type block lists.
 - Bump the template's version and its Core package version, then release the template.
 - Push `main`.
 
