@@ -1,4 +1,4 @@
-import { UMB_BLOCK_ENTRY_CONTEXT, UMB_BLOCK_WORKSPACE_CONTEXT } from "@umbraco-cms/backoffice/block";
+import { UMB_BLOCK_ENTRY_CONTEXT, UMB_BLOCK_MANAGER_CONTEXT, UMB_BLOCK_WORKSPACE_CONTEXT } from "@umbraco-cms/backoffice/block";
 import { UMB_DOCUMENT_WORKSPACE_CONTEXT } from "@umbraco-cms/backoffice/document";
 import { UmbDocumentTypeDetailRepository } from "@umbraco-cms/backoffice/document-type";
 import { loadManifestPlainJs } from "@umbraco-cms/backoffice/extension-api";
@@ -49,7 +49,8 @@ const shared = new Loaded();
  * A block's label: the name of its element type, and a preview of its content, e.g. "Page Heading: Welcome (h1)",
  * with the heading's element when it has one. The preview comes from the conventions, which
  * `elevatorComponentLabel` extensions can override. A warning follows it when the component is missing what it
- * needs to show anything, e.g. "Form: <No form selected>".
+ * needs to show anything, e.g. "Form: <No form selected>". In a block list that allows only one element type, such
+ * as an Accordion's items, the name says nothing, so it's left out when there's a preview or warning to show.
  */
 @customElement("ufm-elevator-component")
 export class UfmElevatorComponentElement extends UmbLitElement {
@@ -64,6 +65,9 @@ export class UfmElevatorComponentElement extends UmbLitElement {
 
 	@state()
 	private _level?: string;
+
+	@state()
+	private _onlyType = false;
 
 	#alias = "";
 	#component: Record<string, unknown> = {};
@@ -101,6 +105,11 @@ export class UfmElevatorComponentElement extends UmbLitElement {
 				},
 				"observeAlias",
 			);
+		});
+
+		// The block list (or grid) the block is in, and so the element types it allows.
+		this.consumeContext(UMB_BLOCK_MANAGER_CONTEXT, (context) => {
+			this.observe(context?.blockTypes, (types) => (this._onlyType = types?.length === 1), "observeBlockTypes");
 		});
 
 		this.consumeContext(UMB_UFM_RENDER_CONTEXT, (context) => {
@@ -216,7 +225,9 @@ export class UfmElevatorComponentElement extends UmbLitElement {
 
 	override render() {
 		const level = this._preview ? this._level : undefined;
-		return html`${this._name}${this._preview || this._warning ? ": " : nothing}${this._preview ?? nothing}${level
+		const content = this._preview || this._warning;
+		const name = this._onlyType && content ? "" : this._name;
+		return html`${name}${name && content ? ": " : nothing}${this._preview ?? nothing}${level
 			? ` (${level})`
 			: nothing}${this._warning ? html` <uui-tag color="warning">${this._warning}</uui-tag>` : nothing}`;
 	}
