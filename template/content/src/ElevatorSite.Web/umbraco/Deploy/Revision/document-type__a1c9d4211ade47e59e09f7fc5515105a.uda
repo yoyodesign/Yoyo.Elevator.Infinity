@@ -1,0 +1,61 @@
+{
+  "Name": "Cards",
+  "Alias": "cardsComponent",
+  "AllowedTemplates": [],
+  "HistoryCleanup": {},
+  "Icon": "icon-thumbnails-small color-black",
+  "Thumbnail": "folder.png",
+  "Description": "Cards linking to the pages picked, each with its listing image, heading and summary.",
+  "Permissions": {
+    "IsElementType": true,
+    "AllowedChildContentTypes": []
+  },
+  "Parent": "umb://document-type-container/ed5e555086ff441c8bff467fed7898f3",
+  "CompositionContentTypes": [],
+  "PropertyGroups": [
+    {
+      "Key": "4eb7793b-3afd-44d4-938d-e0f9d610cb9b",
+      "Name": "Content",
+      "Type": 1,
+      "Alias": "content",
+      "PropertyTypes": [
+        {
+          "Key": "05c43a14-08ef-41e7-8c7e-3e3b7c1fcad5",
+          "Alias": "text",
+          "DataType": "umb://data-type/7c3e5d1a2b4f4a6e9d185f0b2c8a1e47",
+          "ValueType": "Umbraco.Cms.Core.Strings.IHtmlEncodedString",
+          "Description": "A heading and a short introduction, above the cards.",
+          "Name": "Text",
+          "LabelOnTop": true
+        },
+        {
+          "Key": "a121a01d-e70b-42c9-837b-ba6159b7e88e",
+          "Alias": "pages",
+          "DataType": "umb://data-type/b29b154116844c9cad2c2c771a2bdf77",
+          "ValueType": "System.Collections.Generic.IEnumerable\u003CUmbraco.Cms.Core.Models.PublishedContent.IPublishedContent\u003E",
+          "Description": "The pages to show as cards, in this order. Each card shows the page\u0027s Listing tab.",
+          "Name": "Pages",
+          "SortOrder": 1
+        }
+      ]
+    }
+  ],
+  "PropertyTypes": [],
+  "Udi": "umb://document-type/a1c9d4211ade47e59e09f7fc5515105a",
+  "Dependencies": [
+    {
+      "Udi": "umb://data-type/7c3e5d1a2b4f4a6e9d185f0b2c8a1e47",
+      "Ordering": true
+    },
+    {
+      "Udi": "umb://data-type/b29b154116844c9cad2c2c771a2bdf77",
+      "Ordering": true
+    },
+    {
+      "Udi": "umb://document-type-container/ed5e555086ff441c8bff467fed7898f3",
+      "Ordering": true
+    }
+  ],
+  "__type": "Umbraco.Deploy.Infrastructure,Umbraco.Deploy.Infrastructure.Artifacts.ContentType.DocumentTypeArtifact",
+  "__version": "17.4.0"
+}

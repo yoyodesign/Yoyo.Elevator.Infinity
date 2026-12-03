@@ -37,6 +37,15 @@ export default ({ alias, component, preview, pageName }) => {
 			return { preview: parts.filter(Boolean).join(", "), warning: null };
 		}
 
+		case "cardsComponent": {
+			// Its text and how many pages it shows, e.g. "Explore our work (3 pages)". Without pages, it isn't shown, so
+			// that's the warning.
+			const count = Array.isArray(component.pages) ? component.pages.length : 0;
+			if (count === 0) return { warning: "Not shown: no pages" };
+			const pages = count === 1 ? "1 page" : `${count} pages`;
+			return preview ? `${preview} (${pages})` : pages;
+		}
+
 		case "embedComponent": {
 			// A name is what the editor gave the embed, so it's the label. Without one, the start of the code is, since
 			// that's the only thing about the embed the label can show. With neither, there's nothing to show and nothing

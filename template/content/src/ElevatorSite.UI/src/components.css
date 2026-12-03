@@ -1,6 +1,6 @@
 /*
 	The simpler components, each wrapped by <elevator-component> in a section with its own class
-	(.component-{alias}). The Hero, Accordion, Article List and Form have files of their own.
+	(.component-{alias}). The Hero, Accordion, Article List, Form and Promo have files of their own.
 */
 @layer components {
 	/* Text, at a comfortable reading width. */
@@ -25,6 +25,11 @@
 	/* Embed: an embedded player or map fills the width, with rounded corners. */
 	.component-embed iframe {
 		@apply max-w-full rounded-xl;
+	}
+
+	/* Cards: text at a comfortable reading width above the cards (the _CardList partial, styled in card.css). */
+	.component-cards .rich-text {
+		@apply mb-6 max-w-3xl;
 	}
 
 	/* Quote: large and centred, with who said it in small print below. */

@@ -1,0 +1,19 @@
+@inherits UmbracoViewPage<BlockListItem<CardsComponent>>
+
+@{
+	// The cards' headings come under the text's heading, if it has one.
+	var cards = new CardListViewModel(
+		[.. Model.Content.Pages?.Select(page => page.ToCard()) ?? []],
+		HeadingElement: Model.Content.Text.IsEmpty() ? "h2" : "h3");
+}
+
+@if (cards.Cards.Count == 0)
+{
+	return;
+}
+
+<elevator-component value="@Model">
+	<elevator-rich-text value="@Model.Content.Text" />
+
+	<partial name="_CardList" model="cards" />
+</elevator-component>
