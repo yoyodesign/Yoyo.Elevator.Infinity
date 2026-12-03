@@ -1,0 +1,57 @@
+@inherits UmbracoViewPage<BlockListItem<GalleryComponent>>
+
+@{
+	var images = Model.Content.Media?.Where(media => media.Content is Image).ToList() ?? [];
+}
+
+@if (images.Count == 0)
+{
+	return;
+}
+
+@*
+	The images side by side in a strip that scrolls one at a time, so visitors can swipe through them. gallery.ts makes
+	the buttons and dots below it scroll the strip, and marks the dot of the image in view.
+*@
+<elevator-component value="@Model">
+	<elevator-rich-text value="@Model.Content.Text" />
+
+	<div class="gallery" data-gallery>
+		<ul class="gallery__slides" tabindex="0" aria-label="Gallery">
+			@foreach (var media in images)
+			{
+				var image = (Image)media.Content;
+
+				<li class="gallery__slide">
+					<figure>
+						<img src="@media.GetCropUrl(width: 1600)" alt="@(image.AlternativeText ?? "")" loading="lazy" />
+						@if (image.Credit.IsNotEmpty())
+						{
+							<figcaption class="gallery__caption">@image.Credit</figcaption>
+						}
+					</figure>
+				</li>
+			}
+		</ul>
+
+		@if (images.Count > 1)
+		{
+			<div class="gallery__controls">
+				<button type="button" class="gallery__button" data-gallery-previous aria-label="Previous image">
+					<svg aria-hidden="true"><use href="/assets/icons.svg#chevron-left"></use></svg>
+				</button>
+
+				<div class="gallery__dots">
+					@for (var i = 0; i < images.Count; i++)
+					{
+						<button type="button" class="gallery__dot" data-gallery-dot aria-label="Image @(i + 1)" aria-current="@(i == 0 ? "true" : null)"></button>
+					}
+				</div>
+
+				<button type="button" class="gallery__button" data-gallery-next aria-label="Next image">
+					<svg aria-hidden="true"><use href="/assets/icons.svg#chevron-right"></use></svg>
+				</button>
+			</div>
+		}
+	</div>
+</elevator-component>

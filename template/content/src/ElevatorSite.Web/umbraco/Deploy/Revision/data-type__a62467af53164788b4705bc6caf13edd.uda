@@ -35,6 +35,12 @@
         "label": "{elevatorComponent:}"
       },
       {
+        "contentElementTypeKey": "11cc8454-0629-4f3e-9cca-e6c44c6516ec",
+        "settingsElementTypeKey": "9e9d92bb-641a-4cb4-9e08-f954a1a56388",
+        "forceHideContentEditorInOverlay": false,
+        "label": "{elevatorComponent:}"
+      },
+      {
         "contentElementTypeKey": "339a94ca-a36b-41b8-bdc4-6815c249a8bc",
         "settingsElementTypeKey": "9e9d92bb-641a-4cb4-9e08-f954a1a56388",
         "forceHideContentEditorInOverlay": false,
@@ -93,6 +99,9 @@
     },
     {
       "Udi": "umb://document-type/047d805950804e638e3bc176626bac2c"
+    },
+    {
+      "Udi": "umb://document-type/11cc845406294f3e9ccae6c44c6516ec"
     },
     {
       "Udi": "umb://document-type/2baf4061eaa64282b18c7c8383ca08af"

@@ -1,0 +1,61 @@
+{
+  "Name": "Gallery",
+  "Alias": "galleryComponent",
+  "AllowedTemplates": [],
+  "HistoryCleanup": {},
+  "Icon": "icon-pictures-alt-2 color-black",
+  "Thumbnail": "folder.png",
+  "Description": "Images to step through one at a time, each with its credit, with optional text above.",
+  "Permissions": {
+    "IsElementType": true,
+    "AllowedChildContentTypes": []
+  },
+  "Parent": "umb://document-type-container/ed5e555086ff441c8bff467fed7898f3",
+  "CompositionContentTypes": [],
+  "PropertyGroups": [
+    {
+      "Key": "0c07c4d5-5e00-442c-bdf9-b9df7359670e",
+      "Name": "Content",
+      "Type": 1,
+      "Alias": "content",
+      "PropertyTypes": [
+        {
+          "Key": "d445edb8-1ef8-43ff-9d1f-8f0b78aa68cc",
+          "Alias": "text",
+          "DataType": "umb://data-type/7c3e5d1a2b4f4a6e9d185f0b2c8a1e47",
+          "ValueType": "Umbraco.Cms.Core.Strings.IHtmlEncodedString",
+          "Description": "Text shown above the gallery, e.g. A day at the sanctuary.",
+          "Name": "Text",
+          "LabelOnTop": true
+        },
+        {
+          "Key": "dffd7abe-cbd6-4bc3-a1de-239b78e091fc",
+          "Alias": "media",
+          "DataType": "umb://data-type/0e63d883b62b479988c3157f82e83ecc",
+          "ValueType": "System.Collections.Generic.IEnumerable\u003CUmbraco.Cms.Core.Models.MediaWithCrops\u003E",
+          "Description": "The images, in the order they are shown. Each shows its Alternative text and Credit.",
+          "Name": "Images",
+          "SortOrder": 1
+        }
+      ]
+    }
+  ],
+  "PropertyTypes": [],
+  "Udi": "umb://document-type/11cc845406294f3e9ccae6c44c6516ec",
+  "Dependencies": [
+    {
+      "Udi": "umb://data-type/0e63d883b62b479988c3157f82e83ecc",
+      "Ordering": true
+    },
+    {
+      "Udi": "umb://data-type/7c3e5d1a2b4f4a6e9d185f0b2c8a1e47",
+      "Ordering": true
+    },
+    {
+      "Udi": "umb://document-type-container/ed5e555086ff441c8bff467fed7898f3",
+      "Ordering": true
+    }
+  ],
+  "__type": "Umbraco.Deploy.Infrastructure,Umbraco.Deploy.Infrastructure.Artifacts.ContentType.DocumentTypeArtifact",
+  "__version": "17.4.0"
+}

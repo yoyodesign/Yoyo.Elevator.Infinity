@@ -1,0 +1,56 @@
+/*
+	The Gallery component: its images (.gallery__slides) in a strip that scrolls one at a time, each at 16:9 with rounded
+	corners and its credit below (.gallery__caption), then round previous and next buttons (.gallery__button) either
+	side of a dot for each image (.gallery__dot), the one in view (aria-current) filled in. gallery.ts makes them work.
+*/
+@layer components {
+	.component-gallery > .rich-text {
+		@apply mb-6 max-w-3xl;
+	}
+
+	/* Scrolls sideways, snapping to each image, without a scrollbar: the buttons, dots and swiping move it. */
+	.gallery__slides {
+		@apply flex snap-x snap-mandatory overflow-x-auto rounded-xl [scrollbar-width:none] motion-safe:scroll-smooth;
+	}
+
+	.gallery__slide {
+		@apply w-full shrink-0 snap-center;
+
+		& img {
+			@apply aspect-video w-full rounded-xl bg-line object-cover;
+		}
+	}
+
+	.gallery__caption {
+		@apply mt-3 text-sm text-subtle;
+	}
+
+	.gallery__controls {
+		@apply mt-4 flex items-center justify-center gap-4;
+	}
+
+	.gallery__button {
+		@apply cursor-pointer rounded-full border border-line-strong p-2 text-ink transition-colors hover:bg-tint;
+
+		& svg {
+			@apply size-4;
+		}
+	}
+
+	.gallery__dots {
+		@apply flex;
+	}
+
+	/* A small dot in a button big enough to tap. */
+	.gallery__dot {
+		@apply grid size-6 cursor-pointer place-items-center;
+
+		&::before {
+			@apply size-1.5 rounded-full bg-line-strong content-[''];
+		}
+
+		&[aria-current]::before {
+			@apply bg-primary;
+		}
+	}
+}
