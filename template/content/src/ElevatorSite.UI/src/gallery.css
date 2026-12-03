@@ -1,16 +1,21 @@
 /*
 	The Gallery component: its images (.gallery__slides) in a strip that scrolls one at a time, each at 16:9 with rounded
 	corners and its credit below (.gallery__caption), then round previous and next buttons (.gallery__button) either
-	side of a dot for each image (.gallery__dot), the one in view (aria-current) filled in. gallery.ts makes them work.
+	side of a dot for each image (.gallery__dot), the one in view (aria-current) filled in. <elevator-gallery>
+	(.gallery, in gallery.ts) renders the buttons and dots.
 */
 @layer components {
+	.gallery {
+		@apply block;
+	}
+
 	.component-gallery > .rich-text {
 		@apply mb-6 max-w-3xl;
 	}
 
 	/* Scrolls sideways, snapping to each image, without a scrollbar: the buttons, dots and swiping move it. */
 	.gallery__slides {
-		@apply flex snap-x snap-mandatory overflow-x-auto rounded-xl [scrollbar-width:none] motion-safe:scroll-smooth;
+		@apply flex snap-x snap-mandatory overflow-x-auto rounded-xl scrollbar-none motion-safe:scroll-smooth;
 	}
 
 	.gallery__slide {
