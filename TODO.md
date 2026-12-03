@@ -34,33 +34,29 @@ Redirects that editors manage, such as old site URLs after a migration. Umbraco 
 
 A Microsoft Graph email sender, so Umbraco Forms' emails and password resets send without SMTP, and a sender that writes emails to the log, for development.
 
-## 8. Data protection keys
-
-Keep ASP.NET Core's data protection keys somewhere shared, so sign-ins and form tokens survive restarts, deployment slots and more than one server.
-
-## 9. Theming
+## 8. Theming
 
 A colour theme setting for components and pages, such as a dark band. Plan it with the design.
 
-## 10. YouTube and Vimeo media types
+## 9. YouTube and Vimeo media types
 
 Media types for YouTube and Vimeo videos, so editors pick a video rather than paste embed code, with an embed that loads the player only when it's played, for speed and privacy.
 
-## 11. Language picker
+## 10. Language picker
 
 A language switcher for sites in more than one language, alongside the `hreflang` alternates in the SEO extras.
 
-## 12. Caching
+## 11. Caching
 
 Decide what to cache beyond Umbraco's published content cache, such as the header, navigation and footer, or whole responses.
 
-## 13. Content Security Policy
+## 12. Content Security Policy
 
 A CSP package, so a site can set its Content Security Policy, including what editors' scripts (Google Tag Manager, cookie banners) need. Choose the package, such as Umbraco.Community.CSPManager, which lets admins manage the policy in the backoffice.
 
-## 14. Release
+## 13. Release
 
-- Release Yoyo.Elevator.Core 0.10.0. Generated sites need it for `Or`, Errors, SEO, social icons, scripts, site search, security headers and the block label change for single-type block lists.
+- Release Yoyo.Elevator.Core 0.10.0. Generated sites need it for `Or`, Errors, SEO, social icons, scripts, site search, security headers, data protection keys and the block label change for single-type block lists.
 - Bump the template's version and its Core package version, then release the template.
 - Push `main`.
 
