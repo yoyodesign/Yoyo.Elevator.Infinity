@@ -1,6 +1,6 @@
 /*
 	How the Rich Text (Basic) editor shows the site's text styles while an editor works, loaded by that data type's
-	Stylesheets setting. It repeats the styles in ElevatorSite.UI/src/typography.css as plain CSS (this file doesn't go
+	Stylesheets setting. It repeats the styles in ElevatorSite.UI/src/styles/typography.css as plain CSS (this file doesn't go
 	through Tailwind), at their largest sizes, so keep the two in step when a style changes.
 */
 h1,

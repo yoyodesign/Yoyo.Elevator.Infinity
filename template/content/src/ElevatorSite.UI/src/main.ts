@@ -1,2 +1,2 @@
 import "./main.css";
-import "./gallery.ts";
+import "./scripts/gallery.ts";

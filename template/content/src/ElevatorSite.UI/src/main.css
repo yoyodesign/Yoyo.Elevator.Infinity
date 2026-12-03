@@ -22,24 +22,24 @@
 	--color-error: var(--color-red-700); /* Validation messages. */
 }
 
-/* The site's styles, one file per topic. */
-@import "./layout.css";
-@import "./accordion.css";
-@import "./article.css";
-@import "./article-list.css";
-@import "./button.css";
-@import "./card.css";
-@import "./components.css";
-@import "./footer.css";
-@import "./gallery.css";
-@import "./header.css";
-@import "./hero.css";
-@import "./navigation.css";
-@import "./pagination.css";
-@import "./promo.css";
-@import "./search.css";
-@import "./umbraco-forms.css";
-@import "./typography.css";
+/* The site's styles, one file per topic, in styles/. */
+@import "./styles/layout.css";
+@import "./styles/accordion.css";
+@import "./styles/article.css";
+@import "./styles/article-list.css";
+@import "./styles/button.css";
+@import "./styles/card.css";
+@import "./styles/components.css";
+@import "./styles/footer.css";
+@import "./styles/gallery.css";
+@import "./styles/header.css";
+@import "./styles/hero.css";
+@import "./styles/navigation.css";
+@import "./styles/pagination.css";
+@import "./styles/promo.css";
+@import "./styles/search.css";
+@import "./styles/umbraco-forms.css";
+@import "./styles/typography.css";
 
 /* Where Tailwind looks for class names. */
 @source "../../ElevatorSite.Web/Views";
