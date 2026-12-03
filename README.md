@@ -41,7 +41,7 @@ Use [Conventional Commits](https://www.conventionalcommits.org): `type(scope): s
 
 - **Types:** `feat` (new feature), `fix` (bug fix), `docs`, `style` (formatting only), `refactor`, `test`, `build`, `ci`, `chore`.
 - **Scopes:** `core` for Yoyo.Elevator.Core, `template` for the template. Leave the scope out for repo-wide changes.
-- **Breaking changes:** add `!` after the type or scope, e.g. `feat(core)!: rename StringExtensions`, and explain the change in the body. These mean a new major version of that package.
+- **Breaking changes:** add `!` after the type or scope, e.g. `feat(core)!: rename StringExtensions`, and explain the change in the body, and in the release notes (see [Versions](#versions)).
 
 ```text
 feat(core): add IsEmpty and IsNotEmpty string extensions
@@ -71,11 +71,17 @@ Core holds as much of Elevator's site logic as it can, such as the error pages i
 
 The schema stays in each site (Umbraco Deploy owns it), and Core can't see a site's ModelsBuilder models. So a feature reads content through a small interface of its own, such as `IErrorSettings`. The site gives its models those interfaces in `Models/ElevatorContracts.cs`, one line each, e.g. `public partial class Settings : IErrorSettings;`. Keep these interfaces small, and name their members exactly as the template's properties, since the template's models must match them. Changing one is a breaking change for every site.
 
+### Versions
+
+Both packages' major version is the Umbraco major version they're for: 17 for Umbraco 17, as Umbraco's own packages do. Until Elevator is ready for 17.0.0, both are released as previews, `17.0.0-preview.1`, `17.0.0-preview.2` and so on, with the same preview number, even when one hasn't changed, so a preview number means one state of the repo and the template always names the Core preview with its number. Previews can break anything.
+
+From 17.0.0, the two move independently within 17: a patch for fixes and a minor version for new features. A breaking change can't take a new major version, since that's Umbraco's, so it goes in a minor version and the release notes say what to change. Elevator for Umbraco 18 starts again at 18.0.0.
+
 ### Publishing a new version
 
 Bitbucket Pipelines publishes from a **tag**. It also builds and tests every pull request and every push to `main` (`bitbucket-pipelines.yml`).
 
-1. Bump `<Version>` in `src/Yoyo.Elevator.Core/Yoyo.Elevator.Core.csproj`, following [SemVer](https://semver.org): patch for fixes, minor for new features, major for breaking changes. Commit it and merge it to `main`.
+1. Bump `<Version>` in `src/Yoyo.Elevator.Core/Yoyo.Elevator.Core.csproj` (see [Versions](#versions)). Commit it and merge it to `main`.
 2. Tag that commit and push the tag:
 
    ```powershell
@@ -112,6 +118,8 @@ From any folder:
 dotnet new install Yoyo.Elevator.Templates   # once per machine
 dotnet new elevator -n Acme                  # creates ./Acme
 ```
+
+While Elevator is in preview, name the version to install, such as `dotnet new install Yoyo.Elevator.Templates::17.0.0-preview.1`: NuGet only picks a preview when it's asked for one. Likewise, updating Yoyo.Elevator.Core in a site means including prereleases.
 
 To update the template later:
 
