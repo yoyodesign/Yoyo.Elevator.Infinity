@@ -58,22 +58,22 @@ export default ({ alias, component, preview, pageName }) => {
 		}
 
 		case "cardsComponent": {
-			// Its text and how many pages it shows, e.g. "Explore our work (3 pages)". Without pages, it isn't shown, so
-			// that's the warning.
+			// Its text and how many pages it shows, e.g. "Explore our work (3 pages)". Without pages, it isn't shown, even
+			// with text, so it has no content.
 			const count = Array.isArray(component.pages) ? component.pages.length : 0;
-			if (count === 0) return { warning: "Not shown: no pages" };
+			if (count === 0) return { warning: "No content" };
 			const pages = count === 1 ? "1 page" : `${count} pages`;
 			return preview ? `${preview} (${pages})` : pages;
 		}
 
 		case "embedComponent": {
 			// A name is what the editor gave the embed, so it's the label. Without one, the start of the code is, since
-			// that's the only thing about the embed the label can show. With neither, there's nothing to show and nothing
-			// to warn about, so the "No content" warning is turned off.
+			// that's the only thing about the embed the label can show. Without code, it isn't shown, even with a name, so
+			// it has no content.
 			const name = typeof component.embedName === "string" ? component.embedName.trim() : "";
-			if (name) return { preview: name };
 			const code = typeof component.embedCode === "string" ? oneLine(component.embedCode) : "";
-			return code ? { preview: code } : { warning: null };
+			if (!code) return { preview: name || undefined, warning: "No content" };
+			return { preview: name || code };
 		}
 
 		case "footerLinkGroup": {
