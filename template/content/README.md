@@ -221,6 +221,8 @@ Pages are built from **components**: blocks in the **Components** Block List, wh
 @await Html.GetBlockListHtmlAsync(Model.Components)
 ```
 
+Editors can hide a component without deleting it: the eye in its action bar (from the [Hide It](https://github.com/andreaslborg/HideIt) package) sets the Component Settings **Hide** property (`hideIt`), and the component is dimmed in the backoffice. Hide It filters hidden blocks out of the Block List before views see them, so views need nothing for it. A component without Component Settings as its settings has no eye.
+
 To add a component:
 
 1. Create an element type in the **Components** folder of Document Types, with the alias `{name}Component`. Leave each property's label on the left, except a Block List's or Rich Text's, which go on top (**Label above** in the property's settings) for the width. This goes for every document type.

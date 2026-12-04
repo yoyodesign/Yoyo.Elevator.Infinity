@@ -56,5 +56,12 @@ namespace ElevatorSite.Core.Models
 		[global::System.Diagnostics.CodeAnalysis.MaybeNull]
 		[ImplementPropertyType("anchor")]
 		public virtual string Anchor => this.Value<string>(_publishedValueFallback, "anchor");
+
+		///<summary>
+		/// Hide: Hides this component on the site without deleting it. The eye in the component's action bar does the same.
+		///</summary>
+		[global::System.CodeDom.Compiler.GeneratedCodeAttribute("Umbraco.ModelsBuilder.Embedded", "")]
+		[ImplementPropertyType("hideIt")]
+		public virtual bool HideIt => this.Value<bool>(_publishedValueFallback, "hideIt");
 	}
 }

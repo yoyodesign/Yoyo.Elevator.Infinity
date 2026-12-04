@@ -20,6 +20,15 @@
       "Alias": "settings",
       "PropertyTypes": [
         {
+          "Key": "1dffed90-ef6e-46f3-a05a-216655a438ca",
+          "Alias": "hideIt",
+          "DataType": "umb://data-type/92897bc6a5f34ffeae27f2e7e33dda49",
+          "ValueType": "System.Boolean",
+          "Description": "Hides this component on the site without deleting it. The eye in the component\u0027s action bar does the same.",
+          "Name": "Hide",
+          "SortOrder": 1
+        },
+        {
           "Key": "39c70fa8-170b-4ea6-b377-ac98d814bc5e",
           "Alias": "anchor",
           "DataType": "umb://data-type/0cc0eba1996042c9bf9b60e150b429ae",
@@ -37,6 +46,10 @@
   "Dependencies": [
     {
       "Udi": "umb://data-type/0cc0eba1996042c9bf9b60e150b429ae",
+      "Ordering": true
+    },
+    {
+      "Udi": "umb://data-type/92897bc6a5f34ffeae27f2e7e33dda49",
       "Ordering": true
     },
     {

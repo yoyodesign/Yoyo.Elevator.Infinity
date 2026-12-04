@@ -24,6 +24,8 @@
 		<!-- Umbraco Search (beta): querying, filtering and facets, with an Examine index. 18.x is for Umbraco 18. -->
 		<PackageVersion Include="Umbraco.Cms.Search.Core" Version="17.2.0" />
 		<PackageVersion Include="Umbraco.Cms.Search.Provider.Examine" Version="17.2.0" />
+		<!-- Hide It: an eye in each block's action bar hides it from the site without deleting it. 18.x is for Umbraco 18. -->
+		<PackageVersion Include="Our.Umbraco.HideIt" Version="17.5.10" />
 
 		<!-- To take Elevator fixes and features, change this version. -->
 		<PackageVersion Include="Yoyo.Elevator.Core" Version="17.0.0-preview.1" />

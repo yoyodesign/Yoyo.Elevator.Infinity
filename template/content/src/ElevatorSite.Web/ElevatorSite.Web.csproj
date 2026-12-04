@@ -11,6 +11,7 @@
 		<PackageReference Include="Umbraco.Deploy.OnPrem" />
 		<PackageReference Include="Umbraco.Forms" />
 		<PackageReference Include="Umbraco.Forms.Deploy" />
+		<PackageReference Include="Our.Umbraco.HideIt" />
 	</ItemGroup>
 
 	<ItemGroup>
