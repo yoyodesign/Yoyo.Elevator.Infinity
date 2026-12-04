@@ -49,7 +49,7 @@ const shared = new Loaded();
  * A block's label: the name of its element type, and a preview of its content, e.g. "Page Heading: Welcome (h1)",
  * with the heading's element when it has one. The preview comes from the conventions, which
  * `elevatorComponentLabel` extensions can override. A warning follows it when the component is missing what it
- * needs to show anything, e.g. "Form: <No form selected>". In a block list that allows only one element type, such
+ * needs to show anything, e.g. "Quote: <No content>". In a block list that allows only one element type, such
  * as an Accordion's items, the name says nothing, so it's left out when there's a preview or warning to show.
  */
 @customElement("ufm-elevator-component")

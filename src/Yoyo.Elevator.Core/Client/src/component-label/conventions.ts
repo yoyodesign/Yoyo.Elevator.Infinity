@@ -27,25 +27,23 @@ export function previewByConvention(component: Record<string, unknown>, lookups:
 }
 
 /**
- * What stops a component from showing anything on the page, found the same way: a `form` property with no form
- * chosen, or no content at all, meaning every property is empty and there's no `preview` to show instead (a
- * component can show something its properties don't have, e.g. Page Heading shows the page's name). Properties are
- * never mandatory, so the label says what's missing instead.
+ * "No content" when a component has nothing to show on the page, found the same way: every property is empty and
+ * there's no `preview` to show instead (a component can show something its properties don't have, e.g. Page Heading
+ * shows the page's name). Properties are never mandatory, so the label says what's missing instead.
  */
 export function warningByConvention(component: Record<string, unknown>, preview?: string): string | undefined {
-	if ("form" in component && !component.form) return "No form selected";
 	// Keys starting with $ are Umbraco's (the block's settings and position), not the component's own properties.
 	const values = Object.entries(component).filter(([alias]) => !alias.startsWith("$")).map(([, value]) => value);
 	return !preview && values.length && values.every(isEmpty) ? "No content" : undefined;
 }
 
 /**
- * Whether a property has nothing in it: no value, no text, no items. Anything else, e.g. a picked media item, counts.
- * A plain string (a text box or text area) counts by its characters, not its text, so embed code with no words in it
- * still counts.
+ * Whether a property has nothing in it: no value, no text, no items. A true/false is an option, such as "Media on
+ * the right", not content, so it never counts. Anything else, e.g. a picked media item, counts. A plain string (a
+ * text box or text area) counts by its characters, not its text, so embed code with no words in it still counts.
  */
 function isEmpty(value: unknown): boolean {
-	if (value === undefined || value === null) return true;
+	if (value === undefined || value === null || typeof value === "boolean") return true;
 	if (typeof value === "string") return !value.trim();
 	if (Array.isArray(value)) return !value.length;
 	if (typeof value === "object") {
