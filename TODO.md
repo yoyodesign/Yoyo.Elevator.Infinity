@@ -42,9 +42,9 @@ A language switcher for sites in more than one language, alongside the `hreflang
 
 Decide what to cache beyond Umbraco's published content cache, such as the header, navigation and footer, or whole responses.
 
-## 10. Review Elevator Next's app settings
+## 10. Default language
 
-Go through all of Elevator Next's app settings for things to make defaults here, such as the backoffice timeout.
+Decide whether new sites should install with `en` (or `en-GB`) as their default language rather than Umbraco's `en-US`, as Elevator Next did (`Umbraco:CMS:InstallDefaultData:Languages`). It changes the starter content's dictionary items and the `lang` attribute, so check both.
 
 ## 11. Release
 

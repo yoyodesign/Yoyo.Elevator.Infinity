@@ -21,6 +21,8 @@ A setting the site doesn't mention keeps Umbraco's default. **Default** is the v
 |---|---|---|---|---|
 | `Global:UseHttps` | `true` | `true` | Umbraco | Umbraco serves the backoffice and its cookies over HTTPS only. This is already the default, but setting it keeps Umbraco's security health check happy. Developers use HTTPS too. |
 | `Global:Id` | A GUID | None | Umbraco | Identifies this site in Umbraco's telemetry. Generated for each new site. |
+| `Global:TimeOut` | `01:00:00` | `00:20:00` | Elevator | Editors are signed out of the backoffice after an hour without activity, rather than 20 minutes, so a long edit doesn't end at the login screen. |
+| `Global:VersionCheckPeriod` | `0` | `7` (days) | Elevator | Turns off the backoffice's "a new version of Umbraco is available" notice. Yoyo handles upgrades, so admins don't need it. |
 | `Content:AllowEditInvariantFromNonDefault` | `true` | `false` | Umbraco | On multilingual sites, editors can change properties shared by all languages while editing any language, not only the default one. |
 | `Content:LoginBackgroundImage` | `branding/login-background.avif` | `assets/login.jpg` | Elevator | The login screen's background image. See "Backoffice branding" in the [README](README.md#backoffice-branding). |
 | `Content:LoginLogoImage` | `branding/logo.svg` | `assets/logo_light.svg` | Elevator | The logo shown over the background image. |
@@ -32,7 +34,7 @@ A setting the site doesn't mention keeps Umbraco's default. **Default** is the v
 | `Security:AllowConcurrentLogins` | `false` | `false` | Umbraco | Signing in to the backoffice signs the same user out anywhere else. This is already the default; Umbraco's template sets it anyway. |
 | `Security:UserPassword` | `RequiredLength` 16, and `RequireNonLetterOrDigit`, `RequireDigit`, `RequireLowercase` and `RequireUppercase` all `true` | 10, with none required | Elevator | Backoffice users can change content, schema and settings, so their passwords must be long and mix symbols, digits and upper and lower case. The rules apply when a password is set, so existing passwords still work. |
 | `Security:MemberPassword` | The same as `UserPassword` | 10, with none required | Elevator | Members, when a site has them, get the same rules, so there is one rule to explain on sign-up forms. |
-| `Imaging:HMACSecretKey` | A 128-character hex key | None | Elevator | Signs image-processing URLs (`?width=…`) so that only URLs the site generated are processed. Generated for each new site. If it's missing, Umbraco generates a key on first boot and writes it into this file, re-saving the whole file. That re-indents it and escapes characters in the other secrets, so the key is kept here. |
+| `Imaging:HMACSecretKey` | A random 128-character key | None | Elevator | Signs image-processing URLs (`?width=…`) so that only URLs the site generated are processed. Generated for each new site from four GUIDs. Umbraco reads the value as base64, not hex, so these 128 characters make a 96-byte key. If it's missing, Umbraco generates a key on first boot and writes it into this file, re-saving the whole file. That re-indents it and escapes characters in the other secrets, so the key is kept here. |
 
 ### Umbraco Deploy (`Umbraco:Deploy`)
 
@@ -58,6 +60,7 @@ The rule behind these settings: **schema only comes from git, and is only ever c
 
 | Setting | Value | Default | Source | Why |
 |---|---|---|---|---|
+| `FieldTypes:RichText:DataTypeId` | The **Rich Text (Basic)** data type | Umbraco's **Richtext editor** data type | Elevator | The Rich Text field's editor in forms uses the same data type as the rest of the site, so editors get the same toolbar. It's the data type's key, which is the same in every environment. |
 | `FormDesign:Defaults:DisableStylesheet` | `true` | `false` | Elevator | Forms doesn't load its own stylesheet. The site styles forms in `ElevatorSite.UI`. |
 | `FormDesign:Defaults:DaysToRetainSubmittedRecordsFor` | `30` | `0` (keep forever) | Elevator | Entries are personal data, so they're kept for 30 days rather than forever. They're only deleted while `ScheduledRecordDeletion` is enabled (below). |
 | `FormDesign:Defaults:DaysToRetainApprovedRecordsFor` | `30` | `0` (keep forever) | Elevator | As above, for approved entries. |
@@ -116,4 +119,4 @@ These settings apply only on a developer's machine. Where a setting also appears
 | `Umbraco:Deploy:ImportOnStartup:Files` | `import-schema-on-startup.zip`, `import-on-startup.zip` | `["~/umbraco/Deploy/import-on-startup.zip"]` | Elevator | Imports the schema first, then the starter content. Deploy runs these imports before `DeploySchema`, so the content would otherwise arrive before its document types exist. The build creates both files only when there's no local database. |
 | `Umbraco:Deploy:Project:CurrentWorkspaceName` | `Local` | None | Elevator | This machine is the `Local` workspace. |
 
-The `Serilog` sections in both files are Umbraco's template logging (less noise from Microsoft and System, plus console logging locally) and aren't Umbraco settings.
+The `Serilog` sections in both files are Umbraco's template logging (less noise from Microsoft and System, plus console logging locally) and aren't Umbraco settings. Elevator adds one line to `appsettings.json`: `SixLabors.ImageSharp.Web.Middleware.ImageSharpMiddleware` logs only warnings and errors, because otherwise it logs every image request ("Sending image…"), which buries the useful lines.
