@@ -352,6 +352,7 @@ The `_Metadata` partial also renders the page's [schema.org](https://schema.org)
 
 - **WebSite**, on the home page: the Settings **Site name** (or the home page's name without one) and the home page's URL, so search engines can show the name in results.
 - **Organization**, on the home page: the Site name and the home page's URL, the Settings **Logo**, and the Settings **Social links** as `sameAs`.
+- **Article**, on Article Pages: the title as the headline, the page's URL, the Date and when it was last updated (in UTC), the Sharing image or else the Listing image (images only, not SVGs), and each of the Authors as a `Person`.
 - **BreadcrumbList**, for every page below Home: each page from Home down to the page, with its name and absolute URL.
 
 A provider is a class implementing `ISchemaProvider` (in `Yoyo.Elevator.Schema`), which returns a page's items made with `SchemaItem.Create`. Register your own in a composer with `builder.Services.AddTransient<ISchemaProvider, MyProvider>()`. To turn one of Core's off, remove it in a composer that composes after Core's:
@@ -445,7 +446,7 @@ The model already has the interface's properties by name, so there's nothing to 
 | [SEO and sharing](#seo-and-sharing) | `ISeoSettings` (`SiteName`, `TitleFormat`, `DefaultDescription`, `DefaultSharingImage`) | Settings |
 | | `ISeoPage` (the SEO tab's fields) | `ISeoComposition`, so every page type with the SEO tab |
 | | `IListingPage` (`ListingSummary`, `ListingImage`) | `IListingComposition` |
-| | `IArticlePage` (`Title`, `Date`) | Article Page |
+| | `IArticlePage` (`Title`, `Date`, `Authors`) | Article Page |
 | | `IErrorPage` (no properties: never indexed) | Error Page |
 | | `IMediaDetails` (`AlternativeText`) | `IMediaDetailsComposition`, so Images and SVGs |
 | [Structured data](#structured-data) | `IOrganizationSettings` (`Logo`, `SocialLinks`) | Settings |

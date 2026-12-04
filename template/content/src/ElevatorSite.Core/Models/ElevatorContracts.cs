@@ -20,7 +20,7 @@ public partial class Settings : IErrorSettings, ISeoSettings, IOrganizationSetti
 /// <summary>Never shown to search engines.</summary>
 public partial class ErrorPage : IErrorPage;
 
-/// <summary>Its title and date, for its metadata.</summary>
+/// <summary>Its title, date and authors, for its metadata and Article structured data.</summary>
 public partial class ArticlePage : IArticlePage;
 
 /// <summary>The SEO tab, on every page type with it.</summary>

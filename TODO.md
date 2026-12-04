@@ -10,9 +10,9 @@ Add these to Core's `PageMetadataBuilder` and `_Metadata` view:
 - `og:locale`
 - `hreflang` alternates
 
-## 2. Structured data (schema.org)
+## 2. Structured data: property editor (phase 2)
 
-JSON-LD in each page's `<head>`, such as `Organization` and `WebSite` on the home page, `Article` on Article Pages and `BreadcrumbList`, so search engines understand the site. Core has none yet.
+Core's schema providers make WebSite, Organization, Article and BreadcrumbList structured data from the site's content. Add a property editor so SEO specialists can add their own items and correct the providers' (such as a business address, which isn't used anywhere else on the site), building on `feature/schema`'s Elevator Schema editor.
 
 ## 3. 301 redirects
 

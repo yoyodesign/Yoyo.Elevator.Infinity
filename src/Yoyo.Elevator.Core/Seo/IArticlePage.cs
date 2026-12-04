@@ -8,4 +8,7 @@ public interface IArticlePage : IPublishedContent
 	string Title { get; }
 
 	DateTime Date { get; }
+
+	/// <summary>Who wrote it, by name, for its <c>Article</c> structured data.</summary>
+	IEnumerable<IPublishedContent>? Authors { get; }
 }
