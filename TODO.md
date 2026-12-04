@@ -42,15 +42,11 @@ A language switcher for sites in more than one language, alongside the `hreflang
 
 Decide what to cache beyond Umbraco's published content cache, such as the header, navigation and footer, or whole responses.
 
-## 10. Password rules
-
-Stricter backoffice and member password rules in `appsettings.json` (`Umbraco:CMS:Security:UserPassword` and `MemberPassword`), such as a longer minimum length and requiring digits, upper and lower case and symbols.
-
-## 11. Review Elevator Next's app settings
+## 10. Review Elevator Next's app settings
 
 Go through all of Elevator Next's app settings for things to make defaults here, such as the backoffice timeout.
 
-## 12. Release
+## 11. Release
 
 - Release Yoyo.Elevator.Core 0.10.0. Generated sites need it for `Or`, Errors, SEO, social icons, scripts, site search, security headers, data protection keys, the Content Security Policy and the block label change for single-type block lists.
 - Bump the template's version and its Core package version, then release the template.

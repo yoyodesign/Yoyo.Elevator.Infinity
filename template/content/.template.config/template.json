@@ -62,7 +62,7 @@
 			"parameters": {
 				"defaultFormat": "N"
 			},
-			"replaces": "Elevator-Dev-Only-2026"
+			"replaces": "Dev-Only-2026"
 		},
 		"HttpsPort": {
 			"type": "generated",
