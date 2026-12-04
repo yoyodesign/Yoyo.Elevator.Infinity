@@ -54,7 +54,19 @@ Decide what to cache beyond Umbraco's published content cache, such as the heade
 
 A CSP package, so a site can set its Content Security Policy, including what editors' scripts (Google Tag Manager, cookie banners) need. Choose the package, such as Umbraco.Community.CSPManager, which lets admins manage the policy in the backoffice.
 
-## 13. Release
+## 13. Umbraco Forms textarea prevalue source
+
+A custom prevalue source type for Umbraco Forms where editors type the options into a textarea, one per line, instead of setting up a separate data source.
+
+## 14. Password rules
+
+Stricter backoffice and member password rules in `appsettings.json` (`Umbraco:CMS:Security:UserPassword` and `MemberPassword`), such as a longer minimum length and requiring digits, upper and lower case and symbols.
+
+## 15. Review Elevator Next's app settings
+
+Go through all of Elevator Next's app settings for things to make defaults here, such as the backoffice timeout.
+
+## 16. Release
 
 - Release Yoyo.Elevator.Core 0.10.0. Generated sites need it for `Or`, Errors, SEO, social icons, scripts, site search, security headers, data protection keys and the block label change for single-type block lists.
 - Bump the template's version and its Core package version, then release the template.
