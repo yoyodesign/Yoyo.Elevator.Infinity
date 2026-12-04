@@ -12,6 +12,8 @@ public sealed class SchemaComposer : IComposer
 {
 	public void Compose(IUmbracoBuilder builder)
 	{
+		builder.Services.AddTransient<ISchemaProvider, WebSiteSchemaProvider>();
+		builder.Services.AddTransient<ISchemaProvider, OrganizationSchemaProvider>();
 		builder.Services.AddTransient<ISchemaProvider, BreadcrumbListSchemaProvider>();
 	}
 }

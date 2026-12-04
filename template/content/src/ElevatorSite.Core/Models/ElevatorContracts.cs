@@ -1,5 +1,6 @@
 using Yoyo.Elevator.Errors;
 using Yoyo.Elevator.Media;
+using Yoyo.Elevator.Schema;
 using Yoyo.Elevator.Scripts;
 using Yoyo.Elevator.Search;
 using Yoyo.Elevator.Seo;
@@ -10,8 +11,11 @@ namespace ElevatorSite.Core.Models;
 // members it already has by name, so Core's features (registered by its own composers) can read the site's content.
 // Renaming one of those properties breaks the build here, rather than a feature quietly at runtime.
 
-/// <summary>The Errors tab's Not found page and Error page, for Core's error pages, and the SEO tab, for its metadata.</summary>
-public partial class Settings : IErrorSettings, ISeoSettings;
+/// <summary>
+/// The Errors tab's Not found page and Error page, for Core's error pages, the SEO tab, for its metadata, and the logo and
+/// social links, for the home page's Organization structured data.
+/// </summary>
+public partial class Settings : IErrorSettings, ISeoSettings, IOrganizationSettings;
 
 /// <summary>Never shown to search engines.</summary>
 public partial class ErrorPage : IErrorPage;

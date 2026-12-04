@@ -350,6 +350,8 @@ To change the markup, add your own `Views/Shared/_Metadata.cshtml`, which replac
 
 The `_Metadata` partial also renders the page's [schema.org](https://schema.org) structured data as JSON-LD, one `<script type="application/ld+json">` per item, so search engines understand the page (with Core's `<elevator-schema value="@Model" />`, which a replacement `_Metadata` should keep). Empty values are left out, and nothing is rendered when there are no items, or on pages hidden from search engines (which ignore it there). The items come from **schema providers** in Core:
 
+- **WebSite**, on the home page: the Settings **Site name** (or the home page's name without one) and the home page's URL, so search engines can show the name in results.
+- **Organization**, on the home page: the Site name and the home page's URL, the Settings **Logo**, and the Settings **Social links** as `sameAs`.
 - **BreadcrumbList**, for every page below Home: each page from Home down to the page, with its name and absolute URL.
 
 A provider is a class implementing `ISchemaProvider` (in `Yoyo.Elevator.Schema`), which returns a page's items made with `SchemaItem.Create`. Register your own in a composer with `builder.Services.AddTransient<ISchemaProvider, MyProvider>()`. To turn one of Core's off, remove it in a composer that composes after Core's:
@@ -432,7 +434,7 @@ New and republished pages are found about a minute after they're published.
 Elevator's own features live in the Yoyo.Elevator.Core package, so a fix or a change in best practice reaches every site with a package update. Core's composers set them up automatically. Core can't see this site's ModelsBuilder models, so it reads content through small interfaces of its own, and `Models/ElevatorContracts.cs` gives the models those interfaces, one line each:
 
 ```csharp
-public partial class Settings : IErrorSettings, ISeoSettings;
+public partial class Settings : IErrorSettings, ISeoSettings, IOrganizationSettings;
 ```
 
 The model already has the interface's properties by name, so there's nothing to implement. If a property is renamed, the build fails on that line, instead of the feature quietly stopping.
@@ -446,7 +448,7 @@ The model already has the interface's properties by name, so there's nothing to 
 | | `IArticlePage` (`Title`, `Date`) | Article Page |
 | | `IErrorPage` (no properties: never indexed) | Error Page |
 | | `IMediaDetails` (`AlternativeText`) | `IMediaDetailsComposition`, so Images and SVGs |
-| [Structured data](#structured-data) | None: the breadcrumbs come from the content tree | |
+| [Structured data](#structured-data) | `IOrganizationSettings` (`Logo`, `SocialLinks`) | Settings |
 | [Social icons](#footer) in the footer | None: set `SocialIconOptions` to change them | |
 | [Scripts](#scripts) | `IScript` (`ScriptName`, `ScriptCode`, `ScriptPosition`, `ApplyToDescendants`) | Script |
 | | `IScriptsPage` (`Scripts`) | `IScriptsComposition`, so every page type with the Scripts tab |
