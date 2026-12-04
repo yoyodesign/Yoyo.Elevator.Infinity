@@ -3,6 +3,7 @@ using Microsoft.AspNetCore.Razor.TagHelpers;
 using Microsoft.Extensions.Options;
 using Umbraco.Cms.Core.Models.PublishedContent;
 using Umbraco.Cms.Core.Routing;
+using Umbraco.Cms.Core.Security;
 using Umbraco.Cms.Core.Web;
 using Yoyo.Elevator.Scripts;
 using static Yoyo.Elevator.Core.Tests.Scripts.ScriptStubs;
@@ -33,12 +34,18 @@ public class ElevatorScriptsTagHelperTests
 		protected override IEnumerable<IPublishedContent> Ancestors(IPublishedContent page) => [];
 	}
 
-	private static TagHelperOutput Render(IPublishedContent? page)
+	/// <summary>A nonce service that always gives the same nonce, or none.</summary>
+	private sealed class Nonce(string? nonce) : ICspNonceService
+	{
+		public string? GetNonce() => nonce;
+	}
+
+	private static TagHelperOutput Render(IPublishedContent? page, string? nonce = null)
 	{
 		var context = new TagHelperContext("elevator-scripts", [], new Dictionary<object, object>(), "test");
 		var output = new TagHelperOutput("elevator-scripts", [], (_, _) => Task.FromResult<TagHelperContent>(new DefaultTagHelperContent()));
 
-		new ElevatorScriptsTagHelper(new OwnScripts(), new Accessor(page)) { Position = ScriptPosition.HeadStart }.Process(context, output);
+		new ElevatorScriptsTagHelper(new OwnScripts(), new Accessor(page), new Nonce(nonce)) { Position = ScriptPosition.HeadStart }.Process(context, output);
 		return output;
 	}
 
@@ -56,6 +63,12 @@ public class ElevatorScriptsTagHelperTests
 	public void Process_NameWithDoubleHyphens_CantEndTheCommentEarly() =>
 		Render(Page(Script("code", name: "A -- B")))
 			.Content.GetContent().ShouldBe("<!-- A  B -->\ncode\n<!-- /A  B -->\n");
+
+	[Fact]
+	public void Process_WithANonce_AddsItToScriptTagsWithoutOne() =>
+		Render(Page(Script("<SCRIPT async src=\"https://example.com/a.js\"></SCRIPT><STYLE>p{}</STYLE><script nonce=\"theirs\">b()</script><noscript><iframe></iframe></noscript>")), "abc")
+			.Content.GetContent().ShouldBe(
+				"<SCRIPT nonce=\"abc\" async src=\"https://example.com/a.js\"></SCRIPT><STYLE>p{}</STYLE><script nonce=\"theirs\">b()</script><noscript><iframe></iframe></noscript>\n");
 
 	[Fact]
 	public void Process_NoCurrentPage_RendersNothing()

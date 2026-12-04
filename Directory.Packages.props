@@ -15,6 +15,8 @@
 		<PackageVersion Include="Umbraco.Cms.Search.Core" Version="[17.2.0, 18.0.0)" />
 		<!-- Data protection keys in Umbraco's database, so sign-ins survive restarts and are shared between servers. -->
 		<PackageVersion Include="Umbraco.Community.DataProtection" Version="[17.0.1, 18.0.0)" />
+		<!-- Content Security Policy, managed in the backoffice. -->
+		<PackageVersion Include="Umbraco.Community.CSPManager" Version="[17.0.5, 18.0.0)" />
 		<!-- Security headers on every response. -->
 		<PackageVersion Include="NetEscapades.AspNetCore.SecurityHeaders" Version="1.3.1" />
 	</ItemGroup>
