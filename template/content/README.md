@@ -361,6 +361,37 @@ Scripts aren't added locally: `appsettings.Development.json` turns off `Elevator
 
 It all comes from Yoyo.Elevator.Core: `PageScripts` works out a page's scripts, and its `Get` can be overridden like `PageMetadataBuilder` (see [SEO and sharing](#seo-and-sharing)). To rename the positions, change the data type's options and `ScriptOptions.Positions` together.
 
+## Security
+
+Yoyo.Elevator.Core sets these up on every site:
+
+- **Security headers** on every response: `X-Frame-Options: SAMEORIGIN`, `X-Content-Type-Options: nosniff`, `Referrer-Policy: strict-origin-when-cross-origin`, and `Strict-Transport-Security` outside Development. Kestrel's `Server` header is left out; on IIS or Azure, remove IIS's own in `web.config`. To change them, compose after Core's `SecurityHeadersComposer` and call `builder.Services.AddSecurityHeaderPolicies(...)` with your own default policy (NetEscapades.AspNetCore.SecurityHeaders); the last one wins.
+- **Data protection keys** in Umbraco's database (Umbraco.Community.DataProtection), so sign-ins and form tokens survive restarts and work across deployment slots and servers. A site's first run, and its first after an upgrade that adds this, keeps its key in memory, so anyone who signs in then signs in again after the next restart.
+- **Content Security Policy**, managed in the backoffice's **CSP Management** section (Umbraco.Community.CSPManager). There's a policy for the front end and one for the backoffice. They're stored in each environment's database, so Umbraco Deploy doesn't transfer them. The first time a database's site starts with Elevator's CSP, Core gives the front end's policy the default below, turned on and enforced, unless it already has sources (`CspDefaultPolicy`). It never does it again, so admins' changes stay. The backoffice's policy stays off. Leave it off: it needs `'unsafe-inline'` and `'unsafe-eval'` anyway, and can break packages.
+
+  Each request has a nonce, which CSP Manager adds to `script-src`. The layout's `main.js`, Umbraco Forms' scripts and each `<script>` tag in editors' [scripts](#scripts) get it. With `'strict-dynamic'`, scripts those load, such as Google Tag Manager's tags, are trusted too, so a new tag needs no change to the policy. Browsers then ignore `'self'` and domains in `script-src`, so **every `<script>` in a view needs the nonce**: add `csp-manager-add-nonce="true"` to it. Inline styles get no nonce, since a nonce in `style-src` would block every `style` attribute.
+
+  The default has these sources. Add the domains the site's embeds and other tags need, such as `https://www.youtube-nocookie.com` in `frame-src`. Google Analytics with Google Signals or Ads features also needs `https://*.g.doubleclick.net` and `https://*.google.com` in `img-src` and `connect-src`:
+
+  | Directive | Sources | For |
+  |---|---|---|
+  | `default-src` | `'self'` | Anything not listed |
+  | `script-src` | `'self' 'strict-dynamic'` | `'self'` only for old browsers without `'strict-dynamic'` |
+  | `style-src` | `'self' 'unsafe-inline'` | Inline `style` attributes, from Forms and views |
+  | `img-src` | `'self' data: https://*.google-analytics.com https://*.googletagmanager.com` | Media, the form select's arrow, and Google Analytics 4 |
+  | `connect-src` | `'self' https://*.google-analytics.com https://*.analytics.google.com https://*.googletagmanager.com` | Google Analytics 4 and Tag Manager |
+  | `frame-src` | `'self'` | Embeds |
+  | `object-src` | `'none'` | No plugins |
+  | `base-uri` | `'self'` | |
+  | `form-action` | `'self'` | |
+  | `frame-ancestors` | `'self'` | Only this site frames its pages, such as the backoffice's preview |
+
+  It also turns on **Upgrade Insecure Requests**. It's enforced from the start, so a script, embed or image from another domain fails locally until its domain is added, and the browser's console says what was blocked. Each server's database starts with the same default, not your local policy, so give each server the domains you added locally (see [Setting up a server](#setting-up-a-server-qa-uat-live)). To start again from the default, import it in CSP Management (**…**, **Import…**):
+
+  ```
+  default-src 'self'; script-src 'self' 'strict-dynamic'; style-src 'self' 'unsafe-inline'; img-src 'self' data: https://*.google-analytics.com https://*.googletagmanager.com; connect-src 'self' https://*.google-analytics.com https://*.analytics.google.com https://*.googletagmanager.com; frame-src 'self'; object-src 'none'; base-uri 'self'; form-action 'self'; frame-ancestors 'self'; upgrade-insecure-requests
+  ```
+
 ## Search
 
 The **Search Page** searches its site's content. Its form submits to the page itself, as does the header's Search button when it's picked on Settings (see [Layout and header](#layout-and-header)), with what was searched for in `?q=`, and the results show a page at a time (`?page=2`), with the same page links as the [Article List](#article-list). Its **Results** tab has **Results per page**, 10 when empty. Each result is the page's card heading (its Listing heading, an Article Page's title, or its name), linking to it, and its Meta description or Listing summary. The form and results are styled in `src/ElevatorSite.UI/src/styles/search.css` (`.search`).
@@ -441,6 +472,7 @@ The settings are in `src/ElevatorSite.Web/appsettings.json`. `appsettings.Develo
    - `Umbraco:CMS:WebRouting:UmbracoApplicationUrl`: the site's public URL, which licence validation needs.
    - `Elevator:Seo:AllowIndexing`: `false` on QA and UAT, so search engines leave them out. Live needs nothing, because it's on by default.
    - `Elevator:Scripts:Enabled`: `false` on QA and UAT unless the client wants their tracking tested there, so test visits stay out of their analytics. Live needs nothing.
+3. **In each environment's backoffice**, give its [Content Security Policy](#security) the domains you added locally: in CSP Management, **…**, **Import…** the `Content-Security-Policy` header value from your local site (without its `'nonce-…'`). Do it before the site goes live there, since the policy is enforced. To try a change without blocking anything, turn on **Report Only**, and the browser's console lists what it would block.
 
 All environments share the `Deploy:Settings:ApiSecret` in `appsettings.json`, which was generated when this site was created. Keep it the same everywhere.
 
