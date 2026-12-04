@@ -1,0 +1,32 @@
+/*
+	The Text & Media component: its media (.text-media__media) beside its text and buttons (.text-media__content), on
+	the page rather than in a box like the Promo. The media is on the left, or on the right with
+	.text-media--media-right, and above the text on smaller screens. Its first button is a primary button.
+*/
+@layer components {
+	.text-media {
+		@apply grid items-center gap-8 sm:gap-12 lg:grid-cols-2;
+	}
+
+	.text-media--media-right .text-media__media {
+		@apply lg:order-last;
+	}
+
+	/* Without media, the text has the whole width, at a comfortable reading width. */
+	.text-media__content:only-child {
+		@apply max-w-3xl lg:col-span-2;
+	}
+
+	.text-media__media img,
+	.text-media__media video {
+		@apply aspect-square object-cover sm:aspect-[4/3];
+	}
+
+	.text-media__content {
+		@apply flex flex-col gap-5;
+	}
+
+	.text-media__links {
+		@apply flex flex-wrap gap-3;
+	}
+}
