@@ -1,3 +1,4 @@
+using System.Globalization;
 using Microsoft.AspNetCore.Http;
 using Microsoft.Extensions.Options;
 using Umbraco.Cms.Core.Models;
@@ -37,7 +38,10 @@ public class PageMetadataBuilder(IOptions<SeoOptions> options)
 			SharingDescription: (seo?.SharingDescription).Or(description),
 			SharingImage: SharingImage(page) ?? settings?.DefaultSharingImage,
 			Type: Type(page),
-			SiteName: siteName);
+			SiteName: siteName,
+			PublishedTime: PublishedTime(page),
+			Locale: Locale(page),
+			Alternates: Alternates(page));
 	}
 
 	/// <summary>The page's site settings.</summary>
@@ -81,6 +85,34 @@ public class PageMetadataBuilder(IOptions<SeoOptions> options)
 
 	/// <summary>The Open Graph type: "article" for an article, otherwise "website".</summary>
 	protected virtual string Type(IPublishedContent page) => page is IArticlePage ? "article" : "website";
+
+	/// <summary>An article's Date, as <c>article:published_time</c>, or null for other pages and an article without one.</summary>
+	protected virtual string? PublishedTime(IPublishedContent page) => (page as IArticlePage)?.Date.ToIsoUtc();
+
+	/// <summary>
+	/// The page's locale for <c>og:locale</c>, e.g. en_GB: the request's culture, which Umbraco sets to the page's.
+	/// </summary>
+	protected virtual string Locale(IPublishedContent page) => CultureInfo.CurrentCulture.Name.Replace('-', '_');
+
+	/// <summary>
+	/// The page in each language it's published in, itself included, for <c>hreflang</c>. Empty for a page in one
+	/// language (or none: invariant content), where alternates say nothing.
+	/// </summary>
+	protected virtual IReadOnlyList<PageAlternate> Alternates(IPublishedContent page)
+	{
+		List<PageAlternate> alternates =
+		[
+			.. page.Cultures.Keys
+				.Where(culture => culture.IsNotEmpty())
+				.Select(culture => new PageAlternate(culture, CultureUrl(page, culture)))
+				.Where(alternate => Uri.IsWellFormedUriString(alternate.Url, UriKind.Absolute)),
+		];
+
+		return alternates.Count > 1 ? alternates : [];
+	}
+
+	/// <summary>The page's absolute URL in the culture, or "#" when it has none there.</summary>
+	protected virtual string CultureUrl(IPublishedContent page, string culture) => page.Url(culture, UrlMode.Absolute);
 
 	/// <summary>
 	/// The page's own absolute URL, with only the query string parameters in

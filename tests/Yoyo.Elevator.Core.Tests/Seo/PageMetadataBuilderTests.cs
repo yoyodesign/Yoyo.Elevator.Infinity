@@ -1,3 +1,4 @@
+using System.Globalization;
 using Microsoft.AspNetCore.Http;
 using Microsoft.Extensions.Options;
 using Umbraco.Cms.Core.Models.PublishedContent;
@@ -18,6 +19,10 @@ public class PageMetadataBuilderTests
 		protected override string GetSiteName(IPublishedContent page) => "Site";
 
 		protected override string CanonicalUrl(IPublishedContent page, HttpRequest request) => "https://example.com/page/";
+
+		// The page has no URL in Welsh.
+		protected override string CultureUrl(IPublishedContent page, string culture) =>
+			culture == "cy-GB" ? "#" : $"https://example.com/{culture.ToLowerInvariant()}/page/";
 	}
 
 	private static PageMetadata Build(IPublishedContent page, ISeoSettings? settings = null, bool allowIndexing = true) =>
@@ -103,4 +108,48 @@ public class PageMetadataBuilderTests
 	[Fact]
 	public void Build_Robots_IndexingOff_IsNoIndexOnEveryPage() =>
 		Build(Page<ISeoPage>(), allowIndexing: false).Robots.ShouldBe("noindex");
+
+	[Fact]
+	public void Build_PublishedTime_IsAnArticlesDateInUtc()
+	{
+		Build(Page<ISeoListingArticle>(("Title", "Article title"), ("Date", new DateTime(2026, 11, 2)))).PublishedTime.ShouldBe("2026-11-02T00:00:00Z");
+		Build(Page<ISeoListingArticle>(("Title", "Article title"), ("Date", default(DateTime)))).PublishedTime.ShouldBeNull();
+		Build(Page<ISeoPage>()).PublishedTime.ShouldBeNull();
+	}
+
+	[Fact]
+	public void Build_Locale_IsTheCurrentCultureWithAnUnderscore()
+	{
+		var culture = CultureInfo.CurrentCulture;
+		try
+		{
+			CultureInfo.CurrentCulture = new CultureInfo("en-GB");
+			Build(Page<ISeoPage>()).Locale.ShouldBe("en_GB");
+		}
+		finally
+		{
+			CultureInfo.CurrentCulture = culture;
+		}
+	}
+
+	[Fact]
+	public void Build_PageInSeveralLanguages_HasAnAlternateForEachWithAUrl()
+	{
+		var alternates = Build(Page<ISeoPage>(("Cultures", Cultures("en-GB", "fr-FR", "cy-GB")))).Alternates;
+
+		alternates.ShouldBe(
+		[
+			new PageAlternate("en-GB", "https://example.com/en-gb/page/"),
+			new PageAlternate("fr-FR", "https://example.com/fr-fr/page/"),
+		]);
+	}
+
+	[Fact]
+	public void Build_PageInOneLanguageOrNone_HasNoAlternates()
+	{
+		Build(Page<ISeoPage>(("Cultures", Cultures("en-GB")))).Alternates.ShouldBeEmpty();
+		Build(Page<ISeoPage>(("Cultures", Cultures("en-GB", "cy-GB")))).Alternates.ShouldBeEmpty();
+		Build(Page<ISeoPage>(("Cultures", Cultures("")))).Alternates.ShouldBeEmpty();
+		Build(Page<ISeoPage>()).Alternates.ShouldBeEmpty();
+	}
 }

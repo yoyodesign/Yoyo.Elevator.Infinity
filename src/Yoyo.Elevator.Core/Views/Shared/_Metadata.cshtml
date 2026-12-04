@@ -1,7 +1,7 @@
 @*
-	The page's metadata, in <head>: its title, description, canonical URL and robots, and the Open Graph tags for
-	sharing, from PageMetadataBuilder, which applies the fallbacks, then its structured data, from the schema providers
-	(see ISchemaProvider). Empty values are left out. A site can replace this partial with its own
+	The page's metadata, in <head>: its title, description, canonical URL, language alternates and robots, and the Open
+	Graph tags for sharing, from PageMetadataBuilder, which applies the fallbacks, then its structured data, from the
+	schema providers (see ISchemaProvider). Empty values are left out. A site can replace this partial with its own
 	Views/Shared/_Metadata.cshtml.
 	<partial name="_Metadata" />
 *@
@@ -25,6 +25,10 @@
 	<meta name="description" content="@metadata.Description" />
 }
 <link rel="canonical" href="@metadata.CanonicalUrl" />
+@foreach (var alternate in metadata.Alternates)
+{
+	<link rel="alternate" hreflang="@alternate.Culture" href="@alternate.Url" />
+}
 @if (metadata.Robots.IsNotEmpty())
 {
 	<meta name="robots" content="@metadata.Robots" />
@@ -32,12 +36,17 @@
 
 <meta property="og:type" content="@metadata.Type" />
 <meta property="og:site_name" content="@metadata.SiteName" />
+<meta property="og:locale" content="@metadata.Locale" />
 <meta property="og:title" content="@metadata.SharingTitle" />
 @if (metadata.SharingDescription.IsNotEmpty())
 {
 	<meta property="og:description" content="@metadata.SharingDescription" />
 }
 <meta property="og:url" content="@metadata.CanonicalUrl" />
+@if (metadata.PublishedTime is not null)
+{
+	<meta property="article:published_time" content="@metadata.PublishedTime" />
+}
 @* Only images: sharing sites don't show SVGs. *@
 @if (image?.Content.ContentType.Alias == Constants.Conventions.MediaTypes.Image)
 {

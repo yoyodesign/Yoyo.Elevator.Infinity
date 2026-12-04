@@ -315,7 +315,7 @@ The Styles menu is the `elevatorStyleMenu` toolbar kind from Yoyo.Elevator.Core.
 
 Every page type has the **SEO Composition** (`seoComposition`), which adds an **SEO** tab. Its **Search** group holds the Meta title, Meta description, Hide from search engines and Don't follow links. Its **Sharing** group holds the Sharing title, Sharing description and Sharing image. The **SEO** tab of [Settings](#pages-and-shared-content) holds the site's Title format, Default description and Default sharing image.
 
-The `_Metadata` partial, in the layout's `<head>`, renders the page's `<title>`, meta description, canonical link, robots meta tag and Open Graph tags (with `twitter:card`), leaving out empty ones. It all comes from Yoyo.Elevator.Core (see [Core features](#core-features)): its `PageMetadataBuilder` works them out with these fallbacks:
+The `_Metadata` partial, in the layout's `<head>`, renders the page's `<title>`, meta description, canonical link, `hreflang` alternates, robots meta tag and Open Graph tags (with `og:locale`, an article's `article:published_time` and `twitter:card`), leaving out empty ones. It all comes from Yoyo.Elevator.Core (see [Core features](#core-features)): its `PageMetadataBuilder` works them out with these fallbacks:
 
 | Field | From |
 |---|---|
@@ -326,6 +326,9 @@ The `_Metadata` partial, in the layout's `<head>`, renders the page's `<title>`,
 | Sharing image | Sharing image, then the Listing image, then the Default sharing image, with its Alternative text as `og:image:alt` and `twitter:image:alt` |
 | Canonical URL | The page's own absolute URL, keeping only the query string parameters in `SeoOptions.CanonicalQueryParameters`: the Article List's `page`, added in `SiteComposer`. Add a parameter there when a new component's or page type's parameter should make a page of its own. Editors can't change it, because a mistaken canonical URL takes a page out of search results |
 | Robots | `noindex` when the page is hidden from search engines, is an Error Page, or `Elevator:Seo:AllowIndexing` is off, and `nofollow` when its links aren't to be followed |
+| Locale (`og:locale`) | The page's culture, e.g. `en_US`, which Umbraco sets for each request |
+| Published time | An Article Page's Date, in UTC (left out without one) |
+| Alternates (`hreflang`) | The page in each language it's published in, itself included, each with its absolute URL. Only on pages in more than one language |
 
 Each field's fallbacks are a method of `PageMetadataBuilder`. To make a page type use one of its own properties, such as its heading as its title, override that method in a subclass, and register the subclass in a composer that composes after Core's:
 

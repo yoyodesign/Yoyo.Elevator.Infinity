@@ -3,6 +3,7 @@ using Umbraco.Cms.Core;
 using Umbraco.Cms.Core.Models.PublishedContent;
 using Umbraco.Cms.Core.Routing;
 using Umbraco.Extensions;
+using Yoyo.Elevator.Extensions;
 using Yoyo.Elevator.Seo;
 
 namespace Yoyo.Elevator.Schema;
@@ -35,25 +36,18 @@ public sealed class ArticleSchemaProvider(IPublishedUrlProvider urlProvider) : I
 			article.Authors?.Select(author => author.Name)) is { } item ? [item] : [];
 	}
 
-	/// <summary>
-	/// The article, with its dates as ISO 8601 in UTC (Umbraco keeps its own dates in UTC, and a date picker's has no time
-	/// zone) and each author as a <c>Person</c>.
-	/// </summary>
+	/// <summary>The article, with its dates as ISO 8601 in UTC and each author as a <c>Person</c>.</summary>
 	internal static SchemaItem? Create(string headline, string url, DateTime published, DateTime modified, string? image, IEnumerable<string>? authors) =>
 		SchemaItem.Create("Article", new JsonObject
 		{
 			["headline"] = headline,
 			["url"] = url,
-			["datePublished"] = Date(published),
-			["dateModified"] = Date(modified),
+			["datePublished"] = published.ToIsoUtc(),
+			["dateModified"] = modified.ToIsoUtc(),
 			["image"] = image,
 			["author"] = new JsonArray(
 			[
 				.. (authors ?? []).Select(name => new JsonObject { ["@type"] = "Person", ["name"] = name }),
 			]),
 		});
-
-	/// <summary>An unset date (as an Article Page's Date is before it's chosen) is left out.</summary>
-	private static string? Date(DateTime date) =>
-		date == default ? null : (date.Kind == DateTimeKind.Local ? date.ToUniversalTime() : date).ToString("yyyy-MM-dd'T'HH:mm:ss'Z'");
 }
