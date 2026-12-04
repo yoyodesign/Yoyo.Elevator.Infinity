@@ -2,11 +2,7 @@
 
 What's left before the next release, in order. Plan each item before building it, and commit each one on its own.
 
-## 1. Card base model in Core
-
-Move `Card` and `ToCard()` from the template into Yoyo.Elevator.Core, as a base model a project can extend with its own fields. `ToCard()` can build on Core's `IListingPage` and `IArticlePage` contracts. `_Card.cshtml` stays in the template, since it's design.
-
-## 2. SEO extras in Core
+## 1. SEO extras in Core
 
 Add these to Core's `PageMetadataBuilder` and `_Metadata` view:
 
@@ -14,51 +10,47 @@ Add these to Core's `PageMetadataBuilder` and `_Metadata` view:
 - `og:locale`
 - `hreflang` alternates
 
-## 3. Structured data (schema.org)
+## 2. Structured data (schema.org)
 
 JSON-LD in each page's `<head>`, such as `Organization` and `WebSite` on the home page, `Article` on Article Pages and `BreadcrumbList`, so search engines understand the site. Core has none yet.
 
-## 4. 301 redirects
+## 3. 301 redirects
 
 Redirects that editors manage, such as old site URLs after a migration. Umbraco already redirects a page's old URL when it's renamed or moved, but not URLs it never had. Decide whether to build them into Core or use a package.
 
-## 5. Responsive images
+## 4. Responsive images
 
 `<picture>` with `srcset` at several sizes, named crops and modern formats (WebP, AVIF), so each image is served at the size it's shown. The site serves one size of each image today (800 pixels wide on cards, 1,600 in the Gallery).
 
-## 6. Email senders
+## 5. Email senders
 
 A Microsoft Graph email sender, so Umbraco Forms' emails and password resets send without SMTP, and a sender that writes emails to the log, for development.
 
-## 7. Theming
+## 6. Theming
 
 A colour theme setting for components and pages, such as a dark band. Plan it with the design.
 
-## 8. YouTube and Vimeo media types
+## 7. YouTube and Vimeo media types
 
 Media types for YouTube and Vimeo videos, so editors pick a video rather than paste embed code, with an embed that loads the player only when it's played, for speed and privacy.
 
-## 9. Language picker
+## 8. Language picker
 
 A language switcher for sites in more than one language, alongside the `hreflang` alternates in the SEO extras.
 
-## 10. Caching
+## 9. Caching
 
 Decide what to cache beyond Umbraco's published content cache, such as the header, navigation and footer, or whole responses.
 
-## 11. Umbraco Forms textarea prevalue source
-
-A custom prevalue source type for Umbraco Forms where editors type the options into a textarea, one per line, instead of setting up a separate data source.
-
-## 12. Password rules
+## 10. Password rules
 
 Stricter backoffice and member password rules in `appsettings.json` (`Umbraco:CMS:Security:UserPassword` and `MemberPassword`), such as a longer minimum length and requiring digits, upper and lower case and symbols.
 
-## 13. Review Elevator Next's app settings
+## 11. Review Elevator Next's app settings
 
 Go through all of Elevator Next's app settings for things to make defaults here, such as the backoffice timeout.
 
-## 14. Release
+## 12. Release
 
 - Release Yoyo.Elevator.Core 0.10.0. Generated sites need it for `Or`, Errors, SEO, social icons, scripts, site search, security headers, data protection keys, the Content Security Policy and the block label change for single-type block lists.
 - Bump the template's version and its Core package version, then release the template.

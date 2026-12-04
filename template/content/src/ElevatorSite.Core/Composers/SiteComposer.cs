@@ -1,4 +1,5 @@
 using ElevatorSite.Core.Articles;
+using ElevatorSite.Core.Forms;
 using ElevatorSite.Core.Models;
 using Microsoft.Extensions.DependencyInjection;
 using Umbraco.Cms.Core.Composing;
@@ -6,6 +7,7 @@ using Umbraco.Cms.Core.DependencyInjection;
 using Umbraco.Cms.Search.Core.DependencyInjection;
 using Umbraco.Cms.Search.Provider.Examine.Configuration;
 using Umbraco.Cms.Search.Provider.Examine.DependencyInjection;
+using Umbraco.Forms.Core.Providers.Extensions;
 using Yoyo.Elevator.Search;
 using Yoyo.Elevator.Seo;
 using SearchConstants = Umbraco.Cms.Search.Core.Constants;
@@ -51,5 +53,8 @@ public sealed class SiteComposer : IComposer
 			new("pages", "Search_Filters_Pages", "Pages", [HomePage.ModelTypeAlias, ContentPage.ModelTypeAlias, ArticleListingPage.ModelTypeAlias]),
 			new("articles", "Search_Filters_Articles", "Articles", [ArticlePage.ModelTypeAlias]),
 		]));
+
+		// Umbraco Forms' "List of values" prevalue source: a list's values typed in, one per line.
+		builder.FormsFieldPreValueSources().Add<ListOfValuesPrevalueSource>();
 	}
 }

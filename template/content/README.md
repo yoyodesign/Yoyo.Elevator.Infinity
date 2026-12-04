@@ -145,6 +145,8 @@ Forms renders with its default theme, which ships inside the Forms package. Avoi
 
 The default settings for new forms are in `appsettings.json` under `Umbraco:Forms`: no Forms stylesheet, entries kept for 30 days, and optional fields marked "(optional)". Old form versions are deleted after 90 days, matching Umbraco's content history.
 
+For a list field (a dropdown, checkboxes or radio buttons), the **List of values** prevalue source lets editors type its values in, one per line: `value`, or `value, label` when the label differs, e.g. `uk, United Kingdom`. Put a value with a comma in double quotes, as in CSV: `"a,b,c", A, B, C` has the value `a,b,c` and the label `A, B, C`. Create one under Forms > Prevalue sources, then choose it on the field. It's `ElevatorSite.Core/Forms/ListOfValuesPrevalueSource.cs`, registered in `SiteComposer`.
+
 ### Cards
 
 Render a card, a heading that links somewhere with an optional image, description, date and tags, with the `_Card` partial, and a grid of them with `_CardList`. Their models are in `ElevatorSite.Core/Cards`: a `Card` for each, and a `CardListViewModel` for the list, whose `HeadingElement` (`"h2"` unless you give one) is used for every card's heading, e.g. `"h3"` under a component's own heading, or `"p"` when the cards shouldn't add headings to the page:
