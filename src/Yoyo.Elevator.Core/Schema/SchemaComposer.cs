@@ -1,0 +1,17 @@
+using Microsoft.Extensions.DependencyInjection;
+using Umbraco.Cms.Core.Composing;
+using Umbraco.Cms.Core.DependencyInjection;
+
+namespace Yoyo.Elevator.Schema;
+
+/// <summary>
+/// Elevator's schema providers, whose items <c>&lt;elevator-schema&gt;</c> renders. Umbraco runs it automatically. See
+/// <see cref="ISchemaProvider"/> to add a site's own or remove one of these.
+/// </summary>
+public sealed class SchemaComposer : IComposer
+{
+	public void Compose(IUmbracoBuilder builder)
+	{
+		builder.Services.AddTransient<ISchemaProvider, BreadcrumbListSchemaProvider>();
+	}
+}

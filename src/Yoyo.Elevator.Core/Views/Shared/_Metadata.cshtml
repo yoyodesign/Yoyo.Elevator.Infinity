@@ -1,7 +1,8 @@
 @*
 	The page's metadata, in <head>: its title, description, canonical URL and robots, and the Open Graph tags for
-	sharing, from PageMetadataBuilder, which applies the fallbacks. Empty values are left out. A site can replace this
-	partial with its own Views/Shared/_Metadata.cshtml.
+	sharing, from PageMetadataBuilder, which applies the fallbacks, then its structured data, from the schema providers
+	(see ISchemaProvider). Empty values are left out. A site can replace this partial with its own
+	Views/Shared/_Metadata.cshtml.
 	<partial name="_Metadata" />
 *@
 @inherits Umbraco.Cms.Web.Common.Views.UmbracoViewPage
@@ -11,6 +12,7 @@
 @using Yoyo.Elevator.Extensions
 @using Yoyo.Elevator.Media
 @using Yoyo.Elevator.Seo
+@addTagHelper *, Yoyo.Elevator.Core
 @inject PageMetadataBuilder MetadataBuilder
 @{
 	var metadata = MetadataBuilder.Build(Model, Context.Request);
@@ -49,3 +51,5 @@
 	}
 }
 <meta name="twitter:card" content="@(image is null ? "summary" : "summary_large_image")" />
+
+<elevator-schema value="@Model" />

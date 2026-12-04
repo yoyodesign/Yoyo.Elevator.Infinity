@@ -346,6 +346,25 @@ public sealed class SeoOverridesComposer : IComposer
 
 To change the markup, add your own `Views/Shared/_Metadata.cshtml`, which replaces Core's. Start from a copy of Core's (`src/Yoyo.Elevator.Core/Views/Shared/_Metadata.cshtml` in the Elevator Forever repo), so you keep its tags.
 
+### Structured data
+
+The `_Metadata` partial also renders the page's [schema.org](https://schema.org) structured data as JSON-LD, one `<script type="application/ld+json">` per item, so search engines understand the page (with Core's `<elevator-schema value="@Model" />`, which a replacement `_Metadata` should keep). Empty values are left out, and nothing is rendered when there are no items, or on pages hidden from search engines (which ignore it there). The items come from **schema providers** in Core:
+
+- **BreadcrumbList**, for every page below Home: each page from Home down to the page, with its name and absolute URL.
+
+A provider is a class implementing `ISchemaProvider` (in `Yoyo.Elevator.Schema`), which returns a page's items made with `SchemaItem.Create`. Register your own in a composer with `builder.Services.AddTransient<ISchemaProvider, MyProvider>()`. To turn one of Core's off, remove it in a composer that composes after Core's:
+
+```csharp
+[ComposeAfter(typeof(SchemaComposer))]
+public sealed class SchemaOverridesComposer : IComposer
+{
+	public void Compose(IUmbracoBuilder builder) =>
+		builder.Services.Remove(builder.Services.First(service => service.ImplementationType == typeof(BreadcrumbListSchemaProvider)));
+}
+```
+
+### Search engines and crawlers
+
 **Turn off `Elevator:Seo:AllowIndexing` on QA and UAT**, in their own settings or with `Elevator__Seo__AllowIndexing=false`, so test sites stay out of search engines.
 
 **`/sitemap.xml`** lists every published page of the site with a template, so Settings and the Shared folder's people and tags are left out, and so are pages hidden from search engines. Each has its absolute URL and the date it was last updated. It's empty when `AllowIndexing` is off. It's a route, Core's `Sitemap`, so it needs no page or template. In a multi-site install, each domain gets its own site's pages.
@@ -427,6 +446,7 @@ The model already has the interface's properties by name, so there's nothing to 
 | | `IArticlePage` (`Title`, `Date`) | Article Page |
 | | `IErrorPage` (no properties: never indexed) | Error Page |
 | | `IMediaDetails` (`AlternativeText`) | `IMediaDetailsComposition`, so Images and SVGs |
+| [Structured data](#structured-data) | None: the breadcrumbs come from the content tree | |
 | [Social icons](#footer) in the footer | None: set `SocialIconOptions` to change them | |
 | [Scripts](#scripts) | `IScript` (`ScriptName`, `ScriptCode`, `ScriptPosition`, `ApplyToDescendants`) | Script |
 | | `IScriptsPage` (`Scripts`) | `IScriptsComposition`, so every page type with the Scripts tab |
