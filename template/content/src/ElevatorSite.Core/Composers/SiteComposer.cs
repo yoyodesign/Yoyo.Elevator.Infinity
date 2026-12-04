@@ -4,6 +4,7 @@ using ElevatorSite.Core.Models;
 using Microsoft.Extensions.DependencyInjection;
 using Umbraco.Cms.Core.Composing;
 using Umbraco.Cms.Core.DependencyInjection;
+using Umbraco.Cms.Core.Notifications;
 using Umbraco.Cms.Search.Core.DependencyInjection;
 using Umbraco.Cms.Search.Provider.Examine.Configuration;
 using Umbraco.Cms.Search.Provider.Examine.DependencyInjection;
@@ -41,6 +42,9 @@ public sealed class SiteComposer : IComposer
 		]);
 
 		builder.Services.AddTransient<ArticleSearch>();
+
+		// An Article Page saved without a Date gets today's.
+		builder.AddNotificationHandler<ContentSavingNotification, ArticleDateDefault>();
 
 		// Core's page metadata keeps the Article List's page in canonical URLs, so /news/?page=2 is a page of its own. Add a
 		// component's or page type's query string parameter here when it should make a page of its own.
