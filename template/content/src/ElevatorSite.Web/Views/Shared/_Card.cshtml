@@ -7,11 +7,8 @@
 @model Card
 
 <article class="card">
-	@* Resized for a card, with its Alternative text. *@
-	@if (Model.Image is not null)
-	{
-		<img class="card__image" src="@Model.Image.GetCropUrl(width: 800)" alt="@((Model.Image.Content as IMediaDetailsComposition)?.AlternativeText ?? "")" loading="lazy" />
-	}
+	@* Cropped to 16:9 around its focal point, at the width a card is shown: a quarter, a third, half or all of the screen. *@
+	<elevator-image value="@Model.Image" aspect-ratio="16/9" class="card__image" sizes="auto, (min-width: 96rem) 25vw, (min-width: 64rem) 33vw, (min-width: 40rem) 50vw, 100vw" />
 
 	@* A heading with only an element: the tag helper renders the link in it. *@
 	<elevator-heading value="new Heading(string.Empty, Model.HeadingElement)" class="card__heading">

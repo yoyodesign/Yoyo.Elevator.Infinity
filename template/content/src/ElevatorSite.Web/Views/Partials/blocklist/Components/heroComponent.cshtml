@@ -19,11 +19,14 @@
 		}
 	</div>
 
-	@* The background is decorative, so an image has no alt text and a video plays silently on a loop. *@
+	@*
+		The background is decorative, so an image has no alt text and a video plays silently on a loop. It's at the top of the
+		page, so the image loads straight away.
+	*@
 	@switch (Model.Content.Media?.Content)
 	{
 		case Image or UmbracoMediaVectorGraphics:
-			<img class="hero__media" src="@Model.Content.Media.MediaUrl()" alt="" />
+			<elevator-image value="@Model.Content.Media" class="hero__media" alt="" loading="eager" fetchpriority="high" />
 			break;
 
 		case UmbracoMediaVideo:

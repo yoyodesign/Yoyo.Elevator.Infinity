@@ -24,7 +24,7 @@
 
 				<li class="gallery__slide">
 					<figure>
-						<img src="@media.GetCropUrl(width: 1600)" alt="@(image.AlternativeText ?? "")" loading="lazy" />
+						<elevator-image value="@media" aspect-ratio="16/9" />
 						@if (image.Credit.IsNotEmpty())
 						{
 							<figcaption class="gallery__caption">@image.Credit</figcaption>

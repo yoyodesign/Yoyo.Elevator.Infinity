@@ -14,12 +14,8 @@
 <figure class="media">
 	@switch (Model.Content)
 	{
-		case Image image:
-			<img src="@Model.MediaUrl()" alt="@(image.AlternativeText ?? "")" width="@image.UmbracoWidth" height="@image.UmbracoHeight" loading="lazy" />
-			break;
-
-		case UmbracoMediaVectorGraphics svg:
-			<img src="@Model.MediaUrl()" alt="@(svg.AlternativeText ?? "")" loading="lazy" />
+		case Image or UmbracoMediaVectorGraphics:
+			<elevator-image value="@Model" />
 			break;
 
 		case UmbracoMediaVideo:

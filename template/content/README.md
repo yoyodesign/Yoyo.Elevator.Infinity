@@ -125,6 +125,16 @@ To check for rich text yourself, use `IsEmpty()` and `IsNotEmpty()`, which work 
 
 An Elevator Icon Picker data type picks from `/assets/icons.svg` unless its **Sprite** setting names another file, such as a separate `social.svg` for a smaller set of icons. Only the icon's name is saved, so moving a sprite means changing the data type, not the content.
 
+**`<elevator-image>`** renders an image from a Media Picker as an `<img>` in WebP at several widths (400, 800, 1,200, 1,600 and 2,400 pixels, never wider than the original), so the browser loads the smallest that fills the space it's shown in. It has `width` and `height`, so the page doesn't jump as it loads, its Alternative text and `loading="lazy"`; an `alt` or `loading` of your own wins, and other attributes are passed through. An SVG is rendered as it is, and nothing is rendered without media. Give an `aspect-ratio` to crop it around its focal point, or a `crop` to use one of the Image Cropper's crops, which editors can adjust on each image in the media library (add crops to the **Image Cropper** data type; an image without that crop falls back to the aspect ratio). `sizes` tells the browser how wide it's shown, and is the image's own width by default (`auto`) where the browser supports that, or the screen's:
+
+```cshtml
+<elevator-image value="@Model.Image" aspect-ratio="16/9" sizes="auto, (min-width: 64rem) 33vw, 100vw" />
+<elevator-image value="@Model.Photo" crop="square" />
+<elevator-image value="@Model.Background" alt="" loading="eager" fetchpriority="high" />
+```
+
+Use it for every image from the media library, rather than `<img>` and `GetCropUrl`. Cards, the Hero, the Gallery and the `_Media` partial all do.
+
 ### Writing views
 
 - **Reduce nesting as much as possible.** Return early instead of wrapping the markup in an `@if`: `@if (Model.Content.Text.IsEmpty()) { return; }`, then the markup. Use a `@{ }` block only when a view needs code of its own.
@@ -158,7 +168,7 @@ Render a card, a heading that links somewhere with an optional image, descriptio
 <partial name="_CardList" model="cards" />
 ```
 
-`ToCard()` makes a page's card from its [Listing tab](#pages-and-shared-content): its Listing heading (or name), Listing summary and Listing image, with an Article Page's date and tags. The Article List, the Cards component and the main navigation's promos all use it. A card's image is resized to 800 pixels wide, loads lazily, and has its Alternative text (see [media](#pages-and-shared-content)).
+`ToCard()` makes a page's card from its [Listing tab](#pages-and-shared-content): its Listing heading (or name), Listing summary and Listing image, with an Article Page's date and tags. The Article List, the Cards component and the main navigation's promos all use it. A card's image is cropped to 16:9 around its focal point, loads lazily, and has its Alternative text (see [`<elevator-image>`](#views-and-elevator-tag-helpers)).
 
 A card is a white box with a thin border and rounded corners, its image filling its top at 16:9, its tags as small grey pills, and a shadow when it's hovered. The whole card is its link's target. Their styles are in `src/ElevatorSite.UI/src/styles/card.css` (`.card-list`, `.card` and its `.card__…` parts). `_CardList` renders nothing when there are no cards.
 
