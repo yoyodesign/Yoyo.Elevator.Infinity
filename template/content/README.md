@@ -368,6 +368,8 @@ public sealed class SchemaOverridesComposer : IComposer
 
 ### Search engines and crawlers
 
+**Each page has one URL, with a trailing slash.** Umbraco writes every URL with one (`Umbraco:CMS:RequestHandler:AddTrailingSlash`, on by default), and Core's `TrailingSlashComposer` redirects (301) the same URL without it, keeping the query string: `/news?page=2` goes to `/news/?page=2`. Files (a last segment with a dot, such as `/sitemap.xml`), `/umbraco`, `/App_Plugins` and `/.well-known` are left alone. It's off whenever `AddTrailingSlash` is.
+
 **Turn off `Elevator:Seo:AllowIndexing` on QA and UAT**, in their own settings or with `Elevator__Seo__AllowIndexing=false`, so test sites stay out of search engines.
 
 **`/sitemap.xml`** lists every published page of the site with a template, so Settings and the Shared folder's people and tags are left out, and so are pages hidden from search engines. Each has its absolute URL and the date it was last updated. It's empty when `AllowIndexing` is off. It's a route, Core's `Sitemap`, so it needs no page or template. In a multi-site install, each domain gets its own site's pages.
