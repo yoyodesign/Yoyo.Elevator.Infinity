@@ -1,9 +1,15 @@
 {
 	"id": "ElevatorSite",
 	"name": "ElevatorSite",
-	"version": "1.12.0",
+	"version": "1.13.0",
 	"allowTelemetry": false,
 	"extensions": [
+		{
+			"type": "backofficeEntryPoint",
+			"alias": "ElevatorSite.Dashboards",
+			"name": "Dashboards",
+			"js": "/App_Plugins/ElevatorSite/dashboards.js"
+		},
 		{
 			"type": "elevatorComponentLabel",
 			"alias": "ElevatorSite.ComponentLabel",
