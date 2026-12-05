@@ -61,7 +61,8 @@ public sealed class ElevatorSchemaTagHelper(IEnumerable<ISchemaProvider> provide
 			yield return match.Merge(provided);
 		}
 
-		foreach (var item in added)
+		// An item without values, such as a second page type, says nothing without a provider's item to merge with.
+		foreach (var item in added.Where(item => item.Properties.Count > 0))
 		{
 			yield return item;
 		}
