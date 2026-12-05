@@ -28,13 +28,11 @@
         {
           "Key": "69440d2d-6b47-4b3b-975e-862ced1c6a59",
           "Alias": "videoUrl",
-          "DataType": "umb://data-type/0cc0eba1996042c9bf9b60e150b429ae",
-          "ValueType": "System.String",
-          "Description": "A link to a YouTube or Vimeo video, such as https://www.youtube.com/watch?v=\u2026 or https://vimeo.com/\u2026, or its ID.",
+          "DataType": "umb://data-type/2e8c4b52344d468890976e14cf0c5fbe",
+          "ValueType": "Yoyo.Elevator.Media.Video",
+          "Description": "Paste a link to a video on Vimeo or YouTube.",
           "Mandatory": true,
-          "Name": "Video URL",
-          "Validation": "(youtube\\.com|youtube-nocookie\\.com|youtu\\.be|vimeo\\.com)/|^\\s*([0-9]\u002B|[A-Za-z0-9_-]{11})\\s*$",
-          "ValidationMessage": "Paste a link to a YouTube or Vimeo video."
+          "Name": "Video URL"
         },
         {
           "Key": "a7ebbf5e-c10f-452d-9af6-64eacb3167e1",
@@ -53,6 +51,10 @@
   "Dependencies": [
     {
       "Udi": "umb://data-type/0cc0eba1996042c9bf9b60e150b429ae",
+      "Ordering": true
+    },
+    {
+      "Udi": "umb://data-type/2e8c4b52344d468890976e14cf0c5fbe",
       "Ordering": true
     },
     {

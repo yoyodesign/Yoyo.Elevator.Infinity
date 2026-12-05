@@ -1,0 +1,17 @@
+{
+  "Name": "Video URL",
+  "EditorAlias": "Yoyo.Elevator.VideoUrl",
+  "EditorUiAlias": "Yoyo.Elevator.PropertyEditorUi.VideoUrl",
+  "DatabaseType": "Nvarchar",
+  "Configuration": {},
+  "Parent": "umb://data-type-container/4f62181b7bae48ec810e8c75543f0995",
+  "Udi": "umb://data-type/2e8c4b52344d468890976e14cf0c5fbe",
+  "Dependencies": [
+    {
+      "Udi": "umb://data-type-container/4f62181b7bae48ec810e8c75543f0995",
+      "Ordering": true
+    }
+  ],
+  "__type": "Umbraco.Deploy.Infrastructure,Umbraco.Deploy.Infrastructure.Artifacts.DataTypeArtifact",
+  "__version": "17.4.0"
+}

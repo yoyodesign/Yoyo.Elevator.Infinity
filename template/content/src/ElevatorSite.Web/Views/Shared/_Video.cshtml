@@ -2,14 +2,12 @@
 	Renders a video from a Media Picker: an uploaded one in a <video> with controls, or a YouTube or Vimeo one as its
 	poster with a play button (.video), which <elevator-video> (video.ts) swaps for the player when it's clicked, so
 	nothing loads from YouTube or Vimeo until then. Its poster is the Poster picked, otherwise YouTube's thumbnail, or a
-	plain background for Vimeo. Core's IVideoParser reads the link, with a provider for each platform. Anything else, or a
-	link that isn't to a video, renders nothing.
+	plain background for Vimeo. Its Video URL is already a Video, read by Core's video providers. Anything else, or a link
+	that isn't to a video, renders nothing.
 	<partial name="_Video" model="media" />
 *@
 @using Umbraco.Cms.Core.Models
-@using Yoyo.Elevator.Media
 @model MediaWithCrops
-@inject IVideoParser VideoParser
 
 @switch (Model.Content)
 {
@@ -17,7 +15,7 @@
 		<video src="@Model.MediaUrl()" poster="@video.Poster?.GetCropUrl(width: 1600, furtherOptions: "&format=webp")" controls preload="metadata"></video>
 		break;
 
-	case OnlineVideo video when VideoParser.Parse(video.VideoUrl) is { } online:
+	case OnlineVideo { VideoUrl: { } online } video:
 		<elevator-video class="video" src="@online.EmbedUrl" label="@video.Name">
 			<a class="video__link" href="@online.WatchUrl">
 				@if (video.Poster is not null)

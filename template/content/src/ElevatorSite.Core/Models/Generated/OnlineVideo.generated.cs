@@ -66,11 +66,11 @@ namespace ElevatorSite.Core.Models
 		public virtual global::Umbraco.Cms.Core.Models.MediaWithCrops Poster => this.Value<global::Umbraco.Cms.Core.Models.MediaWithCrops>(_publishedValueFallback, "poster");
 
 		///<summary>
-		/// Video URL: A link to a YouTube or Vimeo video, such as https://www.youtube.com/watch?v=… or https://vimeo.com/…, or its ID.
+		/// Video URL: Paste a link to a video on Vimeo or YouTube.
 		///</summary>
 		[global::System.CodeDom.Compiler.GeneratedCodeAttribute("Umbraco.ModelsBuilder.Embedded", "")]
 		[global::System.Diagnostics.CodeAnalysis.MaybeNull]
 		[ImplementPropertyType("videoUrl")]
-		public virtual string VideoUrl => this.Value<string>(_publishedValueFallback, "videoUrl");
+		public virtual global::Yoyo.Elevator.Media.Video VideoUrl => this.Value<global::Yoyo.Elevator.Media.Video>(_publishedValueFallback, "videoUrl");
 	}
 }
