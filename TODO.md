@@ -2,9 +2,17 @@
 
 What's left before the next release, in order. Plan each item before building it, and commit each one on its own.
 
-## 1. Structured data: property editor (phase 2)
+## 1. Structured data (phase 3)
 
-Core's schema providers make WebSite, Organization, Article and BreadcrumbList structured data from the site's content. Add a property editor so SEO specialists can add their own items and correct the providers' (such as a business address, which isn't used anywhere else on the site), building on `feature/schema`'s Elevator Schema editor.
+Editors can add schema.org items to any page, merged with the providers'. What a typical SEO partner's plan needs next, in order:
+
+1. **Linked items.** Give the providers' items an `@id` (e.g. `{home}#organization`, `{url}#webpage`) and link them (WebSite `publisher`, Article `publisher`), rendered together as one `@graph`, so pages can refer to the Organization rather than repeat it.
+2. **WebPage on every page**, with its name, description, URL, language, image and dates, part of the WebSite and linked to its breadcrumbs. An editor's subtype (AboutPage, ContactPage, CollectionPage) or Article subtype (TechArticle, BlogPosting) merges with the provider's item and takes its type. Listing pages are CollectionPages and the Search Page a SearchResultsPage.
+3. **Nested values** in the editor, such as an Organization's `address` (PostalAddress) or a product's `offers` (Offer): a field edited with the Elevator Schema editor itself, limited to some types. Then add Article, Service, Product, Offer and Person to Core's types, and an address and contact point to Organization's.
+4. **The Organization on other pages**, such as About: an editor's Organization merges with the site's on any page, not only the home page.
+5. **More from content:** ItemList on listing pages, VideoObject from online and uploaded videos, FAQPage from accordions, and ImageObject for images with a credit.
+
+Field descriptions and the README should say that every value must also be visible on the page.
 
 ## 2. 301 redirects
 
