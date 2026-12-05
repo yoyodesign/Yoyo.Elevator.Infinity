@@ -1,0 +1,16 @@
+{
+  "Name": "Structured Data",
+  "EditorAlias": "Yoyo.Elevator.Schema",
+  "EditorUiAlias": "Yoyo.Elevator.PropertyEditorUi.Schema",
+  "Configuration": {},
+  "Parent": "umb://data-type-container/4f62181b7bae48ec810e8c75543f0995",
+  "Udi": "umb://data-type/282dd89313e340b1b17c8ffb755e4530",
+  "Dependencies": [
+    {
+      "Udi": "umb://data-type-container/4f62181b7bae48ec810e8c75543f0995",
+      "Ordering": true
+    }
+  ],
+  "__type": "Umbraco.Deploy.Infrastructure,Umbraco.Deploy.Infrastructure.Artifacts.DataTypeArtifact",
+  "__version": "17.4.0"
+}

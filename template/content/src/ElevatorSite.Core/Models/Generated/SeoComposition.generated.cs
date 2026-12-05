@@ -54,6 +54,11 @@ namespace ElevatorSite.Core.Models
 		[global::System.CodeDom.Compiler.GeneratedCodeAttribute("Umbraco.ModelsBuilder.Embedded", "")]
 		[global::System.Diagnostics.CodeAnalysis.MaybeNull]
 		string SharingTitle { get; }
+
+		/// <summary>Structured data</summary>
+		[global::System.CodeDom.Compiler.GeneratedCodeAttribute("Umbraco.ModelsBuilder.Embedded", "")]
+		[global::System.Diagnostics.CodeAnalysis.MaybeNull]
+		global::System.Collections.Generic.IReadOnlyList<global::Yoyo.Elevator.Schema.SchemaItem> StructuredData { get; }
 	}
 
 	/// <summary>SEO Composition</summary>
@@ -173,5 +178,18 @@ namespace ElevatorSite.Core.Models
 		[global::System.CodeDom.Compiler.GeneratedCodeAttribute("Umbraco.ModelsBuilder.Embedded", "")]
 		[return: global::System.Diagnostics.CodeAnalysis.MaybeNull]
 		public static string GetSharingTitle(ISeoComposition that, IPublishedValueFallback publishedValueFallback) => that.Value<string>(publishedValueFallback, "sharingTitle");
+
+		///<summary>
+		/// Structured data: Schema.org items for search engines. An item fills in or corrects the site's own item of its type, such as the home page's Website and Organisation: fields left blank keep the site's values.
+		///</summary>
+		[global::System.CodeDom.Compiler.GeneratedCodeAttribute("Umbraco.ModelsBuilder.Embedded", "")]
+		[global::System.Diagnostics.CodeAnalysis.MaybeNull]
+		[ImplementPropertyType("structuredData")]
+		public virtual global::System.Collections.Generic.IReadOnlyList<global::Yoyo.Elevator.Schema.SchemaItem> StructuredData => GetStructuredData(this, _publishedValueFallback);
+
+		/// <summary>Static getter for Structured data</summary>
+		[global::System.CodeDom.Compiler.GeneratedCodeAttribute("Umbraco.ModelsBuilder.Embedded", "")]
+		[return: global::System.Diagnostics.CodeAnalysis.MaybeNull]
+		public static global::System.Collections.Generic.IReadOnlyList<global::Yoyo.Elevator.Schema.SchemaItem> GetStructuredData(ISeoComposition that, IPublishedValueFallback publishedValueFallback) => that.Value<global::System.Collections.Generic.IReadOnlyList<global::Yoyo.Elevator.Schema.SchemaItem>>(publishedValueFallback, "structuredData");
 	}
 }

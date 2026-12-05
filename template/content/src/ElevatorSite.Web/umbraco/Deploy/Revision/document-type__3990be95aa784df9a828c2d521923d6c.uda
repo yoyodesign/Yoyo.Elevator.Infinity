@@ -63,6 +63,23 @@
       "PropertyTypes": []
     },
     {
+      "Key": "c1c88cb1-37ae-42b6-b17a-da980033aff6",
+      "Name": "Structured data",
+      "SortOrder": 2,
+      "Alias": "sEO/structuredData",
+      "PropertyTypes": [
+        {
+          "Key": "1819e473-eb64-4733-99ce-be28e728cbf1",
+          "Alias": "structuredData",
+          "DataType": "umb://data-type/282dd89313e340b1b17c8ffb755e4530",
+          "ValueType": "System.Collections.Generic.IReadOnlyList\u003CYoyo.Elevator.Schema.SchemaItem\u003E",
+          "Description": "Schema.org items for search engines. An item fills in or corrects the site\u0027s own item of its type, such as the home page\u0027s Website and Organisation: fields left blank keep the site\u0027s values.",
+          "Name": "Structured data",
+          "LabelOnTop": true
+        }
+      ]
+    },
+    {
       "Key": "fb26085a-5d97-4822-b6d1-f1fb1ba8408d",
       "Name": "Sharing",
       "SortOrder": 1,
@@ -102,6 +119,10 @@
   "Dependencies": [
     {
       "Udi": "umb://data-type/0cc0eba1996042c9bf9b60e150b429ae",
+      "Ordering": true
+    },
+    {
+      "Udi": "umb://data-type/282dd89313e340b1b17c8ffb755e4530",
       "Ordering": true
     },
     {

@@ -173,5 +173,13 @@ namespace ElevatorSite.Core.Models
 		[global::System.Diagnostics.CodeAnalysis.MaybeNull]
 		[ImplementPropertyType("sharingTitle")]
 		public virtual string SharingTitle => global::ElevatorSite.Core.Models.SeoComposition.GetSharingTitle(this, _publishedValueFallback);
+
+		///<summary>
+		/// Structured data: Schema.org items for search engines. An item fills in or corrects the site's own item of its type, such as the home page's Website and Organisation: fields left blank keep the site's values.
+		///</summary>
+		[global::System.CodeDom.Compiler.GeneratedCodeAttribute("Umbraco.ModelsBuilder.Embedded", "")]
+		[global::System.Diagnostics.CodeAnalysis.MaybeNull]
+		[ImplementPropertyType("structuredData")]
+		public virtual global::System.Collections.Generic.IReadOnlyList<global::Yoyo.Elevator.Schema.SchemaItem> StructuredData => global::ElevatorSite.Core.Models.SeoComposition.GetStructuredData(this, _publishedValueFallback);
 	}
 }
