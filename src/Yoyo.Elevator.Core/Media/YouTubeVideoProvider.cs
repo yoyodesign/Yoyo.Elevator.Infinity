@@ -10,6 +10,8 @@ namespace Yoyo.Elevator.Media;
 /// </summary>
 public sealed partial class YouTubeVideoProvider : IVideoProvider
 {
+	public string Name => "YouTube";
+
 	public Video? Parse(string value, Uri? uri)
 	{
 		if (Id().IsMatch(value))

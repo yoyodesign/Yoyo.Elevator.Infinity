@@ -9,6 +9,8 @@ namespace Yoyo.Elevator.Media;
 /// </summary>
 public sealed partial class VimeoVideoProvider : IVideoProvider
 {
+	public string Name => "Vimeo";
+
 	public Video? Parse(string value, Uri? uri)
 	{
 		if (Id().IsMatch(value))

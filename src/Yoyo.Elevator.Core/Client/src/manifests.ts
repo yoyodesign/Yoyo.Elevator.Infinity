@@ -3,6 +3,7 @@ import { manifests as backofficeThemeManifests } from "./backoffice-theme/manife
 import { manifests as componentLabelManifests } from "./component-label/manifests.js";
 import { manifests as headingManifests } from "./property-editors/heading/manifests.js";
 import { manifests as iconPickerManifests } from "./property-editors/icon-picker/manifests.js";
+import { manifests as videoUrlManifests } from "./property-editors/video-url/manifests.js";
 import { manifests as styleMenuManifests } from "./style-menu/manifests.js";
 
 // Every Elevator backoffice extension, registered by the single "bundle" extension in
@@ -13,4 +14,5 @@ export const manifests: Array<UmbExtensionManifest | UmbExtensionManifestKind> =
 	...headingManifests,
 	...iconPickerManifests,
 	...styleMenuManifests,
+	...videoUrlManifests,
 ];

@@ -78,8 +78,14 @@ public class VideoParserTests
 		parser.Parse("https://youtu.be/dQw4w9WgXcQ").ShouldBe(YouTube);
 	}
 
+	[Fact]
+	public void Providers_AreTheirNamesInTheOrderTheyreAsked() =>
+		Parser.Providers.ShouldBe(["Vimeo", "YouTube"]);
+
 	private sealed class ExampleVideoProvider : IVideoProvider
 	{
+		public string Name => "Example";
+
 		public Video? Parse(string value, Uri? uri) =>
 			uri?.Host == "videos.example.com" ? new("Example", uri.AbsolutePath.Trim('/'), $"https://videos.example.com/embed{uri.AbsolutePath}", uri.ToString()) : null;
 	}
