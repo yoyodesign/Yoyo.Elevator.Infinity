@@ -7,6 +7,7 @@
   "Permissions": {
     "AllowedChildContentTypes": []
   },
+  "Parent": "umb://media-type-container/174729da90ae49a4af8925106e57092d",
   "CompositionContentTypes": [],
   "PropertyGroups": [
     {
@@ -39,6 +40,10 @@
   "Dependencies": [
     {
       "Udi": "umb://data-type/0cc0eba1996042c9bf9b60e150b429ae",
+      "Ordering": true
+    },
+    {
+      "Udi": "umb://media-type-container/174729da90ae49a4af8925106e57092d",
       "Ordering": true
     }
   ],

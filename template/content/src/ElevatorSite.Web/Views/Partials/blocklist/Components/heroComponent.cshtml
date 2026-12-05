@@ -29,8 +29,8 @@
 			<elevator-image value="@Model.Content.Media" class="hero__media" alt="" loading="eager" fetchpriority="high" />
 			break;
 
-		case UmbracoMediaVideo:
-			<video class="hero__media" src="@Model.Content.Media.MediaUrl()" autoplay loop muted playsinline></video>
+		case UmbracoMediaVideo video:
+			<video class="hero__media" src="@Model.Content.Media.MediaUrl()" poster="@video.Poster?.GetCropUrl(width: 2400, furtherOptions: "&format=webp")" autoplay loop muted playsinline></video>
 			break;
 	}
 </elevator-component>

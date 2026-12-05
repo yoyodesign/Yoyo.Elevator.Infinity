@@ -1,0 +1,32 @@
+/*
+	A YouTube or Vimeo video (the _Video partial, <elevator-video>): its poster at 16:9 with rounded corners, filled, and
+	a round play button in the middle (.video__play), which grows on hover; then the player in its place. A component can
+	give .video another shape, as the Promo does.
+*/
+@layer components {
+	.video {
+		@apply relative block aspect-video w-full overflow-hidden rounded-xl bg-ink;
+
+		& img,
+		& iframe {
+			@apply absolute inset-0 size-full rounded-none object-cover;
+		}
+	}
+
+	.video__link {
+		@apply block size-full;
+	}
+
+	.video__play {
+		@apply absolute top-1/2 left-1/2 grid size-16 -translate-1/2 place-items-center rounded-full bg-surface/90 text-ink shadow-lg transition-transform motion-safe:duration-200;
+
+		.video__link:hover &,
+		.video__link:focus-visible & {
+			@apply scale-110;
+		}
+
+		& svg {
+			@apply size-6;
+		}
+	}
+}

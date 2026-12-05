@@ -25,7 +25,8 @@
 		}
 
 		& img,
-		& video {
+		& video,
+		& .video {
 			@apply aspect-[4/3] h-full rounded-none object-cover;
 		}
 

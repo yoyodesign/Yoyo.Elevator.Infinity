@@ -18,25 +18,21 @@ A Microsoft Graph email sender, so Umbraco Forms' emails and password resets sen
 
 A colour theme setting for components and pages, such as a dark band. Plan it with the design.
 
-## 5. YouTube and Vimeo media types
-
-Media types for YouTube and Vimeo videos, so editors pick a video rather than paste embed code, with an embed that loads the player only when it's played, for speed and privacy.
-
-## 6. Language picker
+## 5. Language picker
 
 A language switcher for sites in more than one language, linking to the same pages as the `hreflang` alternates (`PageMetadata.Alternates`).
 
-## 7. Caching
+## 6. Caching
 
 Decide what to cache beyond Umbraco's published content cache, such as the header, navigation and footer, or whole responses.
 
-## 8. Default language
+## 7. Default language
 
 Decide whether new sites should install with `en` (or `en-GB`) as their default language rather than Umbraco's `en-US`, as Elevator Next did (`Umbraco:CMS:InstallDefaultData:Languages`). It changes the starter content's dictionary items and the `lang` attribute, so check both.
 
-## 9. Release
+## 8. Release
 
-- Release Yoyo.Elevator.Core 0.10.0. Generated sites need it for `Or`, Errors, SEO, social icons, scripts, site search, security headers, data protection keys, the Content Security Policy, structured data, the trailing slash redirect, the SEO extras (`og:locale`, `article:published_time`, `hreflang`), responsive images (`<elevator-image>`) and the block label change for single-type block lists.
+- Release Yoyo.Elevator.Core 0.10.0. Generated sites need it for `Or`, Errors, SEO, social icons, scripts, site search, security headers, data protection keys, the Content Security Policy, structured data, the trailing slash redirect, the SEO extras (`og:locale`, `article:published_time`, `hreflang`), responsive images (`<elevator-image>`), online videos (`IVideoParser`, its YouTube and Vimeo providers and their domains in the default CSP) and the block label change for single-type block lists.
 - Bump the template's version and its Core package version, then release the template.
 - Push `main`.
 

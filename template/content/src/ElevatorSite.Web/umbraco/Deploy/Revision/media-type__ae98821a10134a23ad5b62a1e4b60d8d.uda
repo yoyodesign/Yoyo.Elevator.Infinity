@@ -1,0 +1,69 @@
+{
+  "Name": "Online Video",
+  "Alias": "onlineVideo",
+  "Icon": "icon-tv",
+  "Thumbnail": "folder.png",
+  "Description": "A YouTube or Vimeo video, which plays where it\u0027s shown, from a link to it.",
+  "Permissions": {
+    "AllowedAtRoot": true,
+    "AllowedChildContentTypes": []
+  },
+  "Parent": "umb://media-type-container/350c0ee1aeb14082a89707593c45bb66",
+  "CompositionContentTypes": [],
+  "PropertyGroups": [
+    {
+      "Key": "a6fd24e7-a3cd-4d41-9195-71b33898d0a3",
+      "Name": "Video",
+      "Alias": "video",
+      "PropertyTypes": [
+        {
+          "Key": "2c195871-eb6e-4858-bde4-d3492ff88910",
+          "Alias": "poster",
+          "DataType": "umb://data-type/ad9f0cf2bda245d59ea1a63cfc873fd3",
+          "ValueType": "Umbraco.Cms.Core.Models.MediaWithCrops",
+          "Description": "Shown until the video is played. Leave empty to use YouTube\u0027s thumbnail, or a plain background for Vimeo.",
+          "Name": "Poster",
+          "SortOrder": 1
+        },
+        {
+          "Key": "69440d2d-6b47-4b3b-975e-862ced1c6a59",
+          "Alias": "videoUrl",
+          "DataType": "umb://data-type/0cc0eba1996042c9bf9b60e150b429ae",
+          "ValueType": "System.String",
+          "Description": "A link to a YouTube or Vimeo video, such as https://www.youtube.com/watch?v=\u2026 or https://vimeo.com/\u2026, or its ID.",
+          "Mandatory": true,
+          "Name": "Video URL",
+          "Validation": "(youtube\\.com|youtube-nocookie\\.com|youtu\\.be|vimeo\\.com)/|^\\s*([0-9]\u002B|[A-Za-z0-9_-]{11})\\s*$",
+          "ValidationMessage": "Paste a link to a YouTube or Vimeo video."
+        },
+        {
+          "Key": "a7ebbf5e-c10f-452d-9af6-64eacb3167e1",
+          "Alias": "credit",
+          "DataType": "umb://data-type/0cc0eba1996042c9bf9b60e150b429ae",
+          "ValueType": "System.String",
+          "Description": "Who made or owns the video, shown with it, such as \u0022Video by Jane Doe\u0022.",
+          "Name": "Credit",
+          "SortOrder": 2
+        }
+      ]
+    }
+  ],
+  "PropertyTypes": [],
+  "Udi": "umb://media-type/ae98821a10134a23ad5b62a1e4b60d8d",
+  "Dependencies": [
+    {
+      "Udi": "umb://data-type/0cc0eba1996042c9bf9b60e150b429ae",
+      "Ordering": true
+    },
+    {
+      "Udi": "umb://data-type/ad9f0cf2bda245d59ea1a63cfc873fd3",
+      "Ordering": true
+    },
+    {
+      "Udi": "umb://media-type-container/350c0ee1aeb14082a89707593c45bb66",
+      "Ordering": true
+    }
+  ],
+  "__type": "Umbraco.Deploy.Infrastructure,Umbraco.Deploy.Infrastructure.Artifacts.ContentType.MediaTypeArtifact",
+  "__version": "17.4.0"
+}

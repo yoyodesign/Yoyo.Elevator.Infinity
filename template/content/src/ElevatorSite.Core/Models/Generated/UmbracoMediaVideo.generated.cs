@@ -50,6 +50,14 @@ namespace ElevatorSite.Core.Models
 		// properties
 
 		///<summary>
+		/// Poster: Shown until the video plays, and while it loads.
+		///</summary>
+		[global::System.CodeDom.Compiler.GeneratedCodeAttribute("Umbraco.ModelsBuilder.Embedded", "")]
+		[global::System.Diagnostics.CodeAnalysis.MaybeNull]
+		[ImplementPropertyType("poster")]
+		public virtual global::Umbraco.Cms.Core.Models.MediaWithCrops Poster => this.Value<global::Umbraco.Cms.Core.Models.MediaWithCrops>(_publishedValueFallback, "poster");
+
+		///<summary>
 		/// File size
 		///</summary>
 		[global::System.CodeDom.Compiler.GeneratedCodeAttribute("Umbraco.ModelsBuilder.Embedded", "")]

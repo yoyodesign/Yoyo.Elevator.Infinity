@@ -1,14 +1,24 @@
 @*
-	Renders a media item from a Media Picker in a figure (.media): an image or an SVG, with its Alternative text and,
-	under it, its Credit (.media__credit), or a video. Anything else renders nothing.
+	Renders a media item from a Media Picker in a figure (.media): an image or an SVG, with its Alternative text, or an
+	uploaded, YouTube or Vimeo video (the _Video partial), and under it, its Credit (.media__credit). Anything else
+	renders nothing.
 	<partial name="_Media" model="media" />
 *@
 @using Umbraco.Cms.Core.Models
 @model MediaWithCrops
 
-@if (Model.Content is not (IMediaDetailsComposition or UmbracoMediaVideo))
+@if (Model.Content is not (IMediaDetailsComposition or UmbracoMediaVideo or OnlineVideo))
 {
 	return;
+}
+
+@{
+	var credit = Model.Content switch
+	{
+		IMediaDetailsComposition details => details.Credit,
+		OnlineVideo video => video.Credit,
+		_ => null,
+	};
 }
 
 <figure class="media">
@@ -18,12 +28,12 @@
 			<elevator-image value="@Model" />
 			break;
 
-		case UmbracoMediaVideo:
-			<video src="@Model.MediaUrl()" controls preload="metadata"></video>
+		case UmbracoMediaVideo or OnlineVideo:
+			<partial name="_Video" model="Model" />
 			break;
 	}
 
-	@if (Model.Content is IMediaDetailsComposition { Credit: var credit } && credit.IsNotEmpty())
+	@if (credit.IsNotEmpty())
 	{
 		<figcaption class="media__credit">@credit</figcaption>
 	}

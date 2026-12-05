@@ -58,7 +58,7 @@ namespace ElevatorSite.Core.Models
 		public virtual global::System.Collections.Generic.IEnumerable<global::Umbraco.Cms.Core.Models.Link> Links => this.Value<global::System.Collections.Generic.IEnumerable<global::Umbraco.Cms.Core.Models.Link>>(_publishedValueFallback, "links");
 
 		///<summary>
-		/// Media: The background image or video.
+		/// Media: The background image or uploaded video, which plays silently on a loop. YouTube and Vimeo videos can't be backgrounds.
 		///</summary>
 		[global::System.CodeDom.Compiler.GeneratedCodeAttribute("Umbraco.ModelsBuilder.Embedded", "")]
 		[global::System.Diagnostics.CodeAnalysis.MaybeNull]

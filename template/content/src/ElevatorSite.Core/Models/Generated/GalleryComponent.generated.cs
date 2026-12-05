@@ -50,7 +50,7 @@ namespace ElevatorSite.Core.Models
 		// properties
 
 		///<summary>
-		/// Images: The images, in the order they are shown. Each shows its Alternative text and Credit.
+		/// Media: The images and videos, in the order they are shown. Each shows its Credit, and an image its Alternative text. A video plays in its slide and pauses when the visitor moves on.
 		///</summary>
 		[global::System.CodeDom.Compiler.GeneratedCodeAttribute("Umbraco.ModelsBuilder.Embedded", "")]
 		[global::System.Diagnostics.CodeAnalysis.MaybeNull]

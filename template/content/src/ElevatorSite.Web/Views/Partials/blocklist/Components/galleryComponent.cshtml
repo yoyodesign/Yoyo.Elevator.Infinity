@@ -1,33 +1,41 @@
 @inherits UmbracoViewPage<BlockListItem<GalleryComponent>>
 
 @{
-	var images = Model.Content.Media?.Where(media => media.Content is Image).ToList() ?? [];
+	var slides = Model.Content.Media?.Where(media => media.Content is Image or UmbracoMediaVideo or OnlineVideo).ToList() ?? [];
 }
 
-@if (images.Count == 0)
+@if (slides.Count == 0)
 {
 	return;
 }
 
 @*
-	The images side by side in a strip that scrolls one at a time, so visitors can swipe through them.
-	<elevator-gallery> (gallery.ts) adds the previous and next buttons and a dot for each image below it.
+	The images and videos side by side in a strip that scrolls one at a time, so visitors can swipe through them.
+	<elevator-gallery> (gallery.ts) adds the previous and next buttons and a dot for each slide below it, and pauses a
+	video when the visitor moves on.
 *@
 <elevator-component value="@Model">
 	<elevator-rich-text value="@Model.Content.Text" />
 
 	<elevator-gallery class="gallery">
 		<ul class="gallery__slides" tabindex="0" aria-label="Gallery">
-			@foreach (var media in images)
+			@foreach (var media in slides)
 			{
-				var image = (Image)media.Content;
+				var credit = media.Content is OnlineVideo video ? video.Credit : (media.Content as Image)?.Credit;
 
 				<li class="gallery__slide">
 					<figure>
-						<elevator-image value="@media" aspect-ratio="16/9" />
-						@if (image.Credit.IsNotEmpty())
+						@if (media.Content is Image)
 						{
-							<figcaption class="gallery__caption">@image.Credit</figcaption>
+							<elevator-image value="@media" aspect-ratio="16/9" />
+						}
+						else
+						{
+							<partial name="_Video" model="media" />
+						}
+						@if (credit.IsNotEmpty())
+						{
+							<figcaption class="gallery__caption">@credit</figcaption>
 						}
 					</figure>
 				</li>

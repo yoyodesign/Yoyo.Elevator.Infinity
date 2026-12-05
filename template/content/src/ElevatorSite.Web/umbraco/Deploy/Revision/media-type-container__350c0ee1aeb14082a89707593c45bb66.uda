@@ -1,0 +1,8 @@
+{
+  "Name": "Custom",
+  "ContainedObjectType": "4ea4382b-2f5a-4c2b-9587-ae9b3cf3602e",
+  "Udi": "umb://media-type-container/350c0ee1aeb14082a89707593c45bb66",
+  "Dependencies": [],
+  "__type": "Umbraco.Deploy.Infrastructure,Umbraco.Deploy.Infrastructure.Artifacts.ContainerArtifact",
+  "__version": "17.4.0"
+}

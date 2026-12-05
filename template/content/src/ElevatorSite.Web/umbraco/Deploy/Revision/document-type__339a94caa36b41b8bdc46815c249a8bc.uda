@@ -40,9 +40,9 @@
         {
           "Key": "fbaaa3bf-e37c-4d8b-88b1-0520c49f391e",
           "Alias": "media",
-          "DataType": "umb://data-type/4309a3ea0d784329a06cc80b036af19a",
+          "DataType": "umb://data-type/47f80d66ebb848c2931e5dcd0abc8477",
           "ValueType": "Umbraco.Cms.Core.Models.MediaWithCrops",
-          "Description": "The background image or video.",
+          "Description": "The background image or uploaded video, which plays silently on a loop. YouTube and Vimeo videos can\u0027t be backgrounds.",
           "Name": "Media",
           "SortOrder": 2
         }
@@ -53,7 +53,7 @@
   "Udi": "umb://document-type/339a94caa36b41b8bdc46815c249a8bc",
   "Dependencies": [
     {
-      "Udi": "umb://data-type/4309a3ea0d784329a06cc80b036af19a",
+      "Udi": "umb://data-type/47f80d66ebb848c2931e5dcd0abc8477",
       "Ordering": true
     },
     {

@@ -1,7 +1,7 @@
 /*
-	The Gallery component: its images (.gallery__slides) in a strip that scrolls one at a time, each at 16:9 with rounded
-	corners and its credit below (.gallery__caption), then round previous and next buttons (.gallery__button) either
-	side of a dot for each image (.gallery__dot), the one in view (aria-current) filled in. <elevator-gallery>
+	The Gallery component: its images and videos (.gallery__slides) in a strip that scrolls one at a time, each at 16:9
+	with rounded corners and its credit below (.gallery__caption), then round previous and next buttons (.gallery__button)
+	either side of a dot for each slide (.gallery__dot), the one in view (aria-current) filled in. <elevator-gallery>
 	(.gallery, in gallery.ts) renders the buttons and dots.
 */
 @layer components {
@@ -23,6 +23,10 @@
 
 		& img {
 			@apply aspect-video w-full rounded-xl bg-line object-cover;
+		}
+
+		& video {
+			@apply aspect-video w-full rounded-xl bg-ink;
 		}
 	}
 

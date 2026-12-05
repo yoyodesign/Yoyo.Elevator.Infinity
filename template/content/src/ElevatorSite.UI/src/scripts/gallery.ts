@@ -1,25 +1,28 @@
 import { html, LitElement, nothing } from "lit";
+import { customElement, state } from "lit/decorators.js";
 
 /*
-	<elevator-gallery>, the Gallery component (galleryComponent.cshtml): the server renders its images in a strip
-	(.gallery__slides) that scrolls one at a time, so visitors can swipe it. This adds round previous and next buttons
-	after it, going round at either end, either side of a dot for each image that scrolls to it, the dot of the image in
-	view marked with aria-current. It renders in the light DOM, after the images, so gallery.css styles it all.
+	<elevator-gallery>, the Gallery component (galleryComponent.cshtml): the server renders its images and videos in a
+	strip (.gallery__slides) that scrolls one at a time, so visitors can swipe it. This adds round previous and next
+	buttons after it, going round at either end, either side of a dot for each slide that scrolls to it, the dot of the
+	slide in view marked with aria-current, and pauses a video when the visitor moves to another slide. It renders in the
+	light DOM, after the slides, so gallery.css styles it all.
 */
-class ElevatorGallery extends LitElement {
-	static override properties = { index: { state: true } };
-
-	/** The image in view. */
-	declare index: number;
+@customElement("elevator-gallery")
+export class ElevatorGallery extends LitElement {
+	/** The slide in view. */
+	@state()
+	index = 0;
 
 	#slides?: HTMLElement | null;
 	#count = 0;
-	#onScroll = () => (this.index = this.#current());
-
-	constructor() {
-		super();
-		this.index = 0;
-	}
+	#onScroll = () => {
+		const index = this.#current();
+		if (index === this.index) return;
+		this.index = index;
+		this.#slides?.querySelectorAll("video").forEach((video) => video.pause());
+		this.#slides?.querySelectorAll("elevator-video").forEach((video) => video.pause());
+	};
 
 	protected override createRenderRoot() {
 		return this;
@@ -50,7 +53,7 @@ class ElevatorGallery extends LitElement {
 
 		return html`
 			<div class="gallery__controls">
-				<button type="button" class="gallery__button" aria-label="Previous image" @click=${() => this.#show(this.#current() - 1)}>
+				<button type="button" class="gallery__button" aria-label="Previous slide" @click=${() => this.#show(this.#current() - 1)}>
 					<svg aria-hidden="true"><use href="/assets/icons.svg#chevron-left"></use></svg>
 				</button>
 				<div class="gallery__dots">
@@ -60,14 +63,14 @@ class ElevatorGallery extends LitElement {
 							<button
 								type="button"
 								class="gallery__dot"
-								aria-label="Image ${i + 1}"
+								aria-label="Slide ${i + 1}"
 								aria-current=${i === this.index ? "true" : nothing}
 								@click=${() => this.#show(i)}
 							></button>
 						`,
 					)}
 				</div>
-				<button type="button" class="gallery__button" aria-label="Next image" @click=${() => this.#show(this.#current() + 1)}>
+				<button type="button" class="gallery__button" aria-label="Next slide" @click=${() => this.#show(this.#current() + 1)}>
 					<svg aria-hidden="true"><use href="/assets/icons.svg#chevron-right"></use></svg>
 				</button>
 			</div>
@@ -75,4 +78,8 @@ class ElevatorGallery extends LitElement {
 	}
 }
 
-customElements.define("elevator-gallery", ElevatorGallery);
+declare global {
+	interface HTMLElementTagNameMap {
+		"elevator-gallery": ElevatorGallery;
+	}
+}

@@ -1,0 +1,38 @@
+@*
+	Renders a video from a Media Picker: an uploaded one in a <video> with controls, or a YouTube or Vimeo one as its
+	poster with a play button (.video), which <elevator-video> (video.ts) swaps for the player when it's clicked, so
+	nothing loads from YouTube or Vimeo until then. Its poster is the Poster picked, otherwise YouTube's thumbnail, or a
+	plain background for Vimeo. Core's IVideoParser reads the link, with a provider for each platform. Anything else, or a
+	link that isn't to a video, renders nothing.
+	<partial name="_Video" model="media" />
+*@
+@using Umbraco.Cms.Core.Models
+@using Yoyo.Elevator.Media
+@model MediaWithCrops
+@inject IVideoParser VideoParser
+
+@switch (Model.Content)
+{
+	case UmbracoMediaVideo video:
+		<video src="@Model.MediaUrl()" poster="@video.Poster?.GetCropUrl(width: 1600, furtherOptions: "&format=webp")" controls preload="metadata"></video>
+		break;
+
+	case OnlineVideo video when VideoParser.Parse(video.VideoUrl) is { } online:
+		<elevator-video class="video" src="@online.EmbedUrl" label="@video.Name">
+			<a class="video__link" href="@online.WatchUrl">
+				@if (video.Poster is not null)
+				{
+					<elevator-image value="@video.Poster" aspect-ratio="16/9" alt="" />
+				}
+				else if (online.ThumbnailUrl is not null)
+				{
+					<img src="@online.ThumbnailUrl" alt="" loading="lazy" />
+				}
+				<span class="video__play">
+					<svg aria-hidden="true"><use href="/assets/icons.svg#play"></use></svg>
+					<span class="sr-only">Play @video.Name</span>
+				</span>
+			</a>
+		</elevator-video>
+		break;
+}

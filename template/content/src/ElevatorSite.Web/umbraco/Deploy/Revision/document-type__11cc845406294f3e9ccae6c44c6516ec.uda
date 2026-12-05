@@ -31,10 +31,10 @@
         {
           "Key": "dffd7abe-cbd6-4bc3-a1de-239b78e091fc",
           "Alias": "media",
-          "DataType": "umb://data-type/0e63d883b62b479988c3157f82e83ecc",
+          "DataType": "umb://data-type/dbdda74aab31467a99e56f259b34fab6",
           "ValueType": "System.Collections.Generic.IEnumerable\u003CUmbraco.Cms.Core.Models.MediaWithCrops\u003E",
-          "Description": "The images, in the order they are shown. Each shows its Alternative text and Credit.",
-          "Name": "Images",
+          "Description": "The images and videos, in the order they are shown. Each shows its Credit, and an image its Alternative text. A video plays in its slide and pauses when the visitor moves on.",
+          "Name": "Media",
           "SortOrder": 1
         }
       ]
@@ -44,11 +44,11 @@
   "Udi": "umb://document-type/11cc845406294f3e9ccae6c44c6516ec",
   "Dependencies": [
     {
-      "Udi": "umb://data-type/0e63d883b62b479988c3157f82e83ecc",
+      "Udi": "umb://data-type/7c3e5d1a2b4f4a6e9d185f0b2c8a1e47",
       "Ordering": true
     },
     {
-      "Udi": "umb://data-type/7c3e5d1a2b4f4a6e9d185f0b2c8a1e47",
+      "Udi": "umb://data-type/dbdda74aab31467a99e56f259b34fab6",
       "Ordering": true
     },
     {
