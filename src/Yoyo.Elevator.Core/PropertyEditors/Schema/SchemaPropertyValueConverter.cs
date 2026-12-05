@@ -64,9 +64,30 @@ public sealed class SchemaPropertyValueConverter : PropertyValueConverterBase
 		var subtype = Text(values?["@type"]);
 		values?.Remove("@type");
 
+		foreach (var (name, value) in values?.ToList() ?? [])
+		{
+			if (value is JsonArray list && list.Count > 0 && list.All(IsItem))
+			{
+				values![name] = Nested(list);
+			}
+		}
+
 		return string.IsNullOrWhiteSpace(subtype)
 			? SchemaItem.Create(Text(item["type"]), values)
 			: SchemaItem.Create(subtype, values, keepEmpty: true);
+	}
+
+	/// <summary>Whether a value is an item, as a field of items of other types (such as an address) stores them.</summary>
+	private static bool IsItem(JsonNode? node) => node is JsonObject item && Text(item["type"]) is not null && item["values"] is JsonObject;
+
+	/// <summary>
+	/// A field's items as objects with their <c>@type</c>, e.g. <c>{"@type":"PostalAddress","postalCode":"…"}</c>, leaving
+	/// out those without values. One item is the field's value on its own, rather than in a list.
+	/// </summary>
+	private static JsonNode? Nested(JsonArray list)
+	{
+		List<JsonObject> items = [.. list.OfType<JsonObject>().Select(Item).OfType<SchemaItem>().Where(item => item.Properties.Count > 0).Select(item => item.ToNode())];
+		return items.Count == 1 ? items[0] : new JsonArray([.. items]);
 	}
 
 	private static string? Text(JsonNode? node) => node is JsonValue value && value.TryGetValue(out string? text) ? text : null;

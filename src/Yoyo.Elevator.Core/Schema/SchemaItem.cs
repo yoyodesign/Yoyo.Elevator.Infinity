@@ -81,21 +81,23 @@ public sealed record SchemaItem
 	/// </summary>
 	public static string ToJsonLd(IEnumerable<SchemaItem> items)
 	{
-		var graph = new JsonArray();
-		foreach (var item in items)
-		{
-			var node = new JsonObject { ["@type"] = item.Type };
-			foreach (var (name, value) in item.Properties)
-			{
-				node[name] = value?.DeepClone();
-			}
-
-			graph.Add(node);
-		}
+		var graph = new JsonArray([.. items.Select(item => item.ToNode())]);
 
 		// Indented to be readable in the page's source. The default encoder escapes <, > and &, so a value can't close the
 		// script element.
 		return new JsonObject { ["@context"] = "https://schema.org", ["@graph"] = graph }.ToJsonString(Indented);
+	}
+
+	/// <summary>The item as a JSON object, its type then its properties, e.g. for another item's property.</summary>
+	public JsonObject ToNode()
+	{
+		var node = new JsonObject { ["@type"] = Type };
+		foreach (var (name, value) in Properties)
+		{
+			node[name] = value?.DeepClone();
+		}
+
+		return node;
 	}
 
 	private static readonly JsonSerializerOptions Indented = new() { WriteIndented = true, IndentCharacter = '\t', IndentSize = 1, NewLine = "\n" };

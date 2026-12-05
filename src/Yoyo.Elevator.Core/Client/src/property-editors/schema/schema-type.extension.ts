@@ -14,7 +14,9 @@ export type ElevatorSchemaTypeProperty = {
 /**
  * A schema.org type editors can add with the Elevator Schema property editor. Sites and packages can register more in
  * their own `umbraco-package.json`, or replace one with `overwrites`. Values are rendered by name, so only property
- * editors whose values are plain JSON (text, lists of text) work as they are.
+ * editors whose values are plain JSON (text, lists of text) work as they are. A field of items of other types, such as
+ * an address, uses the Elevator Schema editor itself (`Yoyo.Elevator.PropertyEditorUi.Schema`), with the types it allows
+ * (`types`) and how many (`max`) as its config.
  */
 export interface ManifestElevatorSchemaType extends ManifestBase {
 	type: "elevatorSchemaType";
@@ -30,6 +32,11 @@ export interface ManifestElevatorSchemaType extends ManifestBase {
 		description?: string;
 		icon?: string;
 		properties: Array<ElevatorSchemaTypeProperty>;
+		/**
+		 * True for a type that's only part of others, such as a `PostalAddress`: it's only offered in fields that allow it,
+		 * not as an item of its own.
+		 */
+		nested?: boolean;
 	};
 }
 

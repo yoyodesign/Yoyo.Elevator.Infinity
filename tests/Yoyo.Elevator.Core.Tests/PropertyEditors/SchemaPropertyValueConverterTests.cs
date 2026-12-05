@@ -43,6 +43,33 @@ public class SchemaPropertyValueConverterTests
 		items[1].Properties.ToJsonString().ShouldBe("""{"name":"Yoyo"}""");
 	}
 
+	[Fact]
+	public void Parse_NestedItems_AreObjectsWithTheirTypes()
+	{
+		var items = SchemaPropertyValueConverter.Parse(
+			"""
+			[{"type":"Organization","values":{
+				"name":"Yoyo",
+				"address":[{"type":"PostalAddress","values":{"postalCode":"AB1 2CD","addressCountry":""}}],
+				"contactPoint":[
+					{"type":"ContactPoint","values":{"contactType":"Sales","telephone":"01234"}},
+					{"type":"ContactPoint","values":{"contactType":" "}},
+					{"type":"ContactPoint","values":{"contactType":"Support","availableLanguage":["English"]}}
+				]
+			}}]
+			""");
+
+		items.ShouldHaveSingleItem().Properties.ToJsonString().ShouldBe(
+			"""
+			{"name":"Yoyo","address":{"@type":"PostalAddress","postalCode":"AB1 2CD"},"contactPoint":[{"@type":"ContactPoint","contactType":"Sales","telephone":"01234"},{"@type":"ContactPoint","contactType":"Support","availableLanguage":["English"]}]}
+			""");
+	}
+
+	[Fact]
+	public void Parse_NestedItemsWithoutValues_AreLeftOut() =>
+		SchemaPropertyValueConverter.Parse("""[{"type":"Product","values":{"name":"Widgit","offers":[{"type":"Offer","values":{"price":""}}]}}]""")
+			.ShouldHaveSingleItem().Properties.ToJsonString().ShouldBe("""{"name":"Widgit"}""");
+
 	[Theory]
 	[InlineData("""[{"type":"WebSite","values":{"name":""}}]""")]
 	[InlineData("""[{"type":"WebSite"}]""")]

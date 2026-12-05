@@ -3,7 +3,7 @@ import { css, customElement, html, nothing, property, repeat, state } from "@umb
 import { umbExtensionsRegistry } from "@umbraco-cms/backoffice/extension-registry";
 import { UmbLitElement } from "@umbraco-cms/backoffice/lit-element";
 import { UMB_ITEM_PICKER_MODAL, umbConfirmModal, umbOpenModal } from "@umbraco-cms/backoffice/modal";
-import type { UmbPropertyEditorUiElement } from "@umbraco-cms/backoffice/property-editor";
+import type { UmbPropertyEditorConfigCollection, UmbPropertyEditorUiElement } from "@umbraco-cms/backoffice/property-editor";
 import { UmbSorterController } from "@umbraco-cms/backoffice/sorter";
 import { ELEVATOR_SCHEMA_ITEM_MODAL } from "./schema-item-modal.token.js";
 import type { ManifestElevatorSchemaType } from "./schema-type.extension.js";
@@ -21,7 +21,9 @@ type SchemaItemElement = HTMLElement & { item: SchemaItemValue };
 
 /**
  * Edits a list of schema.org items like a block list: editors add an item of any registered `elevatorSchemaType`, fill
- * in its properties in a sidebar, each with that property's own editor, and drag items to reorder them.
+ * in its properties in a sidebar, each with that property's own editor, and drag items to reorder them. A schema type's
+ * field of items of other types, such as an address, uses this editor too, with the types it allows (`types`) and how
+ * many (`max`) as its config.
  */
 @customElement("elevator-schema-property-editor")
 export class ElevatorSchemaPropertyEditorElement extends UmbLitElement implements UmbPropertyEditorUiElement {
@@ -69,6 +71,20 @@ export class ElevatorSchemaPropertyEditorElement extends UmbLitElement implement
 	@state()
 	private _types: Array<ManifestElevatorSchemaType> = [];
 
+	/** The schema types editors can add, or every type that isn't only nested in others. */
+	@state()
+	private _allowed?: Array<string>;
+
+	/** How many items editors can add, or as many as they like. */
+	@state()
+	private _max?: number;
+
+	@property({ attribute: false })
+	set config(config: UmbPropertyEditorConfigCollection | undefined) {
+		this._allowed = config?.getValueByAlias<Array<string>>("types");
+		this._max = config?.getValueByAlias<number>("max");
+	}
+
 	constructor() {
 		super();
 		this.observe(umbExtensionsRegistry.byType("elevatorSchemaType"), (types) => {
@@ -76,6 +92,20 @@ export class ElevatorSchemaPropertyEditorElement extends UmbLitElement implement
 			const replaced = new Set(types.flatMap((type) => type.overwrites ?? []));
 			this._types = types.filter((type) => !replaced.has(type.alias));
 		});
+	}
+
+	get #addable() {
+		return this._types.filter(({ meta }) => (this._allowed?.length ? this._allowed.includes(meta.schemaType) : !meta.nested));
+	}
+
+	/** "Add schema", or "Add address" when there's only one type to add. */
+	get #addLabel() {
+		const types = this.#addable;
+		return types.length === 1 ? `Add ${types[0].meta.label.toLowerCase()}` : "Add schema";
+	}
+
+	get #canAdd() {
+		return !this.readonly && (!this._max || (this.value?.length ?? 0) < this._max);
 	}
 
 	#typeOf(item: SchemaItemValue) {
@@ -101,19 +131,8 @@ export class ElevatorSchemaPropertyEditorElement extends UmbLitElement implement
 
 	/** Adds an item at the index, or at the end. */
 	async #add(index?: number) {
-		const picked = await umbOpenModal(this, UMB_ITEM_PICKER_MODAL, {
-			data: {
-				headline: "Add schema",
-				items: this._types.map(({ meta }) => ({
-					label: meta.label,
-					description: meta.description,
-					icon: meta.icon,
-					value: meta.schemaType,
-				})),
-			},
-		}).catch(() => undefined);
-
-		const type = this._types.find(({ meta }) => meta.schemaType === picked?.value);
+		const types = this.#addable;
+		const type = types.length === 1 ? types[0] : await this.#pick(types);
 		if (!type) return;
 
 		// Like a block, a new item is only added when the editor creates it, not when they close the sidebar.
@@ -122,6 +141,23 @@ export class ElevatorSchemaPropertyEditorElement extends UmbLitElement implement
 		const items = [...(this.value ?? [])];
 		items.splice(index ?? items.length, 0, { type: type.meta.schemaType, values });
 		this.#setValue(items);
+	}
+
+	/** Asks which of the types to add. */
+	async #pick(types: Array<ManifestElevatorSchemaType>) {
+		const picked = await umbOpenModal(this, UMB_ITEM_PICKER_MODAL, {
+			data: {
+				headline: "Add schema",
+				items: types.map(({ meta }) => ({
+					label: meta.label,
+					description: meta.description,
+					icon: meta.icon,
+					value: meta.schemaType,
+				})),
+			},
+		}).catch(() => undefined);
+
+		return types.find(({ meta }) => meta.schemaType === picked?.value);
 	}
 
 	async #edit(item: SchemaItemValue) {
@@ -161,11 +197,11 @@ export class ElevatorSchemaPropertyEditorElement extends UmbLitElement implement
 				(item) => item,
 				(item, index) => html`${this.#renderInlineAdd(index)}${this.#renderItem(item)}`,
 			)}
-			${this.readonly
+			${!this.#canAdd
 				? nothing
 				: html`
 						<uui-button-group>
-							<uui-button look="placeholder" label="Add schema" @click=${() => this.#add()}></uui-button>
+							<uui-button look="placeholder" label=${this.#addLabel} @click=${() => this.#add()}></uui-button>
 						</uui-button-group>
 					`}
 		`;
@@ -173,8 +209,8 @@ export class ElevatorSchemaPropertyEditorElement extends UmbLitElement implement
 
 	// Like a block list's: shown between items on hover, to add one at that position.
 	#renderInlineAdd(index: number) {
-		if (this.readonly) return nothing;
-		return html`<uui-button-inline-create label="Add schema" @click=${() => this.#add(index)}></uui-button-inline-create>`;
+		if (!this.#canAdd) return nothing;
+		return html`<uui-button-inline-create label=${this.#addLabel} @click=${() => this.#add(index)}></uui-button-inline-create>`;
 	}
 
 	#renderItem(item: SchemaItemValue) {
