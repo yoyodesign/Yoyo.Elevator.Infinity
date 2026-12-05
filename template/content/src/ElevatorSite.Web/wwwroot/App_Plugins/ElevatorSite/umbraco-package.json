@@ -1,7 +1,7 @@
 {
 	"id": "ElevatorSite",
 	"name": "ElevatorSite",
-	"version": "1.14.0",
+	"version": "1.15.0",
 	"allowTelemetry": false,
 	"extensions": [
 		{
@@ -15,6 +15,12 @@
 			"alias": "ElevatorSite.ComponentLabel",
 			"name": "Component Labels",
 			"js": "/App_Plugins/ElevatorSite/component-labels.js"
+		},
+		{
+			"type": "bundle",
+			"alias": "ElevatorSite.SchemaTypes",
+			"name": "Schema Types",
+			"js": "/App_Plugins/ElevatorSite/schema-types.js"
 		},
 		{
 			"type": "tiptapToolbarExtension",

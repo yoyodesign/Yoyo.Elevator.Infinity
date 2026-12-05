@@ -392,6 +392,10 @@ public sealed class SchemaOverridesComposer : IComposer
 }
 ```
 
+Editors can add their own items to any page in its SEO tab's **Structured data** (the **Structured Data** data type, with Core's Elevator Schema editor, on the SEO Composition), for what isn't anywhere else on the site. Each item is a schema.org type with a form of its fields. An item merges with the provider's item of its type, field by field: what the editor fills in replaces the provider's value, and anything left blank keeps it. So a Website on the home page with only an **Alternate name** still has the site's name and URL. A list, like an Organisation's profiles, is replaced whole, not added to. Leaving a field blank can't remove a provider's value; remove the provider instead (above). Items with no provider item of their type are rendered after the providers'.
+
+Core's types are **Website** and **Organisation**. Add your own, or extend one of Core's, in `wwwroot/App_Plugins/ElevatorSite/schema-types.js`, where a commented-out example extends Organisation with a legal name, description and founding date. Each type lists its fields, each with a property editor and its schema.org name as its alias. Only editors whose values are plain text or lists of text work as they are, and fields are one level deep, so an address can't have its own fields yet. For values from content, write a provider too.
+
 ### Search engines and crawlers
 
 **Each page has one URL, with a trailing slash.** Umbraco writes every URL with one (`Umbraco:CMS:RequestHandler:AddTrailingSlash`, on by default), and Core's `TrailingSlashComposer` redirects (301) the same URL without it, keeping the query string: `/news?page=2` goes to `/news/?page=2`. Files (a last segment with a dot, such as `/sitemap.xml`), `/umbraco`, `/App_Plugins` and `/.well-known` are left alone. It's off whenever `AddTrailingSlash` is.
