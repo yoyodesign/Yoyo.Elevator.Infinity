@@ -23,6 +23,9 @@ public partial class ErrorPage : IErrorPage;
 /// <summary>Its title, date and authors, for its metadata and Article structured data.</summary>
 public partial class ArticlePage : IArticlePage;
 
+/// <summary>Lists articles, so its WebPage structured data is a CollectionPage.</summary>
+public partial class ArticleListingPage : ICollectionPage;
+
 /// <summary>The SEO tab, on every page type with it.</summary>
 public partial interface ISeoComposition : ISeoPage;
 
