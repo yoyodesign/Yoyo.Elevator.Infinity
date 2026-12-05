@@ -44,4 +44,16 @@ public class SchemaItemTests
 
 		item!.Properties.ToJsonString().ShouldBe("""{"name":"Yoyo"}""");
 	}
+
+	[Fact]
+	public void Merge_TakesItsPropertiesWholeAndTheFallbacksOthers()
+	{
+		var item = SchemaItem.Create("Organization", JsonNode.Parse("""{"name":"Yoyo Design","sameAs":["https://x.com/yoyo"]}"""))!;
+		var fallback = SchemaItem.Create("Organization", JsonNode.Parse("""{"name":"Yoyo","logo":"https://yoyo.test/logo.png","sameAs":["https://bsky.app/yoyo"]}"""))!;
+
+		var merged = item.Merge(fallback);
+
+		merged.Type.ShouldBe("Organization");
+		merged.Properties.ToJsonString().ShouldBe("""{"name":"Yoyo Design","logo":"https://yoyo.test/logo.png","sameAs":["https://x.com/yoyo"]}""");
+	}
 }

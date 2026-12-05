@@ -27,7 +27,7 @@ export const manifests: Array<UmbExtensionManifest> = [
 		meta: {
 			schemaType: "WebSite",
 			label: "Website",
-			description: "The site's name, so search engines can show it in results.",
+			description: "The site's name, so search engines can show it in results. On the home page, anything left blank uses the site's name and URL.",
 			icon: "icon-globe",
 			properties: [
 				{ alias: "name", label: "Name", propertyEditorUiAlias: textBox },
@@ -48,7 +48,7 @@ export const manifests: Array<UmbExtensionManifest> = [
 		meta: {
 			schemaType: "Organization",
 			label: "Organisation",
-			description: "The company or organisation behind the site, with its logo and profiles.",
+			description: "The company or organisation behind the site, with its logo and profiles. On the home page, anything left blank uses the site's name, URL, logo and social links.",
 			icon: "icon-company",
 			properties: [
 				{ alias: "name", label: "Name", propertyEditorUiAlias: textBox },

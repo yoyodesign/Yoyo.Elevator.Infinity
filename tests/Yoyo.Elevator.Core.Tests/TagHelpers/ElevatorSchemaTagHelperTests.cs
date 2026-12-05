@@ -1,6 +1,7 @@
 using System.Text.Json.Nodes;
 using Microsoft.AspNetCore.Razor.TagHelpers;
 using Umbraco.Cms.Core.Models.PublishedContent;
+using Yoyo.Elevator.PropertyEditors;
 using Yoyo.Elevator.Schema;
 using Yoyo.Elevator.Seo;
 using Yoyo.Elevator.TagHelpers;
@@ -16,7 +17,24 @@ public class ElevatorSchemaTagHelperTests
 
 	private static SchemaItem Item(string type, string properties) => SchemaItem.Create(type, JsonNode.Parse(properties))!;
 
-	private static readonly IPublishedContent Page = Stub.Of<IPublishedContent>();
+	private static readonly IPublishedContent Page = PageWith();
+
+	/// <summary>A page whose Elevator Schema property has the items, beside a property with another editor.</summary>
+	private static IPublishedContent PageWith(params SchemaItem[] added)
+	{
+		IPublishedProperty Property(string editorAlias, object value) => Stub.Of<IPublishedProperty>((method, _) => method.Name switch
+		{
+			"get_PropertyType" => Stub.Of<IPublishedPropertyType>(("EditorAlias", editorAlias)),
+			"GetValue" => value,
+			_ => null,
+		});
+
+		return Stub.Of<IPublishedContent>(("Properties", new[]
+		{
+			Property("Umbraco.TextBox", "Not schema"),
+			Property(SchemaPropertyEditor.EditorAlias, added.ToList()),
+		}));
+	}
 
 	private static string Render(IPublishedContent? page, params ISchemaProvider[] providers)
 	{
@@ -70,5 +88,29 @@ public class ElevatorSchemaTagHelperTests
 	{
 		Render(null, new Provider(Item("WebSite", """{"name":"Yoyo"}"""))).ShouldBeEmpty();
 		Render(Page, new Provider()).ShouldBeEmpty();
+	}
+
+	[Fact]
+	public void Process_EditorsItem_MergesWithTheProvidersOfItsType()
+	{
+		var html = Render(
+			PageWith(Item("WebSite", """{"name":"Yoyo Design","alternateName":"Yoyo"}""")),
+			new Provider(Item("WebSite", """{"name":"Yoyo","url":"https://yoyo.test/"}""")));
+
+		html.ShouldBe(Script("""{"@context":"https://schema.org","@type":"WebSite","name":"Yoyo Design","url":"https://yoyo.test/","alternateName":"Yoyo"}"""));
+	}
+
+	[Fact]
+	public void Process_EditorsOtherItems_FollowTheProviders()
+	{
+		var html = Render(
+			PageWith(Item("LocalBusiness", """{"name":"Yoyo"}"""), Item("WebSite", """{"name":"First"}"""), Item("WebSite", """{"name":"Second"}""")),
+			new Provider(Item("WebSite", """{"url":"https://yoyo.test/"}"""), Item("BreadcrumbList", """{"name":"Trail"}""")));
+
+		html.ShouldBe(
+			Script("""{"@context":"https://schema.org","@type":"WebSite","url":"https://yoyo.test/","name":"First"}""")
+			+ Script("""{"@context":"https://schema.org","@type":"BreadcrumbList","name":"Trail"}""")
+			+ Script("""{"@context":"https://schema.org","@type":"LocalBusiness","name":"Yoyo"}""")
+			+ Script("""{"@context":"https://schema.org","@type":"WebSite","name":"Second"}"""));
 	}
 }

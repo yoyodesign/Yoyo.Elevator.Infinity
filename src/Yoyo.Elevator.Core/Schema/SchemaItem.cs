@@ -27,6 +27,22 @@ public sealed record SchemaItem
 	public static SchemaItem? Create(string? type, JsonNode? properties) =>
 		!string.IsNullOrWhiteSpace(type) && WithoutEmptyValues(properties) is JsonObject kept ? new SchemaItem(type.Trim(), kept) : null;
 
+	/// <summary>
+	/// This item with the fallback's properties it doesn't have, e.g. an editor's <c>WebSite</c> with only an alternate
+	/// name and the <see cref="WebSiteSchemaProvider"/>'s, with the site's name and URL. A property this item has is taken
+	/// whole, so a list or an object isn't combined with the fallback's.
+	/// </summary>
+	public SchemaItem Merge(SchemaItem fallback)
+	{
+		var properties = (JsonObject)fallback.Properties.DeepClone();
+		foreach (var (name, value) in Properties)
+		{
+			properties[name] = value?.DeepClone();
+		}
+
+		return new SchemaItem(Type, properties);
+	}
+
 	/// <summary>The item as JSON-LD, for a <c>&lt;script type="application/ld+json"&gt;</c>. It's safe to put in HTML as it is.</summary>
 	public string ToJsonLd()
 	{
