@@ -10,8 +10,8 @@ namespace Yoyo.Elevator.Schema;
 
 /// <summary>
 /// Makes an <see cref="IArticlePage"/>'s <c>Article</c>: its title as the headline, its URL, its date and when it was
-/// last updated, its Sharing image or else its Listing image (images only, not SVGs), and its authors. Makes nothing for
-/// other pages.
+/// last updated, its Sharing image or else its Listing image (images only, not SVGs), and its authors, published by the
+/// site's <c>Organization</c> and part of its <c>WebSite</c>. Makes nothing for other pages.
 /// </summary>
 public sealed class ArticleSchemaProvider(IPublishedUrlProvider urlProvider) : ISchemaProvider
 {
@@ -30,6 +30,7 @@ public sealed class ArticleSchemaProvider(IPublishedUrlProvider urlProvider) : I
 		return Create(
 			article.Title,
 			urlProvider.GetUrl(content, UrlMode.Absolute),
+			urlProvider.GetUrl(content.Root(), UrlMode.Absolute),
 			article.Date,
 			content.UpdateDate,
 			imageUrl,
@@ -37,14 +38,17 @@ public sealed class ArticleSchemaProvider(IPublishedUrlProvider urlProvider) : I
 	}
 
 	/// <summary>The article, with its dates as ISO 8601 in UTC and each author as a <c>Person</c>.</summary>
-	internal static SchemaItem? Create(string headline, string url, DateTime published, DateTime modified, string? image, IEnumerable<string>? authors) =>
+	internal static SchemaItem? Create(string headline, string url, string homeUrl, DateTime published, DateTime modified, string? image, IEnumerable<string>? authors) =>
 		SchemaItem.Create("Article", new JsonObject
 		{
+			["@id"] = SchemaIds.Article(url),
 			["headline"] = headline,
 			["url"] = url,
 			["datePublished"] = published.ToIsoUtc(),
 			["dateModified"] = modified.ToIsoUtc(),
 			["image"] = image,
+			["publisher"] = SchemaIds.Reference(SchemaIds.Organization(homeUrl)),
+			["isPartOf"] = SchemaIds.Reference(SchemaIds.WebSite(homeUrl)),
 			["author"] = new JsonArray(
 			[
 				.. (authors ?? []).Select(name => new JsonObject { ["@type"] = "Person", ["name"] = name }),

@@ -1,3 +1,4 @@
+using System.Text.Json;
 using System.Text.Json.Nodes;
 
 namespace Yoyo.Elevator.Schema;
@@ -43,23 +44,30 @@ public sealed record SchemaItem
 		return new SchemaItem(Type, properties);
 	}
 
-	/// <summary>The item as JSON-LD, for a <c>&lt;script type="application/ld+json"&gt;</c>. It's safe to put in HTML as it is.</summary>
-	public string ToJsonLd()
+	/// <summary>
+	/// The items as one JSON-LD graph, for a <c>&lt;script type="application/ld+json"&gt;</c>, so they can refer to each
+	/// other by <c>@id</c>. It's safe to put in HTML as it is.
+	/// </summary>
+	public static string ToJsonLd(IEnumerable<SchemaItem> items)
 	{
-		var item = new JsonObject
+		var graph = new JsonArray();
+		foreach (var item in items)
 		{
-			["@context"] = "https://schema.org",
-			["@type"] = Type,
-		};
+			var node = new JsonObject { ["@type"] = item.Type };
+			foreach (var (name, value) in item.Properties)
+			{
+				node[name] = value?.DeepClone();
+			}
 
-		foreach (var (name, value) in Properties)
-		{
-			item[name] = value?.DeepClone();
+			graph.Add(node);
 		}
 
-		// The default encoder escapes <, > and &, so a value can't close the script element.
-		return item.ToJsonString();
+		// Indented to be readable in the page's source. The default encoder escapes <, > and &, so a value can't close the
+		// script element.
+		return new JsonObject { ["@context"] = "https://schema.org", ["@graph"] = graph }.ToJsonString(Indented);
 	}
+
+	private static readonly JsonSerializerOptions Indented = new() { WriteIndented = true, IndentCharacter = '\t', IndentSize = 1, NewLine = "\n" };
 
 	/// <summary>A copy of the value without blank text and empty lists or objects, or null when nothing is left.</summary>
 	private static JsonNode? WithoutEmptyValues(JsonNode? value)

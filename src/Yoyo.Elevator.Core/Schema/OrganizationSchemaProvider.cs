@@ -31,6 +31,7 @@ public sealed class OrganizationSchemaProvider(IPublishedUrlProvider urlProvider
 	internal static SchemaItem? Create(string name, string url, string? logo, IEnumerable<Link>? socialLinks) =>
 		SchemaItem.Create("Organization", new JsonObject
 		{
+			["@id"] = SchemaIds.Organization(url),
 			["name"] = name,
 			["url"] = url,
 			["logo"] = logo,

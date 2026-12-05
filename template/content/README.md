@@ -374,14 +374,14 @@ To change the markup, add your own `Views/Shared/_Metadata.cshtml`, which replac
 
 ### Structured data
 
-The `_Metadata` partial also renders the page's [schema.org](https://schema.org) structured data as JSON-LD, one `<script type="application/ld+json">` per item, so search engines understand the page (with Core's `<elevator-schema value="@Model" />`, which a replacement `_Metadata` should keep). Empty values are left out, and nothing is rendered when there are no items, or on pages hidden from search engines (which ignore it there). The items come from **schema providers** in Core:
+The `_Metadata` partial also renders the page's [schema.org](https://schema.org) structured data as one JSON-LD graph in a `<script type="application/ld+json">`, so search engines understand the page (with Core's `<elevator-schema value="@Model" />`, which a replacement `_Metadata` should keep). Empty values are left out, and nothing is rendered when there are no items, or on pages hidden from search engines (which ignore it there). The items come from **schema providers** in Core:
 
-- **WebSite**, on the home page: the Settings **Site name** (or the home page's name without one) and the home page's URL, so search engines can show the name in results.
+- **WebSite**, on the home page: the Settings **Site name** (or the home page's name without one) and the home page's URL, so search engines can show the name in results, with the Organization as its `publisher`.
 - **Organization**, on the home page: the Site name and the home page's URL, the Settings **Logo**, and the Settings **Social links** as `sameAs`.
-- **Article**, on Article Pages: the title as the headline, the page's URL, the Date and when it was last updated (in UTC), the Sharing image or else the Listing image (images only, not SVGs), and each of the Authors as a `Person`.
+- **Article**, on Article Pages: the title as the headline, the page's URL, the Date and when it was last updated (in UTC), the Sharing image or else the Listing image (images only, not SVGs), and each of the Authors as a `Person`, with the Organization as its `publisher`, part of the WebSite.
 - **BreadcrumbList**, for every page below Home: each page from Home down to the page, with its name and absolute URL.
 
-A provider is a class implementing `ISchemaProvider` (in `Yoyo.Elevator.Schema`), which returns a page's items made with `SchemaItem.Create`. Register your own in a composer with `builder.Services.AddTransient<ISchemaProvider, MyProvider>()`. To turn one of Core's off, remove it in a composer that composes after Core's:
+A provider is a class implementing `ISchemaProvider` (in `Yoyo.Elevator.Schema`), which returns a page's items made with `SchemaItem.Create`. Each of Core's items has an `@id`, a URL naming it, such as `https://example.com/#organization`, so items refer to each other rather than repeating themselves: `{"@id": "https://example.com/#organization"}`. Core's `SchemaIds` makes them, so your own items can refer to Core's, e.g. `["publisher"] = SchemaIds.Reference(SchemaIds.Organization(homeUrl))`. Register your own in a composer with `builder.Services.AddTransient<ISchemaProvider, MyProvider>()`. To turn one of Core's off, remove it in a composer that composes after Core's:
 
 ```csharp
 [ComposeAfter(typeof(SchemaComposer))]

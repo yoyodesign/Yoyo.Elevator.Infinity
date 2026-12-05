@@ -32,6 +32,7 @@ public sealed class BreadcrumbListSchemaProvider(
 	internal static SchemaItem? Create(IEnumerable<(string Name, string Url)> trail)
 	{
 		var items = new JsonArray();
+		var pageUrl = "";
 		foreach (var (name, url) in trail)
 		{
 			items.Add(new JsonObject
@@ -41,8 +42,11 @@ public sealed class BreadcrumbListSchemaProvider(
 				["name"] = name,
 				["item"] = url,
 			});
+			pageUrl = url;
 		}
 
-		return items.Count < 2 ? null : SchemaItem.Create("BreadcrumbList", new JsonObject { ["itemListElement"] = items });
+		return items.Count < 2
+			? null
+			: SchemaItem.Create("BreadcrumbList", new JsonObject { ["@id"] = SchemaIds.Breadcrumbs(pageUrl), ["itemListElement"] = items });
 	}
 }

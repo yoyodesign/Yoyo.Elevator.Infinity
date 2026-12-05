@@ -1,3 +1,4 @@
+using System.Text.Json;
 using System.Text.Json.Nodes;
 using Microsoft.AspNetCore.Razor.TagHelpers;
 using Umbraco.Cms.Core.Models.PublishedContent;
@@ -50,20 +51,43 @@ public class ElevatorSchemaTagHelperTests
 		return output.Content.GetContent();
 	}
 
-	private static string Script(string jsonLd) => $"""<script type="application/ld+json">{jsonLd}</script>""";
+	/// <summary>The script of a JSON-LD graph of the items, each JSON, indented with tabs as the tag helper does.</summary>
+	private static string Graph(params string[] items)
+	{
+		var graph = JsonNode.Parse($$"""{"@context":"https://schema.org","@graph":[{{string.Join(",", items)}}]}""")!;
+		var indented = graph.ToJsonString(new JsonSerializerOptions { WriteIndented = true, IndentCharacter = '\t', IndentSize = 1, NewLine = "\n" });
+		return $"""<script type="application/ld+json">{indented}</script>""";
+	}
 
 	[Fact]
-	public void Process_Providers_RenderAScriptOfJsonLdForEachItemInOrder()
+	public void Process_Items_AreIndentedWithTabs()
+	{
+		var html = Render(Page, new Provider(Item("WebSite", """{"name":"Yoyo"}""")));
+
+		html.ShouldBe(
+			"""<script type="application/ld+json">{""" + "\n"
+			+ "\t\"@context\": \"https://schema.org\",\n"
+			+ "\t\"@graph\": [\n"
+			+ "\t\t{\n"
+			+ "\t\t\t\"@type\": \"WebSite\",\n"
+			+ "\t\t\t\"name\": \"Yoyo\"\n"
+			+ "\t\t}\n"
+			+ "\t]\n"
+			+ "}</script>");
+	}
+
+	[Fact]
+	public void Process_Providers_RenderOneGraphOfTheirItemsInOrder()
 	{
 		var html = Render(
 			Page,
 			new Provider(Item("WebSite", """{"name":"Yoyo"}"""), Item("Organization", """{"sameAs":["https://x.com/yoyo"]}""")),
 			new Provider(Item("BreadcrumbList", """{"name":"Trail"}""")));
 
-		html.ShouldBe(
-			Script("""{"@context":"https://schema.org","@type":"WebSite","name":"Yoyo"}""")
-			+ Script("""{"@context":"https://schema.org","@type":"Organization","sameAs":["https://x.com/yoyo"]}""")
-			+ Script("""{"@context":"https://schema.org","@type":"BreadcrumbList","name":"Trail"}"""));
+		html.ShouldBe(Graph(
+			"""{"@type":"WebSite","name":"Yoyo"}""",
+			"""{"@type":"Organization","sameAs":["https://x.com/yoyo"]}""",
+			"""{"@type":"BreadcrumbList","name":"Trail"}"""));
 	}
 
 	[Fact]
@@ -97,7 +121,7 @@ public class ElevatorSchemaTagHelperTests
 			PageWith(Item("WebSite", """{"name":"Yoyo Design","alternateName":"Yoyo"}""")),
 			new Provider(Item("WebSite", """{"name":"Yoyo","url":"https://yoyo.test/"}""")));
 
-		html.ShouldBe(Script("""{"@context":"https://schema.org","@type":"WebSite","name":"Yoyo Design","url":"https://yoyo.test/","alternateName":"Yoyo"}"""));
+		html.ShouldBe(Graph("""{"@type":"WebSite","name":"Yoyo Design","url":"https://yoyo.test/","alternateName":"Yoyo"}"""));
 	}
 
 	[Fact]
@@ -107,10 +131,10 @@ public class ElevatorSchemaTagHelperTests
 			PageWith(Item("LocalBusiness", """{"name":"Yoyo"}"""), Item("WebSite", """{"name":"First"}"""), Item("WebSite", """{"name":"Second"}""")),
 			new Provider(Item("WebSite", """{"url":"https://yoyo.test/"}"""), Item("BreadcrumbList", """{"name":"Trail"}""")));
 
-		html.ShouldBe(
-			Script("""{"@context":"https://schema.org","@type":"WebSite","url":"https://yoyo.test/","name":"First"}""")
-			+ Script("""{"@context":"https://schema.org","@type":"BreadcrumbList","name":"Trail"}""")
-			+ Script("""{"@context":"https://schema.org","@type":"LocalBusiness","name":"Yoyo"}""")
-			+ Script("""{"@context":"https://schema.org","@type":"WebSite","name":"Second"}"""));
+		html.ShouldBe(Graph(
+			"""{"@type":"WebSite","url":"https://yoyo.test/","name":"First"}""",
+			"""{"@type":"BreadcrumbList","name":"Trail"}""",
+			"""{"@type":"LocalBusiness","name":"Yoyo"}""",
+			"""{"@type":"WebSite","name":"Second"}"""));
 	}
 }

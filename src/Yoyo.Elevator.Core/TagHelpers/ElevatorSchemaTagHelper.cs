@@ -1,4 +1,3 @@
-using System.Text;
 using Microsoft.AspNetCore.Razor.TagHelpers;
 using Umbraco.Cms.Core.Models.PublishedContent;
 using Yoyo.Elevator.PropertyEditors;
@@ -8,12 +7,14 @@ using Yoyo.Elevator.Seo;
 namespace Yoyo.Elevator.TagHelpers;
 
 /// <summary>
-/// Renders a page's schema.org items as JSON-LD for search engines, one <c>&lt;script type="application/ld+json"&gt;</c>
-/// per item: those of every <see cref="ISchemaProvider"/>, such as its breadcrumbs, then the items editors added in the
-/// page's Elevator Schema properties. An editor's item is merged with the first provider item of its type, so its values
-/// replace the provider's and anything it leaves blank keeps the provider's (see <see cref="SchemaItem.Merge"/>). An
-/// editor can't remove a provider's value; remove the provider instead. Renders nothing when there are no items, or
-/// when the page is hidden from search engines (see <see cref="SeoExtensions.IsHiddenFromSearch"/>), which ignore it there.
+/// Renders a page's schema.org items for search engines, as one JSON-LD graph in a
+/// <c>&lt;script type="application/ld+json"&gt;</c>, so they can refer to each other by <c>@id</c> (see
+/// <see cref="SchemaIds"/>). The items are those of every <see cref="ISchemaProvider"/>, such as its breadcrumbs, then
+/// the items editors added in the page's Elevator Schema properties. An editor's item is merged with the first provider
+/// item of its type, so its values replace the provider's and anything it leaves blank keeps the provider's (see
+/// <see cref="SchemaItem.Merge"/>). An editor can't remove a provider's value; remove the provider instead. Renders
+/// nothing when there are no items, or when the page is hidden from search engines (see
+/// <see cref="SeoExtensions.IsHiddenFromSearch"/>), which ignore it there.
 /// </summary>
 /// <example>
 /// <code>&lt;elevator-schema value="@Model" /&gt;</code>
@@ -27,19 +28,14 @@ public sealed class ElevatorSchemaTagHelper(IEnumerable<ISchemaProvider> provide
 	{
 		output.TagName = null;
 
-		var scripts = new StringBuilder();
-		foreach (var item in Value is null || Value.IsHiddenFromSearch() ? [] : ItemsOf(Value))
-		{
-			scripts.Append("<script type=\"application/ld+json\">").Append(item.ToJsonLd()).Append("</script>");
-		}
-
-		if (scripts.Length == 0)
+		var items = Value is null || Value.IsHiddenFromSearch() ? [] : ItemsOf(Value).ToList();
+		if (items.Count == 0)
 		{
 			output.SuppressOutput();
 			return;
 		}
 
-		output.Content.SetHtmlContent(scripts.ToString());
+		output.Content.SetHtmlContent($"<script type=\"application/ld+json\">{SchemaItem.ToJsonLd(items)}</script>");
 	}
 
 	private IEnumerable<SchemaItem> ItemsOf(IPublishedContent content)

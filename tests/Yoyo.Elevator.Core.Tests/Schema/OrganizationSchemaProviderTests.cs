@@ -28,7 +28,7 @@ public class OrganizationSchemaProviderTests
 		var item = OrganizationSchemaProvider.Create("Yoyo", "https://example.com/", null, null);
 
 		item.ShouldNotBeNull();
-		item.Properties.ToJsonString().ShouldBe("""{"name":"Yoyo","url":"https://example.com/"}""");
+		item.Properties.ToJsonString().ShouldBe("""{"@id":"https://example.com/#organization","name":"Yoyo","url":"https://example.com/"}""");
 	}
 
 	[Fact]

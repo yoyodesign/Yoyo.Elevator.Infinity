@@ -17,7 +17,7 @@ public class BreadcrumbListSchemaProviderTests
 		item.ShouldNotBeNull();
 		item.Type.ShouldBe("BreadcrumbList");
 		item.Properties.ToJsonString().ShouldBe(
-			"""{"itemListElement":["""
+			"""{"@id":"https://example.com/services/design/#breadcrumbs","itemListElement":["""
 			+ """{"@type":"ListItem","position":1,"name":"Home","item":"https://example.com/"},"""
 			+ """{"@type":"ListItem","position":2,"name":"Services","item":"https://example.com/services/"},"""
 			+ """{"@type":"ListItem","position":3,"name":"Design","item":"https://example.com/services/design/"}]}""");

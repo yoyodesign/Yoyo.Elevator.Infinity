@@ -10,6 +10,7 @@ public class ArticleSchemaProviderTests
 		var item = ArticleSchemaProvider.Create(
 			"Colour contrast",
 			"https://example.com/news/colour-contrast/",
+			"https://example.com/",
 			new DateTime(2026, 11, 2),
 			new DateTime(2026, 11, 3, 9, 30, 0),
 			"https://example.com/media/photo.jpg",
@@ -24,14 +25,17 @@ public class ArticleSchemaProviderTests
 		item.Properties["image"]!.GetValue<string>().ShouldBe("https://example.com/media/photo.jpg");
 		item.Properties["author"]!.AsArray().Select(author => author!["name"]!.GetValue<string>()).ShouldBe(["Ada", "Grace"]);
 		item.Properties["author"]![0]!["@type"]!.GetValue<string>().ShouldBe("Person");
+		item.Properties["@id"]!.GetValue<string>().ShouldBe("https://example.com/news/colour-contrast/#article");
+		item.Properties["publisher"]!.ToJsonString().ShouldBe("""{"@id":"https://example.com/#organization"}""");
+		item.Properties["isPartOf"]!.ToJsonString().ShouldBe("""{"@id":"https://example.com/#website"}""");
 	}
 
 	[Fact]
 	public void Create_NoImageAuthorsOrDate_LeavesThemOut()
 	{
-		var item = ArticleSchemaProvider.Create("Colour contrast", "https://example.com/news/colour-contrast/", default, new DateTime(2026, 11, 3), null, null);
+		var item = ArticleSchemaProvider.Create("Colour contrast", "https://example.com/news/colour-contrast/", "https://example.com/", default, new DateTime(2026, 11, 3), null, null);
 
 		item.ShouldNotBeNull();
-		item.Properties.Select(property => property.Key).ShouldBe(["headline", "url", "dateModified"]);
+		item.Properties.Select(property => property.Key).ShouldBe(["@id", "headline", "url", "dateModified", "publisher", "isPartOf"]);
 	}
 }
