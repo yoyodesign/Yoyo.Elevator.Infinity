@@ -1,0 +1,12 @@
+namespace Yoyo.Elevator.Media;
+
+/// <summary>An online video, found by an <see cref="IVideoProvider"/> from a link to it.</summary>
+/// <param name="Provider">Who hosts it, e.g. "YouTube".</param>
+/// <param name="Id">Its ID on the provider.</param>
+/// <param name="EmbedUrl">
+/// The player, which should play straight away (autoplay), as it's only loaded when a visitor plays the video, and
+/// set no cookies until then.
+/// </param>
+/// <param name="WatchUrl">The video's page, for a visitor without the player.</param>
+/// <param name="ThumbnailUrl">A still of the video, shown when it has no poster, or nothing.</param>
+public sealed record Video(string Provider, string Id, string EmbedUrl, string WatchUrl, string? ThumbnailUrl = null);
