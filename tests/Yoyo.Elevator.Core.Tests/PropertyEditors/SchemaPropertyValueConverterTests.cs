@@ -1,0 +1,43 @@
+using Yoyo.Elevator.PropertyEditors;
+
+namespace Yoyo.Elevator.Core.Tests.PropertyEditors;
+
+public class SchemaPropertyValueConverterTests
+{
+	[Theory]
+	[InlineData(null)]
+	[InlineData("")]
+	[InlineData("not json")]
+	[InlineData("{}")]
+	[InlineData("[]")]
+	public void Parse_NoItems_IsEmpty(string? source) =>
+		SchemaPropertyValueConverter.Parse(source).ShouldBeEmpty();
+
+	[Fact]
+	public void Parse_Items_KeepsTheirTypesAndValuesInOrder()
+	{
+		var items = SchemaPropertyValueConverter.Parse(
+			"""[{"type":"WebSite","values":{"name":"Yoyo"}},{"type":"Organization","values":{"name":"Yoyo Design","sameAs":["https://x.com/yoyo"]}}]""");
+
+		items.Select(item => item.Type).ShouldBe(["WebSite", "Organization"]);
+		items[1].Properties.ToJsonString().ShouldBe("""{"name":"Yoyo Design","sameAs":["https://x.com/yoyo"]}""");
+	}
+
+	[Fact]
+	public void Parse_EmptyValues_AreLeftOut()
+	{
+		var items = SchemaPropertyValueConverter.Parse(
+			"""[{"type":"Organization","values":{"name":" Yoyo ","url":"  ","logo":null,"sameAs":["", " "]}}]""");
+
+		items.ShouldHaveSingleItem().Properties.ToJsonString().ShouldBe("""{"name":"Yoyo"}""");
+	}
+
+	[Theory]
+	[InlineData("""[{"type":"WebSite","values":{"name":""}}]""")]
+	[InlineData("""[{"type":"WebSite"}]""")]
+	[InlineData("""[{"type":"","values":{"name":"Yoyo"}}]""")]
+	[InlineData("""[{"values":{"name":"Yoyo"}}]""")]
+	[InlineData("""[null, "WebSite"]""")]
+	public void Parse_ItemsWithoutATypeOrValues_AreLeftOut(string source) =>
+		SchemaPropertyValueConverter.Parse(source).ShouldBeEmpty();
+}

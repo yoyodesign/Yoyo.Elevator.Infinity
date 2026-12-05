@@ -1,0 +1,68 @@
+const textBox = "Umb.PropertyEditorUi.TextBox";
+
+export const manifests: Array<UmbExtensionManifest> = [
+	{
+		type: "propertyEditorUi",
+		alias: "Yoyo.Elevator.PropertyEditorUi.Schema",
+		name: "Elevator Schema Property Editor UI",
+		element: () => import("./schema.element.js"),
+		meta: {
+			label: "Schema",
+			icon: "icon-code",
+			group: "Elevator",
+			propertyEditorSchemaAlias: "Yoyo.Elevator.Schema",
+			supportsReadOnly: true,
+		},
+	},
+	{
+		type: "modal",
+		alias: "Yoyo.Elevator.Modal.SchemaItem",
+		name: "Elevator Schema Item Modal",
+		element: () => import("./schema-item-modal.element.js"),
+	},
+	{
+		type: "elevatorSchemaType",
+		alias: "Yoyo.Elevator.SchemaType.WebSite",
+		name: "Elevator Website Schema Type",
+		meta: {
+			schemaType: "WebSite",
+			label: "Website",
+			description: "The site's name, so search engines can show it in results.",
+			icon: "icon-globe",
+			properties: [
+				{ alias: "name", label: "Name", propertyEditorUiAlias: textBox },
+				{
+					alias: "alternateName",
+					label: "Alternate name",
+					description: "Another name for the site, e.g. an abbreviation.",
+					propertyEditorUiAlias: textBox,
+				},
+				{ alias: "url", label: "URL", description: "The site's home page.", propertyEditorUiAlias: textBox },
+			],
+		},
+	},
+	{
+		type: "elevatorSchemaType",
+		alias: "Yoyo.Elevator.SchemaType.Organization",
+		name: "Elevator Organisation Schema Type",
+		meta: {
+			schemaType: "Organization",
+			label: "Organisation",
+			description: "The company or organisation behind the site, with its logo and profiles.",
+			icon: "icon-company",
+			properties: [
+				{ alias: "name", label: "Name", propertyEditorUiAlias: textBox },
+				{ alias: "url", label: "URL", description: "The organisation's website.", propertyEditorUiAlias: textBox },
+				{ alias: "logo", label: "Logo URL", description: "The full URL of the logo image.", propertyEditorUiAlias: textBox },
+				{ alias: "email", label: "Email", propertyEditorUiAlias: textBox },
+				{ alias: "telephone", label: "Telephone", propertyEditorUiAlias: textBox },
+				{
+					alias: "sameAs",
+					label: "Profiles",
+					description: "The full URLs of the organisation's social profiles and other pages about it.",
+					propertyEditorUiAlias: "Umb.PropertyEditorUi.MultipleTextString",
+				},
+			],
+		},
+	},
+];
