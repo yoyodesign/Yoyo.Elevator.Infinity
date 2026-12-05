@@ -27,7 +27,7 @@ public class ArticleSchemaProviderTests
 		item.Properties["author"]![0]!["@type"]!.GetValue<string>().ShouldBe("Person");
 		item.Properties["@id"]!.GetValue<string>().ShouldBe("https://example.com/news/colour-contrast/#article");
 		item.Properties["publisher"]!.ToJsonString().ShouldBe("""{"@id":"https://example.com/#organization"}""");
-		item.Properties["isPartOf"]!.ToJsonString().ShouldBe("""{"@id":"https://example.com/#website"}""");
+		item.Properties["mainEntityOfPage"]!.ToJsonString().ShouldBe("""{"@id":"https://example.com/news/colour-contrast/#webpage"}""");
 	}
 
 	[Fact]
@@ -36,6 +36,6 @@ public class ArticleSchemaProviderTests
 		var item = ArticleSchemaProvider.Create("Colour contrast", "https://example.com/news/colour-contrast/", "https://example.com/", default, new DateTime(2026, 11, 3), null, null);
 
 		item.ShouldNotBeNull();
-		item.Properties.Select(property => property.Key).ShouldBe(["@id", "headline", "url", "dateModified", "publisher", "isPartOf"]);
+		item.Properties.Select(property => property.Key).ShouldBe(["@id", "headline", "url", "dateModified", "publisher", "mainEntityOfPage"]);
 	}
 }

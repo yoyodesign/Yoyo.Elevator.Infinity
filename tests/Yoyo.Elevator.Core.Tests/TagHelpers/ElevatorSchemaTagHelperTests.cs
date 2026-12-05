@@ -125,6 +125,16 @@ public class ElevatorSchemaTagHelperTests
 	}
 
 	[Fact]
+	public void Process_EditorsSubtype_ReplacesTheProvidersType()
+	{
+		var html = Render(
+			PageWith(SchemaItem.Create("AboutPage", null, keepEmpty: true)!),
+			new Provider(Item("WebPage", """{"name":"About us"}""")));
+
+		html.ShouldBe(Graph("""{"@type":"AboutPage","name":"About us"}"""));
+	}
+
+	[Fact]
 	public void Process_EditorsOtherItems_FollowTheProviders()
 	{
 		var html = Render(

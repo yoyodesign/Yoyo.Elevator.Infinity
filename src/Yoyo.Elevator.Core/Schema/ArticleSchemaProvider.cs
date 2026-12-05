@@ -11,7 +11,8 @@ namespace Yoyo.Elevator.Schema;
 /// <summary>
 /// Makes an <see cref="IArticlePage"/>'s <c>Article</c>: its title as the headline, its URL, its date and when it was
 /// last updated, its Sharing image or else its Listing image (images only, not SVGs), and its authors, published by the
-/// site's <c>Organization</c> and part of its <c>WebSite</c>. Makes nothing for other pages.
+/// site's <c>Organization</c>, as its page's main entity (see <see cref="WebPageSchemaProvider"/>). Makes nothing for
+/// other pages.
 /// </summary>
 public sealed class ArticleSchemaProvider(IPublishedUrlProvider urlProvider) : ISchemaProvider
 {
@@ -48,7 +49,7 @@ public sealed class ArticleSchemaProvider(IPublishedUrlProvider urlProvider) : I
 			["dateModified"] = modified.ToIsoUtc(),
 			["image"] = image,
 			["publisher"] = SchemaIds.Reference(SchemaIds.Organization(homeUrl)),
-			["isPartOf"] = SchemaIds.Reference(SchemaIds.WebSite(homeUrl)),
+			["mainEntityOfPage"] = SchemaIds.Reference(SchemaIds.WebPage(url)),
 			["author"] = new JsonArray(
 			[
 				.. (authors ?? []).Select(name => new JsonObject { ["@type"] = "Person", ["name"] = name }),

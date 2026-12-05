@@ -146,10 +146,11 @@ export class ElevatorSchemaPropertyEditorElement extends UmbLitElement implement
 		if (confirmed) this.#setValue((this.value ?? []).filter((existing) => existing !== item));
 	}
 
-	/** Like a component's block label: the type, then the item's name when it has one. */
+	/** Like a component's block label: the type, then the item's name, or else the subtype picked, when it has one. */
 	#labelOf(item: SchemaItemValue) {
 		const label = this.#typeOf(item)?.meta.label ?? item.type;
-		const name = typeof item.values?.name === "string" ? item.values.name.trim() : "";
+		const text = (value: unknown) => (typeof value === "string" ? value.trim() : "");
+		const name = text(item.values?.name) || text(item.values?.["@type"]);
 		return name ? `${label}: ${name}` : label;
 	}
 

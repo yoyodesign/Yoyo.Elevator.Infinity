@@ -15,6 +15,9 @@ public static class SchemaIds
 	/// <summary>The site's <c>WebSite</c>, from the home page's absolute URL.</summary>
 	public static string WebSite(string homeUrl) => $"{homeUrl}#website";
 
+	/// <summary>A page's <c>WebPage</c>, from its absolute URL.</summary>
+	public static string WebPage(string url) => $"{url}#webpage";
+
 	/// <summary>A page's <c>Article</c>, from its absolute URL.</summary>
 	public static string Article(string url) => $"{url}#article";
 

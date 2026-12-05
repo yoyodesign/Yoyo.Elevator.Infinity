@@ -14,6 +14,7 @@ public sealed class SchemaComposer : IComposer
 	{
 		builder.Services.AddTransient<ISchemaProvider, WebSiteSchemaProvider>();
 		builder.Services.AddTransient<ISchemaProvider, OrganizationSchemaProvider>();
+		builder.Services.AddTransient<ISchemaProvider, WebPageSchemaProvider>();
 		builder.Services.AddTransient<ISchemaProvider, ArticleSchemaProvider>();
 		builder.Services.AddTransient<ISchemaProvider, BreadcrumbListSchemaProvider>();
 	}

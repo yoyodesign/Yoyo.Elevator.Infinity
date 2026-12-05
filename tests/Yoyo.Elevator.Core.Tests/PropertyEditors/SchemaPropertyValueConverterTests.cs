@@ -32,6 +32,17 @@ public class SchemaPropertyValueConverterTests
 		items.ShouldHaveSingleItem().Properties.ToJsonString().ShouldBe("""{"name":"Yoyo"}""");
 	}
 
+	[Fact]
+	public void Parse_SubtypePicked_IsTheItemsTypeEvenWithoutOtherValues()
+	{
+		var items = SchemaPropertyValueConverter.Parse(
+			"""[{"type":"WebPage","values":{"@type":"AboutPage"}},{"type":"WebPage","values":{"@type":" ","name":"Yoyo"}}]""");
+
+		items.Select(item => item.Type).ShouldBe(["AboutPage", "WebPage"]);
+		items[0].Properties.ShouldBeEmpty();
+		items[1].Properties.ToJsonString().ShouldBe("""{"name":"Yoyo"}""");
+	}
+
 	[Theory]
 	[InlineData("""[{"type":"WebSite","values":{"name":""}}]""")]
 	[InlineData("""[{"type":"WebSite"}]""")]

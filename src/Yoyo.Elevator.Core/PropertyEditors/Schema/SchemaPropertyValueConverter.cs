@@ -51,12 +51,23 @@ public sealed class SchemaPropertyValueConverter : PropertyValueConverterBase
 			return [];
 		}
 
-		return
-		[
-			.. array
-				.OfType<JsonObject>()
-				.Select(item => SchemaItem.Create(item["type"] is JsonValue type && type.TryGetValue(out string? name) ? name : null, item["values"]))
-				.OfType<SchemaItem>(),
-		];
+		return [.. array.OfType<JsonObject>().Select(Item).OfType<SchemaItem>()];
 	}
+
+	/// <summary>
+	/// An item, of its type or, when it has one, the subtype in its <c>@type</c> value, e.g. an <c>AboutPage</c> picked for
+	/// a <c>WebPage</c>. An item with a subtype is kept without other values, since it changes a provider's item's type.
+	/// </summary>
+	private static SchemaItem? Item(JsonObject item)
+	{
+		var values = item["values"]?.DeepClone() as JsonObject;
+		var subtype = Text(values?["@type"]);
+		values?.Remove("@type");
+
+		return string.IsNullOrWhiteSpace(subtype)
+			? SchemaItem.Create(Text(item["type"]), values)
+			: SchemaItem.Create(subtype, values, keepEmpty: true);
+	}
+
+	private static string? Text(JsonNode? node) => node is JsonValue value && value.TryGetValue(out string? text) ? text : null;
 }

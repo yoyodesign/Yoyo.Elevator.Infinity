@@ -43,6 +43,37 @@ export const manifests: Array<UmbExtensionManifest> = [
 	},
 	{
 		type: "elevatorSchemaType",
+		alias: "Yoyo.Elevator.SchemaType.WebPage",
+		name: "Elevator Web Page Schema Type",
+		meta: {
+			schemaType: "WebPage",
+			label: "Web page",
+			description: "What kind of page this is, such as an about or contact page. Every page has its own web page schema, from its title, description and sharing image.",
+			icon: "icon-document",
+			properties: [
+				{
+					// An @type value is the item's type, in place of WebPage.
+					alias: "@type",
+					label: "Page type",
+					propertyEditorUiAlias: "Umb.PropertyEditorUi.RadioButtonList",
+					config: [
+						{
+							alias: "items",
+							value: [
+								{ name: "Web page", value: "WebPage" },
+								{ name: "About page", value: "AboutPage" },
+								{ name: "Contact page", value: "ContactPage" },
+								{ name: "Collection page, listing other pages", value: "CollectionPage" },
+								{ name: "Profile page, about a person", value: "ProfilePage" },
+							],
+						},
+					],
+				},
+			],
+		},
+	},
+	{
+		type: "elevatorSchemaType",
 		alias: "Yoyo.Elevator.SchemaType.Organization",
 		name: "Elevator Organisation Schema Type",
 		meta: {

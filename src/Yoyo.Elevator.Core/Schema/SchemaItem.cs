@@ -25,8 +25,39 @@ public sealed record SchemaItem
 	/// An item of the type with a copy of the properties, leaving out blank text and empty lists and objects (at any depth).
 	/// Null when there's no type or no property is left, since an item without values says nothing.
 	/// </summary>
-	public static SchemaItem? Create(string? type, JsonNode? properties) =>
-		!string.IsNullOrWhiteSpace(type) && WithoutEmptyValues(properties) is JsonObject kept ? new SchemaItem(type.Trim(), kept) : null;
+	public static SchemaItem? Create(string? type, JsonNode? properties) => Create(type, properties, keepEmpty: false);
+
+	/// <summary>
+	/// As <see cref="Create(string?, JsonNode?)"/>, but with <paramref name="keepEmpty"/>, an item whose type says something
+	/// itself is kept without properties, e.g. an editor's <c>AboutPage</c> for a provider's <c>WebPage</c>.
+	/// </summary>
+	internal static SchemaItem? Create(string? type, JsonNode? properties, bool keepEmpty) =>
+		string.IsNullOrWhiteSpace(type) ? null
+		: WithoutEmptyValues(properties) is JsonObject kept ? new SchemaItem(type.Trim(), kept)
+		: keepEmpty ? new SchemaItem(type.Trim(), [])
+		: null;
+
+	/// <summary>
+	/// Whether the items are of the same kind: the same type, or types with the same base, such as an <c>AboutPage</c> and a
+	/// <c>WebPage</c>, or a <c>TechArticle</c> and an <c>Article</c>. An editor's item merges with a provider's of its kind.
+	/// </summary>
+	public bool IsKindOf(SchemaItem other) => BaseType(Type) == BaseType(other.Type);
+
+	/// <summary>The schema.org types whose items merge with their base type's, by type.</summary>
+	private static readonly Dictionary<string, string> BaseTypes = Subtypes(
+			"WebPage",
+			"AboutPage", "CheckoutPage", "CollectionPage", "ContactPage", "FAQPage", "ImageGallery", "ItemPage", "MediaGallery",
+			"MedicalWebPage", "ProfilePage", "QAPage", "SearchResultsPage", "VideoGallery")
+		.Concat(Subtypes(
+			"Article",
+			"AdvertiserContentArticle", "BlogPosting", "NewsArticle", "Report", "SatiricalArticle", "ScholarlyArticle",
+			"SocialMediaPosting", "TechArticle"))
+		.ToDictionary();
+
+	private static IEnumerable<KeyValuePair<string, string>> Subtypes(string baseType, params string[] types) =>
+		types.Select(type => KeyValuePair.Create(type, baseType));
+
+	private static string BaseType(string type) => BaseTypes.GetValueOrDefault(type, type);
 
 	/// <summary>
 	/// This item with the fallback's properties it doesn't have, e.g. an editor's <c>WebSite</c> with only an alternate

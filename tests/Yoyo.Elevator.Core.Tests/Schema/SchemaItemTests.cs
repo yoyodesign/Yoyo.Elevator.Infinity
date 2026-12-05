@@ -45,6 +45,18 @@ public class SchemaItemTests
 		item!.Properties.ToJsonString().ShouldBe("""{"name":"Yoyo"}""");
 	}
 
+	[Theory]
+	[InlineData("WebPage", "WebPage", true)]
+	[InlineData("AboutPage", "WebPage", true)]
+	[InlineData("CollectionPage", "SearchResultsPage", true)]
+	[InlineData("TechArticle", "Article", true)]
+	[InlineData("Article", "WebPage", false)]
+	[InlineData("LocalBusiness", "Organization", false)]
+	public void IsKindOf_SameTypeOrBase_IsTheSameKind(string type, string other, bool same) =>
+		Item(type).IsKindOf(Item(other)).ShouldBe(same);
+
+	private static SchemaItem Item(string type) => SchemaItem.Create(type, JsonNode.Parse("""{"name":"Yoyo"}"""))!;
+
 	[Fact]
 	public void Merge_TakesItsPropertiesWholeAndTheFallbacksOthers()
 	{
