@@ -13,7 +13,8 @@ namespace Yoyo.Elevator.TagHelpers;
 /// the items editors added in the page's Elevator Schema properties. An editor's item is merged with the first provider
 /// item of its kind (see <see cref="SchemaItem.IsKindOf"/>), so its type and values replace the provider's, e.g. an
 /// <c>AboutPage</c> for the <c>WebPage</c>, and anything it leaves blank keeps the provider's (see
-/// <see cref="SchemaItem.Merge"/>). An editor can't remove a provider's value; remove the provider instead. Renders
+/// <see cref="SchemaItem.Merge"/>). A provider's fallback item is only rendered merged with an editor's (see
+/// <see cref="SchemaItem.AsFallback"/>). An editor can't remove a provider's value; remove the provider instead. Renders
 /// nothing when there are no items, or when the page is hidden from search engines (see
 /// <see cref="SeoExtensions.IsHiddenFromSearch"/>), which ignore it there.
 /// </summary>
@@ -53,7 +54,11 @@ public sealed class ElevatorSchemaTagHelper(IEnumerable<ISchemaProvider> provide
 			var match = added.Find(item => item.IsKindOf(provided));
 			if (match is null)
 			{
-				yield return provided;
+				if (!provided.IsFallback)
+				{
+					yield return provided;
+				}
+
 				continue;
 			}
 

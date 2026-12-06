@@ -145,6 +145,17 @@ public class ElevatorSchemaTagHelperTests
 	}
 
 	[Fact]
+	public void Process_ProvidersFallback_IsOnlyRenderedMergedWithAnEditorsItem()
+	{
+		var fallback = new Provider(Item("Organization", """{"name":"Yoyo","url":"https://yoyo.test/"}""").AsFallback());
+
+		Render(PageWith(), fallback, new Provider(Item("WebPage", """{"name":"About us"}""")))
+			.ShouldBe(Graph("""{"@type":"WebPage","name":"About us"}"""));
+		Render(PageWith(Item("Organization", """{"telephone":"01234"}""")), fallback)
+			.ShouldBe(Graph("""{"@type":"Organization","name":"Yoyo","url":"https://yoyo.test/","telephone":"01234"}"""));
+	}
+
+	[Fact]
 	public void Process_EditorsOtherItems_FollowTheProviders()
 	{
 		var html = Render(

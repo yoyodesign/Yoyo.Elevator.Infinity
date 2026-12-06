@@ -8,23 +8,25 @@ using Yoyo.Elevator.Extensions;
 namespace Yoyo.Elevator.Schema;
 
 /// <summary>
-/// Makes the home page's <c>Organization</c>: the site's name and home page URL, and from its
-/// <see cref="IOrganizationSettings"/>, its logo and its social media profiles as <c>sameAs</c>. Makes nothing for other
-/// pages.
+/// Makes the site's <c>Organization</c>: its name and home page URL, and from its <see cref="IOrganizationSettings"/>, its
+/// logo and its social media profiles as <c>sameAs</c>. It's rendered on the home page, and on other pages, such as an
+/// About page, only when an editor adds an Organization there to merge with it (see <see cref="SchemaItem.AsFallback"/>).
+/// Elsewhere, pages refer to it by its <c>@id</c>.
 /// </summary>
 public sealed class OrganizationSchemaProvider(IPublishedUrlProvider urlProvider) : ISchemaProvider
 {
 	public IEnumerable<SchemaItem> GetSchema(IPublishedContent content)
 	{
-		if (content.Key != content.Root().Key)
+		var root = content.Root();
+		var settings = content.GetSettings<IOrganizationSettings>();
+		var logo = settings?.Logo?.Content is { } media ? urlProvider.GetMediaUrl(media, UrlMode.Absolute) : null;
+
+		if (Create(content.GetSiteName(), urlProvider.GetUrl(root, UrlMode.Absolute), logo, settings?.SocialLinks) is not { } item)
 		{
 			return [];
 		}
 
-		var settings = content.GetSettings<IOrganizationSettings>();
-		var logo = settings?.Logo?.Content is { } media ? urlProvider.GetMediaUrl(media, UrlMode.Absolute) : null;
-
-		return Create(content.GetSiteName(), urlProvider.GetUrl(content, UrlMode.Absolute), logo, settings?.SocialLinks) is { } item ? [item] : [];
+		return [content.Key == root.Key ? item : item.AsFallback()];
 	}
 
 	/// <summary>The organisation, with only the social links that are absolute URLs.</summary>

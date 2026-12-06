@@ -73,7 +73,7 @@ export const manifests: Array<ManifestElevatorSchemaType> = [
 			{ name: "Profile page, about a person", value: "ProfilePage" },
 		]),
 	]),
-	type("Organization", "Organisation", "icon-company", "The company or organisation behind the site, with its logo and profiles. On the home page, anything left blank uses the site's name, URL, logo and social links.", [
+	type("Organization", "Organisation", "icon-company", "The company or organisation behind the site, on the home page and wherever it's added, such as the About page. Anything left blank uses the site's name, URL, logo and social links.", [
 		text("name", "Name"),
 		text("legalName", "Legal name", "The registered name, e.g. Yoyo Design Ltd."),
 		textArea("description", "Description"),

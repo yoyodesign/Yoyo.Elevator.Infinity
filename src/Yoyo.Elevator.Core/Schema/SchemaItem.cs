@@ -22,6 +22,15 @@ public sealed record SchemaItem
 	public JsonObject Properties { get; }
 
 	/// <summary>
+	/// True for a provider's item that's only rendered when an editor's item merges with it, such as the site's
+	/// <c>Organization</c> on pages other than the home page. Make one with <see cref="AsFallback"/>.
+	/// </summary>
+	public bool IsFallback { get; private init; }
+
+	/// <summary>This item, rendered only when an editor's item of its kind merges with it.</summary>
+	public SchemaItem AsFallback() => this with { IsFallback = true };
+
+	/// <summary>
 	/// An item of the type with a copy of the properties, leaving out blank text and empty lists and objects (at any depth).
 	/// Null when there's no type or no property is left, since an item without values says nothing.
 	/// </summary>

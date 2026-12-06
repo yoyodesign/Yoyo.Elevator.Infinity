@@ -70,12 +70,17 @@ public class SchemaPropertyValueConverterTests
 		SchemaPropertyValueConverter.Parse("""[{"type":"Product","values":{"name":"Widgit","offers":[{"type":"Offer","values":{"price":""}}]}}]""")
 			.ShouldHaveSingleItem().Properties.ToJsonString().ShouldBe("""{"name":"Widgit"}""");
 
+	// Merged with a provider's item, it still says that item belongs on the page.
 	[Theory]
-	[InlineData("""[{"type":"WebSite","values":{"name":""}}]""")]
-	[InlineData("""[{"type":"WebSite"}]""")]
+	[InlineData("""[{"type":"Organization","values":{"name":""}}]""")]
+	[InlineData("""[{"type":"Organization"}]""")]
+	public void Parse_ItemsWithoutValues_AreKept(string source) =>
+		SchemaPropertyValueConverter.Parse(source).ShouldHaveSingleItem().Properties.ShouldBeEmpty();
+
+	[Theory]
 	[InlineData("""[{"type":"","values":{"name":"Yoyo"}}]""")]
 	[InlineData("""[{"values":{"name":"Yoyo"}}]""")]
 	[InlineData("""[null, "WebSite"]""")]
-	public void Parse_ItemsWithoutATypeOrValues_AreLeftOut(string source) =>
+	public void Parse_ItemsWithoutAType_AreLeftOut(string source) =>
 		SchemaPropertyValueConverter.Parse(source).ShouldBeEmpty();
 }

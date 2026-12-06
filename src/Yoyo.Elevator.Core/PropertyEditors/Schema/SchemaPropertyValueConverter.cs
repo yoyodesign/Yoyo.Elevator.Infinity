@@ -56,7 +56,9 @@ public sealed class SchemaPropertyValueConverter : PropertyValueConverterBase
 
 	/// <summary>
 	/// An item, of its type or, when it has one, the subtype in its <c>@type</c> value, e.g. an <c>AboutPage</c> picked for
-	/// a <c>WebPage</c>. An item with a subtype is kept without other values, since it changes a provider's item's type.
+	/// a <c>WebPage</c>. An item is kept without values, since it still says something merged with a provider's item: its
+	/// type, or that the provider's item belongs on the page, such as the site's Organization on an About page. Nested
+	/// items without values are left out.
 	/// </summary>
 	private static SchemaItem? Item(JsonObject item)
 	{
@@ -72,9 +74,7 @@ public sealed class SchemaPropertyValueConverter : PropertyValueConverterBase
 			}
 		}
 
-		return string.IsNullOrWhiteSpace(subtype)
-			? SchemaItem.Create(Text(item["type"]), values)
-			: SchemaItem.Create(subtype, values, keepEmpty: true);
+		return SchemaItem.Create(string.IsNullOrWhiteSpace(subtype) ? Text(item["type"]) : subtype, values, keepEmpty: true);
 	}
 
 	/// <summary>Whether a value is an item, as a field of items of other types (such as an address) stores them.</summary>
