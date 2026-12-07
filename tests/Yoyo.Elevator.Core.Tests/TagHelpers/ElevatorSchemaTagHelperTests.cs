@@ -37,7 +37,10 @@ public class ElevatorSchemaTagHelperTests
 		}));
 	}
 
-	private static string Render(IPublishedContent? page, params ISchemaProvider[] providers)
+	private static string Render(IPublishedContent? page, params ISchemaProvider[] providers) =>
+		Render(page, new SchemaCollector(), providers);
+
+	private static string Render(IPublishedContent? page, SchemaCollector collector, params ISchemaProvider[] providers)
 	{
 		var context = new TagHelperContext("elevator-schema", [], new Dictionary<object, object>(), "test");
 		var output = new TagHelperOutput(
@@ -45,7 +48,7 @@ public class ElevatorSchemaTagHelperTests
 			[],
 			(_, _) => Task.FromResult<TagHelperContent>(new DefaultTagHelperContent()));
 
-		new ElevatorSchemaTagHelper(providers) { Value = page }.Process(context, output);
+		new ElevatorSchemaTagHelper(providers, collector) { Value = page }.Process(context, output);
 
 		output.TagName.ShouldBeNull();
 		return output.Content.GetContent();
@@ -167,5 +170,23 @@ public class ElevatorSchemaTagHelperTests
 			"""{"@type":"BreadcrumbList","name":"Trail"}""",
 			"""{"@type":"LocalBusiness","name":"Yoyo"}""",
 			"""{"@type":"WebSite","name":"Second"}"""));
+	}
+
+	[Fact]
+	public void Process_ViewsItems_MergeUnderTheEditorsThenFollowTheirs()
+	{
+		var collector = new SchemaCollector();
+		collector.Add(Item("FAQPage", """{"name":"From the view","mainEntity":[{"@type":"Question","name":"Why?"}]}"""));
+		collector.Add(Item("ItemList", """{"numberOfItems":2}"""));
+
+		var html = Render(
+			PageWith(SchemaItem.Create("AboutPage", null, keepEmpty: true)!, Item("LocalBusiness", """{"name":"Yoyo"}""")),
+			collector,
+			new Provider(Item("WebPage", """{"name":"About us","url":"https://yoyo.test/about/"}""")));
+
+		html.ShouldBe(Graph(
+			"""{"@type":"AboutPage","name":"From the view","url":"https://yoyo.test/about/","mainEntity":[{"@type":"Question","name":"Why?"}]}""",
+			"""{"@type":"LocalBusiness","name":"Yoyo"}""",
+			"""{"@type":"ItemList","numberOfItems":2}"""));
 	}
 }
