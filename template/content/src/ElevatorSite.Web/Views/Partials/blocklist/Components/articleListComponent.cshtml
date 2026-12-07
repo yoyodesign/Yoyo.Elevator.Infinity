@@ -1,6 +1,8 @@
 @inherits UmbracoViewPage<BlockListItem<ArticleListComponent>>
 @using ElevatorSite.Core.Articles
+@using Yoyo.Elevator.Schema
 @inject ArticleSearch ArticleSearch
+@inject SchemaCollector Schema
 @{
 	// With no listings picked, an Article List on an Article Listing Page shows that page's own articles.
 	IEnumerable<ArticleListingPage> listings = Model.Content.Listings?.OfType<ArticleListingPage>().ToList() ?? [];
@@ -30,6 +32,9 @@
 
 	var (articles, total) = await ArticleSearch.GetArticlesAsync(listings, tags, selectedTag, Model.Content.Count, page, pageSize);
 	var pageCount = pageSize > 0 ? (total + pageSize - 1) / pageSize : 1;
+
+	// The articles shown, for search engines, numbered from the first on this page.
+	Schema.AddItemList(articles.Select(article => article.Url(mode: UrlMode.Absolute)), pageSize > 0 ? (page - 1) * pageSize + 1 : 1);
 
 	var cards = new CardListViewModel([.. articles.Select(article => article.ToCard())]);
 

@@ -399,6 +399,8 @@ Core's types are **Website**; **Web page**, whose **Page type** makes a page an 
 
 Add your own types, or replace one of Core's, in `wwwroot/App_Plugins/ElevatorSite/schema-types.js`, where a commented-out example adds a Software application with its offers. Each type lists its fields, each with a property editor and its schema.org name as its alias. Only editors whose values are plain text or lists of text work as they are. A field of items uses the Elevator Schema editor (`Yoyo.Elevator.PropertyEditorUi.Schema`), with the types it allows (`types`) and how many (`max`) as its config, and a type with `nested: true` is only offered in such fields. For values from content, write a provider too.
 
+Views add items for what they render, so the items match the page, with Core's `SchemaCollector` (`@inject SchemaCollector Schema`), whose items are rendered with the providers' and merged the same way, under the editor's. They're rendered in the layout's `<head>` after the page itself, so a view in the page can add them, but the layout's own partials, such as `_Header`, can't. The Article List adds an `ItemList` of the articles it shows, each a `ListItem` with its URL, numbered from the first on the current page of results.
+
 ### Search engines and crawlers
 
 **Each page has one URL, with a trailing slash.** Umbraco writes every URL with one (`Umbraco:CMS:RequestHandler:AddTrailingSlash`, on by default), and Core's `TrailingSlashComposer` redirects (301) the same URL without it, keeping the query string: `/news?page=2` goes to `/news/?page=2`. Files (a last segment with a dot, such as `/sitemap.xml`), `/umbraco`, `/App_Plugins` and `/.well-known` are left alone. It's off whenever `AddTrailingSlash` is.
