@@ -6,7 +6,7 @@ namespace Yoyo.Elevator.Redirects;
 internal sealed record RedirectMatch(Redirect Redirect, string? TargetUrl);
 
 /// <summary>
-/// The redirects, ready to match requests: an old URL that's a path is looked up, with the query string first when it
+/// The redirects, ready to match requests: an original URL that's a path is looked up, with the query string first when it
 /// matches query strings, then the regular expressions are tried in order.
 /// </summary>
 internal sealed class RedirectTable
@@ -23,7 +23,7 @@ internal sealed class RedirectTable
 			{
 				try
 				{
-					patterns.Add((new Regex(redirect.OldUrl, RegexOptions.IgnoreCase | RegexOptions.CultureInvariant, TimeSpan.FromMilliseconds(100)), redirect));
+					patterns.Add((new Regex(redirect.OriginalUrl, RegexOptions.IgnoreCase | RegexOptions.CultureInvariant, TimeSpan.FromMilliseconds(100)), redirect));
 				}
 				catch (ArgumentException)
 				{
@@ -32,7 +32,7 @@ internal sealed class RedirectTable
 			}
 			else
 			{
-				var (path, query) = Split(redirect.OldUrl);
+				var (path, query) = Split(redirect.OriginalUrl);
 				(redirect.MatchQueryString ? withQuery : withoutQuery).TryAdd(redirect.MatchQueryString ? $"{path}?{query}" : path, redirect);
 			}
 		}

@@ -20,7 +20,7 @@ internal sealed class RedirectService(IScopeProvider scopeProvider, IUmbracoCont
 	{
 		redirect = redirect with
 		{
-			OldUrl = redirect.OldUrl.Trim(),
+			OriginalUrl = redirect.OriginalUrl.Trim(),
 			TargetKey = redirect.TargetType == RedirectTargetType.Url ? null : redirect.TargetKey,
 			TargetUrl = redirect.TargetType == RedirectTargetType.Url ? redirect.TargetUrl?.Trim() : null,
 		};
@@ -80,7 +80,7 @@ internal sealed class RedirectService(IScopeProvider scopeProvider, IUmbracoCont
 			return null;
 		}
 
-		if (redirect.PassQueryString && query?.TrimStart('?') is { Length: > 0 } passed)
+		if (!redirect.ExcludeQueryString && query?.TrimStart('?') is { Length: > 0 } passed)
 		{
 			url += (url.Contains('?') ? "&" : "?") + passed;
 		}
@@ -91,26 +91,26 @@ internal sealed class RedirectService(IScopeProvider scopeProvider, IUmbracoCont
 	/// <summary>What's wrong with the redirect, for an editor to fix, or null when it can be saved beside the others.</summary>
 	internal static string? Problem(Redirect redirect, IEnumerable<Redirect> others)
 	{
-		if (string.IsNullOrWhiteSpace(redirect.OldUrl))
+		if (string.IsNullOrWhiteSpace(redirect.OriginalUrl))
 		{
-			return "Enter the old URL.";
+			return "Enter the original URL.";
 		}
 
 		if (redirect.IsRegex)
 		{
 			try
 			{
-				_ = new Regex(redirect.OldUrl);
+				_ = new Regex(redirect.OriginalUrl);
 			}
 			catch (ArgumentException)
 			{
-				return $"The old URL {redirect.OldUrl} isn't a valid regular expression.";
+				return $"The original URL {redirect.OriginalUrl} isn't a valid regular expression.";
 			}
 		}
 		else if (others.FirstOrDefault(other => other.Key != redirect.Key && !other.IsRegex && other.MatchQueryString == redirect.MatchQueryString
-			&& Same(other.OldUrl, redirect.OldUrl, redirect.MatchQueryString)) is { } duplicate)
+			&& Same(other.OriginalUrl, redirect.OriginalUrl, redirect.MatchQueryString)) is { } duplicate)
 		{
-			return $"There's already a redirect from {duplicate.OldUrl}.";
+			return $"There's already a redirect from {duplicate.OriginalUrl}.";
 		}
 
 		return redirect.TargetType switch

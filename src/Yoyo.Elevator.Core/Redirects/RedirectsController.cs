@@ -50,7 +50,7 @@ public sealed class RedirectsController(IRedirectService redirects) : Management
 		}
 		catch (ArgumentException exception)
 		{
-			return BadRequest(new ProblemDetails { Title = "The redirect can't be saved", Detail = exception.Message });
+			return BadRequest(new ProblemDetails { Type = "Error", Title = "The redirect can't be saved", Detail = exception.Message });
 		}
 	}
 }

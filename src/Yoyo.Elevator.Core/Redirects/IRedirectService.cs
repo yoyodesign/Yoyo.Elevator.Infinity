@@ -8,7 +8,7 @@ public interface IRedirectService
 
 	/// <summary>
 	/// Adds the redirect, or saves it over the one with its key, setting its dates. Throws an <see cref="ArgumentException"/>,
-	/// whose message says what to fix, when it's missing its old URL or target, or another redirect has its old URL.
+	/// whose message says what to fix, when it's missing its original URL or target, or another redirect has its original URL.
 	/// </summary>
 	Redirect Save(Redirect redirect);
 

@@ -4,8 +4,8 @@ namespace Yoyo.Elevator.Core.Tests.Redirects;
 
 public class RedirectTableTests
 {
-	private static Redirect To(string oldUrl, string target, bool isRegex = false, bool matchQueryString = false) =>
-		new() { OldUrl = oldUrl, TargetUrl = target, IsRegex = isRegex, MatchQueryString = matchQueryString };
+	private static Redirect To(string originalUrl, string target, bool isRegex = false, bool matchQueryString = false) =>
+		new() { OriginalUrl = originalUrl, TargetUrl = target, IsRegex = isRegex, MatchQueryString = matchQueryString };
 
 	private static string? Find(RedirectTable table, string path, string? query = null) => table.Find(path, query)?.TargetUrl;
 
@@ -25,11 +25,11 @@ public class RedirectTableTests
 	[Theory]
 	[InlineData("https://old.example.com/old-page.html?a=1")]
 	[InlineData("/old%20page")]
-	public void Find_OldUrlsHostAndEncoding_AreIgnored(string oldUrl)
+	public void Find_OriginalUrlsHostAndEncoding_AreIgnored(string originalUrl)
 	{
-		var table = new RedirectTable([To(oldUrl, "/new/")]);
+		var table = new RedirectTable([To(originalUrl, "/new/")]);
 
-		Find(table, oldUrl.Contains("%20") ? "/old page" : "/old-page.html").ShouldBe("/new/");
+		Find(table, originalUrl.Contains("%20") ? "/old page" : "/old-page.html").ShouldBe("/new/");
 	}
 
 	[Fact]

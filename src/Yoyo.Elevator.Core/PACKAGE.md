@@ -1,7 +1,7 @@
 # Yoyo.Elevator.Core
 
 Shared code for Elevator, Yoyo's Umbraco starter: error pages, page metadata, the sitemap and robots.txt, social
-icons, editors' scripts, site search, security headers, data protection keys, a Content
+icons, editors' scripts, site search, redirects managed in the backoffice, security headers, data protection keys, a Content
 Security Policy managed in the backoffice, tag helpers and backoffice extensions.
 
 Sites made with the Elevator template (`dotnet new install Yoyo.Elevator.Templates`) already reference it, and plug

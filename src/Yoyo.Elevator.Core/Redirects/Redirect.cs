@@ -1,7 +1,7 @@
 namespace Yoyo.Elevator.Redirects;
 
 /// <summary>
-/// A redirect from an old URL that isn't a page, e.g. a page of the site before a migration, to a page, a media item or
+/// A redirect from an original URL that isn't a page, e.g. a page of the site before a migration, to a page, a media item or
 /// any other URL. See <see cref="IRedirectService"/>.
 /// </summary>
 public sealed record Redirect
@@ -13,19 +13,19 @@ public sealed record Redirect
 	/// site. With <see cref="IsRegex"/>, a regular expression the path (without its trailing slash) is matched against,
 	/// e.g. <c>^/old-news/(.*)$</c>.
 	/// </summary>
-	public required string OldUrl { get; init; }
+	public required string OriginalUrl { get; init; }
 
-	/// <summary>Whether <see cref="OldUrl"/> is a regular expression, whose groups a <see cref="TargetUrl"/> can use, e.g. <c>/news/$1</c>.</summary>
+	/// <summary>Whether <see cref="OriginalUrl"/> is a regular expression, whose groups a <see cref="TargetUrl"/> can use, e.g. <c>/news/$1</c>.</summary>
 	public bool IsRegex { get; init; }
 
 	/// <summary>
-	/// Whether the query string is part of the old URL, so <c>/page?id=1</c> and <c>/page?id=2</c> are different URLs.
+	/// Whether the query string is part of the original URL, so <c>/page?id=1</c> and <c>/page?id=2</c> are different URLs.
 	/// Otherwise it's ignored.
 	/// </summary>
 	public bool MatchQueryString { get; init; }
 
-	/// <summary>Whether the request's query string is added to the target's URL.</summary>
-	public bool PassQueryString { get; init; }
+	/// <summary>Whether to leave the request's query string off the target's URL. Otherwise it's added, e.g. to keep UTM parameters.</summary>
+	public bool ExcludeQueryString { get; init; }
 
 	/// <summary>Whether it redirects to a page, a media item or a URL.</summary>
 	public RedirectTargetType TargetType { get; init; }

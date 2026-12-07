@@ -15,9 +15,9 @@ internal sealed class RedirectDto
 	[PrimaryKeyColumn(AutoIncrement = false)]
 	public Guid Key { get; set; }
 
-	[Column("oldUrl")]
+	[Column("originalUrl")]
 	[Length(2000)]
-	public string OldUrl { get; set; } = "";
+	public string OriginalUrl { get; set; } = "";
 
 	[Column("isRegex")]
 	public bool IsRegex { get; set; }
@@ -25,8 +25,8 @@ internal sealed class RedirectDto
 	[Column("matchQueryString")]
 	public bool MatchQueryString { get; set; }
 
-	[Column("passQueryString")]
-	public bool PassQueryString { get; set; }
+	[Column("excludeQueryString")]
+	public bool ExcludeQueryString { get; set; }
 
 	[Column("targetType")]
 	public int TargetType { get; set; }
@@ -52,10 +52,10 @@ internal sealed class RedirectDto
 	public Redirect ToRedirect() => new()
 	{
 		Key = Key,
-		OldUrl = OldUrl,
+		OriginalUrl = OriginalUrl,
 		IsRegex = IsRegex,
 		MatchQueryString = MatchQueryString,
-		PassQueryString = PassQueryString,
+		ExcludeQueryString = ExcludeQueryString,
 		TargetType = (RedirectTargetType)TargetType,
 		TargetKey = TargetKey,
 		TargetUrl = TargetUrl,
@@ -67,10 +67,10 @@ internal sealed class RedirectDto
 	public static RedirectDto From(Redirect redirect) => new()
 	{
 		Key = redirect.Key,
-		OldUrl = redirect.OldUrl,
+		OriginalUrl = redirect.OriginalUrl,
 		IsRegex = redirect.IsRegex,
 		MatchQueryString = redirect.MatchQueryString,
-		PassQueryString = redirect.PassQueryString,
+		ExcludeQueryString = redirect.ExcludeQueryString,
 		TargetType = (int)redirect.TargetType,
 		TargetKey = redirect.TargetKey,
 		TargetUrl = redirect.TargetUrl,
