@@ -44,6 +44,31 @@ public class SchemaCollectorTests
 	}
 
 	[Fact]
+	public void AddImage_WithACredit_IsAnImageObject()
+	{
+		var collector = new SchemaCollector();
+
+		collector.AddImage("https://yoyo.test/media/horse.jpg", " Photo: Jo Bloggs ");
+
+		var image = collector.Items.ShouldHaveSingleItem();
+		image.Type.ShouldBe("ImageObject");
+		image.Properties.ToJsonString().ShouldBe("""{"contentUrl":"https://yoyo.test/media/horse.jpg","creditText":"Photo: Jo Bloggs"}""");
+	}
+
+	[Theory]
+	[InlineData("https://yoyo.test/media/horse.jpg", null)]
+	[InlineData("https://yoyo.test/media/horse.jpg", " ")]
+	[InlineData(null, "Jo Bloggs")]
+	public void AddImage_WithoutACreditOrUrl_AddsNothing(string? url, string? credit)
+	{
+		var collector = new SchemaCollector();
+
+		collector.AddImage(url, credit);
+
+		collector.Items.ShouldBeEmpty();
+	}
+
+	[Fact]
 	public void Add_TheSameItemAgain_AddsItOnce()
 	{
 		var collector = new SchemaCollector();

@@ -61,4 +61,18 @@ public sealed class SchemaCollector
 			["embedUrl"] = embedUrl,
 		}));
 	}
+
+	/// <summary>
+	/// Adds an <c>ImageObject</c> for an image the page shows with a credit, its file's absolute URL with the credit as its
+	/// <c>creditText</c>, so search engines can show who it's by. Nothing is added without a credit.
+	/// </summary>
+	public void AddImage(string? contentUrl, string? credit)
+	{
+		if (string.IsNullOrWhiteSpace(contentUrl) || string.IsNullOrWhiteSpace(credit))
+		{
+			return;
+		}
+
+		Add(SchemaItem.Create("ImageObject", new JsonObject { ["contentUrl"] = contentUrl, ["creditText"] = credit }));
+	}
 }
