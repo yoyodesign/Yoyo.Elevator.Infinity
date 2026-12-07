@@ -30,15 +30,32 @@ export const saveRedirect = (redirect: ElevatorRedirect) =>
 
 export const deleteRedirect = (key: string) => umbHttpClient.delete({ url: `${url}/${key}`, security: [...security] });
 
-/** Every redirect as CSV. */
-export const exportRedirects = () => umbHttpClient.get({ url: `${url}/export`, parseAs: "text", security: [...security] }) as Promise<{ data: string }>;
+/** Every redirect as CSV, and its file name. */
+export const exportRedirects = async () => {
+	const { data, error, response } = (await umbHttpClient.get({ url: `${url}/export`, parseAs: "text", security: [...security] })) as {
+		data: string;
+		error?: unknown;
+		response: Response;
+	};
+	if (error) return { error };
 
-/** Imports the CSV, all of it or, when a row has a problem, none of it, with the problems in the error's detail, one a line. */
-export const importRedirects = (csv: string) =>
+	const name = response.headers.get("Content-Disposition")?.match(/filename\*=UTF-8''([^;]+)/)?.[1];
+	return { data: { csv: data, fileName: name ? decodeURIComponent(name) : "redirects.csv" } };
+};
+
+/** What importing a CSV did, or would do: each row's redirect and what happens to it, or else the problems, by line. */
+export type ElevatorRedirectImport = {
+	rows: Array<{ line: number; action: "Add" | "Update" | "None"; redirect: ElevatorRedirect }>;
+	problems: Array<string>;
+};
+
+/** Imports the CSV, all of it or, when a row has a problem, none of it. A dry run imports nothing, to show what an import would do. */
+export const importRedirects = (csv: string, dryRun: boolean) =>
 	umbHttpClient.post({
 		url: `${url}/import`,
+		query: { dryRun },
 		body: csv,
 		bodySerializer: null,
 		headers: { "Content-Type": "text/csv" },
 		security: [...security],
-	}) as Promise<{ data: { added: number; updated: number } }>;
+	}) as Promise<{ data: ElevatorRedirectImport }>;

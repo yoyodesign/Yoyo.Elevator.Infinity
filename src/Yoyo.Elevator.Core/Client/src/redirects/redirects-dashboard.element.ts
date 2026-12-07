@@ -1,14 +1,14 @@
-import { UmbDocumentItemRepository } from "@umbraco-cms/backoffice/document";
 import { css, customElement, html, nothing, query, repeat, state } from "@umbraco-cms/backoffice/external/lit";
 import type { UUIInputElement, UUIPaginationElement } from "@umbraco-cms/backoffice/external/uui";
 import { UmbLitElement } from "@umbraco-cms/backoffice/lit-element";
-import { UmbMediaItemRepository } from "@umbraco-cms/backoffice/media";
 import { umbConfirmModal, umbOpenModal } from "@umbraco-cms/backoffice/modal";
 import { UMB_NOTIFICATION_CONTEXT } from "@umbraco-cms/backoffice/notification";
-import { tryExecute, type UmbApiError } from "@umbraco-cms/backoffice/resources";
+import { tryExecute } from "@umbraco-cms/backoffice/resources";
 import { UmbTextStyles } from "@umbraco-cms/backoffice/style";
+import { ELEVATOR_REDIRECT_IMPORT_MODAL } from "./redirect-import-modal.token.js";
 import { ELEVATOR_REDIRECT_MODAL } from "./redirect-modal.token.js";
-import { deleteRedirect, exportRedirects, getRedirects, importRedirects, type ElevatorRedirect } from "./redirects.api.js";
+import { deleteRedirect, exportRedirects, getRedirects, type ElevatorRedirect } from "./redirects.api.js";
+import { targetNames } from "./target-names.js";
 
 const pageSize = 50;
 
@@ -23,13 +23,7 @@ export class ElevatorRedirectsDashboardElement extends UmbLitElement {
 	@state() private _filter?: string;
 	@state() private _page = 1;
 
-	@state() private _importProblems?: Array<string>;
-
 	@query("#search") private _search!: UUIInputElement;
-	@query("#file") private _file!: HTMLInputElement;
-
-	#documents = new UmbDocumentItemRepository(this);
-	#media = new UmbMediaItemRepository(this);
 
 	override connectedCallback() {
 		super.connectedCallback();
@@ -40,11 +34,7 @@ export class ElevatorRedirectsDashboardElement extends UmbLitElement {
 		const { data } = await tryExecute(this, getRedirects());
 		const redirects = data ?? [];
 
-		// The names of the pages and media items redirected to.
-		const keys = (type: ElevatorRedirect["targetType"]) =>
-			[...new Set(redirects.filter((redirect) => redirect.targetType === type && redirect.targetKey).map((redirect) => redirect.targetKey!))];
-		const [documents, media] = await Promise.all([this.#documents.requestItems(keys("Content")), this.#media.requestItems(keys("Media"))]);
-		this._names = new Map([...(documents.data ?? []), ...(media.data ?? [])].map((item) => [item.unique, item.variants[0]?.name ?? item.unique]));
+		this._names = await targetNames(this, redirects);
 		// Newest first, so imported ones are at the top, in the CSV's order.
 		this._redirects = redirects.sort((a, b) => Date.parse(b.createDate ?? "") - Date.parse(a.createDate ?? ""));
 	}
@@ -75,34 +65,26 @@ export class ElevatorRedirectsDashboardElement extends UmbLitElement {
 		if (!error) this.#load();
 	}
 
-	/** Downloads every redirect as redirects.csv. */
+	/** Downloads every redirect as a CSV, named with the site's name and the date and time. */
 	async #export() {
 		const { data } = await tryExecute(this, exportRedirects());
 		if (data === undefined) return;
 
 		const link = document.createElement("a");
-		link.href = URL.createObjectURL(new Blob([data], { type: "text/csv" }));
-		link.download = "redirects.csv";
+		link.href = URL.createObjectURL(new Blob([data.csv], { type: "text/csv" }));
+		link.download = data.fileName;
 		link.click();
 		URL.revokeObjectURL(link.href);
 	}
 
-	/** Imports the CSV file picked, showing its problems when it couldn't be. */
-	async #import(event: Event) {
-		const input = event.target as HTMLInputElement;
-		const file = input.files?.[0];
-		input.value = "";
-		if (!file) return;
+	/** Imports a CSV in a sidebar, which shows what the import will do first. */
+	async #import() {
+		const value = await umbOpenModal(this, ELEVATOR_REDIRECT_IMPORT_MODAL).catch(() => undefined);
+		if (!value) return;
 
-		const { data, error } = await tryExecute(this, importRedirects(await file.text()), { disableNotifications: true });
-		if (error || !data) {
-			this._importProblems = (error as UmbApiError)?.problemDetails?.detail?.split("\n") ?? ["The CSV couldn't be imported."];
-			return;
-		}
-
-		this._importProblems = undefined;
+		const count = (action: string) => value.import.rows.filter((row) => row.action === action).length;
 		const notifications = await this.getContext(UMB_NOTIFICATION_CONTEXT);
-		notifications?.peek("positive", { data: { headline: "Redirects imported", message: `${data.added} added and ${data.updated} updated.` } });
+		notifications?.peek("positive", { data: { headline: "Redirects imported", message: `${count("Add")} added and ${count("Update")} updated.` } });
 		this.#load();
 	}
 
@@ -128,22 +110,11 @@ export class ElevatorRedirectsDashboardElement extends UmbLitElement {
 					<uui-button look="outline" label=${this.localize.term("general_search")} @click=${this.#onSearch}></uui-button>
 				</div>
 				<div id="buttons">
-					<uui-button look="outline" label="Import" @click=${() => this._file.click()}></uui-button>
-					<input id="file" type="file" accept=".csv,text/csv" hidden @change=${this.#import} />
+					<uui-button look="outline" label="Import" @click=${this.#import}></uui-button>
 					<uui-button look="outline" label="Export" @click=${this.#export}></uui-button>
 					<uui-button look="primary" color="positive" label="Add redirect" @click=${() => this.#edit()}></uui-button>
 				</div>
 			</div>
-			${this._importProblems
-				? html`
-						<uui-box headline="The CSV wasn't imported">
-							<p>Nothing was imported. Fix these and import it again:</p>
-							<ul>
-								${this._importProblems.map((problem) => html`<li>${problem}</li>`)}
-							</ul>
-						</uui-box>
-					`
-				: nothing}
 			${this.#renderContent()}
 		`;
 	}

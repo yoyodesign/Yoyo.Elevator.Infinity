@@ -43,23 +43,28 @@ public sealed class RedirectsController(IRedirectService redirects, RedirectCsv 
 		return Ok();
 	}
 
-	/// <summary>Every redirect as a CSV file, with a byte order mark so Excel reads it as UTF-8.</summary>
+	/// <summary>
+	/// Every redirect as a CSV file, named with the site's name and the date and time, with a byte order mark so Excel reads it
+	/// as UTF-8.
+	/// </summary>
 	[HttpGet("export")]
 	[Produces("text/csv")]
-	public IActionResult Export() => File([.. Encoding.UTF8.GetPreamble(), .. Encoding.UTF8.GetBytes(csv.Export())], "text/csv", "redirects.csv");
+	public IActionResult Export() => File([.. Encoding.UTF8.GetPreamble(), .. Encoding.UTF8.GetBytes(csv.Export())], "text/csv", csv.FileName(Site));
 
-	/// <summary>Imports the CSV in the request body, all of it or, when a row has a problem, none of it.</summary>
+	/// <summary>
+	/// Imports the CSV in the request body, all of it or, when a row has a problem, none of it, and says what it did or why
+	/// it couldn't. A dry run imports nothing, to show what an import would do.
+	/// </summary>
 	[HttpPost("import")]
-	[ProducesResponseType(StatusCodes.Status200OK)]
-	[ProducesResponseType<ProblemDetails>(StatusCodes.Status400BadRequest)]
-	public async Task<IActionResult> Import()
+	[ProducesResponseType<RedirectImport>(StatusCodes.Status200OK)]
+	public async Task<IActionResult> Import(bool dryRun = false)
 	{
 		using var body = new StreamReader(Request.Body);
-		var (added, updated, problems) = csv.Import(new StringReader(await body.ReadToEndAsync()), new Uri($"{Request.Scheme}://{Request.Host}"));
-		return problems.Count > 0
-			? BadRequest(new ProblemDetails { Type = "Error", Title = "The CSV wasn't imported", Detail = string.Join('\n', problems) })
-			: Ok(new { added, updated });
+		return Ok(csv.Import(new StringReader(await body.ReadToEndAsync()), Site, dryRun));
 	}
+
+	/// <summary>The site the backoffice is on.</summary>
+	private Uri Site => new($"{Request.Scheme}://{Request.Host}/");
 
 	private IActionResult Save(Redirect redirect)
 	{

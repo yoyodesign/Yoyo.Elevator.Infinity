@@ -4,6 +4,8 @@ using Umbraco.Cms.Core;
 using Umbraco.Cms.Core.Routing;
 using Umbraco.Cms.Core.Services;
 using Umbraco.Cms.Core.Web;
+using Yoyo.Elevator.Extensions;
+using Yoyo.Elevator.Seo;
 
 namespace Yoyo.Elevator.Redirects;
 
@@ -37,11 +39,23 @@ public sealed class RedirectCsv(
 	}
 
 	/// <summary>
+	/// The export's file name: the Site name of <paramref name="site"/>'s home page, if it has one, and the date and time, e.g.
+	/// "Acme redirects 2026-12-07 17-24-55.csv", with hyphens since a file name can't have colons.
+	/// </summary>
+	public string FileName(Uri site)
+	{
+		using var context = umbracoContextFactory.EnsureUmbracoContext();
+		var home = documentUrls.GetDocumentKeyByUri(site, false) is { } key ? context.UmbracoContext.Content?.GetById(key) : null;
+		var name = $"{home?.GetSettings<ISeoSettings>()?.SiteName} redirects {DateTime.Now:yyyy-MM-dd HH-mm-ss}.csv".Trim();
+		return string.Concat(name.Split(Path.GetInvalidFileNameChars()));
+	}
+
+	/// <summary>
 	/// Adds the CSV's redirects, or updates the ones from the same original URLs, whose columns are found by their headers,
 	/// with only Original URL and Redirect to needed. When a row can't be imported, nothing is, and the problems say why, by
-	/// line. Relative URLs are on <paramref name="site"/>.
+	/// line. A dry run saves nothing, to show what an import would do. Relative URLs are on <paramref name="site"/>.
 	/// </summary>
-	public (int Added, int Updated, IReadOnlyList<string> Problems) Import(TextReader reader, Uri site)
+	public RedirectImport Import(TextReader reader, Uri site, bool dryRun)
 	{
 		using var parser = new TextFieldParser(reader) { HasFieldsEnclosedInQuotes = true, TrimWhiteSpace = true };
 		parser.SetDelimiters(",");
@@ -49,12 +63,12 @@ public sealed class RedirectCsv(
 		int Column(string name) => Array.FindIndex(header, field => field.Equals(name, StringComparison.OrdinalIgnoreCase));
 		if (Column(OriginalUrl) < 0 || Column(RedirectTo) < 0)
 		{
-			return (0, 0, [$"The CSV needs an \"{OriginalUrl}\" column and a \"{RedirectTo}\" column."]);
+			return new([], [$"The CSV needs an \"{OriginalUrl}\" column and a \"{RedirectTo}\" column."]);
 		}
 
 		using var context = umbracoContextFactory.EnsureUmbracoContext();
 		var existing = redirects.GetAll();
-		List<Redirect> importing = [];
+		List<RedirectImportRow> rows = [];
 		List<string> problems = [];
 		while (!parser.EndOfData)
 		{
@@ -108,29 +122,33 @@ public sealed class RedirectCsv(
 				Permanent = permanent,
 			};
 
-			if (importing.Any(other => RedirectService.SameOriginalUrl(other, redirect)))
+			if (rows.Any(other => RedirectService.SameOriginalUrl(other.Redirect, redirect)))
 			{
 				problems.Add($"Line {line}: {redirect.OriginalUrl} is on an earlier line too.");
 				continue;
 			}
 
-			redirect = redirect with { Key = existing.FirstOrDefault(other => RedirectService.SameOriginalUrl(other, redirect))?.Key ?? redirect.Key };
-			if (RedirectService.Problem(redirect, [.. existing.Where(other => other.Key != redirect.Key), .. importing]) is { } problem)
+			var current = existing.FirstOrDefault(other => RedirectService.SameOriginalUrl(other, redirect));
+			redirect = redirect with { Key = current?.Key ?? redirect.Key, CreateDate = current?.CreateDate ?? default, UpdateDate = current?.UpdateDate ?? default };
+			if (RedirectService.Problem(redirect, [.. existing.Where(other => other.Key != redirect.Key), .. rows.Select(row => row.Redirect)]) is { } problem)
 			{
 				problems.Add($"Line {line}: {problem}");
 			}
 
-			importing.Add(redirect);
+			rows.Add(new(line, current is null ? RedirectImportAction.Add : current == redirect ? RedirectImportAction.None : RedirectImportAction.Update, redirect));
 		}
 
 		if (problems.Count > 0)
 		{
-			return (0, 0, problems);
+			return new([], problems);
 		}
 
-		redirects.Save(importing);
-		var updated = importing.Count(redirect => existing.Any(other => other.Key == redirect.Key));
-		return (importing.Count - updated, updated, []);
+		if (!dryRun)
+		{
+			redirects.Save(rows.Where(row => row.Action != RedirectImportAction.None).Select(row => row.Redirect));
+		}
+
+		return new(rows, []);
 	}
 
 	/// <summary>The CSV row of the values, quoting the ones with a comma, quote or line break.</summary>
@@ -182,4 +200,18 @@ public sealed class RedirectCsv(
 
 		return documentUrls.GetDocumentKeyByUri(uri, false) is { } key ? (RedirectTargetType.Content, key) : (RedirectTargetType.Url, null);
 	}
+}
+
+/// <summary>What importing a CSV did, or would do: each row's redirect and what happens to it, or else the problems, by line.</summary>
+public sealed record RedirectImport(IReadOnlyList<RedirectImportRow> Rows, IReadOnlyList<string> Problems);
+
+/// <summary>A CSV row's redirect, and whether it's added, updates the one from the same original URL, or is the same as it.</summary>
+public sealed record RedirectImportRow(long Line, RedirectImportAction Action, Redirect Redirect);
+
+/// <summary>What importing a CSV row does.</summary>
+public enum RedirectImportAction
+{
+	Add,
+	Update,
+	None,
 }

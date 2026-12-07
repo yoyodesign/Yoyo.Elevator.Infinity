@@ -21,4 +21,10 @@ export const manifests: Array<UmbExtensionManifest> = [
 		name: "Elevator Redirect Modal",
 		element: () => import("./redirect-modal.element.js"),
 	},
+	{
+		type: "modal",
+		alias: "Yoyo.Elevator.Modal.RedirectImport",
+		name: "Elevator Redirect Import Modal",
+		element: () => import("./redirect-import-modal.element.js"),
+	},
 ];
