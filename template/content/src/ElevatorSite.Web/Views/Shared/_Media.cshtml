@@ -1,11 +1,13 @@
 @*
 	Renders a media item from a Media Picker in a figure (.media): an image or an SVG, with its Alternative text, or an
 	uploaded, YouTube or Vimeo video (the _Video partial), and under it, its Credit (.media__credit). Anything else
-	renders nothing.
+	renders nothing. An image or SVG with a credit adds an ImageObject to the page's structured data.
 	<partial name="_Media" model="media" />
 *@
 @using Umbraco.Cms.Core.Models
+@using Yoyo.Elevator.Schema
 @model MediaWithCrops
+@inject SchemaCollector Schema
 
 @if (Model.Content is not (IMediaDetailsComposition or UmbracoMediaVideo or OnlineVideo))
 {
@@ -19,6 +21,11 @@
 		OnlineVideo video => video.Credit,
 		_ => null,
 	};
+
+	if (Model.Content is IMediaDetailsComposition)
+	{
+		Schema.AddImage(Model.MediaUrl(mode: UrlMode.Absolute), credit);
+	}
 }
 
 <figure class="media">

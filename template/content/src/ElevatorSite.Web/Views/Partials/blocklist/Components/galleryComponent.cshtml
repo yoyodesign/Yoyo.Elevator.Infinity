@@ -1,4 +1,6 @@
 @inherits UmbracoViewPage<BlockListItem<GalleryComponent>>
+@using Yoyo.Elevator.Schema
+@inject SchemaCollector Schema
 
 @{
 	var slides = Model.Content.Media?.Where(media => media.Content is Image or UmbracoMediaVideo or OnlineVideo).ToList() ?? [];
@@ -22,6 +24,10 @@
 			@foreach (var media in slides)
 			{
 				var credit = media.Content is OnlineVideo video ? video.Credit : (media.Content as Image)?.Credit;
+				if (media.Content is Image)
+				{
+					Schema.AddImage(media.MediaUrl(mode: UrlMode.Absolute), credit);
+				}
 
 				<li class="gallery__slide">
 					<figure>
