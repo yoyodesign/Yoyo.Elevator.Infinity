@@ -4,7 +4,21 @@ What's left before the next release, in order. Plan each item before building it
 
 ## 1. 301 redirects
 
-Redirects that editors manage, such as old site URLs after a migration. Umbraco already redirects a page's old URL when it's renamed or moved, but not URLs it never had. Decide whether to build them into Core or use a package.
+Redirects that editors manage, such as old site URLs after a migration, built into Core with its own dashboard. Umbraco already redirects a page's old URL when it's renamed or moved, but not URLs it never had.
+
+- **Old URL:** a site-relative path, matched without case and with or without a trailing slash, on every site. Or a regex, e.g. `^/old-news/(.*)$`, whose groups the target can use.
+- **Query string:** whether it's part of the old URL to match, and whether it's passed on to the target.
+- **Target:** a page or media item, stored by key so its URL is worked out when redirecting, or any other URL. 301 or 302.
+- **Only for 404s:** a content finder after Umbraco's, so a real page always wins. Redirects are kept in a custom table and cached in memory.
+
+In steps:
+
+1. **The table and the redirects:** the migration, the content finder and the cache.
+2. **The API:** list, add, edit and delete, for backoffice users.
+3. **The dashboard:** a Redirects dashboard in the Content section, with the content and media pickers or a URL.
+4. **CSV import and export,** with every setting. A target URL that's a page or media item is stored by its key.
+
+Deploy doesn't move the table between environments, so redirects move by CSV. No hit counts.
 
 ## 2. Email senders
 
