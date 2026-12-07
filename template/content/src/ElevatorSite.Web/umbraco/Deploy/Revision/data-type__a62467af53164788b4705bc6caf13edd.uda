@@ -6,7 +6,7 @@
     "blocks": [
       {
         "contentElementTypeKey": "d1e22819-ab97-410f-8222-9d63379b222a",
-        "settingsElementTypeKey": "9e9d92bb-641a-4cb4-9e08-f954a1a56388",
+        "settingsElementTypeKey": "2d3feea0-9e07-433d-a823-8fcaf76f292f",
         "forceHideContentEditorInOverlay": false,
         "label": "{elevatorComponent:}"
       },
@@ -111,6 +111,9 @@
     },
     {
       "Udi": "umb://document-type/2baf4061eaa64282b18c7c8383ca08af"
+    },
+    {
+      "Udi": "umb://document-type/2d3feea09e07433da8238fcaf76f292f"
     },
     {
       "Udi": "umb://document-type/339a94caa36b41b8bdc46815c249a8bc"

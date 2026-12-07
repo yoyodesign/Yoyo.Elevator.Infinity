@@ -1,0 +1,54 @@
+{
+  "Name": "Accordion Settings",
+  "Alias": "accordionSettings",
+  "AllowedTemplates": [],
+  "HistoryCleanup": {},
+  "Icon": "icon-settings color-black",
+  "Thumbnail": "folder.png",
+  "Description": "An Accordion\u0027s settings: the Component Settings, and whether its items are FAQs.",
+  "Permissions": {
+    "IsElementType": true,
+    "AllowedChildContentTypes": []
+  },
+  "Parent": "umb://document-type-container/ed5e555086ff441c8bff467fed7898f3",
+  "CompositionContentTypes": [
+    "umb://document-type/9e9d92bb641a4cb49e08f954a1a56388"
+  ],
+  "PropertyGroups": [
+    {
+      "Key": "6b2f7c1e-3a4d-4e8b-9c1f-2d5e8a7b4c31",
+      "Name": "Settings",
+      "Type": 1,
+      "Alias": "settings",
+      "PropertyTypes": [
+        {
+          "Key": "c4a1e9d2-7b3f-4f6a-8e2d-1a9c5b7e3f40",
+          "Alias": "showAsFaqs",
+          "DataType": "umb://data-type/92897bc6a5f34ffeae27f2e7e33dda49",
+          "ValueType": "System.Boolean",
+          "Description": "Tells search engines the items are frequently asked questions, each heading a question and its text the answer. Only turn it on when they are.",
+          "Name": "Show as FAQs",
+          "SortOrder": 2
+        }
+      ]
+    }
+  ],
+  "PropertyTypes": [],
+  "Udi": "umb://document-type/2d3feea09e07433da8238fcaf76f292f",
+  "Dependencies": [
+    {
+      "Udi": "umb://data-type/92897bc6a5f34ffeae27f2e7e33dda49",
+      "Ordering": true
+    },
+    {
+      "Udi": "umb://document-type-container/ed5e555086ff441c8bff467fed7898f3",
+      "Ordering": true
+    },
+    {
+      "Udi": "umb://document-type/9e9d92bb641a4cb49e08f954a1a56388",
+      "Ordering": true
+    }
+  ],
+  "__type": "Umbraco.Deploy.Infrastructure,Umbraco.Deploy.Infrastructure.Artifacts.ContentType.DocumentTypeArtifact",
+  "__version": "17.4.0"
+}

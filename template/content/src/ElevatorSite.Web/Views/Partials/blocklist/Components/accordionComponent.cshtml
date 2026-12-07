@@ -1,4 +1,6 @@
 @inherits UmbracoViewPage<BlockListItem<AccordionComponent>>
+@using Yoyo.Elevator.Schema
+@inject SchemaCollector Schema
 
 @{
 	var items = Model.Content.Items?
@@ -6,6 +8,12 @@
 		.OfType<AccordionItem>()
 		.Where(item => item.Heading.IsNotEmpty() && item.Text.IsNotEmpty())
 		.ToList() ?? [];
+
+	// With Show as FAQs on, search engines are told the items are questions and answers.
+	if (Model.Settings is AccordionSettings { ShowAsFaqs: true })
+	{
+		Schema.AddQuestions(items.Select(item => ((string?)item.Heading.Text, (string?)item.Text.ToHtmlString())));
+	}
 }
 
 @if (Model.Content.Text.IsEmpty() && items.Count == 0)

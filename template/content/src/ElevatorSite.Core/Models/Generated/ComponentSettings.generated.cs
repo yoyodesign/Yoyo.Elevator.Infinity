@@ -18,9 +18,23 @@ using Umbraco.Extensions;
 
 namespace ElevatorSite.Core.Models
 {
+	// Mixin Content Type with alias "componentSettings"
+	/// <summary>Component Settings</summary>
+	public partial interface IComponentSettings : IPublishedElement
+	{
+		/// <summary>Anchor</summary>
+		[global::System.CodeDom.Compiler.GeneratedCodeAttribute("Umbraco.ModelsBuilder.Embedded", "")]
+		[global::System.Diagnostics.CodeAnalysis.MaybeNull]
+		string Anchor { get; }
+
+		/// <summary>Hide</summary>
+		[global::System.CodeDom.Compiler.GeneratedCodeAttribute("Umbraco.ModelsBuilder.Embedded", "")]
+		bool HideIt { get; }
+	}
+
 	/// <summary>Component Settings</summary>
 	[PublishedModel("componentSettings")]
-	public partial class ComponentSettings : PublishedElementModel
+	public partial class ComponentSettings : PublishedElementModel, IComponentSettings
 	{
 		// helpers
 #pragma warning disable 0109 // new is redundant
@@ -55,13 +69,22 @@ namespace ElevatorSite.Core.Models
 		[global::System.CodeDom.Compiler.GeneratedCodeAttribute("Umbraco.ModelsBuilder.Embedded", "")]
 		[global::System.Diagnostics.CodeAnalysis.MaybeNull]
 		[ImplementPropertyType("anchor")]
-		public virtual string Anchor => this.Value<string>(_publishedValueFallback, "anchor");
+		public virtual string Anchor => GetAnchor(this, _publishedValueFallback);
+
+		/// <summary>Static getter for Anchor</summary>
+		[global::System.CodeDom.Compiler.GeneratedCodeAttribute("Umbraco.ModelsBuilder.Embedded", "")]
+		[return: global::System.Diagnostics.CodeAnalysis.MaybeNull]
+		public static string GetAnchor(IComponentSettings that, IPublishedValueFallback publishedValueFallback) => that.Value<string>(publishedValueFallback, "anchor");
 
 		///<summary>
 		/// Hide: Hides this component on the site without deleting it. The eye in the component's action bar does the same.
 		///</summary>
 		[global::System.CodeDom.Compiler.GeneratedCodeAttribute("Umbraco.ModelsBuilder.Embedded", "")]
 		[ImplementPropertyType("hideIt")]
-		public virtual bool HideIt => this.Value<bool>(_publishedValueFallback, "hideIt");
+		public virtual bool HideIt => GetHideIt(this, _publishedValueFallback);
+
+		/// <summary>Static getter for Hide</summary>
+		[global::System.CodeDom.Compiler.GeneratedCodeAttribute("Umbraco.ModelsBuilder.Embedded", "")]
+		public static bool GetHideIt(IComponentSettings that, IPublishedValueFallback publishedValueFallback) => that.Value<bool>(publishedValueFallback, "hideIt");
 	}
 }
