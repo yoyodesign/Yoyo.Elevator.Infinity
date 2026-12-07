@@ -3,19 +3,24 @@
 	poster with a play button (.video), which <elevator-video> (video.ts) swaps for the player when it's clicked, so
 	nothing loads from YouTube or Vimeo until then. Its poster is the Poster picked, otherwise YouTube's thumbnail, or a
 	plain background for Vimeo. Its Video URL is already a Video, read by Core's video providers. Anything else, or a link
-	that isn't to a video, renders nothing.
+	that isn't to a video, renders nothing. Each video with a poster or thumbnail adds a VideoObject to the page's
+	structured data.
 	<partial name="_Video" model="media" />
 *@
 @using Umbraco.Cms.Core.Models
+@using Yoyo.Elevator.Schema
 @model MediaWithCrops
+@inject SchemaCollector Schema
 
 @switch (Model.Content)
 {
 	case UmbracoMediaVideo video:
+		Schema.AddVideo(video.Name, video.Poster?.MediaUrl(mode: UrlMode.Absolute), video.CreateDate, contentUrl: Model.MediaUrl(mode: UrlMode.Absolute));
 		<video src="@Model.MediaUrl()" poster="@video.Poster?.GetCropUrl(width: 1600, furtherOptions: "&format=webp")" controls preload="metadata"></video>
 		break;
 
 	case OnlineVideo { VideoUrl: { } online } video:
+		Schema.AddVideo(video.Name, video.Poster?.MediaUrl(mode: UrlMode.Absolute) ?? online.ThumbnailUrl, video.CreateDate, embedUrl: online.SchemaEmbedUrl ?? online.EmbedUrl, description: video.Credit);
 		<elevator-video class="video" src="@online.EmbedUrl" label="@video.Name">
 			<a class="video__link" href="@online.WatchUrl">
 				@if (video.Poster is not null)
