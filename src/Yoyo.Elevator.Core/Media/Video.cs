@@ -9,4 +9,8 @@ namespace Yoyo.Elevator.Media;
 /// </param>
 /// <param name="WatchUrl">The video's page, for a visitor without the player.</param>
 /// <param name="ThumbnailUrl">A still of the video, shown when it has no poster, or nothing.</param>
-public sealed record Video(string Provider, string Id, string EmbedUrl, string WatchUrl, string? ThumbnailUrl = null);
+/// <param name="SchemaEmbedUrl">
+/// The player without the settings in <paramref name="EmbedUrl"/>, such as autoplay, for structured data, or nothing to
+/// use <paramref name="EmbedUrl"/>.
+/// </param>
+public sealed record Video(string Provider, string Id, string EmbedUrl, string WatchUrl, string? ThumbnailUrl = null, string? SchemaEmbedUrl = null);

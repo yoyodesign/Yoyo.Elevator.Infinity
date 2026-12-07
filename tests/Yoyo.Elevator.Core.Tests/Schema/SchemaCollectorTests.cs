@@ -18,6 +18,44 @@ public class SchemaCollectorTests
 	}
 
 	[Fact]
+	public void AddVideo_IsAVideoObjectWithItsDateInUtc()
+	{
+		var collector = new SchemaCollector();
+
+		collector.AddVideo("Our story", "https://yoyo.test/poster.jpg", new DateTime(2026, 11, 2, 9, 30, 0, DateTimeKind.Utc), embedUrl: "https://www.youtube-nocookie.com/embed/abc", description: " ");
+		collector.AddVideo("Uploaded", "https://yoyo.test/still.jpg", new DateTime(2026, 11, 3, 0, 0, 0, DateTimeKind.Utc), contentUrl: "https://yoyo.test/video.mp4", description: "Filmed by Yoyo");
+
+		collector.Items.ShouldAllBe(item => item.Type == "VideoObject");
+		collector.Items.Select(item => item.Properties.ToJsonString()).ShouldBe(
+		[
+			"""{"name":"Our story","thumbnailUrl":"https://yoyo.test/poster.jpg","uploadDate":"2026-11-02T09:30:00Z","embedUrl":"https://www.youtube-nocookie.com/embed/abc"}""",
+			"""{"name":"Uploaded","description":"Filmed by Yoyo","thumbnailUrl":"https://yoyo.test/still.jpg","uploadDate":"2026-11-03T00:00:00Z","contentUrl":"https://yoyo.test/video.mp4"}""",
+		]);
+	}
+
+	[Fact]
+	public void AddVideo_WithoutAThumbnail_AddsNothing()
+	{
+		var collector = new SchemaCollector();
+
+		collector.AddVideo("Our story", null, DateTime.UtcNow, embedUrl: "https://player.vimeo.com/video/1");
+
+		collector.Items.ShouldBeEmpty();
+	}
+
+	[Fact]
+	public void Add_TheSameItemAgain_AddsItOnce()
+	{
+		var collector = new SchemaCollector();
+
+		collector.AddVideo("Our story", "https://yoyo.test/poster.jpg", new DateTime(2026, 11, 2), embedUrl: "https://yoyo.test/embed");
+		collector.AddVideo("Our story", "https://yoyo.test/poster.jpg", new DateTime(2026, 11, 2), embedUrl: "https://yoyo.test/embed");
+		collector.AddVideo("Our story", "https://yoyo.test/other.jpg", new DateTime(2026, 11, 2), embedUrl: "https://yoyo.test/embed");
+
+		collector.Items.Count.ShouldBe(2);
+	}
+
+	[Fact]
 	public void Add_NoItem_AddsNothing()
 	{
 		var collector = new SchemaCollector();

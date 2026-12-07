@@ -1,4 +1,5 @@
 using System.Text.Json.Nodes;
+using Yoyo.Elevator.Extensions;
 
 namespace Yoyo.Elevator.Schema;
 
@@ -14,10 +15,10 @@ public sealed class SchemaCollector
 	/// <summary>The items added, in order.</summary>
 	public IReadOnlyList<SchemaItem> Items => items;
 
-	/// <summary>Adds the item, if there is one.</summary>
+	/// <summary>Adds the item, if there is one and it isn't the same as one already added, e.g. a video shown twice.</summary>
 	public void Add(SchemaItem? item)
 	{
-		if (item is not null)
+		if (item is not null && !items.Any(added => added.Type == item.Type && JsonNode.DeepEquals(added.Properties, item.Properties)))
 		{
 			items.Add(item);
 		}
@@ -37,4 +38,27 @@ public sealed class SchemaCollector
 				["url"] = url,
 			})]),
 		}));
+
+	/// <summary>
+	/// Adds a <c>VideoObject</c> for a video the page plays: its file's absolute URL (<paramref name="contentUrl"/>) for an
+	/// uploaded video, or its player's (<paramref name="embedUrl"/>) for an online one, with the date as ISO 8601 in UTC.
+	/// Search engines need its name, a thumbnail and the date, so it's left out without a thumbnail.
+	/// </summary>
+	public void AddVideo(string name, string? thumbnailUrl, DateTime uploadDate, string? contentUrl = null, string? embedUrl = null, string? description = null)
+	{
+		if (string.IsNullOrWhiteSpace(thumbnailUrl))
+		{
+			return;
+		}
+
+		Add(SchemaItem.Create("VideoObject", new JsonObject
+		{
+			["name"] = name,
+			["description"] = description,
+			["thumbnailUrl"] = thumbnailUrl,
+			["uploadDate"] = uploadDate.ToIsoUtc(),
+			["contentUrl"] = contentUrl,
+			["embedUrl"] = embedUrl,
+		}));
+	}
 }
