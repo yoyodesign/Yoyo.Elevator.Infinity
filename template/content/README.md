@@ -413,7 +413,7 @@ Views add items for what they render, so the items match the page, with Core's `
 
 ### Redirects
 
-The Content section's **Redirects** dashboard redirects original URLs that aren't pages, such as the old site's after a move, to a page, a media item or any other URL. Umbraco already redirects a page's own old URLs when it's renamed or moved (its **Redirect URL Management** dashboard). Each redirect has:
+The Content section's **Redirects** dashboard redirects original URLs that aren't pages, such as the old site's after a move, to a page, a media item or any other URL. Umbraco already redirects a page's own old URLs when it's renamed or moved (its **Redirect URL Management** dashboard). Redirects can be added one by one, or imported from a CSV, and the dashboard lists the newest first. Each redirect has:
 
 - **Original URL:** a path on the site, such as `/old-page`, or the old site's full URL, whose domain is ignored. Letter case and a trailing slash don't matter, and it applies on every site. Or a **regular expression** matched against the path without its trailing slash, such as `^/old-news/(.*)$`, whose groups a URL to redirect to can use, such as `/news/$1/`.
 - **Match the query string:** only redirect when the query string is the original URL's, so `/page.php?id=1` and `/page.php?id=2` can go to different places. Otherwise it's ignored.
@@ -423,7 +423,9 @@ The Content section's **Redirects** dashboard redirects original URLs that aren'
 
 A redirect only applies when nothing else is at the URL, so a page always wins. Paths are matched before regular expressions, which are tried oldest first. A path without a trailing slash, like `/old-page`, is first redirected to `/old-page/` (see above), so it takes two redirects. Files that don't exist, such as `/old-page.html`, are redirected too. The dashboard won't save a redirect without an original URL or somewhere to go, with a regular expression that isn't valid, or from an original URL another redirect has.
 
-The redirects are in the database's `elevatorRedirect` table, made by Core's package migration when the site starts, so Deploy doesn't move them between environments. Each server caches them, and reads them again after a change, so on a load-balanced site the other servers see a change when they restart. Code can use Core's `IRedirectService`, and the dashboard's API is at `/umbraco/management/api/v1/elevator/redirects`, for users with access to the Content section.
+**Export** downloads every redirect as a CSV, with a column for each setting: `Original URL`, `Redirect to`, `Regular expression`, `Match the query string`, `Exclude the query string` (each `Yes` or `No`) and `Type` (`301` or `302`), oldest first, the order regular expressions are tried in. A page or media item is its URL, or its UDI (`umb://document/…`) when it hasn't got one. **Import** reads the same columns, found by their headers, in any order. Only `Original URL` and `Redirect to` are needed, so a spreadsheet of old and new URLs imports as it is, and the rest take the dashboard's defaults. A `Redirect to` URL on this site that's a page or media item, or a UDI, is saved as that page or media item. A row with the original URL of a redirect already on the site updates it, and the rest are added. When any row can't be imported, nothing is, and the dashboard lists the problems by line.
+
+The redirects are in the database's `elevatorRedirect` table, made by Core's package migration when the site starts, so Deploy doesn't move them between environments: export them from one and import them into the other. Each server caches them, and reads them again after a change, so on a load-balanced site the other servers see a change when they restart. Code can use Core's `IRedirectService`, and the dashboard's API is at `/umbraco/management/api/v1/elevator/redirects`, for users with access to the Content section.
 
 ## Scripts
 
