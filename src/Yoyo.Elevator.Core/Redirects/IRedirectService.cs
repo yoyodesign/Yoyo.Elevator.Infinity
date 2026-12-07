@@ -12,6 +12,9 @@ public interface IRedirectService
 	/// </summary>
 	Redirect Save(Redirect redirect);
 
+	/// <summary>Saves the redirects as <see cref="Save(Redirect)"/> does, all of them or, when one can't be saved, none.</summary>
+	IReadOnlyList<Redirect> Save(IEnumerable<Redirect> redirects);
+
 	/// <summary>Deletes the redirect with the key, if there is one.</summary>
 	void Delete(Guid key);
 

@@ -21,6 +21,7 @@ public sealed class RedirectsComposer : IComposer
 	public void Compose(IUmbracoBuilder builder)
 	{
 		builder.Services.AddSingleton<IRedirectService, RedirectService>();
+		builder.Services.AddSingleton<RedirectCsv>();
 		builder.Services.TryAddSingleton(TimeProvider.System);
 		builder.ContentFinders().Append<RedirectContentFinder>();
 		builder.Services.Configure<UmbracoPipelineOptions>(options => options.AddFilter(new UmbracoPipelineFilter("Elevator.Redirects")

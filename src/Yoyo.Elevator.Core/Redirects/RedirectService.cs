@@ -16,31 +16,39 @@ internal sealed class RedirectService(IScopeProvider scopeProvider, IUmbracoCont
 
 	public IReadOnlyList<Redirect> GetAll() => Cache().All;
 
-	public Redirect Save(Redirect redirect)
+	public Redirect Save(Redirect redirect) => Save([redirect])[0];
+
+	public IReadOnlyList<Redirect> Save(IEnumerable<Redirect> redirects)
 	{
-		redirect = redirect with
+		List<Redirect> saving = [.. redirects.Select(redirect => redirect with
 		{
 			OriginalUrl = redirect.OriginalUrl.Trim(),
 			TargetKey = redirect.TargetType == RedirectTargetType.Url ? null : redirect.TargetKey,
 			TargetUrl = redirect.TargetType == RedirectTargetType.Url ? redirect.TargetUrl?.Trim() : null,
-		};
-		if (Problem(redirect, GetAll()) is { } problem)
+		})];
+		List<Redirect> after = [.. GetAll().Where(existing => !saving.Any(redirect => redirect.Key == existing.Key)), .. saving];
+		if (saving.Select(redirect => Problem(redirect, after)).FirstOrDefault(problem => problem is not null) is { } problem)
 		{
 			throw new ArgumentException(problem);
 		}
 
 		var now = time.GetUtcNow().UtcDateTime;
 		using var scope = scopeProvider.CreateScope();
-		var existing = scope.Database.SingleOrDefaultById<RedirectDto>(redirect.Key);
-		var saved = redirect with { CreateDate = existing is null ? now : DateTime.SpecifyKind(existing.CreateDate, DateTimeKind.Utc), UpdateDate = now };
+		List<Redirect> saved = [];
+		foreach (var redirect in saving)
+		{
+			var existing = scope.Database.SingleOrDefaultById<RedirectDto>(redirect.Key);
+			var dated = redirect with { CreateDate = existing is null ? now : DateTime.SpecifyKind(existing.CreateDate, DateTimeKind.Utc), UpdateDate = now };
+			if (existing is null)
+			{
+				scope.Database.Insert(RedirectDto.From(dated));
+			}
+			else
+			{
+				scope.Database.Update(RedirectDto.From(dated));
+			}
 
-		if (existing is null)
-		{
-			scope.Database.Insert(RedirectDto.From(saved));
-		}
-		else
-		{
-			scope.Database.Update(RedirectDto.From(saved));
+			saved.Add(dated);
 		}
 
 		scope.Complete();
@@ -128,6 +136,16 @@ internal sealed class RedirectService(IScopeProvider scopeProvider, IUmbracoCont
 			&& string.Equals(pathA, pathB, StringComparison.OrdinalIgnoreCase)
 			&& (!withQuery || string.Equals(queryA, queryB, StringComparison.OrdinalIgnoreCase));
 	}
+
+	/// <summary>
+	/// Whether two redirects are from the same original URL, whatever their settings: the same regular expression, or the
+	/// same path and query string, without case or a trailing slash.
+	/// </summary>
+	internal static bool SameOriginalUrl(Redirect a, Redirect b) =>
+		a.IsRegex == b.IsRegex && string.Equals(Normalized(a), Normalized(b), a.IsRegex ? StringComparison.Ordinal : StringComparison.OrdinalIgnoreCase);
+
+	private static string Normalized(Redirect redirect) =>
+		redirect.IsRegex ? redirect.OriginalUrl.Trim() : RedirectTable.Split(redirect.OriginalUrl) is var (path, query) ? $"{path}?{query}" : "";
 
 	private Cached Cache()
 	{

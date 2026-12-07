@@ -29,3 +29,16 @@ export const saveRedirect = (redirect: ElevatorRedirect) =>
 		: umbHttpClient.post({ url, body: { ...redirect, key: undefined }, security: [...security] })) as Promise<{ data: ElevatorRedirect }>;
 
 export const deleteRedirect = (key: string) => umbHttpClient.delete({ url: `${url}/${key}`, security: [...security] });
+
+/** Every redirect as CSV. */
+export const exportRedirects = () => umbHttpClient.get({ url: `${url}/export`, parseAs: "text", security: [...security] }) as Promise<{ data: string }>;
+
+/** Imports the CSV, all of it or, when a row has a problem, none of it, with the problems in the error's detail, one a line. */
+export const importRedirects = (csv: string) =>
+	umbHttpClient.post({
+		url: `${url}/import`,
+		body: csv,
+		bodySerializer: null,
+		headers: { "Content-Type": "text/csv" },
+		security: [...security],
+	}) as Promise<{ data: { added: number; updated: number } }>;

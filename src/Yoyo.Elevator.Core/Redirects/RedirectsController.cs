@@ -1,3 +1,4 @@
+using System.Text;
 using Asp.Versioning;
 using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Http;
@@ -16,7 +17,7 @@ namespace Yoyo.Elevator.Redirects;
 [VersionedApiBackOfficeRoute("elevator/redirects")]
 [ApiExplorerSettings(GroupName = "Elevator Redirects")]
 [Authorize(Policy = AuthorizationPolicies.SectionAccessContent)]
-public sealed class RedirectsController(IRedirectService redirects) : ManagementApiControllerBase
+public sealed class RedirectsController(IRedirectService redirects, RedirectCsv csv) : ManagementApiControllerBase
 {
 	[HttpGet]
 	[ProducesResponseType<IReadOnlyList<Redirect>>(StatusCodes.Status200OK)]
@@ -40,6 +41,24 @@ public sealed class RedirectsController(IRedirectService redirects) : Management
 	{
 		redirects.Delete(key);
 		return Ok();
+	}
+
+	/// <summary>Every redirect as a CSV file, with a byte order mark so Excel reads it as UTF-8.</summary>
+	[HttpGet("export")]
+	[Produces("text/csv")]
+	public IActionResult Export() => File([.. Encoding.UTF8.GetPreamble(), .. Encoding.UTF8.GetBytes(csv.Export())], "text/csv", "redirects.csv");
+
+	/// <summary>Imports the CSV in the request body, all of it or, when a row has a problem, none of it.</summary>
+	[HttpPost("import")]
+	[ProducesResponseType(StatusCodes.Status200OK)]
+	[ProducesResponseType<ProblemDetails>(StatusCodes.Status400BadRequest)]
+	public async Task<IActionResult> Import()
+	{
+		using var body = new StreamReader(Request.Body);
+		var (added, updated, problems) = csv.Import(new StringReader(await body.ReadToEndAsync()), new Uri($"{Request.Scheme}://{Request.Host}"));
+		return problems.Count > 0
+			? BadRequest(new ProblemDetails { Type = "Error", Title = "The CSV wasn't imported", Detail = string.Join('\n', problems) })
+			: Ok(new { added, updated });
 	}
 
 	private IActionResult Save(Redirect redirect)
