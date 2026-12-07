@@ -411,6 +411,20 @@ Views add items for what they render, so the items match the page, with Core's `
 
 **`/robots.txt`** lets search engines crawl everything and points them to `/sitemap.xml` on the same domain. When `AllowIndexing` is off, it disallows everything instead. It's a route too, Core's `RobotsTxt`.
 
+### Redirects
+
+The Content section's **Redirects** dashboard redirects original URLs that aren't pages, such as the old site's after a move, to a page, a media item or any other URL. Umbraco already redirects a page's own old URLs when it's renamed or moved (its **Redirect URL Management** dashboard). Each redirect has:
+
+- **Original URL:** a path on the site, such as `/old-page`, or the old site's full URL, whose domain is ignored. Letter case and a trailing slash don't matter, and it applies on every site. Or a **regular expression** matched against the path without its trailing slash, such as `^/old-news/(.*)$`, whose groups a URL to redirect to can use, such as `/news/$1/`.
+- **Match the query string:** only redirect when the query string is the original URL's, so `/page.php?id=1` and `/page.php?id=2` can go to different places. Otherwise it's ignored.
+- **Exclude the query string:** leave the visitor's query string off the URL they're redirected to. Otherwise it's added, so UTM parameters and the like still attribute the visit.
+- **Redirect to:** a page or media item, picked, whose URL is worked out on each visit so it survives renames and moves (a deleted or unpublished one stops the redirect), or a URL, on this site (`/news/`) or another (`https://…`).
+- **Type:** permanent (301), or temporary (302) when the original URL will be back.
+
+A redirect only applies when nothing else is at the URL, so a page always wins. Paths are matched before regular expressions, which are tried oldest first. A path without a trailing slash, like `/old-page`, is first redirected to `/old-page/` (see above), so it takes two redirects. Files that don't exist, such as `/old-page.html`, are redirected too. The dashboard won't save a redirect without an original URL or somewhere to go, with a regular expression that isn't valid, or from an original URL another redirect has.
+
+The redirects are in the database's `elevatorRedirect` table, made by Core's package migration when the site starts, so Deploy doesn't move them between environments. Each server caches them, and reads them again after a change, so on a load-balanced site the other servers see a change when they restart. Code can use Core's `IRedirectService`, and the dashboard's API is at `/umbraco/management/api/v1/elevator/redirects`, for users with access to the Content section.
+
 ## Scripts
 
 Editors add scripts, or any HTML, such as a Google Tag Manager container or a cookie banner, on a page's **Scripts** tab (the **Scripts Composition**, on Home, Content Page, Article Listing Page and Article Page; Error Pages get the home page's). Each **Script** has a **Name** (shown in the block's label and as a comment around the script in the page's HTML), the **Script** itself, added exactly as it is, a **Position**, and **Apply to descendants**:

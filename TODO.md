@@ -6,8 +6,8 @@ What's left before the next release, in order. Plan each item before building it
 
 Redirects that editors manage, such as old site URLs after a migration, built into Core with its own dashboard. Umbraco already redirects a page's old URL when it's renamed or moved, but not URLs it never had.
 
-- **Old URL:** a site-relative path, matched without case and with or without a trailing slash, on every site. Or a regex, e.g. `^/old-news/(.*)$`, whose groups the target can use.
-- **Query string:** whether it's part of the old URL to match, and whether it's passed on to the target.
+- **Original URL:** a site-relative path, matched without case and with or without a trailing slash, on every site. Or a regex, e.g. `^/old-news/(.*)$`, whose groups the target can use.
+- **Query string:** whether it's part of the original URL to match, and whether it's excluded from the target (it's passed on by default).
 - **Target:** a page or media item, stored by key so its URL is worked out when redirecting, or any other URL. 301 or 302.
 - **Only for 404s:** a content finder after Umbraco's, so a real page always wins. Redirects are kept in a custom table and cached in memory.
 
