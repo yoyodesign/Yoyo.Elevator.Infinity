@@ -135,7 +135,7 @@ public sealed class RedirectCsv(
 				problems.Add($"Line {line}: {problem}");
 			}
 
-			rows.Add(new(line, current is null ? RedirectImportAction.Add : current == redirect ? RedirectImportAction.None : RedirectImportAction.Update, redirect));
+			rows.Add(new(line, current is null ? RedirectImportAction.Add : current == redirect ? RedirectImportAction.None : RedirectImportAction.Update, redirect, current));
 		}
 
 		if (problems.Count > 0)
@@ -205,8 +205,11 @@ public sealed class RedirectCsv(
 /// <summary>What importing a CSV did, or would do: each row's redirect and what happens to it, or else the problems, by line.</summary>
 public sealed record RedirectImport(IReadOnlyList<RedirectImportRow> Rows, IReadOnlyList<string> Problems);
 
-/// <summary>A CSV row's redirect, and whether it's added, updates the one from the same original URL, or is the same as it.</summary>
-public sealed record RedirectImportRow(long Line, RedirectImportAction Action, Redirect Redirect);
+/// <summary>
+/// A CSV row's redirect, and whether it's added, updates the one from the same original URL, or is the same as it, and that
+/// one, the current redirect, if there is one.
+/// </summary>
+public sealed record RedirectImportRow(long Line, RedirectImportAction Action, Redirect Redirect, Redirect? Current);
 
 /// <summary>What importing a CSV row does.</summary>
 public enum RedirectImportAction

@@ -45,7 +45,7 @@ export const exportRedirects = async () => {
 
 /** What importing a CSV did, or would do: each row's redirect and what happens to it, or else the problems, by line. */
 export type ElevatorRedirectImport = {
-	rows: Array<{ line: number; action: "Add" | "Update" | "None"; redirect: ElevatorRedirect }>;
+	rows: Array<{ line: number; action: "Add" | "Update" | "None"; redirect: ElevatorRedirect; current: ElevatorRedirect | null }>;
 	problems: Array<string>;
 };
 

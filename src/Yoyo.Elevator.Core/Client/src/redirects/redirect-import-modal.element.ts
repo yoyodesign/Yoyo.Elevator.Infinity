@@ -5,6 +5,7 @@ import { tryExecute } from "@umbraco-cms/backoffice/resources";
 import type { ElevatorRedirectImportModalValue } from "./redirect-import-modal.token.js";
 import { importRedirects, type ElevatorRedirect, type ElevatorRedirectImport } from "./redirects.api.js";
 import { targetNames } from "./target-names.js";
+import { typeTag } from "./type-tag.js";
 
 /** Imports a CSV of redirects in a sidebar, showing what the import will do before it's done. */
 @customElement("elevator-redirect-import-modal")
@@ -26,7 +27,7 @@ export class ElevatorRedirectImportModalElement extends UmbModalBaseElement<neve
 
 		this._checking = true;
 		const { data } = await tryExecute(this, importRedirects(this._csv, true));
-		if (data) this._names = await targetNames(this, data.rows.map((row) => row.redirect));
+		if (data) this._names = await targetNames(this, data.rows.flatMap((row) => (row.current ? [row.redirect, row.current] : [row.redirect])));
 		this._dryRun = data;
 		this._checking = false;
 	}
@@ -114,23 +115,46 @@ export class ElevatorRedirectImportModalElement extends UmbModalBaseElement<neve
 						<uui-table-head-cell>Original URL</uui-table-head-cell>
 						<uui-table-head-cell>Redirected To</uui-table-head-cell>
 						<uui-table-head-cell style="width:10%;">Type</uui-table-head-cell>
+						<uui-table-head-cell>What changes</uui-table-head-cell>
 					</uui-table-head>
 					${rows.map(
-						({ line, action, redirect }) => html`
+						({ line, action, redirect, current }) => html`
 							<uui-table-row>
 								<uui-table-cell>${line}</uui-table-cell>
 								<uui-table-cell>
-									<uui-tag look="secondary" color=${action === "Add" ? "positive" : "warning"}>${action}</uui-tag>
+									<uui-tag look="primary" color=${action === "Add" ? "positive" : "warning"}>${action}</uui-tag>
 								</uui-table-cell>
 								<uui-table-cell>${redirect.originalUrl}</uui-table-cell>
 								<uui-table-cell>${this.#target(redirect)}</uui-table-cell>
-								<uui-table-cell>${redirect.permanent ? "301" : "302"}</uui-table-cell>
+								<uui-table-cell>${typeTag(redirect)}</uui-table-cell>
+								<uui-table-cell>${current ? this.#differences(current, redirect) : "A new redirect"}</uui-table-cell>
 							</uui-table-row>
 						`,
 					)}
 				</uui-table>
 			</uui-box>
 		`;
+	}
+
+	/** Each setting the import changes, from the current redirect's to the row's. */
+	#differences(current: ElevatorRedirect, redirect: ElevatorRedirect) {
+		const yesNo = (value: boolean) => (value ? "Yes" : "No");
+		const differences = [
+			["Original URL", current.originalUrl !== redirect.originalUrl, current.originalUrl, redirect.originalUrl],
+			[
+				"Redirect to",
+				current.targetType !== redirect.targetType || current.targetKey !== redirect.targetKey || current.targetUrl !== redirect.targetUrl,
+				this.#target(current),
+				this.#target(redirect),
+			],
+			["Regular expression", current.isRegex !== redirect.isRegex, yesNo(current.isRegex), yesNo(redirect.isRegex)],
+			["Match the query string", current.matchQueryString !== redirect.matchQueryString, yesNo(current.matchQueryString), yesNo(redirect.matchQueryString)],
+			["Exclude the query string", current.excludeQueryString !== redirect.excludeQueryString, yesNo(current.excludeQueryString), yesNo(redirect.excludeQueryString)],
+			["Type", current.permanent !== redirect.permanent, typeTag(current), typeTag(redirect)],
+		] as const;
+		return differences
+			.filter(([, changed]) => changed)
+			.map(([name, , from, to]) => html`<div class="difference">${name}: ${from} → ${to}</div>`);
 	}
 
 	#target(redirect: ElevatorRedirect) {
@@ -153,6 +177,13 @@ export class ElevatorRedirectImportModalElement extends UmbModalBaseElement<neve
 
 		#changes {
 			--uui-box-default-padding: 0;
+		}
+
+		.difference {
+			display: flex;
+			flex-wrap: wrap;
+			align-items: center;
+			gap: var(--uui-size-2);
 		}
 
 		.target {

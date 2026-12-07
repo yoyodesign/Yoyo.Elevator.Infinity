@@ -9,6 +9,7 @@ import { ELEVATOR_REDIRECT_IMPORT_MODAL } from "./redirect-import-modal.token.js
 import { ELEVATOR_REDIRECT_MODAL } from "./redirect-modal.token.js";
 import { deleteRedirect, exportRedirects, getRedirects, type ElevatorRedirect } from "./redirects.api.js";
 import { targetNames } from "./target-names.js";
+import { typeTag } from "./type-tag.js";
 
 const pageSize = 50;
 
@@ -190,11 +191,7 @@ export class ElevatorRedirectsDashboardElement extends UmbLitElement {
 				</uui-table-cell>
 				<uui-table-cell><uui-icon name="icon-arrow-right"></uui-icon></uui-table-cell>
 				<uui-table-cell>${this.#renderTarget(redirect)}</uui-table-cell>
-				<uui-table-cell>
-					${redirect.permanent
-						? html`<uui-tag look="primary" title="Permanent">301</uui-tag>`
-						: html`<uui-tag look="primary" color="warning" title="Temporary">302</uui-tag>`}
-				</uui-table-cell>
+				<uui-table-cell>${typeTag(redirect)}</uui-table-cell>
 				<uui-table-cell><umb-localize-date .date=${redirect.createDate}></umb-localize-date></uui-table-cell>
 				<uui-table-cell>
 					<uui-action-bar>
