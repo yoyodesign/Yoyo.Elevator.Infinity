@@ -75,4 +75,41 @@ public sealed class SchemaCollector
 
 		Add(SchemaItem.Create("ImageObject", new JsonObject { ["contentUrl"] = contentUrl, ["creditText"] = credit }));
 	}
+
+	/// <summary>
+	/// Adds the questions and their answers (which can be HTML) to the page's <c>FAQPage</c>, as its <c>mainEntity</c>,
+	/// e.g. an accordion's items. It merges with the page's <c>WebPage</c>, so the page becomes an <c>FAQPage</c>, and a
+	/// page's later questions, such as a second accordion's, join its first. Those without both are left out.
+	/// </summary>
+	public void AddQuestions(IEnumerable<(string? Question, string? Answer)> questions)
+	{
+		var faqs = items.Find(item => item.Type == "FAQPage");
+		var mainEntity = new JsonArray([.. faqs?.Properties["mainEntity"]?.AsArray().Select(question => question?.DeepClone()) ?? []]);
+		foreach (var (question, answer) in questions)
+		{
+			if (!string.IsNullOrWhiteSpace(question) && !string.IsNullOrWhiteSpace(answer))
+			{
+				mainEntity.Add(new JsonObject
+				{
+					["@type"] = "Question",
+					["name"] = question,
+					["acceptedAnswer"] = new JsonObject { ["@type"] = "Answer", ["text"] = answer },
+				});
+			}
+		}
+
+		if (SchemaItem.Create("FAQPage", new JsonObject { ["mainEntity"] = mainEntity }) is not { } page)
+		{
+			return;
+		}
+
+		if (faqs is null)
+		{
+			items.Add(page);
+		}
+		else
+		{
+			items[items.IndexOf(faqs)] = page;
+		}
+	}
 }

@@ -1,3 +1,5 @@
+using System.Text.Encodings.Web;
+using System.Text.Json;
 using Yoyo.Elevator.Schema;
 
 namespace Yoyo.Elevator.Core.Tests.Schema;
@@ -64,6 +66,32 @@ public class SchemaCollectorTests
 		var collector = new SchemaCollector();
 
 		collector.AddImage(url, credit);
+
+		collector.Items.ShouldBeEmpty();
+	}
+
+	[Fact]
+	public void AddQuestions_JoinOnePageOfQuestions()
+	{
+		var collector = new SchemaCollector();
+
+		collector.AddQuestions([("Can I visit?", "<p>Yes, <strong>every</strong> weekend.</p>"), ("No answer?", " ")]);
+		collector.AddImage("https://yoyo.test/media/horse.jpg", "Jo Bloggs");
+		collector.AddQuestions([("Can I volunteer?", "<p>Yes.</p>")]);
+
+		collector.Items.Select(item => item.Type).ShouldBe(["FAQPage", "ImageObject"]);
+		var questions = collector.Items[0].Properties["mainEntity"]!.AsArray();
+		questions.Select(question => (string?)question!["name"]).ShouldBe(["Can I visit?", "Can I volunteer?"]);
+		questions[0]!["acceptedAnswer"]!.ToJsonString(new JsonSerializerOptions { Encoder = JavaScriptEncoder.UnsafeRelaxedJsonEscaping })
+			.ShouldBe("""{"@type":"Answer","text":"<p>Yes, <strong>every</strong> weekend.</p>"}""");
+	}
+
+	[Fact]
+	public void AddQuestions_WithoutAnyAnswered_AddsNothing()
+	{
+		var collector = new SchemaCollector();
+
+		collector.AddQuestions([("No answer?", null), (null, "An answer")]);
 
 		collector.Items.ShouldBeEmpty();
 	}
