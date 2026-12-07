@@ -1,0 +1,23 @@
+namespace Yoyo.Elevator.Redirects;
+
+/// <summary>The site's redirects (see <see cref="Redirect"/>), kept in the database and cached on each server.</summary>
+public interface IRedirectService
+{
+	/// <summary>Every redirect, oldest first, the order regular expressions are tried in.</summary>
+	IReadOnlyList<Redirect> GetAll();
+
+	/// <summary>
+	/// Adds the redirect, or saves it over the one with its key, setting its dates. Throws an <see cref="ArgumentException"/>,
+	/// whose message says what to fix, when it's missing its old URL or target, or another redirect has its old URL.
+	/// </summary>
+	Redirect Save(Redirect redirect);
+
+	/// <summary>Deletes the redirect with the key, if there is one.</summary>
+	void Delete(Guid key);
+
+	/// <summary>
+	/// The URL to redirect a request for the path and query string to, and whether it's permanent, or null when no
+	/// redirect matches, or its page or media item has no URL (e.g. it's unpublished or deleted).
+	/// </summary>
+	(string Url, bool Permanent)? Find(string path, string? query);
+}

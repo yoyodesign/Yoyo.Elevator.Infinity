@@ -25,6 +25,7 @@
 		<PackageReference Include="Umbraco.Community.DataProtection" />
 		<PackageReference Include="Umbraco.Community.CSPManager" />
 		<PackageReference Include="Umbraco.Cms.Web.Website" />
+		<PackageReference Include="Umbraco.Cms.Api.Management" />
 	</ItemGroup>
 
 	<ItemGroup>

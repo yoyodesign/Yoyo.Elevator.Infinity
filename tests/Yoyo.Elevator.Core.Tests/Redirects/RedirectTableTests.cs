@@ -1,0 +1,75 @@
+using Yoyo.Elevator.Redirects;
+
+namespace Yoyo.Elevator.Core.Tests.Redirects;
+
+public class RedirectTableTests
+{
+	private static Redirect To(string oldUrl, string target, bool isRegex = false, bool matchQueryString = false) =>
+		new() { OldUrl = oldUrl, TargetUrl = target, IsRegex = isRegex, MatchQueryString = matchQueryString };
+
+	private static string? Find(RedirectTable table, string path, string? query = null) => table.Find(path, query)?.TargetUrl;
+
+	[Theory]
+	[InlineData("/old-page")]
+	[InlineData("/old-page/")]
+	[InlineData("/OLD-Page")]
+	[InlineData("old-page")]
+	public void Find_Path_MatchesWithoutCaseOrTrailingSlash(string path)
+	{
+		var table = new RedirectTable([To("/Old-Page/", "/new/")]);
+
+		Find(table, path).ShouldBe("/new/");
+		Find(table, path, "?utm_source=x").ShouldBe("/new/");
+	}
+
+	[Theory]
+	[InlineData("https://old.example.com/old-page.html?a=1")]
+	[InlineData("/old%20page")]
+	public void Find_OldUrlsHostAndEncoding_AreIgnored(string oldUrl)
+	{
+		var table = new RedirectTable([To(oldUrl, "/new/")]);
+
+		Find(table, oldUrl.Contains("%20") ? "/old page" : "/old-page.html").ShouldBe("/new/");
+	}
+
+	[Fact]
+	public void Find_MatchingQueryStrings_TellsThemApart()
+	{
+		var table = new RedirectTable([
+			To("/page?id=1", "/one/", matchQueryString: true),
+			To("/page?id=2", "/two/", matchQueryString: true),
+			To("/page", "/other/"),
+		]);
+
+		Find(table, "/page", "?id=1").ShouldBe("/one/");
+		Find(table, "/page/", "id=2").ShouldBe("/two/");
+		Find(table, "/page", "?id=3").ShouldBe("/other/");
+		Find(table, "/page").ShouldBe("/other/");
+	}
+
+	[Fact]
+	public void Find_Regex_FillsInItsGroupsAndIsTriedInOrderAfterPaths()
+	{
+		var table = new RedirectTable([
+			To("^/old-news/(.*)$", "/news/$1/", isRegex: true),
+			To("^/old-news/.*$", "/news/", isRegex: true),
+			To("/old-news/kept", "/kept/"),
+		]);
+
+		Find(table, "/Old-News/Launch-Day/").ShouldBe("/news/Launch-Day/");
+		Find(table, "/old-news/kept").ShouldBe("/kept/");
+		Find(table, "/news/launch").ShouldBeNull();
+	}
+
+	[Fact]
+	public void Find_RegexMatchingQueryStrings_SeesTheQueryString()
+	{
+		var table = new RedirectTable([To(@"^/article\.php\?id=(\d+)$", "/articles/$1/", isRegex: true, matchQueryString: true)]);
+
+		Find(table, "/article.php", "?id=42").ShouldBe("/articles/42/");
+	}
+
+	[Fact]
+	public void Find_InvalidRegex_MatchesNothing() =>
+		Find(new RedirectTable([To("^/old(", "/new/", isRegex: true), To("/old", "/new/")]), "/old").ShouldBe("/new/");
+}
