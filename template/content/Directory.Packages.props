@@ -28,6 +28,6 @@
 		<PackageVersion Include="Our.Umbraco.HideIt" Version="17.5.10" />
 
 		<!-- To take Elevator fixes and features, change this version. -->
-		<PackageVersion Include="Yoyo.Elevator.Core" Version="17.0.0-preview.2" />
+		<PackageVersion Include="Yoyo.Elevator.Core" Version="17.0.0-preview.3" />
 	</ItemGroup>
 </Project>
