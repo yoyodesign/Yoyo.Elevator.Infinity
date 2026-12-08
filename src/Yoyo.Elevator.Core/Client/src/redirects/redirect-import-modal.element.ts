@@ -110,23 +110,23 @@ export class ElevatorRedirectImportModalElement extends UmbModalBaseElement<neve
 			<uui-box id="changes">
 				<uui-table>
 					<uui-table-head>
-						<uui-table-head-cell style="width:10%;">Line</uui-table-head-cell>
-						<uui-table-head-cell style="width:12%;">Change</uui-table-head-cell>
+						<uui-table-head-cell class="narrow">Line</uui-table-head-cell>
+						<uui-table-head-cell class="narrow">Change</uui-table-head-cell>
 						<uui-table-head-cell>Original URL</uui-table-head-cell>
 						<uui-table-head-cell>Redirected To</uui-table-head-cell>
-						<uui-table-head-cell style="width:10%;">Type</uui-table-head-cell>
+						<uui-table-head-cell class="narrow">Type</uui-table-head-cell>
 						<uui-table-head-cell>What changes</uui-table-head-cell>
 					</uui-table-head>
 					${rows.map(
 						({ line, action, redirect, current }) => html`
 							<uui-table-row>
-								<uui-table-cell>${line}</uui-table-cell>
-								<uui-table-cell>
+								<uui-table-cell class="narrow">${line}</uui-table-cell>
+								<uui-table-cell class="narrow">
 									<uui-tag look="primary" color=${action === "Add" ? "positive" : "warning"}>${action}</uui-tag>
 								</uui-table-cell>
 								<uui-table-cell>${redirect.originalUrl}</uui-table-cell>
 								<uui-table-cell>${this.#target(redirect)}</uui-table-cell>
-								<uui-table-cell>${typeTag(redirect)}</uui-table-cell>
+								<uui-table-cell class="narrow">${typeTag(redirect)}</uui-table-cell>
 								<uui-table-cell>${current ? this.#differences(current, redirect) : "A new redirect"}</uui-table-cell>
 							</uui-table-row>
 						`,
@@ -173,6 +173,12 @@ export class ElevatorRedirectImportModalElement extends UmbModalBaseElement<neve
 		uui-box + uui-loader {
 			display: block;
 			margin-top: var(--uui-size-layout-1);
+		}
+
+		/* Columns with short content take only the width it needs. */
+		.narrow {
+			width: 1%;
+			white-space: nowrap;
 		}
 
 		#changes {

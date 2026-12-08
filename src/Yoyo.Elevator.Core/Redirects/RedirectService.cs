@@ -56,10 +56,14 @@ internal sealed class RedirectService(IScopeProvider scopeProvider, IUmbracoCont
 		return saved;
 	}
 
-	public void Delete(Guid key)
+	public void Delete(IEnumerable<Guid> keys)
 	{
 		using var scope = scopeProvider.CreateScope();
-		scope.Database.Delete<RedirectDto>(key);
+		foreach (var key in keys)
+		{
+			scope.Database.Delete<RedirectDto>(key);
+		}
+
 		scope.Complete();
 		cache = null;
 	}

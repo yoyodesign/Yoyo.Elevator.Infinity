@@ -28,7 +28,7 @@ export const saveRedirect = (redirect: ElevatorRedirect) =>
 		? umbHttpClient.put({ url: `${url}/${redirect.key}`, body: redirect, security: [...security] })
 		: umbHttpClient.post({ url, body: { ...redirect, key: undefined }, security: [...security] })) as Promise<{ data: ElevatorRedirect }>;
 
-export const deleteRedirect = (key: string) => umbHttpClient.delete({ url: `${url}/${key}`, security: [...security] });
+export const deleteRedirects = (keys: Array<string>) => umbHttpClient.post({ url: `${url}/delete`, body: keys, security: [...security] });
 
 /** Every redirect as CSV, and its file name. */
 export const exportRedirects = async () => {

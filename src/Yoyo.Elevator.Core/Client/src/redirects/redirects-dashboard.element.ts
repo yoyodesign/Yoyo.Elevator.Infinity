@@ -1,5 +1,5 @@
 import { css, customElement, html, nothing, query, repeat, state } from "@umbraco-cms/backoffice/external/lit";
-import type { UUIInputElement, UUIPaginationElement } from "@umbraco-cms/backoffice/external/uui";
+import type { UUICheckboxElement, UUIInputElement, UUIPaginationElement } from "@umbraco-cms/backoffice/external/uui";
 import { UmbLitElement } from "@umbraco-cms/backoffice/lit-element";
 import { umbConfirmModal, umbOpenModal } from "@umbraco-cms/backoffice/modal";
 import { UMB_NOTIFICATION_CONTEXT } from "@umbraco-cms/backoffice/notification";
@@ -7,7 +7,7 @@ import { tryExecute } from "@umbraco-cms/backoffice/resources";
 import { UmbTextStyles } from "@umbraco-cms/backoffice/style";
 import { ELEVATOR_REDIRECT_IMPORT_MODAL } from "./redirect-import-modal.token.js";
 import { ELEVATOR_REDIRECT_MODAL } from "./redirect-modal.token.js";
-import { deleteRedirect, exportRedirects, getRedirects, type ElevatorRedirect } from "./redirects.api.js";
+import { deleteRedirects, exportRedirects, getRedirects, type ElevatorRedirect } from "./redirects.api.js";
 import { targetNames } from "./target-names.js";
 import { typeTag } from "./type-tag.js";
 
@@ -23,6 +23,8 @@ export class ElevatorRedirectsDashboardElement extends UmbLitElement {
 	@state() private _names = new Map<string, string>();
 	@state() private _filter?: string;
 	@state() private _page = 1;
+	/** The keys of the redirects ticked to delete together. */
+	@state() private _selected = new Set<string>();
 
 	@query("#search") private _search!: UUIInputElement;
 
@@ -36,6 +38,7 @@ export class ElevatorRedirectsDashboardElement extends UmbLitElement {
 		const redirects = data ?? [];
 
 		this._names = await targetNames(this, redirects);
+		this._selected = new Set();
 		// Newest first, so imported ones are at the top, in the CSV's order.
 		this._redirects = redirects.sort((a, b) => Date.parse(b.createDate ?? "") - Date.parse(a.createDate ?? ""));
 	}
@@ -43,6 +46,13 @@ export class ElevatorRedirectsDashboardElement extends UmbLitElement {
 	#onSearch() {
 		this._filter = this._search.value.toString().trim().toLowerCase() || undefined;
 		this._page = 1;
+		this._selected = new Set();
+	}
+
+	#select(keys: Array<string>, selected: boolean) {
+		const selection = new Set(this._selected);
+		keys.forEach((key) => (selected ? selection.add(key) : selection.delete(key)));
+		this._selected = selection;
 	}
 
 	async #edit(redirect?: ElevatorRedirect) {
@@ -50,10 +60,11 @@ export class ElevatorRedirectsDashboardElement extends UmbLitElement {
 		if (saved) this.#load();
 	}
 
-	async #delete(redirect: ElevatorRedirect) {
+	async #delete(redirects: Array<ElevatorRedirect>) {
+		const one = redirects.length === 1;
 		const confirmed = await umbConfirmModal(this, {
-			headline: "Delete redirect?",
-			content: `${redirect.originalUrl} will no longer redirect.`,
+			headline: one ? "Delete redirect?" : `Delete ${redirects.length} redirects?`,
+			content: one ? `${redirects[0].originalUrl} will no longer redirect.` : "Their original URLs will no longer redirect.",
 			color: "danger",
 			confirmLabel: this.localize.term("general_delete"),
 		}).then(
@@ -62,7 +73,7 @@ export class ElevatorRedirectsDashboardElement extends UmbLitElement {
 		);
 		if (!confirmed) return;
 
-		const { error } = await tryExecute(this, deleteRedirect(redirect.key));
+		const { error } = await tryExecute(this, deleteRedirects(redirects.map((redirect) => redirect.key)));
 		if (!error) this.#load();
 	}
 
@@ -111,6 +122,14 @@ export class ElevatorRedirectsDashboardElement extends UmbLitElement {
 					<uui-button look="outline" label=${this.localize.term("general_search")} @click=${this.#onSearch}></uui-button>
 				</div>
 				<div id="buttons">
+					${this._selected.size > 0
+						? html`<uui-button
+								look="primary"
+								color="danger"
+								label=${`Delete ${this._selected.size} selected`}
+								@click=${() => this.#delete(this._redirects!.filter((redirect) => this._selected.has(redirect.key)))}
+							></uui-button>`
+						: nothing}
 					<uui-button look="outline" label="Import" @click=${this.#import}></uui-button>
 					<uui-button look="outline" label="Export" @click=${this.#export}></uui-button>
 					<uui-button look="primary" color="positive" label="Add redirect" @click=${() => this.#edit()}></uui-button>
@@ -145,18 +164,29 @@ export class ElevatorRedirectsDashboardElement extends UmbLitElement {
 			`;
 		}
 
+		const keys = redirects.map((redirect) => redirect.key);
+		const selected = keys.filter((key) => this._selected.has(key)).length;
 		const pages = Math.ceil(redirects.length / pageSize);
 		const page = Math.min(this._page, pages);
 		return html`
 			<uui-box id="redirect-wrapper">
 				<uui-table>
 					<uui-table-head>
+						<uui-table-head-cell class="narrow">
+							<uui-checkbox
+								aria-label=${`Select all ${keys.length}`}
+								title=${`Select all ${keys.length}`}
+								?checked=${selected === keys.length}
+								.indeterminate=${selected > 0 && selected < keys.length}
+								@change=${(event: Event) => this.#select(keys, (event.target as UUICheckboxElement).checked)}
+							></uui-checkbox>
+						</uui-table-head-cell>
 						<uui-table-head-cell>Original URL</uui-table-head-cell>
-						<uui-table-head-cell style="width:10%;"></uui-table-head-cell>
+						<uui-table-head-cell class="narrow"></uui-table-head-cell>
 						<uui-table-head-cell>Redirected To</uui-table-head-cell>
-						<uui-table-head-cell style="width:10%;">Type</uui-table-head-cell>
-						<uui-table-head-cell style="width:15%;">${this.localize.term("content_createDate")}</uui-table-head-cell>
-						<uui-table-head-cell style="width:10%;">${this.localize.term("general_actions")}</uui-table-head-cell>
+						<uui-table-head-cell class="narrow">Type</uui-table-head-cell>
+						<uui-table-head-cell class="narrow">${this.localize.term("content_createDate")}</uui-table-head-cell>
+						<uui-table-head-cell class="narrow">${this.localize.term("general_actions")}</uui-table-head-cell>
 					</uui-table-head>
 					${repeat(
 						redirects.slice((page - 1) * pageSize, page * pageSize),
@@ -187,18 +217,25 @@ export class ElevatorRedirectsDashboardElement extends UmbLitElement {
 		return html`
 			<uui-table-row>
 				<uui-table-cell>
+					<uui-checkbox
+						aria-label=${`Select ${redirect.originalUrl}`}
+						?checked=${this._selected.has(redirect.key)}
+						@change=${(event: Event) => this.#select([redirect.key], (event.target as UUICheckboxElement).checked)}
+					></uui-checkbox>
+				</uui-table-cell>
+				<uui-table-cell>
 					${redirect.isRegex ? html`<span>${redirect.originalUrl}</span>` : this.#renderLink(redirect.originalUrl, redirect.originalUrl)}
 				</uui-table-cell>
-				<uui-table-cell><uui-icon name="icon-arrow-right"></uui-icon></uui-table-cell>
+				<uui-table-cell class="narrow"><uui-icon name="icon-arrow-right"></uui-icon></uui-table-cell>
 				<uui-table-cell>${this.#renderTarget(redirect)}</uui-table-cell>
-				<uui-table-cell>${typeTag(redirect)}</uui-table-cell>
-				<uui-table-cell><umb-localize-date .date=${redirect.createDate}></umb-localize-date></uui-table-cell>
-				<uui-table-cell>
+				<uui-table-cell class="narrow">${typeTag(redirect)}</uui-table-cell>
+				<uui-table-cell class="narrow"><umb-localize-date .date=${redirect.createDate}></umb-localize-date></uui-table-cell>
+				<uui-table-cell class="narrow">
 					<uui-action-bar>
 						<uui-button label=${this.localize.term("general_edit")} look="secondary" @click=${() => this.#edit(redirect)}>
 							<uui-icon name="edit"></uui-icon>
 						</uui-button>
-						<uui-button label=${this.localize.term("general_delete")} look="secondary" @click=${() => this.#delete(redirect)}>
+						<uui-button label=${this.localize.term("general_delete")} look="secondary" @click=${() => this.#delete([redirect])}>
 							<uui-icon name="delete"></uui-icon>
 						</uui-button>
 					</uui-action-bar>
@@ -252,6 +289,12 @@ export class ElevatorRedirectsDashboardElement extends UmbLitElement {
 			#redirect-wrapper {
 				--uui-box-default-padding: 0;
 				display: block;
+			}
+
+			/* Columns with short content take only the width it needs. */
+			.narrow {
+				width: 1%;
+				white-space: nowrap;
 			}
 
 			.pagination {

@@ -15,8 +15,8 @@ public interface IRedirectService
 	/// <summary>Saves the redirects as <see cref="Save(Redirect)"/> does, all of them or, when one can't be saved, none.</summary>
 	IReadOnlyList<Redirect> Save(IEnumerable<Redirect> redirects);
 
-	/// <summary>Deletes the redirect with the key, if there is one.</summary>
-	void Delete(Guid key);
+	/// <summary>Deletes the redirects with the keys, all at once, ignoring keys without one.</summary>
+	void Delete(IEnumerable<Guid> keys);
 
 	/// <summary>
 	/// The URL to redirect a request for the path and query string to, and whether it's permanent, or null when no

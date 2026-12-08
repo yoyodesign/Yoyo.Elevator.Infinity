@@ -35,11 +35,12 @@ public sealed class RedirectsController(IRedirectService redirects, RedirectCsv 
 	public IActionResult Update(Guid key, Redirect redirect) =>
 		redirects.GetAll().Any(existing => existing.Key == key) ? Save(redirect with { Key = key }) : NotFound();
 
-	[HttpDelete("{key:guid}")]
+	/// <summary>Deletes the redirects with the keys in the request body.</summary>
+	[HttpPost("delete")]
 	[ProducesResponseType(StatusCodes.Status200OK)]
-	public IActionResult Delete(Guid key)
+	public IActionResult Delete(Guid[] keys)
 	{
-		redirects.Delete(key);
+		redirects.Delete(keys);
 		return Ok();
 	}
 
