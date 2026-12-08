@@ -63,13 +63,13 @@
 		Outputs="$(IntermediateOutputPath)elevator-client.stamp">
 		<!--
 			Umbraco uses the package version to bust the browser's cache. Debug builds add the build time, so a
-		rebuilt
-			bundle reaches the browser without a version bump.
+			rebuilt bundle reaches the browser without a version bump. Keep each value on one line: MSBuild keeps
+			the whitespace around it.
 		-->
 		<PropertyGroup>
+			<ElevatorClientBuildTime>$([System.DateTime]::UtcNow.ToString(yyyyMMddHHmmss))</ElevatorClientBuildTime>
 			<ElevatorClientVersion>$(Version)</ElevatorClientVersion>
-			<ElevatorClientVersion Condition="'$(Configuration)' == 'Debug'">
-				$(Version)-dev.$([System.DateTime]::UtcNow.ToString(yyyyMMddHHmmss))</ElevatorClientVersion>
+			<ElevatorClientVersion Condition="'$(Configuration)' == 'Debug'">$(Version)-dev.$(ElevatorClientBuildTime)</ElevatorClientVersion>
 		</PropertyGroup>
 		<Exec Command="npm run build" WorkingDirectory="Client"
 			EnvironmentVariables="ELEVATOR_VERSION=$(ElevatorClientVersion);NO_COLOR=1" />
