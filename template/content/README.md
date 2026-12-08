@@ -140,6 +140,18 @@ Use it for every image from the media library, rather than `<img>` and `GetCropU
 - **Reduce nesting as much as possible.** Return early instead of wrapping the markup in an `@if`: `@if (Model.Content.Text.IsEmpty()) { return; }`, then the markup. Use a `@{ }` block only when a view needs code of its own.
 - **Put common usings in `Views/_ViewImports.cshtml`.** A `@using` stays in a view only when that view alone needs it.
 - **Use the generated models, not alias strings.** Read `Model.Content.Text`, not `Value("text")` or `HasValue("text")`.
+- **Put the site's own text in the Dictionary**, not in the view (see below).
+
+### Text and translations
+
+The text the views write themselves, such as "Skip to content", the search page's labels and the pagination, comes from the Translation section's dictionary items, so editors can change it and a site can translate it. Each view reads its item with an English default: `@Umbraco.GetDictionaryValueOrDefault("Footer_BackToTop", "Back to top")`. A site without the item shows the default, so nothing breaks before it's added.
+
+- **Keys** are `Area_Thing`, such as `Search_Label` and `Pagination_Previous`, under an item for their area (`Search`, `Pagination` and so on).
+- **Values filled in** are `{0}`, `{1}` and so on, read with `string.Format`, such as `Pagination_PageOf`, "Page {0} of {1}". Wording that changes with a number or a choice has an item for each case, so each language can word it its own way: the search summary has `Search_Results_One`, `Search_Results_Other` and an `_InFilter` item of each.
+- **Scripts** get their text from the view, as attributes: `<elevator-gallery previous-label="…">`.
+- **Dictionary items are content** (`TransferDictionaryAsContent`), so a release never overwrites an editor's wording. New sites get them from the starter content, and they move between environments in the backoffice, like content.
+
+To add some text, read it in the view with its English default, add its item in your local Translation section, and add it to the starter content. Existing sites show the default until someone adds the item, so list new keys in the release notes.
 
 ### Umbraco Forms
 
