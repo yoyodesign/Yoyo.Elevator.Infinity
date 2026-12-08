@@ -2,6 +2,11 @@
 @{
 	var authors = Model.Authors?.Select(author => author.Name).ToList() ?? [];
 	var tags = Model.Tags?.OfType<Tag>().ToList() ?? [];
+
+	// "A", "A and B", or "A, B and C".
+	var authorList = authors.Count > 1
+		? $"{string.Join(", ", authors.SkipLast(1))} {Umbraco.GetDictionaryValueOrDefault("Articles_And", "and")} {authors.Last()}"
+		: authors.FirstOrDefault();
 }
 
 @* The article's header, from its Article tab: its title, date, authors and tags, then its components. *@
@@ -15,7 +20,7 @@
 
 	@if (authors.Count > 0)
 	{
-		<p class="article-header__authors">By @string.Join(", ", authors.SkipLast(1))@(authors.Count > 1 ? " and " : "")@authors.Last()</p>
+		<p class="article-header__authors">@string.Format(Umbraco.GetDictionaryValueOrDefault("Articles_By", "By {0}"), authorList)</p>
 	}
 
 	@if (tags.Count > 0)

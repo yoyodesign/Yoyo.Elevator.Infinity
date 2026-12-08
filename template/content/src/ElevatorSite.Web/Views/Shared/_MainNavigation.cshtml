@@ -33,13 +33,13 @@
 @if (items.Count > 0 || actions.Count > 1)
 {
 	<button class="main-navigation__menu" type="button" popovertarget="main-navigation">
-		<span class="sr-only">Menu</span>
+		<span class="sr-only">@Umbraco.GetDictionaryValueOrDefault("Navigation_Menu", "Menu")</span>
 		<svg class="main-navigation__menu-open" aria-hidden="true"><use href="/assets/icons.svg#menu"></use></svg>
 		<svg class="main-navigation__menu-close" aria-hidden="true"><use href="/assets/icons.svg#close"></use></svg>
 	</button>
 }
 
-<nav id="main-navigation" class="main-navigation" aria-label="Main" popover>
+<nav id="main-navigation" class="main-navigation" aria-label="@Umbraco.GetDictionaryValueOrDefault("Navigation_Label", "Main")" popover>
 	@if (actions.Count > 0)
 	{
 		<div class="main-navigation__actions">
@@ -65,7 +65,7 @@
 					{
 						<details class="main-navigation__panel" name="main-navigation">
 							<summary class="main-navigation__toggle">
-								<span class="sr-only">More in @item.Link!.Name</span>
+								<span class="sr-only">@string.Format(Umbraco.GetDictionaryValueOrDefault("Navigation_MoreIn", "More in {0}"), item.Link!.Name)</span>
 								<svg aria-hidden="true"><use href="/assets/icons.svg#chevron-down"></use></svg>
 							</summary>
 

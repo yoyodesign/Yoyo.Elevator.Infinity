@@ -19,8 +19,12 @@
 <elevator-component value="@Model">
 	<elevator-rich-text value="@Model.Content.Text" />
 
-	<elevator-gallery class="gallery">
-		<ul class="gallery__slides" tabindex="0" aria-label="Gallery">
+	<elevator-gallery
+		class="gallery"
+		previous-label="@Umbraco.GetDictionaryValueOrDefault("Gallery_Previous", "Previous slide")"
+		next-label="@Umbraco.GetDictionaryValueOrDefault("Gallery_Next", "Next slide")"
+		slide-label="@Umbraco.GetDictionaryValueOrDefault("Gallery_Slide", "Slide {0}")">
+		<ul class="gallery__slides" tabindex="0" aria-label="@Umbraco.GetDictionaryValueOrDefault("Gallery_Label", "Gallery")">
 			@foreach (var media in slides)
 			{
 				var credit = media.Content is OnlineVideo video ? video.Credit : (media.Content as Image)?.Credit;

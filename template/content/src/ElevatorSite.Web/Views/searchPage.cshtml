@@ -35,9 +35,9 @@
 
 <section class="search">
 	<form class="search__form" action="@Model.Url()" method="get" role="search">
-		<label class="search__label" for="search-query">Search the site</label>
+		<label class="search__label" for="search-query">@Umbraco.GetDictionaryValueOrDefault("Search_Label", "Search the site")</label>
 		<input class="search__input" id="search-query" type="search" name="@SearchQuery.Query" value="@query" />
-		<button class="button button-primary search__button" type="submit">Search</button>
+		<button class="button button-primary search__button" type="submit">@Umbraco.GetDictionaryValueOrDefault("Search_Button", "Search")</button>
 
 		@* A new search keeps the filter. *@
 		@if (filter is not null)
@@ -54,9 +54,9 @@
 	@* Only when the results are of more than one filter, or there's a filter to get back from. *@
 	@if (filtersWithResults.Count > 1 || filter is not null)
 	{
-		<nav class="search__filter" aria-label="Filter results">
+		<nav class="search__filter" aria-label="@Umbraco.GetDictionaryValueOrDefault("Search_FiltersLabel", "Filter results")">
 			<ul class="search__filters">
-				<li><a class="search__filter-link" href="@SearchUrl(null)" aria-current="@(filter is null ? "page" : null)">All</a></li>
+				<li><a class="search__filter-link" href="@SearchUrl(null)" aria-current="@(filter is null ? "page" : null)">@Umbraco.GetDictionaryValueOrDefault("Search_All", "All")</a></li>
 				@foreach (var linkFilter in filters)
 				{
 					<li><a class="search__filter-link" href="@SearchUrl(linkFilter)" aria-current="@(linkFilter == filter ? "page" : null)">@Label(linkFilter)</a></li>
@@ -65,7 +65,17 @@
 		</nav>
 	}
 
-	<p class="search__summary" role="status">@total @(total == 1 ? "result" : "results") for “@query”@(filter is null ? "" : $" in {Label(filter)}")</p>
+	@{
+		// One result or more, in a filter or all of them, each a dictionary item, so a language can word each its own way.
+		var resultsText = (total == 1, filter) switch
+		{
+			(true, null) => string.Format(Umbraco.GetDictionaryValueOrDefault("Search_Results_One", "{0} result for “{1}”"), total, query),
+			(false, null) => string.Format(Umbraco.GetDictionaryValueOrDefault("Search_Results_Other", "{0} results for “{1}”"), total, query),
+			(true, { } picked) => string.Format(Umbraco.GetDictionaryValueOrDefault("Search_Results_One_InFilter", "{0} result for “{1}” in {2}"), total, query, Label(picked)),
+			(false, { } picked) => string.Format(Umbraco.GetDictionaryValueOrDefault("Search_Results_Other_InFilter", "{0} results for “{1}” in {2}"), total, query, Label(picked)),
+		};
+	}
+	<p class="search__summary" role="status">@resultsText</p>
 
 	@if (results.Count > 0)
 	{

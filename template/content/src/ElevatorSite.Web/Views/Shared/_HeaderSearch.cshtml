@@ -16,21 +16,21 @@
 }
 
 <button class="header-search__open" type="button" popovertarget="header-search">
-	<span class="sr-only">Search</span>
+	<span class="sr-only">@Umbraco.GetDictionaryValueOrDefault("Search_Open", "Search")</span>
 	<svg aria-hidden="true"><use href="/assets/icons.svg#search"></use></svg>
 </button>
 
 <div id="header-search" class="header-search" popover>
 	<div class="header-search__inner">
 		<form class="header-search__form" action="@searchPage.Url()" method="get" role="search">
-			<label class="header-search__label" for="header-search-query">Search the site</label>
+			<label class="header-search__label" for="header-search-query">@Umbraco.GetDictionaryValueOrDefault("Search_Label", "Search the site")</label>
 			@* Focused as soon as the popover opens. *@
 			<input class="header-search__input" id="header-search-query" type="search" name="@SearchQuery.Query" autofocus />
-			<button class="button button-primary header-search__button" type="submit">Search</button>
+			<button class="button button-primary header-search__button" type="submit">@Umbraco.GetDictionaryValueOrDefault("Search_Button", "Search")</button>
 		</form>
 
 		<button class="header-search__close" type="button" popovertarget="header-search" popovertargetaction="hide">
-			<span class="sr-only">Close</span>
+			<span class="sr-only">@Umbraco.GetDictionaryValueOrDefault("Search_Close", "Close")</span>
 			<svg aria-hidden="true"><use href="/assets/icons.svg#close"></use></svg>
 		</button>
 	</div>

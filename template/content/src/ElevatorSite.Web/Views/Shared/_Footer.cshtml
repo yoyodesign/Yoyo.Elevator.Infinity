@@ -32,7 +32,7 @@
 			<div class="site-footer__main">
 				@if (groups.Count > 0)
 				{
-					<nav class="site-footer__navigation" aria-label="Footer">
+					<nav class="site-footer__navigation" aria-label="@Umbraco.GetDictionaryValueOrDefault("Footer_Label", "Footer")">
 						@foreach (var group in groups)
 						{
 							var links = group.Links?.Where(link => link.Url.IsNotEmpty()).ToList() ?? [];
@@ -104,7 +104,7 @@
 				</ul>
 			}
 
-			<a class="site-footer__back-to-top" href="#top">Back to top</a>
+			<a class="site-footer__back-to-top" href="#top">@Umbraco.GetDictionaryValueOrDefault("Footer_BackToTop", "Back to top")</a>
 		</div>
 
 		@if (text is not null || legalLinks.Count > 0)

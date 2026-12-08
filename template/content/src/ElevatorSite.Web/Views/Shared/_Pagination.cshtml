@@ -1,15 +1,15 @@
-@model PaginationViewModel
+@inherits UmbracoViewPage<PaginationViewModel>
 
 @if (Model.PageCount <= 1)
 {
 	return;
 }
 
-<nav class="pagination" aria-label="Pages">
+<nav class="pagination" aria-label="@Umbraco.GetDictionaryValueOrDefault("Pagination_Label", "Pages")">
 	<ul class="pagination__pages">
 		@if (Model.Page > 1 && Model.Page <= Model.PageCount)
 		{
-			<li><a class="pagination__link" href="@Model.PageUrl(Model.Page - 1)" rel="prev">Previous</a></li>
+			<li><a class="pagination__link" href="@Model.PageUrl(Model.Page - 1)" rel="prev">@Umbraco.GetDictionaryValueOrDefault("Pagination_Previous", "Previous")</a></li>
 		}
 
 		@foreach (var pageNumber in Model.PageNumbers())
@@ -26,12 +26,12 @@
 
 		@if (Model.Page <= Model.PageCount)
 		{
-			<li class="pagination__status">Page @(Model.Page) of @Model.PageCount</li>
+			<li class="pagination__status">@string.Format(Umbraco.GetDictionaryValueOrDefault("Pagination_PageOf", "Page {0} of {1}"), Model.Page, Model.PageCount)</li>
 		}
 
 		@if (Model.Page < Model.PageCount)
 		{
-			<li><a class="pagination__link" href="@Model.PageUrl(Model.Page + 1)" rel="next">Next</a></li>
+			<li><a class="pagination__link" href="@Model.PageUrl(Model.Page + 1)" rel="next">@Umbraco.GetDictionaryValueOrDefault("Pagination_Next", "Next")</a></li>
 		}
 	</ul>
 </nav>

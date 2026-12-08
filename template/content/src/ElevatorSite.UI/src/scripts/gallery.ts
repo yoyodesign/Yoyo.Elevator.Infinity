@@ -1,15 +1,25 @@
 import { html, LitElement, nothing } from "lit";
-import { customElement, state } from "lit/decorators.js";
+import { customElement, property, state } from "lit/decorators.js";
 
 /*
 	<elevator-gallery>, the Gallery component (galleryComponent.cshtml): the server renders its images and videos in a
 	strip (.gallery__slides) that scrolls one at a time, so visitors can swipe it. This adds round previous and next
 	buttons after it, going round at either end, either side of a dot for each slide that scrolls to it, the dot of the
 	slide in view marked with aria-current, and pauses a video when the visitor moves to another slide. It renders in the
-	light DOM, after the slides, so gallery.css styles it all.
+	light DOM, after the slides, so gallery.css styles it all. The view gives it the buttons' labels from the dictionary.
 */
 @customElement("elevator-gallery")
 export class ElevatorGallery extends LitElement {
+	@property({ attribute: "previous-label" })
+	previousLabel = "Previous slide";
+
+	@property({ attribute: "next-label" })
+	nextLabel = "Next slide";
+
+	/** A dot's label, with {0} for the slide's number. */
+	@property({ attribute: "slide-label" })
+	slideLabel = "Slide {0}";
+
 	/** The slide in view. */
 	@state()
 	index = 0;
@@ -53,7 +63,7 @@ export class ElevatorGallery extends LitElement {
 
 		return html`
 			<div class="gallery__controls">
-				<button type="button" class="gallery__button" aria-label="Previous slide" @click=${() => this.#show(this.#current() - 1)}>
+				<button type="button" class="gallery__button" aria-label=${this.previousLabel} @click=${() => this.#show(this.#current() - 1)}>
 					<svg aria-hidden="true"><use href="/assets/icons.svg#chevron-left"></use></svg>
 				</button>
 				<div class="gallery__dots">
@@ -63,14 +73,14 @@ export class ElevatorGallery extends LitElement {
 							<button
 								type="button"
 								class="gallery__dot"
-								aria-label="Slide ${i + 1}"
+								aria-label=${this.slideLabel.replace("{0}", String(i + 1))}
 								aria-current=${i === this.index ? "true" : nothing}
 								@click=${() => this.#show(i)}
 							></button>
 						`,
 					)}
 				</div>
-				<button type="button" class="gallery__button" aria-label="Next slide" @click=${() => this.#show(this.#current() + 1)}>
+				<button type="button" class="gallery__button" aria-label=${this.nextLabel} @click=${() => this.#show(this.#current() + 1)}>
 					<svg aria-hidden="true"><use href="/assets/icons.svg#chevron-right"></use></svg>
 				</button>
 			</div>

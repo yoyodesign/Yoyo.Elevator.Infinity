@@ -62,9 +62,9 @@
 <elevator-component value="@Model">
 	@if (filterTags.Count > 0)
 	{
-		<nav class="article-filter" aria-label="Filter by tag">
+		<nav class="article-filter" aria-label="@Umbraco.GetDictionaryValueOrDefault("Articles_FilterLabel", "Filter by tag")">
 			<ul class="article-filter__tags">
-				<li><a class="article-filter__tag" href="@Context.Request.Path" aria-current="@(selectedTag is null ? "page" : null)">All</a></li>
+				<li><a class="article-filter__tag" href="@Context.Request.Path" aria-current="@(selectedTag is null ? "page" : null)">@Umbraco.GetDictionaryValueOrDefault("Articles_All", "All")</a></li>
 				@foreach (var tag in filterTags)
 				{
 					<li><a class="article-filter__tag" href="?@ArticleListQuery.Tag=@tag.UrlSegment" aria-current="@(tag.Key == selectedTag?.Key ? "page" : null)">@tag.Name</a></li>
@@ -75,7 +75,7 @@
 
 	@if (total == 0)
 	{
-		<p class="article-filter__empty">There are no articles tagged @selectedTag!.Name.</p>
+		<p class="article-filter__empty">@string.Format(Umbraco.GetDictionaryValueOrDefault("Articles_NoneTagged", "There are no articles tagged {0}."), selectedTag!.Name)</p>
 	}
 
 	<partial name="_CardList" model="cards" />

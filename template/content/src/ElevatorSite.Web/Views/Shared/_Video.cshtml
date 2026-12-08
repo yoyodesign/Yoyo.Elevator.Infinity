@@ -9,7 +9,7 @@
 *@
 @using Umbraco.Cms.Core.Models
 @using Yoyo.Elevator.Schema
-@model MediaWithCrops
+@inherits UmbracoViewPage<MediaWithCrops>
 @inject SchemaCollector Schema
 
 @switch (Model.Content)
@@ -33,7 +33,7 @@
 				}
 				<span class="video__play">
 					<svg aria-hidden="true"><use href="/assets/icons.svg#play"></use></svg>
-					<span class="sr-only">Play @video.Name</span>
+					<span class="sr-only">@string.Format(Umbraco.GetDictionaryValueOrDefault("Video_Play", "Play {0}"), video.Name)</span>
 				</span>
 			</a>
 		</elevator-video>
