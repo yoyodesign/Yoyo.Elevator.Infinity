@@ -10,8 +10,6 @@
 
 		<IsPackable>true</IsPackable>
 		<PackageId>Yoyo.Elevator.Core</PackageId>
-		<!-- Set by hand for now; versioning from git tags is a later step. -->
-		<Version>17.0.0-preview.2</Version>
 		<Description>Shared code for Elevator Umbraco sites.</Description>
 		<PackageTags>umbraco;elevator;yoyo</PackageTags>
 

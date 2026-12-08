@@ -24,9 +24,7 @@ Decide what to cache beyond Umbraco's published content cache, such as the heade
 
 ## 6. Release
 
-- Release Yoyo.Elevator.Core 0.10.0. Generated sites need it for `Or`, Errors, SEO, social icons, scripts, site search, security headers, data protection keys, the Content Security Policy, structured data, the trailing slash redirect, the SEO extras (`og:locale`, `article:published_time`, `hreflang`), responsive images (`<elevator-image>`), online videos (`IVideoParser`, its YouTube and Vimeo providers and their domains in the default CSP) and the block label change for single-type block lists.
-- Bump the template's version and its Core package version, then release the template.
-- Push `main`.
+Release 17.0.0.
 
 ## Not doing for now
 

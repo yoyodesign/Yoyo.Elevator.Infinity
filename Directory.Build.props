@@ -10,6 +10,12 @@
 		<!-- Build output (bin, obj, packages) goes to /artifacts instead of each project folder. -->
 		<UseArtifactsOutput>true</UseArtifactsOutput>
 
+		<!--
+			Yoyo.Elevator.Core and Yoyo.Elevator.Templates share this version and are released together, from a
+			v<version> tag. The template's Yoyo.Elevator.Core version in template/content/Directory.Packages.props must match it.
+		-->
+		<Version>17.0.0-preview.2</Version>
+
 		<!-- Projects are not packages unless they opt in. -->
 		<IsPackable>false</IsPackable>
 

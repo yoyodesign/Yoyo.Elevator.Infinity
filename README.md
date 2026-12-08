@@ -73,25 +73,25 @@ The schema stays in each site (Umbraco Deploy owns it), and Core can't see a sit
 
 ### Versions
 
-Both packages' major version is the Umbraco major version they're for: 17 for Umbraco 17, as Umbraco's own packages do. Until Elevator is ready for 17.0.0, both are released as previews, `17.0.0-preview.1`, `17.0.0-preview.2` and so on, with the same preview number, even when one hasn't changed, so a preview number means one state of the repo and the template always names the Core preview with its number. Previews can break anything.
+Core and the template are always released together, with one version: `<Version>` in the root `Directory.Build.props`. The template names the same Core version in `template/content/Directory.Packages.props`, so a site starts on the Core it was built and tested with.
 
-From 17.0.0, the two move independently within 17: a patch for fixes and a minor version for new features. A breaking change can't take a new major version, since that's Umbraco's, so it goes in a minor version and the release notes say what to change. Elevator for Umbraco 18 starts again at 18.0.0.
+The major version is the Umbraco major version they're for: 17 for Umbraco 17, as Umbraco's own packages do. Until Elevator is ready for 17.0.0, they're released as previews, `17.0.0-preview.1`, `17.0.0-preview.2` and so on. Previews can break anything.
+
+From 17.0.0: a patch for fixes and a minor version for new features. A breaking change can't take a new major version, since that's Umbraco's, so it goes in a minor version and the release notes say what to change. Elevator for Umbraco 18 starts again at 18.0.0.
 
 ### Publishing a new version
 
 Bitbucket Pipelines publishes from a **tag**. It also builds and tests every pull request and every push to `main` (`bitbucket-pipelines.yml`).
 
-1. Bump `<Version>` in `src/Yoyo.Elevator.Core/Yoyo.Elevator.Core.csproj` (see [Versions](#versions)). Commit it and merge it to `main`.
+1. Bump `<Version>` in `Directory.Build.props` and the Yoyo.Elevator.Core version in `template/content/Directory.Packages.props` to the same version (see [Versions](#versions)). Commit it and merge it to `main`.
 2. Tag that commit and push the tag:
 
    ```powershell
-   git tag core-v<version>
-   git push origin core-v<version>
+   git tag v<version>
+   git push origin v<version>
    ```
 
-   The pipeline builds, runs the tests, checks that the tag's version is the csproj's `<Version>`, then packs and pushes the package to [nuget.org](https://www.nuget.org). The template is the same with `template-v<version>` and the version in `template/Yoyo.Elevator.Templates.csproj`.
-
-Publish Core first, then update the Core version in `template/content/Directory.Packages.props`, then publish the template. Before it pushes, the template's pipeline makes a site from the new package and builds it, so it fails if the Core version the template names isn't installable yet: wait until nuget.org lists the new Core version as installable (see below).
+   The pipeline checks that the tag's version is in both files, builds and runs the tests, packs both packages, makes a site from the new template with the new Core and builds it, then pushes both packages to [nuget.org](https://www.nuget.org).
 
 **Setting up Pipelines (once per repository):** in Bitbucket, turn on **Repository settings > Pipelines > Settings**, then add a **secured** repository variable `NUGET_API_KEY` (**Repository settings > Repository variables**): a nuget.org API key, made by an admin of Yoyo's nuget.org organisation under **API Keys**, with the **Push** scope, for packages matching `Yoyo.Elevator.*`, owned by the organisation. A key expires, at most a year after it's made, and then publishing fails with a 403: make a new one and replace the variable.
 
@@ -99,8 +99,12 @@ To publish by hand instead, with an API key of your own:
 
 ```powershell
 dotnet pack src/Yoyo.Elevator.Core -c Release
+dotnet pack template -c Release
 dotnet nuget push artifacts/package/release/Yoyo.Elevator.Core.<version>.nupkg --source https://api.nuget.org/v3/index.json --api-key <key>
+dotnet nuget push artifacts/package/release/Yoyo.Elevator.Templates.<version>.nupkg --source https://api.nuget.org/v3/index.json --api-key <key>
 ```
+
+If a push fails partway, rerun the pipeline: it skips a package nuget.org already has.
 
 Published versions are **permanent**. nuget.org never deletes a version: a mistake can only be **unlisted** (hidden from search, but still installable by its exact version), and fixed by publishing the next version.
 
@@ -167,4 +171,4 @@ dotnet new elevator -n Acme -o C:\Temp\Acme
 
 Uninstall first rather than using `--force`. Reinstalling the same version with `--force` registers a second copy, and `dotnet new elevator` then fails with "Sequence contains more than one matching element".
 
-Publish the template the same way as Core: bump `<Version>` in `template/Yoyo.Elevator.Templates.csproj`, then push a `template-v<version>` tag (or `dotnet nuget push` the `.nupkg` by hand). Wait until nuget.org lists it as installable before installing it. Note that `dotnet new install` uninstalls the old version **before** looking for the new one, so trying too early leaves you with no Elevator template until a retry succeeds.
+The template is published with Core (see [Publishing a new version](#publishing-a-new-version)). Wait until nuget.org lists it as installable before installing it. Note that `dotnet new install` uninstalls the old version **before** looking for the new one, so trying too early leaves you with no Elevator template until a retry succeeds.
