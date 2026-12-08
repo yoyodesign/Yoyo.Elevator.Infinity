@@ -19,6 +19,7 @@ A setting the site doesn't mention keeps Umbraco's default. **Default** is the v
 
 | Setting | Value | Default | Source | Why |
 |---|---|---|---|---|
+| `InstallDefaultData:Languages:InstallData` and `Values` | `Values`, `["en-GB"]` | `All` (`en-US`) | Elevator | A new database's default language is English (United Kingdom), not Umbraco's English (United States), so pages say `lang="en-GB"`. Only applies when Umbraco installs; to change an existing site's language, edit it in **Settings > Languages**. |
 | `Global:UseHttps` | `true` | `true` | Umbraco | Umbraco serves the backoffice and its cookies over HTTPS only. This is already the default, but setting it keeps Umbraco's security health check happy. Developers use HTTPS too. |
 | `Global:Id` | A GUID | None | Umbraco | Identifies this site in Umbraco's telemetry. Generated for each new site. |
 | `Global:TimeOut` | `01:00:00` | `00:20:00` | Elevator | Editors are signed out of the backoffice after an hour without activity, rather than 20 minutes, so a long edit doesn't end at the login screen. |
