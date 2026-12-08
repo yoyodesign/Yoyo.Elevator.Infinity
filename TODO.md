@@ -10,17 +10,17 @@ A Microsoft Graph email sender, so Umbraco Forms' emails and password resets sen
 
 A colour theme setting for components and pages, such as a dark band. Plan it with the design.
 
-## 3. Language picker
+## 3. Vary by culture
 
-A language switcher for sites in more than one language, linking to the same pages as the `hreflang` alternates (`PageMetadata.Alternates`).
+Make every page and component type vary by culture, so a site can add a language later without changing its schema. Once a site has more than one language, it needs the language picker.
 
-## 4. Caching
+## 4. Language picker
+
+A language switcher, shown when a site has more than one language, linking to the same pages as the `hreflang` alternates (`PageMetadata.Alternates`).
+
+## 5. Caching
 
 Decide what to cache beyond Umbraco's published content cache, such as the header, navigation and footer, or whole responses.
-
-## 5. Default language
-
-Decide whether new sites should install with `en` (or `en-GB`) as their default language rather than Umbraco's `en-US`, as Elevator Next did (`Umbraco:CMS:InstallDefaultData:Languages`). It changes the starter content's dictionary items and the `lang` attribute, so check both.
 
 ## 6. Release
 
