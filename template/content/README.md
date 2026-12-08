@@ -413,7 +413,7 @@ Views add items for what they render, so the items match the page, with Core's `
 
 ### Redirects
 
-The Content section's **Redirects** dashboard redirects original URLs that aren't pages, such as the old site's after a move, to a page, a media item or any other URL. Umbraco already redirects a page's own old URLs when it's renamed or moved (its **Redirect URL Management** dashboard). Redirects can be added one by one, or imported from a CSV, and the dashboard lists the newest first. Each redirect has:
+The Content section's **Redirects** dashboard redirects original URLs that aren't pages, such as the old site's after a move, to a page, a media item or any other URL. Umbraco already redirects a page's own old URLs when it's renamed or moved (its **Redirect URL Management** dashboard). Redirects can be added one by one, or imported from a CSV, and the dashboard lists the newest first. Tick redirects to delete them together: the box at the top ticks every redirect the search finds, on every page. Each redirect has:
 
 - **Original URL:** a path on the site, such as `/old-page`, or the old site's full URL, whose domain is ignored. Letter case and a trailing slash don't matter, and it applies on every site. Or a **regular expression** matched against the path without its trailing slash, such as `^/old-news/(.*)$`, whose groups a URL to redirect to can use, such as `/news/$1/`.
 - **Match the query string:** only redirect when the query string is the original URL's, so `/page.php?id=1` and `/page.php?id=2` can go to different places. Otherwise it's ignored.
