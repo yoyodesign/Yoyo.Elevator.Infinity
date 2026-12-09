@@ -1,10 +1,11 @@
 @*
-	Renders a video from a Media Picker: an uploaded one in a <video> with controls, or a YouTube or Vimeo one as its
-	poster with a play button (.video), which <elevator-video> (video.ts) swaps for the player when it's clicked, so
-	nothing loads from YouTube or Vimeo until then. Its poster is the Poster picked, otherwise YouTube's thumbnail, or a
-	plain background for Vimeo. Its Video URL is already a Video, read by Core's video providers. Anything else, or a link
-	that isn't to a video, renders nothing. Each video with a poster or thumbnail adds a VideoObject to the page's
-	structured data.
+	Renders a video from a Media Picker, uploaded or on YouTube or Vimeo, as its poster with a play button, in a link to
+	the video (.video__link). <elevator-video> (video.ts) plays it in place when the link's clicked: an uploaded one in
+	the <video> under the poster, an online one in the player it swaps the poster for, so nothing loads from YouTube or
+	Vimeo until then. Its poster is the Poster picked, otherwise an uploaded video's first frame, YouTube's thumbnail
+	(a sharper one when YouTube has it), or a plain background for Vimeo. Its Video URL is already a Video, read by
+	Core's video providers. Anything else, or a link that isn't to a video, renders nothing. Each video with a poster or
+	thumbnail adds a VideoObject to the page's structured data.
 	<partial name="_Video" model="media" />
 *@
 @using Umbraco.Cms.Core.Models
@@ -12,30 +13,41 @@
 @inherits UmbracoViewPage<MediaWithCrops>
 @inject SchemaCollector Schema
 
+@{
+	async Task Link(string href, string name, MediaWithCrops? poster, string? thumbnail = null, string? largeThumbnail = null)
+	{
+		<a class="video__link" href="@href">
+			@if (poster is not null)
+			{
+				<elevator-image value="@poster" aspect-ratio="16/9" alt="" />
+			}
+			else if (thumbnail is not null)
+			{
+				<img src="@thumbnail" data-large-src="@largeThumbnail" alt="" loading="lazy" />
+			}
+			<span class="video__play">
+				<svg aria-hidden="true"><use href="/assets/icons.svg#play"></use></svg>
+				<span class="sr-only">@string.Format(Umbraco.GetDictionaryValueOrDefault("Video_Play", "Play {0}"), name)</span>
+			</span>
+		</a>
+	}
+}
+
 @switch (Model.Content)
 {
 	case UmbracoMediaVideo video:
-		Schema.AddVideo(video.Name, video.Poster?.MediaUrl(mode: UrlMode.Absolute), video.CreateDate, contentUrl: Model.MediaUrl(mode: UrlMode.Absolute));
-		<video src="@Model.MediaUrl()" poster="@video.Poster?.GetCropUrl(width: 1600, furtherOptions: "&format=webp")" controls preload="metadata"></video>
+		Schema.AddVideo(video.Name, video.Poster?.MediaUrl(mode: UrlMode.Absolute), video.CreateDate, contentUrl: Model.MediaUrl(mode: UrlMode.Absolute), description: video.Credit);
+		<elevator-video class="video" label="@video.Name">
+			@* Without a poster, its first frame is the poster, so only then load the start of it. *@
+			<video src="@Model.MediaUrl()" preload="@(video.Poster is null ? "metadata" : "none")" playsinline></video>
+			@{ await Link(Model.MediaUrl(), video.Name, video.Poster); }
+		</elevator-video>
 		break;
 
 	case OnlineVideo { VideoUrl: { } online } video:
 		Schema.AddVideo(video.Name, video.Poster?.MediaUrl(mode: UrlMode.Absolute) ?? online.ThumbnailUrl, video.CreateDate, embedUrl: online.SchemaEmbedUrl ?? online.EmbedUrl, description: video.Credit);
 		<elevator-video class="video" src="@online.EmbedUrl" label="@video.Name">
-			<a class="video__link" href="@online.WatchUrl">
-				@if (video.Poster is not null)
-				{
-					<elevator-image value="@video.Poster" aspect-ratio="16/9" alt="" />
-				}
-				else if (online.ThumbnailUrl is not null)
-				{
-					<img src="@online.ThumbnailUrl" alt="" loading="lazy" />
-				}
-				<span class="video__play">
-					<svg aria-hidden="true"><use href="/assets/icons.svg#play"></use></svg>
-					<span class="sr-only">@string.Format(Umbraco.GetDictionaryValueOrDefault("Video_Play", "Play {0}"), video.Name)</span>
-				</span>
-			</a>
+			@{ await Link(online.WatchUrl, video.Name, video.Poster, online.ThumbnailUrl, online.LargeThumbnailUrl); }
 		</elevator-video>
 		break;
 }

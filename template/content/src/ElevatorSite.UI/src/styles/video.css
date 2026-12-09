@@ -1,20 +1,26 @@
 /*
-	A YouTube or Vimeo video (the _Video partial, <elevator-video>): its poster at 16:9 with rounded corners, filled, and
-	a round play button in the middle (.video__play), which grows on hover; then the player in its place. A component can
-	give .video another shape, as the Promo does.
+	A video (the _Video partial, <elevator-video>): its poster at 16:9 with rounded corners, filled, and a round play
+	button in the middle (.video__play), which grows on hover; then the video playing in its place, uploaded ones whole
+	(contained), as their controls must show. A component can give .video another shape, as the Promo does.
 */
 @layer components {
 	.video {
 		@apply relative block aspect-video w-full overflow-hidden rounded-xl bg-ink;
 
 		& img,
-		& iframe {
+		& iframe,
+		& video {
 			@apply absolute inset-0 size-full rounded-none object-cover;
+		}
+
+		& video {
+			@apply object-contain;
 		}
 	}
 
+	/* Over the uploaded video underneath it. */
 	.video__link {
-		@apply block size-full;
+		@apply relative block size-full;
 	}
 
 	.video__play {

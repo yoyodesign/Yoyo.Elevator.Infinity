@@ -58,7 +58,7 @@ namespace ElevatorSite.Core.Models
 		public virtual string Credit => this.Value<string>(_publishedValueFallback, "credit");
 
 		///<summary>
-		/// Poster: Shown until the video is played. Leave empty to use YouTube's thumbnail, or a plain background for Vimeo.
+		/// Poster: Shown until the video is played. Without one, a YouTube video shows YouTube's thumbnail, which can be blurry, and a Vimeo video a plain background.
 		///</summary>
 		[global::System.CodeDom.Compiler.GeneratedCodeAttribute("Umbraco.ModelsBuilder.Embedded", "")]
 		[global::System.Diagnostics.CodeAnalysis.MaybeNull]
