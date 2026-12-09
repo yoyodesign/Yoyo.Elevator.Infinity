@@ -12,7 +12,8 @@
 	// With Show as FAQs on, search engines are told the items are questions and answers.
 	if (Model.Settings is AccordionSettings { ShowAsFaqs: true })
 	{
-		Schema.AddQuestions(items.Select(item => ((string?)item.Heading.Text, (string?)item.Text.ToHtmlString())));
+		// The items all have a heading and text (above).
+		Schema.AddQuestions(items.Select(item => ((string?)item.Heading!.Text, (string?)item.Text!.ToHtmlString())));
 	}
 }
 
