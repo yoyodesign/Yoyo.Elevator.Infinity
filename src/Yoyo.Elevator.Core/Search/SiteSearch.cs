@@ -14,16 +14,17 @@ using SearchConstants = Umbraco.Cms.Search.Core.Constants;
 namespace Yoyo.Elevator.Search;
 
 /// <summary>
-/// Searches the pages of a search page's site with Umbraco Search, a page of results at a time, best matches first. Each
-/// word matches whole words and the start of longer ones ("volunt" finds "volunteer"), and a page needs them all. Only
-/// pages with a template are found, and never Error Pages, Search Pages or pages hidden from search engines. Visitors can
-/// narrow them down with one of <see cref="SearchOptions.Filters"/>.
+/// Searches the pages of a search page's site with Umbraco Search, in the request's culture, a page of results at a time,
+/// best matches first. Each word matches whole words and the start of longer ones ("volunt" finds "volunteer"), and a
+/// page needs them all. Only pages with a template are found, and never Error Pages, Search Pages or pages hidden from
+/// search engines. Visitors can narrow them down with one of <see cref="SearchOptions.Filters"/>.
 /// </summary>
 public class SiteSearch(
 	ISearcher searcher,
 	IPublishedContentCache contentCache,
 	IContentTypeService contentTypeService,
 	IPublishedModelFactory modelFactory,
+	IVariationContextAccessor variationContextAccessor,
 	IOptions<SearchOptions> options)
 {
 	/// <summary>The page size when the search page doesn't have one.</summary>
@@ -82,6 +83,7 @@ public class SiteSearch(
 			query: query,
 			filters: IndexFilters(searchPage, contentTypes),
 			facets: [new KeywordFacet(SearchConstants.FieldNames.ContentTypeId)],
+			culture: variationContextAccessor.VariationContext?.Culture,
 			skip: skip,
 			take: take);
 
