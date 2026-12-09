@@ -7,6 +7,7 @@
   "Thumbnail": "folder.png",
   "Description": "A group of links in the footer, under a heading, which can be a link itself.",
   "Permissions": {
+    "AllowVaryingByCulture": true,
     "IsElementType": true,
     "AllowedChildContentTypes": []
   },
@@ -25,7 +26,8 @@
           "DataType": "umb://data-type/0cc0eba1996042c9bf9b60e150b429ae",
           "ValueType": "System.String",
           "Description": "The group\u0027s heading. Leave empty to use the Heading link\u0027s name.",
-          "Name": "Heading"
+          "Name": "Heading",
+          "VariesByCulture": true
         },
         {
           "Key": "ccb5efb8-2b12-4da9-aaee-9cf36e4fba3f",
@@ -34,7 +36,8 @@
           "ValueType": "System.Collections.Generic.IEnumerable\u003CUmbraco.Cms.Core.Models.Link\u003E",
           "Description": "The group\u0027s links.",
           "Name": "Links",
-          "SortOrder": 2
+          "SortOrder": 2,
+          "VariesByCulture": true
         },
         {
           "Key": "e1657f28-d0a3-4f55-8315-f56d69c7e411",
@@ -43,7 +46,8 @@
           "ValueType": "Umbraco.Cms.Core.Models.Link",
           "Description": "Makes the heading a link. Leave empty for a plain heading.",
           "Name": "Heading link",
-          "SortOrder": 1
+          "SortOrder": 1,
+          "VariesByCulture": true
         }
       ]
     }

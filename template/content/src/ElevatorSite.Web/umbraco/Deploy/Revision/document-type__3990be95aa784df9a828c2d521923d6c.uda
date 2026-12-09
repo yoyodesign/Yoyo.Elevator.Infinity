@@ -7,6 +7,7 @@
   "Thumbnail": "folder.png",
   "Description": "The SEO tab: how a page appears in search results and when it\u0027s shared. Every field falls back to something sensible when it\u0027s left empty.",
   "Permissions": {
+    "AllowVaryingByCulture": true,
     "AllowedChildContentTypes": []
   },
   "Parent": "umb://document-type-container/fe78add2dbcd41bbaffd84cd4b4b490c",
@@ -33,7 +34,8 @@
           "ValueType": "System.String",
           "Description": "The page\u0027s description in search results. Leave empty to use the Default description in Settings.",
           "Name": "Meta description",
-          "SortOrder": 1
+          "SortOrder": 1,
+          "VariesByCulture": true
         },
         {
           "Key": "5733fc95-abfb-4a9e-9a7d-31a2b98b3baa",
@@ -41,7 +43,8 @@
           "DataType": "umb://data-type/0cc0eba1996042c9bf9b60e150b429ae",
           "ValueType": "System.String",
           "Description": "The page\u0027s title in search results, inside the Title format in Settings. Leave empty to use the page\u0027s name.",
-          "Name": "Meta title"
+          "Name": "Meta title",
+          "VariesByCulture": true
         },
         {
           "Key": "fe2fb3e5-574d-4b5d-84ad-48f1ea6d45ec",
@@ -75,6 +78,7 @@
           "ValueType": "System.Collections.Generic.IReadOnlyList\u003CYoyo.Elevator.Schema.SchemaItem\u003E",
           "Description": "Schema.org items for search engines. An item fills in or corrects the site\u0027s own item of its type, such as the home page\u0027s Website and Organisation: fields left blank keep the site\u0027s values.",
           "Name": "Structured data",
+          "VariesByCulture": true,
           "LabelOnTop": true
         }
       ]
@@ -101,7 +105,8 @@
           "ValueType": "System.String",
           "Description": "The description when the page is shared. Leave empty to use the Meta description.",
           "Name": "Sharing description",
-          "SortOrder": 1
+          "SortOrder": 1,
+          "VariesByCulture": true
         },
         {
           "Key": "f68c94c0-72dd-4afd-9d5b-3ff33d596d3a",
@@ -109,7 +114,8 @@
           "DataType": "umb://data-type/0cc0eba1996042c9bf9b60e150b429ae",
           "ValueType": "System.String",
           "Description": "The title when the page is shared on social media. Leave empty to use the Meta title.",
-          "Name": "Sharing title"
+          "Name": "Sharing title",
+          "VariesByCulture": true
         }
       ]
     }

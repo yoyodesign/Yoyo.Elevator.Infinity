@@ -7,6 +7,7 @@
   "Thumbnail": "folder.png",
   "Description": "An item in the main navigation: a link, and optionally a panel that opens beside it, with links, text, a link below the text and a promoted page.",
   "Permissions": {
+    "AllowVaryingByCulture": true,
     "IsElementType": true,
     "AllowedChildContentTypes": []
   },
@@ -26,7 +27,8 @@
           "ValueType": "Umbraco.Cms.Core.Models.Link",
           "Description": "A link below the text, such as \u0022Find out more\u0022.",
           "Name": "Text link",
-          "SortOrder": 3
+          "SortOrder": 3,
+          "VariesByCulture": true
         },
         {
           "Key": "2e7ac2aa-5f5e-4ae7-9028-5a448dcb1b4b",
@@ -35,7 +37,8 @@
           "ValueType": "System.Collections.Generic.IEnumerable\u003CUmbraco.Cms.Core.Models.Link\u003E",
           "Description": "The links in the item\u0027s panel.",
           "Name": "Links",
-          "SortOrder": 1
+          "SortOrder": 1,
+          "VariesByCulture": true
         },
         {
           "Key": "3a4902cd-74fd-4950-bbf5-77216f305407",
@@ -54,6 +57,7 @@
           "Description": "Text in the panel, introducing this part of the site.",
           "Name": "Text",
           "SortOrder": 2,
+          "VariesByCulture": true,
           "LabelOnTop": true
         },
         {
@@ -62,7 +66,8 @@
           "DataType": "umb://data-type/d5628cc448b74594ade0d73ac4e7d072",
           "ValueType": "Umbraco.Cms.Core.Models.Link",
           "Description": "The item\u0027s link, shown in the navigation. Its name is the link\u0027s text.",
-          "Name": "Link"
+          "Name": "Link",
+          "VariesByCulture": true
         }
       ]
     }

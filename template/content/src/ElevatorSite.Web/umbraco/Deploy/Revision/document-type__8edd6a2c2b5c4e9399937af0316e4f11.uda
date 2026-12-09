@@ -10,6 +10,7 @@
   "Thumbnail": "folder.png",
   "Description": "A page built from components. Content Pages can sit under the home page and under each other, to any depth.",
   "Permissions": {
+    "AllowVaryingByCulture": true,
     "AllowedChildContentTypes": [
       "umb://document-type/8edd6a2c2b5c4e9399937af0316e4f11"
     ]

@@ -7,6 +7,7 @@
   "Thumbnail": "folder.png",
   "Description": "Embeds code, such as a video, map or widget, directly in a page.",
   "Permissions": {
+    "AllowVaryingByCulture": true,
     "IsElementType": true,
     "AllowedChildContentTypes": []
   },
@@ -25,7 +26,8 @@
           "DataType": "umb://data-type/c6bac0dd4ab945b18e30e4b619ee5da3",
           "ValueType": "System.String",
           "Description": "Paste the embed code here.",
-          "Name": "Embed code"
+          "Name": "Embed code",
+          "VariesByCulture": true
         },
         {
           "Key": "aae98f69-5ddc-4963-a62d-bf249da6c513",

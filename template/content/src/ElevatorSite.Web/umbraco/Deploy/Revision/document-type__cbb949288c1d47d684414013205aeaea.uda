@@ -10,6 +10,7 @@
   "Thumbnail": "folder.png",
   "Description": "The site\u0027s home page. There is one per site, at the root of the content tree.",
   "Permissions": {
+    "AllowVaryingByCulture": true,
     "AllowedAtRoot": true,
     "AllowedChildContentTypes": [
       "umb://document-type/8edd6a2c2b5c4e9399937af0316e4f11",

@@ -233,6 +233,8 @@ Every page type except the Error and Search Pages has two compositions, from the
 - **Search Page** (`searchPage`), under Home, is a page built from components, like a Content Page, with a search form and results below them (see [Search](#search)). It has an SEO tab but no Listing tab, and always has `noindex`. The starter content's is "Search", at `/search/`.
 - **Shared** (`sharedFolder`), at the root next to Home, holds content that's used across the site rather than shown as pages: **People** (a People Folder of `person`s, picked as authors) and **Tags** (Tag Folders of `tag`s, which can be nested to group them, such as Tags > Article tags). The Person Picker and Tag Picker data types only pick those types.
 
+**Everything is ready for more languages.** Pages, Settings, tags and components vary by culture, so a site can add a language in **Settings** › **Languages** later without changing its schema. Only text varies: text, rich text, headings and links, including the SEO and Listing tabs' text. Media, pickers, dates, numbers, toggles and the Block Lists themselves are shared by every language. Components vary block by block, so a page's components are the same in every language, each with its own text. People, folders, Component Settings and Scripts don't vary. The starter content is in English (`en-GB`), the default language.
+
 Images and SVGs in the media library have the **Media Details** composition (`mediaDetailsComposition`, in **Custom** › **Compositions** in Media Types), which adds an **Alternative text** and a **Credit**. The Alternative text is only ever the image's `alt`, and is left empty when it's only decorative. The `_Media` partial shows the Credit under the image, in a `figcaption`. Cards, the Hero and the header logo don't show it.
 
 ### Videos
@@ -419,7 +421,7 @@ Views add items for what they render, so the items match the page, with Core's `
 
 **Turn off `Elevator:Seo:AllowIndexing` on QA and UAT**, in their own settings or with `Elevator__Seo__AllowIndexing=false`, so test sites stay out of search engines.
 
-**`/sitemap.xml`** lists every published page of the site with a template, so Settings and the Shared folder's people and tags are left out, and so are pages hidden from search engines. Each has its absolute URL and the date it was last updated. It's empty when `AllowIndexing` is off. It's a route, Core's `Sitemap`, so it needs no page or template. In a multi-site install, each domain gets its own site's pages.
+**`/sitemap.xml`** lists every published page of the site with a template, so Settings and the Shared folder's people and tags are left out, and so are pages hidden from search engines. Each has its absolute URL and the date it was last updated. It's empty when `AllowIndexing` is off. It's a route, Core's `Sitemap`, so it needs no page or template. In a multi-site install, each domain gets its own site's pages, in the domain's language, or the default language without a domain.
 
 **`/robots.txt`** lets search engines crawl everything and points them to `/sitemap.xml` on the same domain. When `AllowIndexing` is off, it disallows everything instead. It's a route too, Core's `RobotsTxt`.
 
@@ -492,6 +494,8 @@ The **Search Page** searches its site's content. Its form submits to the page it
 - **Filters**: links above the results narrow them to one kind of page at a time: **All**, **Pages** (Home, Content Pages and Article Listing Pages) or **Articles** (Article Pages), with the filter's key in `?type=articles`. Picking one starts again at page 1, and the page links and a new search keep it. They're set in code, in `SiteComposer`, as `SearchOptions.Filters`: each `SearchFilter` has a key, a label and its document types' aliases. Each also has a dictionary key for its label: the view shows that dictionary item, in the request's language, or the label when there's no such item. They're `Search_Filters_Pages` and `Search_Filters_Articles`, with "Pages" and "Articles" as their labels. Add, change or remove filters there, and with none, there are no filter links. Only the filters with results are shown, and only when the results are of more than one, so a search that only finds articles shows no filters. A picked filter is always shown, with All, so there's a way back.
 
 The search comes from Yoyo.Elevator.Core: its `SiteSearch` uses **Umbraco Search**, like the Article List. Core filters by the SEO tab's `noIndex` and counts results by document type, so `SiteComposer` declares `noIndex` a number (`FieldValues.Integers`) and the document type field facetable. A site without them gets an error from the search. Change what's found by overriding `SiteSearch`'s `IndexFilters` or `SearchableContentTypes`, like `PageMetadataBuilder` (see [SEO and sharing](#seo-and-sharing)), and register yours after `SearchComposer`.
+
+Searches are in the request's language, as is the Article List: pages vary by culture, so their text is indexed in each language.
 
 New and republished pages are found about a minute after they're published.
 

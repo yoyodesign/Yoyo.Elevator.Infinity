@@ -10,6 +10,7 @@
   "Thumbnail": "folder.png",
   "Description": "A page shown when something goes wrong, such as the page not found page, picked in Settings. It\u0027s built from components like a Content Page, and is never shown to search engines.",
   "Permissions": {
+    "AllowVaryingByCulture": true,
     "AllowedChildContentTypes": []
   },
   "Parent": "umb://document-type-container/300a8c77305745fbac242f7b304eb43a",

@@ -10,19 +10,15 @@ A Microsoft Graph email sender, so Umbraco Forms' emails and password resets sen
 
 A colour theme setting for components and pages, such as a dark band. Plan it with the design.
 
-## 3. Vary by culture
-
-Make every page and component type vary by culture, so a site can add a language later without changing its schema. Once a site has more than one language, it needs the language picker.
-
-## 4. Language picker
+## 3. Language picker
 
 A language switcher, shown when a site has more than one language, linking to the same pages as the `hreflang` alternates (`PageMetadata.Alternates`).
 
-## 5. Caching
+## 4. Caching
 
 Decide what to cache beyond Umbraco's published content cache, such as the header, navigation and footer, or whole responses.
 
-## 6. Release
+## 5. Release
 
 Release 17.0.0.
 

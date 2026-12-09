@@ -7,6 +7,7 @@
   "Thumbnail": "folder.png",
   "Description": "Shows a form from Umbraco Forms.",
   "Permissions": {
+    "AllowVaryingByCulture": true,
     "IsElementType": true,
     "AllowedChildContentTypes": []
   },

@@ -7,6 +7,7 @@
   "Thumbnail": "folder.png",
   "Description": "Shows rich text: headings, paragraphs, bold, italic, lists and links.",
   "Permissions": {
+    "AllowVaryingByCulture": true,
     "IsElementType": true,
     "AllowedChildContentTypes": []
   },
@@ -26,6 +27,7 @@
           "ValueType": "Umbraco.Cms.Core.Strings.IHtmlEncodedString",
           "Description": "The text to show.",
           "Name": "Text",
+          "VariesByCulture": true,
           "LabelOnTop": true
         }
       ]

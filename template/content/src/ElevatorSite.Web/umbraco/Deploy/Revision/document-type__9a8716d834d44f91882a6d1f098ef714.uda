@@ -7,6 +7,7 @@
   "Thumbnail": "folder.png",
   "Description": "One statistic and what it counts.",
   "Permissions": {
+    "AllowVaryingByCulture": true,
     "IsElementType": true,
     "AllowedChildContentTypes": []
   },
@@ -26,7 +27,8 @@
           "ValueType": "System.String",
           "Description": "What it counts, e.g. Horses cared for since we began.",
           "Name": "Label",
-          "SortOrder": 1
+          "SortOrder": 1,
+          "VariesByCulture": true
         },
         {
           "Key": "7558f774-e29c-415f-882a-092297bf1910",
@@ -34,7 +36,8 @@
           "DataType": "umb://data-type/0cc0eba1996042c9bf9b60e150b429ae",
           "ValueType": "System.String",
           "Description": "The number, e.g. 700\u002B or 82%.",
-          "Name": "Statistic"
+          "Name": "Statistic",
+          "VariesByCulture": true
         }
       ]
     }
