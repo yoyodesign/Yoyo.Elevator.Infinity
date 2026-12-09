@@ -13,4 +13,15 @@ namespace Yoyo.Elevator.Media;
 /// The player without the settings in <paramref name="EmbedUrl"/>, such as autoplay, for structured data, or nothing to
 /// use <paramref name="EmbedUrl"/>.
 /// </param>
-public sealed record Video(string Provider, string Id, string EmbedUrl, string WatchUrl, string? ThumbnailUrl = null, string? SchemaEmbedUrl = null);
+/// <param name="LargeThumbnailUrl">
+/// A sharper still than <paramref name="ThumbnailUrl"/>, which the provider may not have, or nothing. YouTube only has
+/// one for a video uploaded in HD, and answers for one it hasn't with a 120x90 placeholder.
+/// </param>
+public sealed record Video(
+	string Provider,
+	string Id,
+	string EmbedUrl,
+	string WatchUrl,
+	string? ThumbnailUrl = null,
+	string? SchemaEmbedUrl = null,
+	string? LargeThumbnailUrl = null);

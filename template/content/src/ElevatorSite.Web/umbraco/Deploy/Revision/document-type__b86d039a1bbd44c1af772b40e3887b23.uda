@@ -7,6 +7,7 @@
   "Thumbnail": "folder.png",
   "Description": "Numbers that stand out, each with what it counts, with optional text above.",
   "Permissions": {
+    "AllowVaryingByCulture": true,
     "IsElementType": true,
     "AllowedChildContentTypes": []
   },
@@ -36,6 +37,7 @@
           "ValueType": "Umbraco.Cms.Core.Strings.IHtmlEncodedString",
           "Description": "Text shown above the statistics, e.g. Our impact.",
           "Name": "Text",
+          "VariesByCulture": true,
           "LabelOnTop": true
         }
       ]

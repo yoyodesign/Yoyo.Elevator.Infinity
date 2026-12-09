@@ -9,8 +9,7 @@
 	}
 
 	/* Media: an image, SVG or video at full width, with rounded corners, and its credit as a small caption. */
-	.media img,
-	.media video {
+	.media img {
 		@apply block h-auto w-full rounded-xl bg-line;
 	}
 

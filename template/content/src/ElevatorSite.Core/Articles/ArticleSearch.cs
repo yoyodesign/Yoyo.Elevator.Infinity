@@ -1,5 +1,6 @@
 using ElevatorSite.Core.Models;
 using Umbraco.Cms.Core;
+using Umbraco.Cms.Core.Models.PublishedContent;
 using Umbraco.Cms.Core.PublishedCache;
 using Umbraco.Cms.Search.Core.Models.Searching.Filtering;
 using Umbraco.Cms.Search.Core.Models.Searching.Sorting;
@@ -9,10 +10,10 @@ using SearchConstants = Umbraco.Cms.Search.Core.Constants;
 namespace ElevatorSite.Core.Articles;
 
 /// <summary>
-/// Finds the published Article Pages of Article Listing Pages with Umbraco Search, newest Date first, filtered by tags
-/// and a page at a time, all in one query.
+/// Finds the published Article Pages of Article Listing Pages with Umbraco Search, in the request's culture, newest Date
+/// first, filtered by tags and a page at a time, all in one query.
 /// </summary>
-public sealed class ArticleSearch(ISearcher searcher, IPublishedContentCache contentCache)
+public sealed class ArticleSearch(ISearcher searcher, IPublishedContentCache contentCache, IVariationContextAccessor variationContextAccessor)
 {
 	// Until there's paging, "all" articles means at most this many.
 	private const int MaxArticles = 1000;
@@ -69,6 +70,7 @@ public sealed class ArticleSearch(ISearcher searcher, IPublishedContentCache con
 				new DateTimeOffsetSorter(DateField, Direction.Descending),
 				new DateTimeOffsetSorter(SearchConstants.FieldNames.CreateDate, Direction.Descending),
 			],
+			culture: variationContextAccessor.VariationContext?.Culture,
 			skip: skip,
 			take: Math.Max(take, 0));
 

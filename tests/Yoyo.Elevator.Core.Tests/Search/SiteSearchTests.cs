@@ -20,7 +20,7 @@ public class SiteSearchTests
 
 	/// <summary>The search, with the search page's home page given rather than looked up from the content tree.</summary>
 	private sealed class TestSiteSearch(ISearcher searcher, IPublishedContentCache cache, IContentTypeService types, IPublishedModelFactory models, SearchOptions options)
-		: SiteSearch(searcher, cache, types, models, Options.Create(options))
+		: SiteSearch(searcher, cache, types, models, Stub.Of<IVariationContextAccessor>(("VariationContext", new VariationContext("en-GB"))), Options.Create(options))
 	{
 		protected override IPublishedContent Root(IPublishedContent page) => Home;
 	}
@@ -92,6 +92,16 @@ public class SiteSearchTests
 		results.Total.ShouldBe(0);
 		results.PageCount.ShouldBe(0);
 		searcher.Call.ShouldBeNull();
+	}
+
+	[Fact]
+	public async Task SearchAsync_SearchesInTheRequestsCulture()
+	{
+		var searcher = new Searcher();
+
+		await Search(searcher).SearchAsync(SearchPage(), "volunteer");
+
+		searcher.Call!["culture"].ShouldBe("en-GB");
 	}
 
 	[Fact]

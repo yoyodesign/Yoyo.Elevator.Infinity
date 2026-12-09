@@ -7,6 +7,7 @@
   "Thumbnail": "folder.png",
   "Description": "Images to step through one at a time, each with its credit, with optional text above.",
   "Permissions": {
+    "AllowVaryingByCulture": true,
     "IsElementType": true,
     "AllowedChildContentTypes": []
   },
@@ -26,6 +27,7 @@
           "ValueType": "Umbraco.Cms.Core.Strings.IHtmlEncodedString",
           "Description": "Text shown above the gallery, e.g. A day at the sanctuary.",
           "Name": "Text",
+          "VariesByCulture": true,
           "LabelOnTop": true
         },
         {

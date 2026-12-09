@@ -7,6 +7,7 @@
   "Thumbnail": "folder.png",
   "Description": "One heading that opens to show its text.",
   "Permissions": {
+    "AllowVaryingByCulture": true,
     "IsElementType": true,
     "AllowedChildContentTypes": []
   },
@@ -25,7 +26,8 @@
           "DataType": "umb://data-type/66d0bb4aace34033bdc486e2f94b694c",
           "ValueType": "Yoyo.Elevator.PropertyEditors.Heading",
           "Description": "The heading that is shown whether the item is open or closed.",
-          "Name": "Heading"
+          "Name": "Heading",
+          "VariesByCulture": true
         },
         {
           "Key": "5f8d7b2c-1db2-4426-9358-ba5195342839",
@@ -35,6 +37,7 @@
           "Description": "The text that is shown when the item is open.",
           "Name": "Text",
           "SortOrder": 1,
+          "VariesByCulture": true,
           "LabelOnTop": true
         }
       ]

@@ -7,6 +7,7 @@
   "Thumbnail": "folder.png",
   "Description": "Shows a key message and links over a background image or video, typically at the top of a landing page.",
   "Permissions": {
+    "AllowVaryingByCulture": true,
     "IsElementType": true,
     "AllowedChildContentTypes": []
   },
@@ -26,7 +27,8 @@
           "ValueType": "System.Collections.Generic.IEnumerable\u003CUmbraco.Cms.Core.Models.Link\u003E",
           "Description": "The links, shown as buttons.",
           "Name": "Links",
-          "SortOrder": 1
+          "SortOrder": 1,
+          "VariesByCulture": true
         },
         {
           "Key": "5e10994c-8fe9-4bf0-abf3-4afb090402bf",
@@ -35,6 +37,7 @@
           "ValueType": "Umbraco.Cms.Core.Strings.IHtmlEncodedString",
           "Description": "The key message.",
           "Name": "Text",
+          "VariesByCulture": true,
           "LabelOnTop": true
         },
         {

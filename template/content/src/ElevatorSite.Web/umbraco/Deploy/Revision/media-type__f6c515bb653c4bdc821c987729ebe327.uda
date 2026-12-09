@@ -16,6 +16,15 @@
       "Alias": "video",
       "PropertyTypes": [
         {
+          "Key": "0bc20c6b-1eeb-45b8-ae54-b90afe49c9fa",
+          "Alias": "credit",
+          "DataType": "umb://data-type/0cc0eba1996042c9bf9b60e150b429ae",
+          "ValueType": "System.String",
+          "Description": "Who made or owns the video, shown with it, such as \u0022Video by Jane Doe\u0022.",
+          "Name": "Credit",
+          "SortOrder": 4
+        },
+        {
           "Key": "180eeecf-1f00-409e-8234-bba967e08b0a",
           "Alias": "umbracoBytes",
           "DataType": "umb://data-type/ba5bdbe6ab3e46a882b32c45f10bc47f",
@@ -28,7 +37,7 @@
           "Alias": "poster",
           "DataType": "umb://data-type/ad9f0cf2bda245d59ea1a63cfc873fd3",
           "ValueType": "Umbraco.Cms.Core.Models.MediaWithCrops",
-          "Description": "Shown until the video plays, and while it loads.",
+          "Description": "Shown until the video is played. Without one, the video\u0027s first frame is shown.",
           "Name": "Poster",
           "SortOrder": 3
         },
@@ -54,6 +63,10 @@
   "PropertyTypes": [],
   "Udi": "umb://media-type/f6c515bb653c4bdc821c987729ebe327",
   "Dependencies": [
+    {
+      "Udi": "umb://data-type/0cc0eba1996042c9bf9b60e150b429ae",
+      "Ordering": true
+    },
     {
       "Udi": "umb://data-type/70575fe798124396bbe1c81a76db71b5",
       "Ordering": true

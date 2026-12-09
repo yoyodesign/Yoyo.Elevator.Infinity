@@ -7,6 +7,7 @@
   "Thumbnail": "folder.png",
   "Description": "The Scripts tab: scripts added to the page, such as tracking or a cookie banner. Scripts on the home page set to apply to descendants are added to the whole site.",
   "Permissions": {
+    "AllowVaryingByCulture": true,
     "AllowedChildContentTypes": []
   },
   "Parent": "umb://document-type-container/fe78add2dbcd41bbaffd84cd4b4b490c",

@@ -7,6 +7,7 @@
   "Thumbnail": "folder.png",
   "Description": "A quote, with who said it.",
   "Permissions": {
+    "AllowVaryingByCulture": true,
     "IsElementType": true,
     "AllowedChildContentTypes": []
   },
@@ -25,7 +26,8 @@
           "DataType": "umb://data-type/c6bac0dd4ab945b18e30e4b619ee5da3",
           "ValueType": "System.String",
           "Description": "The words quoted, without quotation marks: they\u0027re added on the page.",
-          "Name": "Quote"
+          "Name": "Quote",
+          "VariesByCulture": true
         },
         {
           "Key": "91f66794-4617-4556-9c72-787b2cc68053",
@@ -34,7 +36,8 @@
           "ValueType": "System.String",
           "Description": "Who said it, e.g. Jane Smith.",
           "Name": "Attribution",
-          "SortOrder": 1
+          "SortOrder": 1,
+          "VariesByCulture": true
         },
         {
           "Key": "fd564f30-54aa-48f8-bdfd-49990dadc68f",
@@ -43,7 +46,8 @@
           "ValueType": "System.String",
           "Description": "Optional: who they are, e.g. Volunteer since 2020.",
           "Name": "Role",
-          "SortOrder": 2
+          "SortOrder": 2,
+          "VariesByCulture": true
         }
       ]
     }

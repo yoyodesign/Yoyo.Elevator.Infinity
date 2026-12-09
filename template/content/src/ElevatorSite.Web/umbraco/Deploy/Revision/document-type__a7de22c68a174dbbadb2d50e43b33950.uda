@@ -10,6 +10,7 @@
   "Thumbnail": "folder.png",
   "Description": "An article built from components. Article Pages sit under an Article Listing Page.",
   "Permissions": {
+    "AllowVaryingByCulture": true,
     "AllowedChildContentTypes": []
   },
   "Parent": "umb://document-type-container/300a8c77305745fbac242f7b304eb43a",
@@ -60,7 +61,8 @@
           "DataType": "umb://data-type/0cc0eba1996042c9bf9b60e150b429ae",
           "ValueType": "System.String",
           "Description": "The article\u0027s title, shown at the top of the article, in lists and in search results. Leave empty to use the page\u0027s name.",
-          "Name": "Article title"
+          "Name": "Article title",
+          "VariesByCulture": true
         }
       ]
     }

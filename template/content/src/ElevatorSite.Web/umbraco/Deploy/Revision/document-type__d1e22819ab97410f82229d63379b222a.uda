@@ -7,6 +7,7 @@
   "Thumbnail": "folder.png",
   "Description": "Items that open and close to show their text, with optional text above.",
   "Permissions": {
+    "AllowVaryingByCulture": true,
     "IsElementType": true,
     "AllowedChildContentTypes": []
   },
@@ -36,6 +37,7 @@
           "ValueType": "Umbraco.Cms.Core.Strings.IHtmlEncodedString",
           "Description": "Text shown above the items, e.g. Frequently asked questions.",
           "Name": "Text",
+          "VariesByCulture": true,
           "LabelOnTop": true
         }
       ]

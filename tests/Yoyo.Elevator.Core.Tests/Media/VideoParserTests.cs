@@ -13,7 +13,8 @@ public class VideoParserTests
 		"https://www.youtube-nocookie.com/embed/dQw4w9WgXcQ?autoplay=1&enablejsapi=1",
 		"https://www.youtube.com/watch?v=dQw4w9WgXcQ",
 		"https://i.ytimg.com/vi/dQw4w9WgXcQ/hqdefault.jpg",
-		"https://www.youtube.com/embed/dQw4w9WgXcQ");
+		"https://www.youtube.com/embed/dQw4w9WgXcQ",
+		"https://i.ytimg.com/vi/dQw4w9WgXcQ/maxresdefault.jpg");
 
 	private static readonly Video Vimeo = new("Vimeo", "76979871", "https://player.vimeo.com/video/76979871?autoplay=1&dnt=1", "https://vimeo.com/76979871");
 

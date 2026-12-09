@@ -7,6 +7,7 @@
   "Thumbnail": "folder.png",
   "Description": "The site\u0027s own settings, such as its name, read by every page. One sits under each Home, and it has no page of its own.",
   "Permissions": {
+    "AllowVaryingByCulture": true,
     "AllowedChildContentTypes": []
   },
   "Parent": "umb://document-type-container/90d08c5503034ac8b60a2eab5508a2d1",
@@ -52,7 +53,8 @@
           "ValueType": "System.Collections.Generic.IEnumerable\u003CUmbraco.Cms.Core.Models.Link\u003E",
           "Description": "Links at the very bottom, such as the privacy policy and terms.",
           "Name": "Legal links",
-          "SortOrder": 4
+          "SortOrder": 4,
+          "VariesByCulture": true
         },
         {
           "Key": "1988c3b4-558d-4e67-bd96-4a9965c80975",
@@ -80,6 +82,7 @@
           "Description": "Text at the bottom, such as the copyright and registration details. {year} becomes the current year and {site_name} the Site name.",
           "Name": "Text",
           "SortOrder": 3,
+          "VariesByCulture": true,
           "LabelOnTop": true
         },
         {
@@ -89,7 +92,8 @@
           "ValueType": "System.Collections.Generic.IEnumerable\u003CUmbraco.Cms.Core.Models.Link\u003E",
           "Description": "Links to the site\u0027s social media profiles.",
           "Name": "Social links",
-          "SortOrder": 2
+          "SortOrder": 2,
+          "VariesByCulture": true
         }
       ]
     },
@@ -105,7 +109,8 @@
           "DataType": "umb://data-type/0cc0eba1996042c9bf9b60e150b429ae",
           "ValueType": "System.String",
           "Description": "The site\u0027s name, such as in page titles, the logo\u0027s alt text and the footer.",
-          "Name": "Site name"
+          "Name": "Site name",
+          "VariesByCulture": true
         }
       ]
     },
@@ -131,7 +136,8 @@
           "DataType": "umb://data-type/0cc0eba1996042c9bf9b60e150b429ae",
           "ValueType": "System.String",
           "Description": "Every page\u0027s title in search results and browser tabs. {page_name} becomes the page\u0027s Meta title (or name) and {site_name} the Site name. Leave empty for \u0022{page_name} | {site_name}\u0022.",
-          "Name": "Title format"
+          "Name": "Title format",
+          "VariesByCulture": true
         },
         {
           "Key": "431fa28e-2920-4d61-83cc-fbe6c0f3bd28",
@@ -140,7 +146,8 @@
           "ValueType": "System.String",
           "Description": "The meta description of pages without their own.",
           "Name": "Default description",
-          "SortOrder": 1
+          "SortOrder": 1,
+          "VariesByCulture": true
         }
       ]
     },
@@ -158,7 +165,8 @@
           "ValueType": "System.Collections.Generic.IEnumerable\u003CUmbraco.Cms.Core.Models.Link\u003E",
           "Description": "Links shown as buttons after the main navigation, such as Sponsor and Donate. The last one stands out.",
           "Name": "Call to action links",
-          "SortOrder": 2
+          "SortOrder": 2,
+          "VariesByCulture": true
         },
         {
           "Key": "8f9095cf-b7ab-4dcd-aebb-de4b1486827f",

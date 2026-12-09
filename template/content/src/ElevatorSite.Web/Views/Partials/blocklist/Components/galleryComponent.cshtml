@@ -27,7 +27,13 @@
 		<ul class="gallery__slides" tabindex="0" aria-label="@Umbraco.GetDictionaryValueOrDefault("Gallery_Label", "Gallery")">
 			@foreach (var media in slides)
 			{
-				var credit = media.Content is OnlineVideo video ? video.Credit : (media.Content as Image)?.Credit;
+				var credit = media.Content switch
+				{
+					Image image => image.Credit,
+					UmbracoMediaVideo video => video.Credit,
+					OnlineVideo video => video.Credit,
+					_ => null,
+				};
 				if (media.Content is Image)
 				{
 					Schema.AddImage(media.MediaUrl(mode: UrlMode.Absolute), credit);

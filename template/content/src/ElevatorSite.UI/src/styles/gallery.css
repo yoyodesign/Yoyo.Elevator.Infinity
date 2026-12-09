@@ -24,10 +24,6 @@
 		& img {
 			@apply aspect-video w-full rounded-xl bg-line object-cover;
 		}
-
-		& video {
-			@apply aspect-video w-full rounded-xl bg-ink;
-		}
 	}
 
 	.gallery__caption {

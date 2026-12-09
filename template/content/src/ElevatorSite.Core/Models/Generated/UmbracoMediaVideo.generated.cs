@@ -50,7 +50,15 @@ namespace ElevatorSite.Core.Models
 		// properties
 
 		///<summary>
-		/// Poster: Shown until the video plays, and while it loads.
+		/// Credit: Who made or owns the video, shown with it, such as "Video by Jane Doe".
+		///</summary>
+		[global::System.CodeDom.Compiler.GeneratedCodeAttribute("Umbraco.ModelsBuilder.Embedded", "")]
+		[global::System.Diagnostics.CodeAnalysis.MaybeNull]
+		[ImplementPropertyType("credit")]
+		public virtual string Credit => this.Value<string>(_publishedValueFallback, "credit");
+
+		///<summary>
+		/// Poster: Shown until the video is played. Without one, the video's first frame is shown.
 		///</summary>
 		[global::System.CodeDom.Compiler.GeneratedCodeAttribute("Umbraco.ModelsBuilder.Embedded", "")]
 		[global::System.Diagnostics.CodeAnalysis.MaybeNull]

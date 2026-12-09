@@ -7,6 +7,7 @@
   "Thumbnail": "folder.png",
   "Description": "Adds the Components Block List, for pages that are built from components.",
   "Permissions": {
+    "AllowVaryingByCulture": true,
     "AllowedChildContentTypes": []
   },
   "Parent": "umb://document-type-container/fe78add2dbcd41bbaffd84cd4b4b490c",

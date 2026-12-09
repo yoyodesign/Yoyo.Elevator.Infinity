@@ -18,7 +18,6 @@
 	}
 
 	.text-media__media img,
-	.text-media__media video,
 	.text-media__media .video {
 		@apply aspect-square object-cover sm:aspect-[4/3];
 	}

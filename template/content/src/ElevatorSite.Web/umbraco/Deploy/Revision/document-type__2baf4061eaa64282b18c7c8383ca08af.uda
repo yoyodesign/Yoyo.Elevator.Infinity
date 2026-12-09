@@ -7,6 +7,7 @@
   "Thumbnail": "folder.png",
   "Description": "Lists the newest Article Pages from one or more Article Listing Pages.",
   "Permissions": {
+    "AllowVaryingByCulture": true,
     "IsElementType": true,
     "AllowedChildContentTypes": []
   },

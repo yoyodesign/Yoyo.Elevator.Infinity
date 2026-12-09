@@ -7,6 +7,7 @@
   "Thumbnail": "folder.png",
   "Description": "The Listing tab: how the page appears in lists of pages elsewhere on the site, such as cards. It also fills in the SEO tab\u0027s description and sharing image when they\u0027re empty.",
   "Permissions": {
+    "AllowVaryingByCulture": true,
     "AllowedChildContentTypes": []
   },
   "Parent": "umb://document-type-container/fe78add2dbcd41bbaffd84cd4b4b490c",
@@ -26,7 +27,8 @@
           "ValueType": "System.String",
           "Description": "A sentence or two about the page, shown in lists. It\u0027s also the meta description when the SEO tab has none.",
           "Name": "Listing summary",
-          "SortOrder": 2
+          "SortOrder": 2,
+          "VariesByCulture": true
         },
         {
           "Key": "60b9c2b3-4f41-4e9f-aafa-c991c3d48557",
@@ -34,7 +36,8 @@
           "DataType": "umb://data-type/0cc0eba1996042c9bf9b60e150b429ae",
           "ValueType": "System.String",
           "Description": "The page\u0027s heading in lists, such as a shorter one. Leave empty to use the page\u0027s name.",
-          "Name": "Listing heading"
+          "Name": "Listing heading",
+          "VariesByCulture": true
         },
         {
           "Key": "667b7bbb-b796-4548-bc84-cb89e52d2c22",

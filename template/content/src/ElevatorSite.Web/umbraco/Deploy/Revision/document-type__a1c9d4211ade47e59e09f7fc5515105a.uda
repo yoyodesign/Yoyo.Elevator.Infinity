@@ -7,6 +7,7 @@
   "Thumbnail": "folder.png",
   "Description": "Cards linking to the pages picked, each with its listing image, heading and summary.",
   "Permissions": {
+    "AllowVaryingByCulture": true,
     "IsElementType": true,
     "AllowedChildContentTypes": []
   },
@@ -26,6 +27,7 @@
           "ValueType": "Umbraco.Cms.Core.Strings.IHtmlEncodedString",
           "Description": "A heading and a short introduction, above the cards.",
           "Name": "Text",
+          "VariesByCulture": true,
           "LabelOnTop": true
         },
         {

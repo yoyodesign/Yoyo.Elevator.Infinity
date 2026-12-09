@@ -7,6 +7,7 @@
   "Thumbnail": "folder.png",
   "Description": "Text and buttons beside an image or video, in a box that stands out.",
   "Permissions": {
+    "AllowVaryingByCulture": true,
     "IsElementType": true,
     "AllowedChildContentTypes": []
   },
@@ -26,7 +27,8 @@
           "ValueType": "System.Collections.Generic.IEnumerable\u003CUmbraco.Cms.Core.Models.Link\u003E",
           "Description": "The links, shown as buttons: the first stands out.",
           "Name": "Links",
-          "SortOrder": 1
+          "SortOrder": 1,
+          "VariesByCulture": true
         },
         {
           "Key": "65241307-fc41-462b-b493-aae6fce4407d",
@@ -35,6 +37,7 @@
           "ValueType": "Umbraco.Cms.Core.Strings.IHtmlEncodedString",
           "Description": "A heading and a short message.",
           "Name": "Text",
+          "VariesByCulture": true,
           "LabelOnTop": true
         },
         {

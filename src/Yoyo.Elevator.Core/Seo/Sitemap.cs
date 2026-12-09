@@ -2,6 +2,7 @@ using System.Xml.Linq;
 using Microsoft.AspNetCore.Http;
 using Microsoft.Extensions.Options;
 using Umbraco.Cms.Core.Models.PublishedContent;
+using Umbraco.Cms.Core.PublishedCache;
 using Umbraco.Cms.Core.Services.Navigation;
 using Umbraco.Cms.Core.Web;
 using Umbraco.Extensions;
@@ -11,10 +12,15 @@ namespace Yoyo.Elevator.Seo;
 /// <summary>
 /// Serves /sitemap.xml: every published page of the requested site that's <see cref="Listed"/>, with when it was last
 /// updated. The site is the one with a domain for the request's host, or the first root page with
-/// <see cref="ISeoSettings"/> without one, such as on localhost. It's empty when <see cref="SeoOptions.AllowIndexing"/>
-/// is off.
+/// <see cref="ISeoSettings"/> without one, such as on localhost, in the domain's culture, or else the default language's.
+/// It's empty when <see cref="SeoOptions.AllowIndexing"/> is off.
 /// </summary>
-public class Sitemap(IUmbracoContextFactory umbracoContextFactory, IDocumentNavigationQueryService navigation, IOptions<SeoOptions> options)
+public class Sitemap(
+	IUmbracoContextFactory umbracoContextFactory,
+	IDocumentNavigationQueryService navigation,
+	IVariationContextAccessor variationContextAccessor,
+	IDefaultCultureAccessor defaultCultureAccessor,
+	IOptions<SeoOptions> options)
 {
 	private static readonly XNamespace Namespace = "http://www.sitemaps.org/schemas/sitemap/0.9";
 
@@ -43,6 +49,10 @@ public class Sitemap(IUmbracoContextFactory umbracoContextFactory, IDocumentNavi
 	private IPublishedContent? Home(IUmbracoContext context, HttpRequest request)
 	{
 		var domain = context.Domains?.GetAll(false).FirstOrDefault(domain => Host(domain.Name).Equals(request.Host.Host, StringComparison.OrdinalIgnoreCase));
+
+		// Pages that vary by culture are only found in a culture, which Umbraco sets when it routes a request, but not for
+		// this one.
+		variationContextAccessor.VariationContext = new VariationContext(domain?.Culture ?? defaultCultureAccessor.DefaultCulture);
 		if (domain is not null)
 		{
 			return context.Content?.GetById(domain.ContentId);

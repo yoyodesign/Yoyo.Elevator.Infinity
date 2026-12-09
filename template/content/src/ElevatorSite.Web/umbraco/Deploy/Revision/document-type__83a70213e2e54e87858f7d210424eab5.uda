@@ -7,6 +7,7 @@
   "Thumbnail": "folder.png",
   "Description": "A tag for content, such as an article tag. Tags sit in a Tag Folder under Shared.",
   "Permissions": {
+    "AllowVaryingByCulture": true,
     "AllowedChildContentTypes": []
   },
   "Parent": "umb://document-type-container/70f6954756404a0982c6f2c8eb57f8db",

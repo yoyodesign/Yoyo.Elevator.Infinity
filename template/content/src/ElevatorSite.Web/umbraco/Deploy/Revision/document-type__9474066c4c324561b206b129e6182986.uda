@@ -7,6 +7,7 @@
   "Thumbnail": "folder.png",
   "Description": "Displays the page\u0027s heading. Left blank, it shows the page name.",
   "Permissions": {
+    "AllowVaryingByCulture": true,
     "IsElementType": true,
     "AllowedChildContentTypes": []
   },
@@ -25,7 +26,8 @@
           "DataType": "umb://data-type/86e3eae707994b9fac089dda36cee6ff",
           "ValueType": "Yoyo.Elevator.PropertyEditors.Heading",
           "Description": "Defaults to the page name if left blank.",
-          "Name": "Heading"
+          "Name": "Heading",
+          "VariesByCulture": true
         }
       ]
     }

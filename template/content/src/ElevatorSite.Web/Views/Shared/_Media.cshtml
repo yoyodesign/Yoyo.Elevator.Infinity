@@ -18,6 +18,7 @@
 	var credit = Model.Content switch
 	{
 		IMediaDetailsComposition details => details.Credit,
+		UmbracoMediaVideo video => video.Credit,
 		OnlineVideo video => video.Credit,
 		_ => null,
 	};

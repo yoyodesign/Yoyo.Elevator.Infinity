@@ -42,7 +42,7 @@ public sealed partial class YouTubeVideoProvider : IVideoProvider
 
 	private static Video? Video(string? id) =>
 		id is not null && Id().IsMatch(id)
-			? new("YouTube", id, $"https://www.youtube-nocookie.com/embed/{id}?autoplay=1&enablejsapi=1", $"https://www.youtube.com/watch?v={id}", $"https://i.ytimg.com/vi/{id}/hqdefault.jpg", $"https://www.youtube.com/embed/{id}")
+			? new("YouTube", id, $"https://www.youtube-nocookie.com/embed/{id}?autoplay=1&enablejsapi=1", $"https://www.youtube.com/watch?v={id}", $"https://i.ytimg.com/vi/{id}/hqdefault.jpg", $"https://www.youtube.com/embed/{id}", $"https://i.ytimg.com/vi/{id}/maxresdefault.jpg")
 			: null;
 
 	[GeneratedRegex("^[A-Za-z0-9_-]{11}$")]
