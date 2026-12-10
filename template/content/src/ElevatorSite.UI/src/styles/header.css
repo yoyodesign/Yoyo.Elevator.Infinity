@@ -1,8 +1,9 @@
 /*
 	The site's header (.site-header, the _Header partial): a white bar along the top of the page that stays there as
 	the page scrolls. Its content (.site-header__inner) lines up with the page's: the logo (.site-header__logo), the main
-	navigation, whose panels it positions, and the Search button and its popover (the _HeaderSearch partial). The skip
-	link before it (.skip-link) stays hidden until it's focused, so keyboard users can jump straight to the content.
+	navigation, whose panels it positions, the Language button and its popover (the _LanguagePicker partial), and the
+	Search button and its popover (the _HeaderSearch partial). The skip link before it (.skip-link) stays hidden until
+	it's focused, so keyboard users can jump straight to the content.
 */
 @layer components {
 	.skip-link {
@@ -24,6 +25,46 @@
 
 	.site-header__logo img {
 		@apply block h-10 w-auto;
+	}
+
+	/*
+		The Language button (.language-picker__open) and the popover it opens (.language-picker): a list of the site's
+		languages, dropping down below the button, with the current one ticked. Browsers without anchor positioning show
+		it in the middle of the screen.
+	*/
+	.language-picker__open {
+		@apply icon-button;
+		anchor-name: --language-picker;
+	}
+
+	/* A popover. Its display is only set when it's open, so it stays hidden until then. */
+	.language-picker {
+		@apply min-w-48 rounded-xl border border-line bg-surface p-2 text-body shadow-lg;
+	}
+
+	@supports (position-area: bottom) {
+		.language-picker {
+			@apply inset-auto m-0 mt-2;
+			position-anchor: --language-picker;
+			position-area: bottom span-left;
+			position-try-fallbacks: flip-inline;
+		}
+	}
+
+	.language-picker:popover-open {
+		@apply block;
+	}
+
+	.language-picker__link {
+		@apply flex items-center justify-between gap-4 rounded-lg px-3 py-2 text-ink hover:bg-tint;
+	}
+
+	.language-picker__link[aria-current] {
+		@apply font-semibold;
+	}
+
+	.language-picker__link svg {
+		@apply size-4;
 	}
 
 	/*

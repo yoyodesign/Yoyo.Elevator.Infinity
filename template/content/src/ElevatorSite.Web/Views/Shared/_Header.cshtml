@@ -1,7 +1,8 @@
 @*
 	The site's header, from its Settings: the logo, linking to the home page, or the Site name in its place, and the main
 	navigation and the Call to action links (the _MainNavigation partial), which the Menu button opens on small
-	screens, then the Search button (the _HeaderSearch partial). Without a Site name, the home page's name is used.
+	screens, then the Language button (the _LanguagePicker partial) and the Search button (the _HeaderSearch partial).
+	Without a Site name, the home page's name is used.
 	<partial name="_Header" />
 *@
 @inherits UmbracoViewPage
@@ -31,6 +32,8 @@
 		</a>
 
 		<partial name="_MainNavigation" model="settings" />
+
+		<partial name="_LanguagePicker" />
 
 		<partial name="_HeaderSearch" model="settings" />
 	</div>

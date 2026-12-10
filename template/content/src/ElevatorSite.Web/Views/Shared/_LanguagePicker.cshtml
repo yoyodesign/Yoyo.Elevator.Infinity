@@ -1,0 +1,39 @@
+@*
+	The header's Language button, which opens a popover with a link to the page in each of the site's languages, named
+	in itself, or to that language's home page where the page isn't in it, and on error pages. The current language is
+	ticked. Only shown when the site has more than one language (see Yoyo.Elevator.Core's LanguageLinks).
+	<partial name="_LanguagePicker" />
+*@
+@inherits UmbracoViewPage
+@using Yoyo.Elevator.Languages
+@inject LanguageLinks LanguageLinks
+@{
+	var languages = LanguageLinks.For(Model);
+}
+
+@if (languages.Count == 0)
+{
+	return;
+}
+
+<button class="language-picker__open" type="button" popovertarget="language-picker">
+	<span class="sr-only">@Umbraco.GetDictionaryValueOrDefault("LanguagePicker_Open", "Language")</span>
+	<svg aria-hidden="true"><use href="/assets/icons.svg#globe"></use></svg>
+</button>
+
+<div id="language-picker" class="language-picker" popover>
+	<ul class="language-picker__list">
+		@foreach (var language in languages)
+		{
+			<li>
+				<a class="language-picker__link" href="@language.Url" hreflang="@language.Culture" lang="@language.Culture" aria-current="@(language.IsCurrent ? "true" : null)">
+					@language.Name
+					@if (language.IsCurrent)
+					{
+						<svg aria-hidden="true"><use href="/assets/icons.svg#check"></use></svg>
+					}
+				</a>
+			</li>
+		}
+	</ul>
+</div>
