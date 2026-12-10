@@ -10,11 +10,7 @@ A Microsoft Graph email sender, so Umbraco Forms' emails and password resets sen
 
 A colour theme setting for components and pages, such as a dark band. Plan it with the design.
 
-## 3. Caching
-
-Decide what to cache beyond Umbraco's published content cache, such as the header, navigation and footer, or whole responses.
-
-## 4. Release
+## 3. Release
 
 Release 17.0.0.
 
