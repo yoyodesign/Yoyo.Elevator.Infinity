@@ -123,7 +123,7 @@ dotnet new install Yoyo.Elevator.Templates   # once per machine
 dotnet new elevator -n Acme                  # creates ./Acme
 ```
 
-While Elevator is in preview, name the version to install, such as `dotnet new install Yoyo.Elevator.Templates::17.0.0-preview.3`: NuGet only picks a preview when it's asked for one. Likewise, updating Yoyo.Elevator.Core in a site means including prereleases.
+While Elevator is in preview, name the version to install, such as `dotnet new install Yoyo.Elevator.Templates@17.0.0-preview.3`: NuGet only picks a preview when it's asked for one. Likewise, updating Yoyo.Elevator.Core in a site means including prereleases.
 
 To update the template later:
 
@@ -139,6 +139,8 @@ This creates `Acme.slnx` with three projects:
 - `src/Acme.Web`: the Umbraco host. It's kept as close to `dotnet new umbraco` as possible, so Umbraco upgrades stay simple.
 - `src/Acme.Core`: the site's own C# and ModelsBuilder models. It references Yoyo.Elevator.Core.
 - `src/Acme.UI`: the front end (TypeScript and Tailwind CSS, built with Vite).
+
+The name (`-n`, or the folder's name when there's no `-n`) becomes the projects' names and the C# namespace, so give one, such as `dotnet new elevator -n BlueVentures.Website -o blueventures-website`. A name with hyphens or spaces is turned into one: `blueventures-website` makes `Blueventures.Website`, which can't know about the capital V. The npm package names and the QA workspace's Deploy URL (`blueventures-website.yoyoqa.site`) use the name in lowercase with hyphens.
 
 Run `git init -b main` in the new folder to start its repository.
 

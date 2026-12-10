@@ -10,7 +10,6 @@
 		"language": "C#",
 		"type": "solution"
 	},
-	"sourceName": "ElevatorSite",
 	"preferNameDirectory": true,
 	"guids": [
 		"b6ece0b7-03ea-49c7-8c09-a6b0f457a284",
@@ -19,7 +18,47 @@
 		"8a5d7e2b-1c9f-4b3a-a6e4-2f7c0d9b5e12",
 		"c7e9b1d4-5a2f-4c8e-b3d6-9e1a4f7c2b85"
 	],
+	"forms": {
+		"underscores": { "identifier": "replace", "pattern": "[^A-Za-z0-9_.]", "replacement": "_" },
+		"noLeadingDigit": { "identifier": "replace", "pattern": "^(?=[0-9])", "replacement": "_" },
+		"csharpName": { "identifier": "chain", "steps": ["underscores", "noLeadingDigit"] },
+		"emptyWithoutWords": { "identifier": "replace", "pattern": "^[^- ]*$", "replacement": "" },
+		"trimSeparators": { "identifier": "replace", "pattern": "^[- ]+|[- ]+$", "replacement": "" },
+		"separatorsToSpaces": { "identifier": "replace", "pattern": "[- ]+", "replacement": " " },
+		"titleCase": { "identifier": "titleCase" },
+		"spacesToDots": { "identifier": "replace", "pattern": " ", "replacement": "." },
+		"dottedName": { "identifier": "chain", "steps": ["emptyWithoutWords", "trimSeparators", "separatorsToSpaces", "titleCase", "spacesToDots", "csharpName"] },
+		"lowerCase": { "identifier": "lowerCaseInvariant" },
+		"hyphens": { "identifier": "replace", "pattern": "[^a-z0-9-]", "replacement": "-" },
+		"hostName": { "identifier": "chain", "steps": ["lowerCase", "hyphens"] }
+	},
 	"symbols": {
+		"DottedName": {
+			"type": "derived",
+			"valueSource": "name",
+			"valueTransform": "dottedName"
+		},
+		"SafeName": {
+			"type": "derived",
+			"valueSource": "name",
+			"valueTransform": "csharpName"
+		},
+		"SiteName": {
+			"type": "generated",
+			"generator": "coalesce",
+			"parameters": {
+				"sourceVariableName": "DottedName",
+				"fallbackVariableName": "SafeName"
+			},
+			"replaces": "ElevatorSite",
+			"fileRename": "ElevatorSite"
+		},
+		"LowerSiteName": {
+			"type": "derived",
+			"valueSource": "name",
+			"valueTransform": "hostName",
+			"replaces": "elevatorsite"
+		},
 		"HmacPart1": { "type": "generated", "generator": "guid", "parameters": { "defaultFormat": "N" } },
 		"HmacPart2": { "type": "generated", "generator": "guid", "parameters": { "defaultFormat": "N" } },
 		"HmacPart3": { "type": "generated", "generator": "guid", "parameters": { "defaultFormat": "N" } },
