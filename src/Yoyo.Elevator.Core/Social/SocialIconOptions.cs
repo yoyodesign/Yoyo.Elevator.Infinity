@@ -1,3 +1,5 @@
+using System.Reflection;
+
 namespace Yoyo.Elevator.Social;
 
 /// <summary>
@@ -7,10 +9,11 @@ namespace Yoyo.Elevator.Social;
 public sealed class SocialIconOptions
 {
 	/// <summary>
-	/// Core's sprite, with its version, so browsers fetch it again after an upgrade that adds an icon.
+	/// Core's sprite, with its package version, previews included, so browsers fetch it again after an upgrade that
+	/// adds an icon. Browsers keep it for a year (see VersionedFilesComposer).
 	/// </summary>
 	public static readonly string DefaultSpritePath =
-		$"/App_Plugins/Yoyo.Elevator/social.svg?v={typeof(SocialIconOptions).Assembly.GetName().Version?.ToString(3)}";
+		$"/App_Plugins/Yoyo.Elevator/social.svg?v={typeof(SocialIconOptions).Assembly.GetCustomAttribute<AssemblyInformationalVersionAttribute>()?.InformationalVersion.Split('+')[0]}";
 
 	/// <summary>
 	/// The sprite with the sites' icons. A site's own must have a symbol for each site's icon id, such as "linkedin".
