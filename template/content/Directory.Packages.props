@@ -13,14 +13,14 @@
 	</PropertyGroup>
 	<ItemGroup>
 		<!-- To upgrade Umbraco, change this version. -->
-		<PackageVersion Include="Umbraco.Cms" Version="17.8.2" />
+		<PackageVersion Include="Umbraco.Cms" Version="17.9.0" />
 		<PackageVersion Include="Microsoft.ICU.ICU4C.Runtime" Version="$(UmbracoAppLocalIcuVersion)" />
-		<PackageVersion Include="Umbraco.Deploy.OnPrem" Version="17.4.0" />
-		<PackageVersion Include="Umbraco.Forms" Version="17.7.1" />
+		<PackageVersion Include="Umbraco.Deploy.OnPrem" Version="17.5.0" />
+		<PackageVersion Include="Umbraco.Forms" Version="17.7.2" />
 		<!-- The site's own Forms extensions (ElevatorSite.Core/Forms); keep in step with Umbraco.Forms. -->
-		<PackageVersion Include="Umbraco.Forms.Core.Providers" Version="17.7.1" />
+		<PackageVersion Include="Umbraco.Forms.Core.Providers" Version="17.7.2" />
 		<!-- Lets Deploy transfer forms between environments. -->
-		<PackageVersion Include="Umbraco.Forms.Deploy" Version="17.0.1" />
+		<PackageVersion Include="Umbraco.Forms.Deploy" Version="17.1.0" />
 		<!-- Umbraco Search (beta): querying, filtering and facets, with an Examine index. 18.x is for Umbraco 18. -->
 		<PackageVersion Include="Umbraco.Cms.Search.Core" Version="17.2.0" />
 		<PackageVersion Include="Umbraco.Cms.Search.Provider.Examine" Version="17.2.0" />
