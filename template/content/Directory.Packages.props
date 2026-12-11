@@ -10,6 +10,8 @@
 		property.
 		-->
 		<UmbracoAppLocalIcuVersion Condition="'$(UmbracoAppLocalIcuVersion)' == ''">72.1.0.3</UmbracoAppLocalIcuVersion>
+		<!-- Lets the Security pins below override versions that come in through other packages. -->
+		<CentralPackageTransitivePinningEnabled>true</CentralPackageTransitivePinningEnabled>
 	</PropertyGroup>
 	<ItemGroup>
 		<!-- To upgrade Umbraco, change this version. -->
@@ -29,5 +31,15 @@
 
 		<!-- To take Elevator fixes and features, change this version. -->
 		<PackageVersion Include="Yoyo.Elevator.Core" Version="17.0.0-preview.3" />
+	</ItemGroup>
+	<ItemGroup Label="Security">
+		<!--
+			Patched versions of packages that come in through Umbraco, for vulnerabilities in the versions it asks for.
+			Remove a pin once Umbraco asks for that version or later. The server also needs the patched .NET runtime.
+		-->
+		<!-- GHSA-jhxf-6qff-p2jg -->
+		<PackageVersion Include="Microsoft.Bcl.Cryptography" Version="10.0.16" />
+		<!-- GHSA-fq9x-gv3c-8fxr, GHSA-47j5-f64q-w7xc -->
+		<PackageVersion Include="Microsoft.Extensions.Identity.Core" Version="10.0.16" />
 	</ItemGroup>
 </Project>
