@@ -13,6 +13,10 @@
 		<Description>Shared code for Elevator Umbraco sites.</Description>
 		<PackageTags>umbraco;elevator;yoyo</PackageTags>
 
+		<!-- A symbols package next to the package, so a debugger can step into Core's source on GitHub. -->
+		<IncludeSymbols>true</IncludeSymbols>
+		<SymbolPackageFormat>snupkg</SymbolPackageFormat>
+
 		<!-- Keep MSBuild out of node_modules: it's slow to scan and must never be packed. -->
 		<DefaultItemExcludes>$(DefaultItemExcludes);Client\node_modules\**</DefaultItemExcludes>
 	</PropertyGroup>
