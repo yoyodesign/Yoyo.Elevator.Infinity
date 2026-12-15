@@ -26,6 +26,11 @@
 		<!-- Packages are on nuget.org, under Yoyo's proprietary licence, with a readme from the project's PACKAGE.md. -->
 		<PackageLicenseFile>LICENSE.txt</PackageLicenseFile>
 		<PackageReadmeFile>README.md</PackageReadmeFile>
+		<PackageProjectUrl>https://github.com/yoyodesign/Yoyo.Elevator.Infinity</PackageProjectUrl>
+		<RepositoryUrl>https://github.com/yoyodesign/Yoyo.Elevator.Infinity</RepositoryUrl>
+		<RepositoryType>git</RepositoryType>
+		<!-- Released packages are built on GitHub Actions: stable paths in the symbols, for Source Link. -->
+		<ContinuousIntegrationBuild Condition="'$(GITHUB_ACTIONS)' == 'true'">true</ContinuousIntegrationBuild>
 	</PropertyGroup>
 
 	<!-- Items are read after every project's properties, so this sees each project's own IsPackable. -->
