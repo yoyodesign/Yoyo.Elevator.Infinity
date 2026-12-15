@@ -1,0 +1,64 @@
+# Publishes Yoyo.Elevator.Core and Yoyo.Elevator.Templates together from a v<version> tag. The version must be the
+# <Version> in Directory.Build.props and the template's Yoyo.Elevator.Core version. Publishing uses nuget.org's
+# Trusted Publishing: nuget.org's policy names this file, release.yml, and the nuget environment, whose NUGET_USER
+# secret is the nuget.org profile name that made the policy. See "Publishing a new version" in the README.
+
+name: Release
+
+on:
+  push:
+    tags: ['v*']
+
+jobs:
+  release:
+    runs-on: ubuntu-latest
+    environment: nuget
+    permissions:
+      contents: read
+      id-token: write # Trusted Publishing: GitHub's token for this run is exchanged for a short-lived nuget.org key.
+    steps:
+      - uses: actions/checkout@v7
+
+      - name: Check the version
+        run: |
+          VERSION="${GITHUB_REF_NAME#v}"
+          echo "VERSION=$VERSION" >> "$GITHUB_ENV"
+          grep -q "<Version>$VERSION</Version>" Directory.Build.props \
+            || { echo "The tag is $VERSION, but Directory.Build.props has another <Version>."; exit 1; }
+          grep -q "Include=\"Yoyo.Elevator.Core\" Version=\"$VERSION\"" template/content/Directory.Packages.props \
+            || { echo "The tag is $VERSION, but the template names another Yoyo.Elevator.Core version."; exit 1; }
+
+      - uses: actions/setup-dotnet@v6
+        with:
+          global-json-file: global.json
+
+      # The Core and template UI builds run npm.
+      - uses: actions/setup-node@v7
+        with:
+          node-version: 24
+
+      - run: dotnet build Yoyo.Elevator.slnx -c Release
+      - run: dotnet test Yoyo.Elevator.slnx -c Release --no-build
+      - run: dotnet pack src/Yoyo.Elevator.Core -c Release
+      - run: dotnet pack template -c Release
+
+      - name: Build a site from the new template with the new Core
+        run: |
+          PACKAGES="$PWD/artifacts/package/release"
+          SITE="$RUNNER_TEMP/Acme"
+          dotnet new install "$PACKAGES/Yoyo.Elevator.Templates.$VERSION.nupkg"
+          dotnet new elevator -n Acme -o "$SITE"
+          dotnet nuget add source "$PACKAGES" -n release --configfile "$SITE/nuget.config"
+          (cd "$SITE" && dotnet build -c Release)
+
+      - uses: NuGet/login@v1
+        id: login
+        with:
+          user: ${{ secrets.NUGET_USER }}
+
+      - name: Push to nuget.org
+        run: |
+          for PACKAGE in Yoyo.Elevator.Core Yoyo.Elevator.Templates; do
+            dotnet nuget push "artifacts/package/release/$PACKAGE.$VERSION.nupkg" \
+              --source https://api.nuget.org/v3/index.json --api-key "${{ steps.login.outputs.NUGET_API_KEY }}" --skip-duplicate
+          done

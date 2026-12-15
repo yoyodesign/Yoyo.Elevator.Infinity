@@ -81,7 +81,7 @@ From 17.0.0: a patch for fixes and a minor version for new features. A breaking 
 
 ### Publishing a new version
 
-Bitbucket Pipelines publishes from a **tag**. It also builds and tests every pull request and every push to `main` (`bitbucket-pipelines.yml`).
+GitHub Actions publishes from a **tag** (`.github/workflows/release.yml`). It also builds and tests every pull request and every push to `main` (`.github/workflows/build.yml`).
 
 1. Bump `<Version>` in `Directory.Build.props` and the Yoyo.Elevator.Core version in `template/content/Directory.Packages.props` to the same version (see [Versions](#versions)). Commit it and merge it to `main`.
 2. Tag that commit and push the tag:
@@ -91,9 +91,9 @@ Bitbucket Pipelines publishes from a **tag**. It also builds and tests every pul
    git push origin v<version>
    ```
 
-   The pipeline checks that the tag's version is in both files, builds and runs the tests, packs both packages, makes a site from the new template with the new Core and builds it, then pushes both packages to [nuget.org](https://www.nuget.org).
+   The Release workflow checks that the tag's version is in both files, builds and runs the tests, packs both packages, makes a site from the new template with the new Core and builds it, then pushes both packages to [nuget.org](https://www.nuget.org).
 
-**Setting up Pipelines (once per repository):** in Bitbucket, turn on **Repository settings > Pipelines > Settings**, then add a **secured** repository variable `NUGET_API_KEY` (**Repository settings > Repository variables**): a nuget.org API key, made by an admin of Yoyo's nuget.org organisation under **API Keys**, with the **Push** scope, for packages matching `Yoyo.Elevator.*`, owned by the organisation. A key expires, at most a year after it's made, and then publishing fails with a 403: make a new one and replace the variable.
+**Setting up publishing (once per repository):** nuget.org's [Trusted Publishing](https://learn.microsoft.com/nuget/nuget-org/trusted-publishing) lets the Release workflow publish without an API key. An admin of Yoyo's nuget.org organisation adds a policy under **Trusted Publishing**, for this repository's owner and name, the workflow file `release.yml` and the environment `nuget`. In GitHub, the repository has an environment `nuget` (**Settings > Environments**) with a secret `NUGET_USER`: the nuget.org profile name of the user who made the policy.
 
 To publish by hand instead, with an API key of your own:
 
@@ -104,7 +104,7 @@ dotnet nuget push artifacts/package/release/Yoyo.Elevator.Core.<version>.nupkg -
 dotnet nuget push artifacts/package/release/Yoyo.Elevator.Templates.<version>.nupkg --source https://api.nuget.org/v3/index.json --api-key <key>
 ```
 
-If a push fails partway, rerun the pipeline: it skips a package nuget.org already has.
+If a push fails partway, rerun the Release workflow: it skips a package nuget.org already has.
 
 Published versions are **permanent**. nuget.org never deletes a version: a mistake can only be **unlisted** (hidden from search, but still installable by its exact version), and fixed by publishing the next version.
 

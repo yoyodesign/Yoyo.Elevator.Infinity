@@ -1,0 +1,39 @@
+# Builds and tests every pull request and every push to main. Publishing is release.yml.
+
+name: Build and test
+
+on:
+  pull_request:
+  push:
+    branches: [main]
+
+permissions:
+  contents: read
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+
+      - uses: actions/setup-dotnet@v6
+        with:
+          global-json-file: global.json
+
+      # The Core and template UI builds run npm.
+      - uses: actions/setup-node@v7
+        with:
+          node-version: 24
+          cache: npm
+          cache-dependency-path: |
+            src/Yoyo.Elevator.Core/Client/package-lock.json
+            template/content/src/ElevatorSite.UI/package-lock.json
+
+      - uses: actions/cache@v6
+        with:
+          path: ~/.nuget/packages
+          key: nuget-${{ hashFiles('**/Directory.Packages.props', '**/*.csproj') }}
+          restore-keys: nuget-
+
+      - run: dotnet build Yoyo.Elevator.slnx -c Release
+      - run: dotnet test Yoyo.Elevator.slnx -c Release --no-build
