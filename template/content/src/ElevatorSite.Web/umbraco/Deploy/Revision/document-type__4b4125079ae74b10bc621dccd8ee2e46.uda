@@ -2,7 +2,6 @@
   "Name": "Tag Folder",
   "Alias": "tagFolder",
   "AllowedTemplates": [],
-  "HistoryCleanup": {},
   "Icon": "icon-tags",
   "Thumbnail": "folder.png",
   "Description": "Holds Tags, and Tag Folders to group them, such as Article tags.",
@@ -32,5 +31,5 @@
     }
   ],
   "__type": "Umbraco.Deploy.Infrastructure,Umbraco.Deploy.Infrastructure.Artifacts.ContentType.DocumentTypeArtifact",
-  "__version": "17.4.0"
+  "__version": "17.5.0"
 }

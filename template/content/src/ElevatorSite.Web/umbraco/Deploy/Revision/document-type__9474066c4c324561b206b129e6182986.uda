@@ -2,7 +2,6 @@
   "Name": "Page Heading",
   "Alias": "pageHeadingComponent",
   "AllowedTemplates": [],
-  "HistoryCleanup": {},
   "Icon": "icon-navigation-top color-black",
   "Thumbnail": "folder.png",
   "Description": "Displays the page\u0027s heading. Left blank, it shows the page name.",
@@ -45,5 +44,5 @@
     }
   ],
   "__type": "Umbraco.Deploy.Infrastructure,Umbraco.Deploy.Infrastructure.Artifacts.ContentType.DocumentTypeArtifact",
-  "__version": "17.4.0"
+  "__version": "17.5.0"
 }

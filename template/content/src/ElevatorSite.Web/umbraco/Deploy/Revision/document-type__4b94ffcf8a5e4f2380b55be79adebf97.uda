@@ -2,7 +2,6 @@
   "Name": "Footer Link Group",
   "Alias": "footerLinkGroup",
   "AllowedTemplates": [],
-  "HistoryCleanup": {},
   "Icon": "icon-link",
   "Thumbnail": "folder.png",
   "Description": "A group of links in the footer, under a heading, which can be a link itself.",
@@ -73,5 +72,5 @@
     }
   ],
   "__type": "Umbraco.Deploy.Infrastructure,Umbraco.Deploy.Infrastructure.Artifacts.ContentType.DocumentTypeArtifact",
-  "__version": "17.4.0"
+  "__version": "17.5.0"
 }

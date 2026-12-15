@@ -5,7 +5,6 @@
   "AllowedTemplates": [
     "umb://template/eec76545eedb417b909bfee8f5ebbc45"
   ],
-  "HistoryCleanup": {},
   "Icon": "icon-alert",
   "Thumbnail": "folder.png",
   "Description": "A page shown when something goes wrong, such as the page not found page, picked in Settings. It\u0027s built from components like a Content Page, and is never shown to search engines.",
@@ -36,5 +35,5 @@
     }
   ],
   "__type": "Umbraco.Deploy.Infrastructure,Umbraco.Deploy.Infrastructure.Artifacts.ContentType.DocumentTypeArtifact",
-  "__version": "17.4.0"
+  "__version": "17.5.0"
 }

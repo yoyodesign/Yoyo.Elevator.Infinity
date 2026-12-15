@@ -2,7 +2,6 @@
   "Name": "Statistics Item",
   "Alias": "statisticsItem",
   "AllowedTemplates": [],
-  "HistoryCleanup": {},
   "Icon": "icon-chart color-black",
   "Thumbnail": "folder.png",
   "Description": "One statistic and what it counts.",
@@ -55,5 +54,5 @@
     }
   ],
   "__type": "Umbraco.Deploy.Infrastructure,Umbraco.Deploy.Infrastructure.Artifacts.ContentType.DocumentTypeArtifact",
-  "__version": "17.4.0"
+  "__version": "17.5.0"
 }

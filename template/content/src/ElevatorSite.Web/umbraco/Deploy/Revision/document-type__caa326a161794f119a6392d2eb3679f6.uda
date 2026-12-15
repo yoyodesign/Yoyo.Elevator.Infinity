@@ -2,7 +2,6 @@
   "Name": "Navigation Item",
   "Alias": "navigationItem",
   "AllowedTemplates": [],
-  "HistoryCleanup": {},
   "Icon": "icon-navigation",
   "Thumbnail": "folder.png",
   "Description": "An item in the main navigation: a link, and optionally a panel that opens beside it, with links, text, a link below the text and a promoted page.",
@@ -97,5 +96,5 @@
     }
   ],
   "__type": "Umbraco.Deploy.Infrastructure,Umbraco.Deploy.Infrastructure.Artifacts.ContentType.DocumentTypeArtifact",
-  "__version": "17.4.0"
+  "__version": "17.5.0"
 }

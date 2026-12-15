@@ -2,7 +2,6 @@
   "Name": "Text",
   "Alias": "textComponent",
   "AllowedTemplates": [],
-  "HistoryCleanup": {},
   "Icon": "icon-font color-black",
   "Thumbnail": "folder.png",
   "Description": "Shows rich text: headings, paragraphs, bold, italic, lists and links.",
@@ -46,5 +45,5 @@
     }
   ],
   "__type": "Umbraco.Deploy.Infrastructure,Umbraco.Deploy.Infrastructure.Artifacts.ContentType.DocumentTypeArtifact",
-  "__version": "17.4.0"
+  "__version": "17.5.0"
 }

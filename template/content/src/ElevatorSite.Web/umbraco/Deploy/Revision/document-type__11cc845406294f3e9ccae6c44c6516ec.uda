@@ -2,7 +2,6 @@
   "Name": "Gallery",
   "Alias": "galleryComponent",
   "AllowedTemplates": [],
-  "HistoryCleanup": {},
   "Icon": "icon-pictures-alt-2 color-black",
   "Thumbnail": "folder.png",
   "Description": "Images to step through one at a time, each with its credit, with optional text above.",
@@ -59,5 +58,5 @@
     }
   ],
   "__type": "Umbraco.Deploy.Infrastructure,Umbraco.Deploy.Infrastructure.Artifacts.ContentType.DocumentTypeArtifact",
-  "__version": "17.4.0"
+  "__version": "17.5.0"
 }

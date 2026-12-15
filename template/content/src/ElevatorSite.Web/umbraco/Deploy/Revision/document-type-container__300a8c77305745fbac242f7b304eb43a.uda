@@ -4,5 +4,5 @@
   "Udi": "umb://document-type-container/300a8c77305745fbac242f7b304eb43a",
   "Dependencies": [],
   "__type": "Umbraco.Deploy.Infrastructure,Umbraco.Deploy.Infrastructure.Artifacts.ContainerArtifact",
-  "__version": "17.4.0"
+  "__version": "17.5.0"
 }

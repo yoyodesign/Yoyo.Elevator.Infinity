@@ -2,7 +2,6 @@
   "Name": "Form",
   "Alias": "formComponent",
   "AllowedTemplates": [],
-  "HistoryCleanup": {},
   "Icon": "icon-checkbox color-black",
   "Thumbnail": "folder.png",
   "Description": "Shows a form from Umbraco Forms.",
@@ -44,5 +43,5 @@
     }
   ],
   "__type": "Umbraco.Deploy.Infrastructure,Umbraco.Deploy.Infrastructure.Artifacts.ContentType.DocumentTypeArtifact",
-  "__version": "17.4.0"
+  "__version": "17.5.0"
 }

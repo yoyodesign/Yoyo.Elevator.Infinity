@@ -5,7 +5,6 @@
   "AllowedTemplates": [
     "umb://template/9e8d9f7426254693b56e18aa86bb3c8e"
   ],
-  "HistoryCleanup": {},
   "Icon": "icon-search",
   "Thumbnail": "folder.png",
   "Description": "The page that searches the site: a search box, then the pages that match, a page at a time. It\u0027s built from components like a Content Page, and is never shown to search engines or in its own results.",
@@ -68,5 +67,5 @@
     }
   ],
   "__type": "Umbraco.Deploy.Infrastructure,Umbraco.Deploy.Infrastructure.Artifacts.ContentType.DocumentTypeArtifact",
-  "__version": "17.4.0"
+  "__version": "17.5.0"
 }

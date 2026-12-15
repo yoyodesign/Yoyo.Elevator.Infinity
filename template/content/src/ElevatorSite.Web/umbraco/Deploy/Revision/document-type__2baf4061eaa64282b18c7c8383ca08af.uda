@@ -2,7 +2,6 @@
   "Name": "Article List",
   "Alias": "articleListComponent",
   "AllowedTemplates": [],
-  "HistoryCleanup": {},
   "Icon": "icon-thumbnail-list color-black",
   "Thumbnail": "folder.png",
   "Description": "Lists the newest Article Pages from one or more Article Listing Pages.",
@@ -92,5 +91,5 @@
     }
   ],
   "__type": "Umbraco.Deploy.Infrastructure,Umbraco.Deploy.Infrastructure.Artifacts.ContentType.DocumentTypeArtifact",
-  "__version": "17.4.0"
+  "__version": "17.5.0"
 }

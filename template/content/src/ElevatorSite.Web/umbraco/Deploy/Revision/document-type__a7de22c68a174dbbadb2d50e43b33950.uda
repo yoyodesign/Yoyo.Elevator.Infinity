@@ -5,7 +5,6 @@
   "AllowedTemplates": [
     "umb://template/dde96f5bd6bd486b870a56c416343f8c"
   ],
-  "HistoryCleanup": {},
   "Icon": "icon-article",
   "Thumbnail": "folder.png",
   "Description": "An article built from components. Article Pages sit under an Article Listing Page.",
@@ -113,5 +112,5 @@
     }
   ],
   "__type": "Umbraco.Deploy.Infrastructure,Umbraco.Deploy.Infrastructure.Artifacts.ContentType.DocumentTypeArtifact",
-  "__version": "17.4.0"
+  "__version": "17.5.0"
 }

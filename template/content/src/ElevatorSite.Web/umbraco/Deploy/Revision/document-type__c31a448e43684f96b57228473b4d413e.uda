@@ -2,7 +2,6 @@
   "Name": "Scripts Composition",
   "Alias": "scriptsComposition",
   "AllowedTemplates": [],
-  "HistoryCleanup": {},
   "Icon": "icon-script",
   "Thumbnail": "folder.png",
   "Description": "The Scripts tab: scripts added to the page, such as tracking or a cookie banner. Scripts on the home page set to apply to descendants are added to the whole site.",
@@ -45,5 +44,5 @@
     }
   ],
   "__type": "Umbraco.Deploy.Infrastructure,Umbraco.Deploy.Infrastructure.Artifacts.ContentType.DocumentTypeArtifact",
-  "__version": "17.4.0"
+  "__version": "17.5.0"
 }

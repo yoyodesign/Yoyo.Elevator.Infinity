@@ -2,7 +2,6 @@
   "Name": "Components Composition",
   "Alias": "componentsComposition",
   "AllowedTemplates": [],
-  "HistoryCleanup": {},
   "Icon": "icon-thumbnail-list color-black",
   "Thumbnail": "folder.png",
   "Description": "Adds the Components Block List, for pages that are built from components.",
@@ -43,5 +42,5 @@
     }
   ],
   "__type": "Umbraco.Deploy.Infrastructure,Umbraco.Deploy.Infrastructure.Artifacts.ContentType.DocumentTypeArtifact",
-  "__version": "17.4.0"
+  "__version": "17.5.0"
 }

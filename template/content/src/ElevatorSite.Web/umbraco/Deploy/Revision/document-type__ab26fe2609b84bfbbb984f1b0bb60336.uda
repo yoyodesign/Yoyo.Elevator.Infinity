@@ -5,7 +5,6 @@
   "AllowedTemplates": [
     "umb://template/c39d60e9f48848d9a9aaf81c18eca08b"
   ],
-  "HistoryCleanup": {},
   "Icon": "icon-thumbnail-list",
   "Thumbnail": "folder.png",
   "Description": "Holds Article Pages, which are shown as a list view in the backoffice. Add an Article List component to list them on the page: with no listings picked, it lists the page\u0027s own articles.",
@@ -62,5 +61,5 @@
     }
   ],
   "__type": "Umbraco.Deploy.Infrastructure,Umbraco.Deploy.Infrastructure.Artifacts.ContentType.DocumentTypeArtifact",
-  "__version": "17.4.0"
+  "__version": "17.5.0"
 }

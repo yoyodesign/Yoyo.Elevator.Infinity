@@ -2,7 +2,6 @@
   "Name": "Embed",
   "Alias": "embedComponent",
   "AllowedTemplates": [],
-  "HistoryCleanup": {},
   "Icon": "icon-code color-black",
   "Thumbnail": "folder.png",
   "Description": "Embeds code, such as a video, map or widget, directly in a page.",
@@ -58,5 +57,5 @@
     }
   ],
   "__type": "Umbraco.Deploy.Infrastructure,Umbraco.Deploy.Infrastructure.Artifacts.ContentType.DocumentTypeArtifact",
-  "__version": "17.4.0"
+  "__version": "17.5.0"
 }

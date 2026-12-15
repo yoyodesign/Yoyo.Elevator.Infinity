@@ -2,7 +2,6 @@
   "Name": "Quote",
   "Alias": "quoteComponent",
   "AllowedTemplates": [],
-  "HistoryCleanup": {},
   "Icon": "icon-quote color-black",
   "Thumbnail": "folder.png",
   "Description": "A quote, with who said it.",
@@ -69,5 +68,5 @@
     }
   ],
   "__type": "Umbraco.Deploy.Infrastructure,Umbraco.Deploy.Infrastructure.Artifacts.ContentType.DocumentTypeArtifact",
-  "__version": "17.4.0"
+  "__version": "17.5.0"
 }

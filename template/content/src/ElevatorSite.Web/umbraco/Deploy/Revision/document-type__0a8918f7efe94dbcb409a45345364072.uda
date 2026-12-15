@@ -2,7 +2,6 @@
   "Name": "Settings",
   "Alias": "settings",
   "AllowedTemplates": [],
-  "HistoryCleanup": {},
   "Icon": "icon-settings",
   "Thumbnail": "folder.png",
   "Description": "The site\u0027s own settings, such as its name, read by every page. One sits under each Home, and it has no page of its own.",
@@ -251,5 +250,5 @@
     }
   ],
   "__type": "Umbraco.Deploy.Infrastructure,Umbraco.Deploy.Infrastructure.Artifacts.ContentType.DocumentTypeArtifact",
-  "__version": "17.4.0"
+  "__version": "17.5.0"
 }

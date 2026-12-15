@@ -2,7 +2,6 @@
   "Name": "Script",
   "Alias": "script",
   "AllowedTemplates": [],
-  "HistoryCleanup": {},
   "Icon": "icon-script",
   "Thumbnail": "folder.png",
   "Description": "A script, or any HTML, added to the page, such as a Google Tag Manager container or a cookie banner. Used in the Scripts tab.",
@@ -81,5 +80,5 @@
     }
   ],
   "__type": "Umbraco.Deploy.Infrastructure,Umbraco.Deploy.Infrastructure.Artifacts.ContentType.DocumentTypeArtifact",
-  "__version": "17.4.0"
+  "__version": "17.5.0"
 }

@@ -2,7 +2,6 @@
   "Name": "Hero",
   "Alias": "heroComponent",
   "AllowedTemplates": [],
-  "HistoryCleanup": {},
   "Icon": "icon-award color-black",
   "Thumbnail": "folder.png",
   "Description": "Shows a key message and links over a background image or video, typically at the top of a landing page.",
@@ -73,5 +72,5 @@
     }
   ],
   "__type": "Umbraco.Deploy.Infrastructure,Umbraco.Deploy.Infrastructure.Artifacts.ContentType.DocumentTypeArtifact",
-  "__version": "17.4.0"
+  "__version": "17.5.0"
 }

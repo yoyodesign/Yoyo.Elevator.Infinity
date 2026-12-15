@@ -2,7 +2,6 @@
   "Name": "Person",
   "Alias": "person",
   "AllowedTemplates": [],
-  "HistoryCleanup": {},
   "Icon": "icon-user",
   "Thumbnail": "folder.png",
   "Description": "A person, such as an article author. People sit in a People Folder under Shared.",
@@ -21,5 +20,5 @@
     }
   ],
   "__type": "Umbraco.Deploy.Infrastructure,Umbraco.Deploy.Infrastructure.Artifacts.ContentType.DocumentTypeArtifact",
-  "__version": "17.4.0"
+  "__version": "17.5.0"
 }

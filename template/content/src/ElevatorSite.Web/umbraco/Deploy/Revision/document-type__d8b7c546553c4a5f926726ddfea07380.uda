@@ -2,7 +2,6 @@
   "Name": "Listing Composition",
   "Alias": "listingComposition",
   "AllowedTemplates": [],
-  "HistoryCleanup": {},
   "Icon": "icon-thumbnails-small",
   "Thumbnail": "folder.png",
   "Description": "The Listing tab: how the page appears in lists of pages elsewhere on the site, such as cards. It also fills in the SEO tab\u0027s description and sharing image when they\u0027re empty.",
@@ -72,5 +71,5 @@
     }
   ],
   "__type": "Umbraco.Deploy.Infrastructure,Umbraco.Deploy.Infrastructure.Artifacts.ContentType.DocumentTypeArtifact",
-  "__version": "17.4.0"
+  "__version": "17.5.0"
 }

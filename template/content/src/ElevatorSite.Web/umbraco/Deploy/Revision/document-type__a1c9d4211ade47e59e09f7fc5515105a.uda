@@ -2,7 +2,6 @@
   "Name": "Cards",
   "Alias": "cardsComponent",
   "AllowedTemplates": [],
-  "HistoryCleanup": {},
   "Icon": "icon-thumbnails-small color-black",
   "Thumbnail": "folder.png",
   "Description": "Cards linking to the pages picked, each with its listing image, heading and summary.",
@@ -59,5 +58,5 @@
     }
   ],
   "__type": "Umbraco.Deploy.Infrastructure,Umbraco.Deploy.Infrastructure.Artifacts.ContentType.DocumentTypeArtifact",
-  "__version": "17.4.0"
+  "__version": "17.5.0"
 }

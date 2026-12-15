@@ -2,7 +2,6 @@
   "Name": "Tag",
   "Alias": "tag",
   "AllowedTemplates": [],
-  "HistoryCleanup": {},
   "Icon": "icon-tag",
   "Thumbnail": "folder.png",
   "Description": "A tag for content, such as an article tag. Tags sit in a Tag Folder under Shared.",
@@ -22,5 +21,5 @@
     }
   ],
   "__type": "Umbraco.Deploy.Infrastructure,Umbraco.Deploy.Infrastructure.Artifacts.ContentType.DocumentTypeArtifact",
-  "__version": "17.4.0"
+  "__version": "17.5.0"
 }

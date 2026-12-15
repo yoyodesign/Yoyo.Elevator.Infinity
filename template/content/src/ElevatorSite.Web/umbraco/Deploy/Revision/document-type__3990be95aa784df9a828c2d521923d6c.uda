@@ -2,7 +2,6 @@
   "Name": "SEO Composition",
   "Alias": "seoComposition",
   "AllowedTemplates": [],
-  "HistoryCleanup": {},
   "Icon": "icon-search",
   "Thumbnail": "folder.png",
   "Description": "The SEO tab: how a page appears in search results and when it\u0027s shared. Every field falls back to something sensible when it\u0027s left empty.",
@@ -149,5 +148,5 @@
     }
   ],
   "__type": "Umbraco.Deploy.Infrastructure,Umbraco.Deploy.Infrastructure.Artifacts.ContentType.DocumentTypeArtifact",
-  "__version": "17.4.0"
+  "__version": "17.5.0"
 }

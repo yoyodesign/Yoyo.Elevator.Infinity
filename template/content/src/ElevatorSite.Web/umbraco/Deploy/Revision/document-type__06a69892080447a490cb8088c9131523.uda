@@ -2,7 +2,6 @@
   "Name": "People Folder",
   "Alias": "peopleFolder",
   "AllowedTemplates": [],
-  "HistoryCleanup": {},
   "Icon": "icon-users",
   "Thumbnail": "folder.png",
   "Description": "Holds People.",
@@ -27,5 +26,5 @@
     }
   ],
   "__type": "Umbraco.Deploy.Infrastructure,Umbraco.Deploy.Infrastructure.Artifacts.ContentType.DocumentTypeArtifact",
-  "__version": "17.4.0"
+  "__version": "17.5.0"
 }
