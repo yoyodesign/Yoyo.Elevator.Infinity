@@ -1,6 +1,6 @@
-# Builds and tests every pull request and every push to main. Publishing is release.yml.
+# Builds, tests and packs every pull request and every push to main. Publishing is release.yml, from a v<version> tag.
 
-name: Build and test
+name: CI
 
 on:
   pull_request:
@@ -12,6 +12,7 @@ permissions:
 
 jobs:
   build:
+    name: Build and test
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v7
@@ -35,5 +36,14 @@ jobs:
           key: nuget-${{ hashFiles('**/Directory.Packages.props', '**/*.csproj') }}
           restore-keys: nuget-
 
-      - run: dotnet build Yoyo.Elevator.slnx -c Release
-      - run: dotnet test Yoyo.Elevator.slnx -c Release --no-build
+      - name: Build
+        run: dotnet build Yoyo.Elevator.slnx -c Release
+
+      - name: Test
+        run: dotnet test Yoyo.Elevator.slnx -c Release --no-build
+
+      # So a packing problem fails here, not at release time.
+      - name: Pack
+        run: |
+          dotnet pack src/Yoyo.Elevator.Core -c Release --no-build
+          dotnet pack template -c Release --no-build

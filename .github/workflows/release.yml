@@ -1,5 +1,5 @@
-# Publishes Yoyo.Elevator.Core and Yoyo.Elevator.Templates together from a v<version> tag. The version must be the
-# <Version> in Directory.Build.props and the template's Yoyo.Elevator.Core version. Publishing uses nuget.org's
+# Publishes Yoyo.Elevator.Core and Yoyo.Elevator.Templates together from a v<version> tag on main. The version must be
+# the <Version> in Directory.Build.props and the template's Yoyo.Elevator.Core version. Publishing uses nuget.org's
 # Trusted Publishing: nuget.org's policy names this file, release.yml, and the nuget environment, whose NUGET_USER
 # secret is the nuget.org profile name that made the policy. See "Publishing a new version" in the README.
 
@@ -9,24 +9,37 @@ on:
   push:
     tags: ['v*']
 
+permissions:
+  contents: read
+
 jobs:
   release:
+    name: Publish Elevator
     runs-on: ubuntu-latest
+    # nuget.org's Trusted Publishing policy only accepts runs in this environment.
     environment: nuget
     permissions:
-      contents: read
+      contents: write # Creates the GitHub release.
       id-token: write # Trusted Publishing: GitHub's token for this run is exchanged for a short-lived nuget.org key.
     steps:
       - uses: actions/checkout@v7
+        with:
+          fetch-depth: 0 # Full history, to check the tagged commit is on main.
 
+      # The major version is the Umbraco major, so v17.x.y must build against Umbraco 17.
       - name: Check the version
         run: |
           VERSION="${GITHUB_REF_NAME#v}"
           echo "VERSION=$VERSION" >> "$GITHUB_ENV"
           grep -q "<Version>$VERSION</Version>" Directory.Build.props \
-            || { echo "The tag is $VERSION, but Directory.Build.props has another <Version>."; exit 1; }
+            || { echo "::error::The tag is $GITHUB_REF_NAME, but Directory.Build.props has another <Version>."; exit 1; }
           grep -q "Include=\"Yoyo.Elevator.Core\" Version=\"$VERSION\"" template/content/Directory.Packages.props \
-            || { echo "The tag is $VERSION, but the template names another Yoyo.Elevator.Core version."; exit 1; }
+            || { echo "::error::The tag is $GITHUB_REF_NAME, but the template names another Yoyo.Elevator.Core version."; exit 1; }
+          RANGE=$(grep -oP 'Include="Umbraco.Cms.Web.Website" Version="\K[^"]+' Directory.Packages.props)
+          [[ "${VERSION%%.*}" == $(grep -oP '^\[\K[0-9]+' <<< "$RANGE") ]] \
+            || { echo "::error::The tag is $GITHUB_REF_NAME, but Core builds against Umbraco $RANGE."; exit 1; }
+          git merge-base --is-ancestor "$GITHUB_SHA" origin/main \
+            || { echo "::error::The tag is $GITHUB_REF_NAME, but the commit isn't on main. Merge it, then tag it there."; exit 1; }
 
       - uses: actions/setup-dotnet@v6
         with:
@@ -37,10 +50,16 @@ jobs:
         with:
           node-version: 24
 
-      - run: dotnet build Yoyo.Elevator.slnx -c Release
-      - run: dotnet test Yoyo.Elevator.slnx -c Release --no-build
-      - run: dotnet pack src/Yoyo.Elevator.Core -c Release
-      - run: dotnet pack template -c Release
+      - name: Build
+        run: dotnet build Yoyo.Elevator.slnx -c Release
+
+      - name: Test
+        run: dotnet test Yoyo.Elevator.slnx -c Release --no-build
+
+      - name: Pack
+        run: |
+          dotnet pack src/Yoyo.Elevator.Core -c Release --no-build
+          dotnet pack template -c Release --no-build
 
       - name: Build a site from the new template with the new Core
         run: |
@@ -51,14 +70,26 @@ jobs:
           dotnet nuget add source "$PACKAGES" -n release --configfile "$SITE/nuget.config"
           (cd "$SITE" && dotnet build -c Release)
 
-      - uses: NuGet/login@v1
+      - name: NuGet login
         id: login
+        uses: NuGet/login@v1
         with:
           user: ${{ secrets.NUGET_USER }}
 
+      # Pushes Core's .snupkg next to it as well. Skips a version nuget.org already has, so a failed run can be rerun.
       - name: Push to nuget.org
         run: |
           for PACKAGE in Yoyo.Elevator.Core Yoyo.Elevator.Templates; do
             dotnet nuget push "artifacts/package/release/$PACKAGE.$VERSION.nupkg" \
               --source https://api.nuget.org/v3/index.json --api-key "${{ steps.login.outputs.NUGET_API_KEY }}" --skip-duplicate
           done
+
+      # Last, so a release on GitHub means the packages are on nuget.org. A preview version is a prerelease.
+      - name: Create the GitHub release
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          PRERELEASE=""
+          if [[ "$VERSION" == *-* ]]; then PRERELEASE="--prerelease"; fi
+          gh release create "$GITHUB_REF_NAME" artifacts/package/release/Yoyo.Elevator.*.$VERSION.*nupkg \
+            --title "$GITHUB_REF_NAME" --generate-notes --verify-tag $PRERELEASE
