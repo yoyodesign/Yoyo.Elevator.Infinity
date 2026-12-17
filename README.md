@@ -83,6 +83,27 @@ From 17.0.0: a patch for fixes and a minor version for new features. A breaking 
 
 GitHub Actions publishes from a **tag** (`.github/workflows/release.yml`). It also builds, tests and packs every pull request and every push to `main` (`.github/workflows/ci.yml`).
 
+#### With Claude Code
+
+The repo has a `/release` skill for [Claude Code](https://claude.com/claude-code) (`.claude/skills/release/SKILL.md`) that runs the steps below for you. From `main`, with a clean working tree, type:
+
+```text
+/release 17.0.0-preview.5
+```
+
+Leave out the version and Claude proposes one from the commits since the last tag (see [Versions](#versions)) and asks you to confirm it. The skill:
+
+1. Checks that you're on an up-to-date `main` with no uncommitted changes, and that there are commits since the last tag.
+2. Checks the starter content in `template/content` for email addresses other than `development@yoyodesign.com`, since the packages are public.
+3. Bumps the version in `Directory.Build.props`, `template/content/Directory.Packages.props` and, for a preview, the install example in this README, then builds and tests in Release.
+4. Shows the diff and draft release notes, and asks before committing `build: release <version>`.
+5. Asks you to approve publishing by name, then tags the commit and pushes `main` and the tag together.
+6. Links you to the Release workflow run. Paste the release notes into the GitHub release when it finishes.
+
+Claude only runs the skill when you type `/release`: it never starts a release by itself. If anything fails, it stops and reports rather than fixing code. The skill follows this section, so update both together.
+
+#### Step by step
+
 1. Bump `<Version>` in `Directory.Build.props` and the Yoyo.Elevator.Core version in `template/content/Directory.Packages.props` to the same version (see [Versions](#versions)). Commit it and merge it to `main`.
 2. Tag that commit and push the tag:
 
