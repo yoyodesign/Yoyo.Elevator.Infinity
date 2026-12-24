@@ -144,7 +144,7 @@ dotnet new install Yoyo.Elevator.Templates   # once per machine
 dotnet new elevator -n Acme                  # creates ./Acme
 ```
 
-While Elevator is in preview, name the version to install, such as `dotnet new install Yoyo.Elevator.Templates@17.0.0-preview.4`: NuGet only picks a preview when it's asked for one. Likewise, updating Yoyo.Elevator.Core in a site means including prereleases.
+While Elevator is in preview, name the version to install, such as `dotnet new install Yoyo.Elevator.Templates@17.0.0-preview.5`: NuGet only picks a preview when it's asked for one. Likewise, updating Yoyo.Elevator.Core in a site means including prereleases.
 
 To update the template later:
 
