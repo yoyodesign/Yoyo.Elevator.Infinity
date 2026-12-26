@@ -8,8 +8,14 @@ namespace Yoyo.Elevator.PropertyEditors;
 /// Turns a stored Elevator Video URL into the <see cref="Video"/> it links to, or null when nothing is stored or no
 /// provider knows it (e.g. one was removed). Umbraco finds converters automatically, so this needs no registering.
 /// </summary>
-public sealed class VideoUrlPropertyValueConverter(IVideoParser videoParser) : PropertyValueConverterBase
+/// <remarks>
+/// Umbraco creates every converter before it renders any page, whether or not the site uses it, so the parser is
+/// optional: a site can disable <see cref="VideoComposer"/>, and then no link is a video.
+/// </remarks>
+public sealed class VideoUrlPropertyValueConverter(IVideoParser? videoParser = null) : PropertyValueConverterBase
 {
+	private readonly IVideoParser _videoParser = videoParser ?? new VideoParser([]);
+
 	public override bool IsConverter(IPublishedPropertyType propertyType) =>
 		propertyType.EditorAlias == VideoUrlPropertyEditor.EditorAlias;
 
@@ -18,12 +24,12 @@ public sealed class VideoUrlPropertyValueConverter(IVideoParser videoParser) : P
 	public override PropertyCacheLevel GetPropertyCacheLevel(IPublishedPropertyType propertyType) => PropertyCacheLevel.Element;
 
 	public override object? ConvertSourceToIntermediate(IPublishedElement owner, IPublishedPropertyType propertyType, object? source, bool preview) =>
-		videoParser.Parse(source as string);
+		_videoParser.Parse(source as string);
 
 	public override object? ConvertIntermediateToObject(IPublishedElement owner, IPublishedPropertyType propertyType, PropertyCacheLevel referenceCacheLevel, object? inter, bool preview) =>
 		inter;
 
 	/// <summary>A link only counts as a value when it's to a video.</summary>
 	public override bool? IsValue(object? value, PropertyValueLevel level) =>
-		level == PropertyValueLevel.Source ? videoParser.Parse(value as string) is not null : value is Video;
+		level == PropertyValueLevel.Source ? _videoParser.Parse(value as string) is not null : value is Video;
 }

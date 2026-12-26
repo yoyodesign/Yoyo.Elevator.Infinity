@@ -27,12 +27,15 @@ public sealed class VideoUrlPropertyEditor : DataEditor
 		DataValueEditorFactory.Create<VideoUrlValueEditor>(Attribute!);
 }
 
-/// <summary>Validates the link with <see cref="IVideoParser"/>.</summary>
+/// <summary>
+/// Validates the link with <see cref="IVideoParser"/>. Umbraco creates this whether or not the site uses the editor, so
+/// the parser is optional: a site can disable <see cref="VideoComposer"/>, and then no link is valid.
+/// </summary>
 public sealed class VideoUrlValueEditor : DataValueEditor
 {
-	public VideoUrlValueEditor(IShortStringHelper shortStringHelper, IJsonSerializer jsonSerializer, IIOHelper ioHelper, DataEditorAttribute attribute, IVideoParser videoParser)
+	public VideoUrlValueEditor(IShortStringHelper shortStringHelper, IJsonSerializer jsonSerializer, IIOHelper ioHelper, DataEditorAttribute attribute, IVideoParser? videoParser = null)
 		: base(shortStringHelper, jsonSerializer, ioHelper, attribute) =>
-		Validators.Add(new VideoUrlValidator(videoParser));
+		Validators.Add(new VideoUrlValidator(videoParser ?? new VideoParser([])));
 
 	private sealed class VideoUrlValidator(IVideoParser videoParser) : IValueValidator
 	{
