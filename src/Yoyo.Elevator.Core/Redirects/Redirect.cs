@@ -10,8 +10,8 @@ public sealed record Redirect
 
 	/// <summary>
 	/// The site-relative path, e.g. <c>/old-page</c>, matched without case and with or without a trailing slash, on every
-	/// site. With <see cref="IsRegex"/>, a regular expression the path (without its trailing slash) is matched against,
-	/// e.g. <c>^/old-news/(.*)$</c>.
+	/// site, encoded or not (<c>/caf%C3%A9</c> or <c>/café</c>). With <see cref="IsRegex"/>, a regular expression the path
+	/// (without its trailing slash) is matched against, e.g. <c>^/old-news/(.*)$</c>.
 	/// </summary>
 	public required string OriginalUrl { get; init; }
 

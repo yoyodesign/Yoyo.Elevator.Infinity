@@ -38,10 +38,15 @@ internal sealed class RedirectTable
 		}
 	}
 
-	/// <summary>The first redirect for the request's path and query string (with or without its <c>?</c>), or null.</summary>
+	/// <summary>
+	/// The first redirect for the request's path, encoded as it is in the URL, and query string (with or without its
+	/// <c>?</c>), or null. A regular expression can match the path as it is, which keeps its groups encoded for the target's
+	/// URL, or decoded, so it can be written either way.
+	/// </summary>
 	public RedirectMatch? Find(string path, string? query)
 	{
-		path = NormalizePath(path);
+		var encoded = NormalizePath(path);
+		path = NormalizePath(Uri.UnescapeDataString(path));
 		query = query?.TrimStart('?') ?? "";
 
 		if (withQuery.TryGetValue($"{path}?{query}", out var redirect) || withoutQuery.TryGetValue(path, out redirect))
@@ -53,7 +58,13 @@ internal sealed class RedirectTable
 		{
 			try
 			{
-				var match = pattern.Match(candidate.MatchQueryString && query.Length > 0 ? $"{path}?{query}" : path);
+				var suffix = candidate.MatchQueryString && query.Length > 0 ? $"?{query}" : "";
+				var match = pattern.Match(encoded + suffix);
+				if (!match.Success && path != encoded)
+				{
+					match = pattern.Match(path + suffix);
+				}
+
 				if (match.Success)
 				{
 					return new(candidate, candidate.TargetUrl is { } url ? match.Result(url) : null);
