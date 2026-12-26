@@ -38,6 +38,10 @@ public class ElevatorRichTextTagHelperTests
 		output.Attributes["id"].Value.ShouldBe("intro");
 	}
 
+	[Fact]
+	public void Process_OnlyAnImage_RendersIt() =>
+		Render("<p><img src=\"/media/a.jpg\" alt=\"A\"></p>").Content.GetContent().ShouldBe("<p><img src=\"/media/a.jpg\" alt=\"A\"></p>");
+
 	[Theory]
 	[InlineData(null)]
 	[InlineData("")]

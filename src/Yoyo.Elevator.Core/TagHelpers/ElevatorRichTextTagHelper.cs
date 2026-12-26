@@ -7,7 +7,7 @@ namespace Yoyo.Elevator.TagHelpers;
 /// <summary>
 /// Renders rich text as the editor wrote it, in a <c>&lt;div class="rich-text"&gt;</c> to style it by. Any other
 /// attributes (id, data-*) are passed through, and a class is added after <c>rich-text</c>. Renders nothing when the
-/// text is empty, including when it has tags but no text.
+/// text is empty, including when it has tags but no text, image, video, audio or iframe.
 /// </summary>
 /// <example>
 /// <code>&lt;elevator-rich-text value="@Model.Text" class="max-w-prose" /&gt;</code>

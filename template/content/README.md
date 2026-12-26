@@ -103,14 +103,14 @@ Elevator's tag helpers are available in every view (registered in `Views/_ViewIm
 @* <a href="…"><svg role="img" aria-label="LinkedIn" class="size-6"><use href="/assets/social.svg#linkedin"></use></svg></a> *@
 ```
 
-**`<elevator-rich-text>`** renders a Rich Text Editor property as the editor wrote it, in a `<div class="rich-text">` to style it by. Other attributes are passed through, a `class` is added after `rich-text`, and nothing is rendered when the text is empty, including when it has tags but no words (`<p></p>`):
+**`<elevator-rich-text>`** renders a Rich Text Editor property as the editor wrote it, in a `<div class="rich-text">` to style it by. Other attributes are passed through, a `class` is added after `rich-text`, and nothing is rendered when the text is empty, including when it has tags but no words, image, video, audio or iframe (`<p></p>`):
 
 ```cshtml
 <elevator-rich-text value="@Model.Text" class="max-w-prose" />
 @* <div class="rich-text max-w-prose"><h2>About us</h2><p>…</p></div> *@
 ```
 
-To check for rich text yourself, use `IsEmpty()` and `IsNotEmpty()`, which work on the property the same way (`@if (Model.Content.Text.IsNotEmpty())`) and treat `<p></p>` and `<p>&nbsp;</p>` as empty. Wrap `<elevator-rich-text>` in that check when other markup around it, such as `<elevator-component>`, should disappear too.
+To check for rich text yourself, use `IsEmpty()` and `IsNotEmpty()`, which work on the property the same way (`@if (Model.Content.Text.IsNotEmpty())`) and treat `<p></p>` and `<p>&nbsp;</p>` as empty, but not an image without any text. Wrap `<elevator-rich-text>` in that check when other markup around it, such as `<elevator-component>`, should disappear too.
 
 **`<elevator-link>`** renders one of a Multi URL Picker's links (Umbraco's `Link`) as an `<a>` with its URL and target. The link's name is its text, unless the tag has content of its own. A link that opens in a new tab gets `rel="noopener noreferrer"`, unless you give a `rel`. Other attributes are passed through, and nothing is rendered when the link has no URL, such as a page that has since been unpublished:
 
