@@ -3,6 +3,7 @@ using Umbraco.Cms.Core.Models.PublishedContent;
 using Umbraco.Cms.Core.Routing;
 using Umbraco.Extensions;
 using Yoyo.Elevator.Extensions;
+using Yoyo.Elevator.Sites;
 
 namespace Yoyo.Elevator.Schema;
 
@@ -10,16 +11,16 @@ namespace Yoyo.Elevator.Schema;
 /// Makes the home page's <c>WebSite</c>: the site's name and home page URL, so search engines can show the name in
 /// results, published by the site's <c>Organization</c>. Makes nothing for other pages.
 /// </summary>
-public sealed class WebSiteSchemaProvider(IPublishedUrlProvider urlProvider) : ISchemaProvider
+public sealed class WebSiteSchemaProvider(IPublishedUrlProvider urlProvider, SiteResolver sites) : ISchemaProvider
 {
 	public IEnumerable<SchemaItem> GetSchema(IPublishedContent content)
 	{
-		if (content.Key != content.Root().Key)
+		if (content.Key != sites.Home(content)?.Key || urlProvider.GetAbsoluteUrl(content) is not { } homeUrl)
 		{
 			return [];
 		}
 
-		return Create(content.GetSiteName(), urlProvider.GetUrl(content, UrlMode.Absolute)) is { } item ? [item] : [];
+		return Create(sites.SiteName(content), homeUrl) is { } item ? [item] : [];
 	}
 
 	/// <summary>The site, from its name and its home page's absolute URL.</summary>

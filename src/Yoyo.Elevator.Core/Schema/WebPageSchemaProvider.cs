@@ -8,6 +8,7 @@ using Umbraco.Extensions;
 using Yoyo.Elevator.Extensions;
 using Yoyo.Elevator.Search;
 using Yoyo.Elevator.Seo;
+using Yoyo.Elevator.Sites;
 
 namespace Yoyo.Elevator.Schema;
 
@@ -15,13 +16,14 @@ namespace Yoyo.Elevator.Schema;
 /// Makes every page's <c>WebPage</c>: its title, description and sharing image (images only, not SVGs), with the same
 /// fallbacks as its metadata (see <see cref="PageMetadataBuilder"/>), its URL, language and when it was last updated,
 /// part of the site's <c>WebSite</c>, published by its <c>Organization</c> and, below the home page, with its
-/// <c>BreadcrumbList</c>. A Search Page's is a <c>SearchResultsPage</c> and an <see cref="ICollectionPage"/>'s a
+/// <c>BreadcrumbList</c>, unless its home page has no URL. A Search Page's is a <c>SearchResultsPage</c> and an <see cref="ICollectionPage"/>'s a
 /// <c>CollectionPage</c>.
 /// </summary>
 public sealed class WebPageSchemaProvider(
 	PageMetadataBuilder metadataBuilder,
 	IHttpContextAccessor httpContextAccessor,
-	IPublishedUrlProvider urlProvider) : ISchemaProvider
+	IPublishedUrlProvider urlProvider,
+	SiteResolver sites) : ISchemaProvider
 {
 	public IEnumerable<SchemaItem> GetSchema(IPublishedContent content)
 	{
@@ -34,7 +36,7 @@ public sealed class WebPageSchemaProvider(
 		var image = metadata.SharingImage?.Content is { ContentType.Alias: Constants.Conventions.MediaTypes.Image } media
 			? urlProvider.GetMediaUrl(media, UrlMode.Absolute)
 			: null;
-		var root = content.Root();
+		var homeUrl = urlProvider.GetHomeUrl(sites, content);
 
 		return Create(
 			content switch
@@ -44,20 +46,20 @@ public sealed class WebPageSchemaProvider(
 				_ => "WebPage",
 			},
 			urlProvider.GetUrl(content, UrlMode.Absolute),
-			urlProvider.GetUrl(root, UrlMode.Absolute),
+			homeUrl,
 			metadata.Title,
 			metadata.Description,
 			CultureInfo.CurrentCulture.Name,
 			image,
 			content.UpdateDate,
-			hasBreadcrumbs: content.Key != root.Key) is { } item ? [item] : [];
+			hasBreadcrumbs: homeUrl is not null && content.Key != sites.Home(content)?.Key) is { } item ? [item] : [];
 	}
 
 	/// <summary>The page, with when it was updated as ISO 8601 in UTC.</summary>
 	internal static SchemaItem? Create(
 		string type,
 		string url,
-		string homeUrl,
+		string? homeUrl,
 		string name,
 		string? description,
 		string language,
@@ -73,8 +75,8 @@ public sealed class WebPageSchemaProvider(
 			["inLanguage"] = language,
 			["primaryImageOfPage"] = image is null ? null : new JsonObject { ["@type"] = "ImageObject", ["url"] = image },
 			["dateModified"] = modified.ToIsoUtc(),
-			["isPartOf"] = SchemaIds.Reference(SchemaIds.WebSite(homeUrl)),
-			["publisher"] = SchemaIds.Reference(SchemaIds.Organization(homeUrl)),
+			["isPartOf"] = homeUrl is null ? null : SchemaIds.Reference(SchemaIds.WebSite(homeUrl)),
+			["publisher"] = SchemaIds.OrganizationReference(homeUrl),
 			["breadcrumb"] = hasBreadcrumbs ? SchemaIds.Reference(SchemaIds.Breadcrumbs(url)) : null,
 		});
 }
