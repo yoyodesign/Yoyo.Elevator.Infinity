@@ -27,6 +27,7 @@ public class TrailingSlashComposerTests
 	[InlineData("/news", "/news/")]
 	[InlineData("/news/caching-for-content-managed-sites", "/news/caching-for-content-managed-sites/")]
 	[InlineData("/umbracos-history", "/umbracos-history/")]
+	[InlineData("/café/crème brûlée", "/caf%C3%A9/cr%C3%A8me%20br%C3%BBl%C3%A9e/")]
 	public void Page_WithoutTrailingSlash_IsRedirectedToIt(string path, string location)
 	{
 		var (status, actual) = Redirect(path);
