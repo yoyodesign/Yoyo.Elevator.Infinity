@@ -231,7 +231,7 @@ Every page type except the Error and Search Pages has two compositions, from the
 
 - **Content Page** (`contentPage`) is a page built from components. It can sit under the home page and under other Content Pages, to any depth.
 - **Article Listing Page** (`articleListingPage`), such as News, holds **Article Pages** (`articlePage`), which the backoffice shows as a list view. An Article Page has an **Article title** (its title wherever it's shown, or the page's name when empty, from `ArticlePage.Title`), a **Date** (shown to readers, and the order articles are listed in; an article saved without one gets today's, from `ArticleDateDefault` in `ElevatorSite.Core/Articles`), **Authors** and **Tags**. Its view starts with a fixed header showing all four, the title as the page's `h1`, so articles don't need a Page Heading component. The header's styles are in `src/ElevatorSite.UI/src/styles/article.css`: the date and authors in small print, and the tags as small grey pills, like a card's. The listing page shows its articles with an [Article List](#article-list) component.
-- **Settings** (`settings`), under Home, holds the site's own settings, such as its **Site name**, in tabs by feature. It has no page of its own. Read it from any page with `GetSettings()` (in `ElevatorSite.Core/Models/SettingsExtensions.cs`), which finds the first Settings under that page's Home, so each site in a multi-site install has its own: `Umbraco.AssignedContentItem.GetSettings()?.SiteName`.
+- **Settings** (`settings`), under Home, holds the site's own settings, such as its **Site name**, in tabs by feature. It has no page of its own. Read it from any page with `GetSettings()` (in `ElevatorSite.Core/Models/SettingsExtensions.cs`), which finds the first Settings under that page's Home, so each site in a multi-site install has its own: `Umbraco.AssignedContentItem.GetSettings()?.SiteName`. A site can have one for all its home pages instead (see [Home pages and settings](#home-pages-and-settings)).
 - **Error Page** (`errorPage`), under Home, is a page built from components, like a Content Page, shown when something goes wrong. It has no Listing or SEO tab: it always has `noindex` and is never in the sitemap. The **Not found page** on Settings' **Errors** tab (the **Error Page Picker** data type, which only picks Error Pages) is shown, with a 404 status, whenever nothing matches the requested URL, for the requested domain's site. Without one, Umbraco shows its own "Page Not Found". The **Error page** on the same tab is shown, with a 500 status, when a page fails, such as from a bug in one component. The failed request is handled again at `/__error`, and the address bar keeps the original URL. When there's no Error page, or it fails too, the static `wwwroot/errors/500.html` is shown instead, so keep that page self-contained. Error pages only apply outside Development, where ASP.NET Core shows the exception. All of this comes from Yoyo.Elevator.Core (see [Core features](#core-features)), which reads both pickers through `IErrorSettings`. The starter content's are "Page not found" and "Something went wrong".
 - **Search Page** (`searchPage`), under Home, is a page built from components, like a Content Page, with a search form and results below them (see [Search](#search)). It has an SEO tab but no Listing tab, and always has `noindex`. The starter content's is "Search", at `/search/`.
 - **Shared** (`sharedFolder`), at the root next to Home, holds content that's used across the site rather than shown as pages: **People** (a People Folder of `person`s, picked as authors) and **Tags** (Tag Folders of `tag`s, which can be nested to group them, such as Tags > Article tags). The Person Picker and Tag Picker data types only pick those types.
@@ -527,6 +527,7 @@ The model already has the interface's properties by name, so there's nothing to 
 | [Scripts](#scripts) | `IScript` (`ScriptName`, `ScriptCode`, `ScriptPosition`, `ApplyToDescendants`) | Script |
 | | `IScriptsPage` (`Scripts`) | `IScriptsComposition`, so every page type with the Scripts tab |
 | [Language picker](#layout-and-header) | None: override `LanguageLinks` to change it | |
+| [Home pages and settings](#home-pages-and-settings) | None: override `SiteResolver` to change them | |
 | [Search](#search) | `ISearchPage` (`PageSize`; never indexed or found), and `SearchOptions` for its filters | Search Page |
 
 A composition's interface (`ISeoComposition`) re-declares its properties, which "hides" the same ones on Core's interface. That's harmless, since both are the same property, so `.editorconfig` turns off that warning (CS0108) for the generated models.
@@ -535,6 +536,36 @@ To change a feature, from lightest to heaviest:
 
 - **Replace a part.** Compose after Core's composer and swap in your own class, e.g. `[ComposeAfter(typeof(ErrorsComposer))]` then `builder.SetContentLastChanceFinder<MyNotFoundFinder>()`.
 - **Turn a feature off.** Put `[Disable(typeof(ErrorsComposer))]` on one of this site's composers.
+
+### Home pages and settings
+
+Core's `SiteResolver` says which home page and settings a page belongs to: its root, and the first Settings under that. The error pages, page metadata, structured data, sitemap, search and language picker all ask it, and so do `GetHomePage()`, `GetSettings()` and `GetSiteName()` in views. A site built another way overrides it once, for all of them, such as one whose home pages share a Settings page at the root, with pages they share outside them:
+
+```csharp
+public class SharedSettingsResolver(IPublishedContentCache contentCache, IDocumentNavigationQueryService navigation, IUmbracoContextAccessor umbracoContextAccessor)
+	: SiteResolver(contentCache, navigation)
+{
+	/// <summary>A page outside the home pages belongs to the home page of the domain it's requested on.</summary>
+	public override IPublishedContent? Home(IPublishedContent page) =>
+		base.Home(page) is HomePage home ? home
+		: umbracoContextAccessor.TryGetUmbracoContext(out var context) && context.PublishedRequest?.Domain is { } domain ? Home(domain)
+		: Homes().FirstOrDefault();
+
+	/// <summary>The home pages, for requests without a domain.</summary>
+	public override IEnumerable<IPublishedContent> Homes() => base.Homes().OfType<HomePage>();
+
+	/// <summary>The Settings page at the root, for every home page.</summary>
+	public override T? Settings<T>(IPublishedContent home) where T : class => base.Homes().OfType<T>().FirstOrDefault();
+}
+
+[ComposeAfter(typeof(SitesComposer))]
+public sealed class SharedSettingsComposer : IComposer
+{
+	public void Compose(IUmbracoBuilder builder) => builder.Services.AddSingleton<SiteResolver, SharedSettingsResolver>();
+}
+```
+
+It's a singleton, so it can't take scoped services.
 
 ## Schema and Umbraco Deploy
 

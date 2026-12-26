@@ -48,7 +48,7 @@ public class LanguageLinks
 	}
 
 	/// <summary>The page's home page.</summary>
-	protected virtual IPublishedContent Root(IPublishedContent page) => page.Root();
+	protected virtual IPublishedContent Root(IPublishedContent page) => page.GetHomePage() ?? page.Root();
 
 	/// <summary>Whether the page is in the language: published in it, or the same in every language.</summary>
 	protected virtual bool IsPublished(IPublishedContent page, string culture) =>
