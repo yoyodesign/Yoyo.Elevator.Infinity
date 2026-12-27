@@ -111,8 +111,36 @@ public class SitemapTests
 	{
 		Site[] sites = [new(1, true, ("en-GB", "https://example.org/")), new(2, true, ("en-US", "https://example.com/en-us/"))];
 
-		(await Get("example.com", sites, [Domain("example.org", 1, "en-gb"), Domain("/en-us", 2, "en-US")]))
+		(await Get("example.com", sites, [Domain("example.org", 1, "en-gb"), Domain("example.com/en-us", 2, "en-US")]))
 			.ShouldBe(["https://example.com/en-us/", "https://example.com/en-us/about/"]);
+	}
+
+	[Fact]
+	public async Task Get_HostNoDomainNames_ListsTheFirstHomePageWithTheDomainsThatAreOnlyPaths()
+	{
+		Site[] sites = [new(1, true, ("en-GB", "https://example.com/")), new(2, true, ("en-US", "https://localhost/en-us/"))];
+
+		(await Get("localhost", sites, [Domain("example.com", 1, "en-GB"), Domain("/en-us", 2, "en-US")]))
+			.ShouldBe(["https://localhost/en-us/", "https://localhost/en-us/about/", "https://example.com/", "https://example.com/about/"]);
+	}
+
+	[Fact]
+	public async Task Get_HomePageOnAPathComesFirst_StillListsTheOneWithoutADomain()
+	{
+		Site[] sites = [new(1, true, ("en-US", "https://example.com/en-us/"), ("en-GB", "https://example.com/en-us/")), new(2, true, ("en-GB", "https://example.com/"))];
+		string[] both = ["https://example.com/en-us/", "https://example.com/en-us/about/", "https://example.com/", "https://example.com/about/"];
+
+		(await Get("example.com", sites, [Domain("/en-us", 1, "en-US")])).ShouldBe(both);
+		(await Get("example.com", sites, [Domain("example.com/en-us", 1, "en-US")])).ShouldBe(both);
+	}
+
+	[Fact]
+	public async Task Get_HostNoDomainNames_PrefersTheHomePageWithoutADomain()
+	{
+		Site[] sites = [new(1, true, ("en-GB", "https://example.org/")), new(2, true, ("en-US", "https://example.com/en-us/")), new(3, true, ("en-GB", "https://example.com/"))];
+
+		(await Get("example.com", sites, [Domain("example.org", 1, "en-GB"), Domain("/en-us", 2, "en-US")]))
+			.ShouldBe(["https://example.com/en-us/", "https://example.com/en-us/about/", "https://example.com/", "https://example.com/about/"]);
 	}
 
 	[Fact]

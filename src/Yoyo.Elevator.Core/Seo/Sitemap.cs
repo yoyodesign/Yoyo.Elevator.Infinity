@@ -58,9 +58,10 @@ public class Sitemap(
 
 	/// <summary>
 	/// The home pages on the request's host, each with a culture to list its pages in: every domain's on the host, including
-	/// the domains that are only a path, such as <c>/fr</c>, which are on every host. When none is at the host's root, the
-	/// first home page with <see cref="ISeoSettings"/> and no domain for the default language is there, in that language.
-	/// When there are none at all, such as on localhost, it's the first with settings, whatever its domains.
+	/// the domains that are only a path, such as <c>/fr</c>, which are on every host. When none is at the host's root, there's
+	/// one more there, in the default language: the first home page without a domain, or else, on a host no domain names, such
+	/// as localhost, the first home page, or on any other, the first that only has domains for other languages. It has to have
+	/// <see cref="ISeoSettings"/>.
 	/// </summary>
 	protected virtual IEnumerable<(IPublishedContent Home, string Culture)> Homes(IUmbracoContext context, HttpRequest request)
 	{
@@ -85,13 +86,22 @@ public class Sitemap(
 			yield break;
 		}
 
-		var fallback = sites.Homes().FirstOrDefault(home =>
-			sites.Settings<ISeoSettings>(home) is not null
-			&& (onHost.Count == 0 || !domains.Exists(domain => domain.ContentId == home.Id && (domain.Culture ?? defaultCulture).InvariantEquals(defaultCulture))));
-		if (fallback is not null)
+		var homes = sites.Homes()
+			.Where(home => sites.Settings<ISeoSettings>(home) is not null && urlProvider.GetAbsoluteUrl(home, defaultCulture) is not null)
+			.ToList();
+		var atRoot = onHost.Count == 0
+			? homes.FirstOrDefault()
+			: homes.Find(home => !domains.Exists(domain => domain.ContentId == home.Id))
+				?? (onHost.TrueForAll(domain => domain.Name.StartsWith('/')) ? homes.FirstOrDefault() : homes.Find(OnlyInOtherLanguages));
+		if (atRoot is not null)
 		{
-			yield return (fallback, defaultCulture);
+			yield return (atRoot, defaultCulture);
 		}
+
+		// On the host, but without a domain anywhere for the default language, so that's at the host's root.
+		bool OnlyInOtherLanguages(IPublishedContent home) =>
+			onHost.Exists(domain => domain.ContentId == home.Id)
+			&& !domains.Exists(domain => domain.ContentId == home.Id && (domain.Culture ?? defaultCulture).InvariantEquals(defaultCulture));
 	}
 
 	/// <summary>The published pages of the home page, in the current culture: itself and every page below it.</summary>
