@@ -108,6 +108,15 @@ public class HomePageSchemaTests
 	}
 
 	[Fact]
+	public void PageWithoutAUrl_HasNoItemsOfItsOwn()
+	{
+		WebPage(WithHome, Folder).ShouldBeNull();
+
+		var article = SeoStubs.Page<ISeoListingArticle>([("Title", "Unlisted"), .. Invariant("Unlisted")]);
+		new ArticleSchemaProvider(Urls, WithHome).GetSchema(article).ShouldBeEmpty();
+	}
+
+	[Fact]
 	public void Breadcrumbs_StartAtTheHomePageAndLeaveOutPagesWithoutAUrl()
 	{
 		Breadcrumbs(WithHome, Folder).ShouldBe([HomeUrl, ArticleUrl]);

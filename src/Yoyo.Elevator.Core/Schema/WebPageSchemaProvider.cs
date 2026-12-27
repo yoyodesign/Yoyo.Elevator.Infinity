@@ -13,11 +13,11 @@ using Yoyo.Elevator.Sites;
 namespace Yoyo.Elevator.Schema;
 
 /// <summary>
-/// Makes every page's <c>WebPage</c>: its title, description and sharing image (images only, not SVGs), with the same
+/// Makes every page's <c>WebPage</c>, except one without a URL: its title, description and sharing image (images only, not SVGs), with the same
 /// fallbacks as its metadata (see <see cref="PageMetadataBuilder"/>), its URL, language and when it was last updated,
 /// part of the site's <c>WebSite</c>, published by its <c>Organization</c> and, below the home page, with its
-/// <c>BreadcrumbList</c>, unless its home page has no URL. A Search Page's is a <c>SearchResultsPage</c> and an <see cref="ICollectionPage"/>'s a
-/// <c>CollectionPage</c>.
+/// <c>BreadcrumbList</c>, unless its home page has no URL. A Search Page's is a <c>SearchResultsPage</c> and an
+/// <see cref="ICollectionPage"/>'s a <c>CollectionPage</c>.
 /// </summary>
 public sealed class WebPageSchemaProvider(
 	PageMetadataBuilder metadataBuilder,
@@ -27,7 +27,7 @@ public sealed class WebPageSchemaProvider(
 {
 	public IEnumerable<SchemaItem> GetSchema(IPublishedContent content)
 	{
-		if (httpContextAccessor.HttpContext?.Request is not { } request)
+		if (httpContextAccessor.HttpContext?.Request is not { } request || urlProvider.GetAbsoluteUrl(content) is not { } url)
 		{
 			return [];
 		}
@@ -45,7 +45,7 @@ public sealed class WebPageSchemaProvider(
 				ICollectionPage => "CollectionPage",
 				_ => "WebPage",
 			},
-			urlProvider.GetUrl(content, UrlMode.Absolute),
+			url,
 			homeUrl,
 			metadata.Title,
 			metadata.Description,

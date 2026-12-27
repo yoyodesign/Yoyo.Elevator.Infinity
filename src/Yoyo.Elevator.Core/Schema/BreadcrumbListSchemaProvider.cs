@@ -10,8 +10,8 @@ namespace Yoyo.Elevator.Schema;
 
 /// <summary>
 /// Makes a page's <c>BreadcrumbList</c>: its home page, then each page down to the page itself, with its name and absolute
-/// URL, so search engines can show where it is in the site. Pages without a URL are left out. Makes
-/// nothing for a home page, whose trail would be itself alone, or for a page whose home page has no URL.
+/// URL, so search engines can show where it is in the site. Pages without a URL are left out. Makes nothing for a home page,
+/// whose trail would be itself alone, or for a page whose home page has no URL.
 /// </summary>
 public sealed class BreadcrumbListSchemaProvider(
 	IDocumentNavigationQueryService navigationQueryService,

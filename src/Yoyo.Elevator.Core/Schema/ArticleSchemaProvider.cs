@@ -12,14 +12,14 @@ namespace Yoyo.Elevator.Schema;
 /// <summary>
 /// Makes an <see cref="IArticlePage"/>'s <c>Article</c>: its title as the headline, its URL, its date and when it was
 /// last updated, its Sharing image or else its Listing image (images only, not SVGs), and its authors, published by the
-/// site's <c>Organization</c> (when its home page has a URL), as its page's main entity (see <see cref="WebPageSchemaProvider"/>). Makes nothing for
-/// other pages.
+/// site's <c>Organization</c> (when its home page has a URL), as its page's main entity (see
+/// <see cref="WebPageSchemaProvider"/>). Makes nothing for other pages, or for an article without a URL.
 /// </summary>
 public sealed class ArticleSchemaProvider(IPublishedUrlProvider urlProvider, SiteResolver sites) : ISchemaProvider
 {
 	public IEnumerable<SchemaItem> GetSchema(IPublishedContent content)
 	{
-		if (content is not IArticlePage article)
+		if (content is not IArticlePage article || urlProvider.GetAbsoluteUrl(content) is not { } url)
 		{
 			return [];
 		}
@@ -31,7 +31,7 @@ public sealed class ArticleSchemaProvider(IPublishedUrlProvider urlProvider, Sit
 
 		return Create(
 			article.Title,
-			urlProvider.GetUrl(content, UrlMode.Absolute),
+			url,
 			urlProvider.GetHomeUrl(sites, content),
 			article.Date,
 			content.UpdateDate,
