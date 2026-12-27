@@ -102,7 +102,9 @@ public class RedirectTableTests
 	public void Find_Regex_MatchesTheDecodedOrEncodedPath(string pattern) =>
 		Find(new RedirectTable([To(pattern, "/new/$1/", isRegex: true)]), "/caf%C3%A9/menu/").ShouldBe("/new/menu/");
 
-	[Fact]
-	public void Find_RegexMatchingTheEncodedPath_KeepsItsGroupsEncoded() =>
-		Find(new RedirectTable([To("^/old/(.*)$", "/new/$1/", isRegex: true)]), "/old/50%25%3F/").ShouldBe("/new/50%25%3F/");
+	[Theory]
+	[InlineData("^/old/(.*)$", "/old/50%25%3F%23/")]
+	[InlineData("^/café/(.*)$", "/caf%C3%A9/50%25%3F%23/")]
+	public void Find_RegexGroupWithReservedCharacters_KeepsThemEncoded(string pattern, string path) =>
+		Find(new RedirectTable([To(pattern, "/new/$1/", isRegex: true)]), path).ShouldBe("/new/50%25%3F%23/");
 }
