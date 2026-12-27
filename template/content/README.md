@@ -289,6 +289,7 @@ Every component's view wraps its markup in `<elevator-component value="@Model">`
 - **The id** comes from the component's key, and **the classes** from its element type alias: `component`, then `component-` and the alias in kebab case without `Component` (`pageHeadingComponent` becomes `component-page-heading`). Style a component with those. Other attributes pass through, and your `class` is added after Elevator's.
 - **The anchor** is the Component Settings **Anchor**, rendered first as `<a class="anchor" id="…">`, so a link to `#contact` jumps to it. It's read from the settings property with the alias `anchor`, so keep that alias. Settings are optional on a block, and so is the anchor.
 - **A component with nothing to show** renders nothing at all: return before `<elevator-component>`, as `formComponent.cshtml` and `textComponent.cshtml` do.
+- **A component's own blocks**, such as an accordion's items, come from Core's `GetContent<T>()`: `Model.Content.Items.GetContent<AccordionItem>()` is the content of that type in a Block List or at the top level of a Block Grid, and nothing when there are no blocks. For a Block Grid block's areas, use `GetAreaContent<T>("alias")`, `GetAreaContentSingle<T>("alias")` for the first, or `GetArea("alias")` for the area itself.
 
 Properties are never mandatory. A component without enough to show, such as a Form with no form chosen, renders nothing, so its view checks for empty values (as `formComponent.cshtml` does), and its label says what's missing.
 
