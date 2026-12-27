@@ -1,3 +1,4 @@
+using Microsoft.AspNetCore.Http;
 using Yoyo.Elevator.Redirects;
 
 namespace Yoyo.Elevator.Core.Tests.Redirects;
@@ -72,4 +73,38 @@ public class RedirectTableTests
 	[Fact]
 	public void Find_InvalidRegex_MatchesNothing() =>
 		Find(new RedirectTable([To("^/old(", "/new/", isRegex: true), To("/old", "/new/")]), "/old").ShouldBe("/new/");
+
+	[Theory]
+	[InlineData("/café/crème brûlée.html")]
+	[InlineData("/caf%c3%a9/cr%c3%a8me%20br%c3%bbl%c3%a9e.html")]
+	[InlineData("https://old.example.com/CAFÉ/Crème%20brûlée.html")]
+	public void Find_RequestsEncodedPath_MatchesTheOriginalUrlHoweverItsWritten(string originalUrl)
+	{
+		var table = new RedirectTable([To(originalUrl, "/new/")]);
+
+		// As RedirectContentFinder passes a page's path, and as RedirectsComposer passes a file's.
+		Find(table, new Uri("https://example.com/café/crème brûlée.html").AbsolutePath).ShouldBe("/new/");
+		Find(table, new PathString("/café/crème brûlée.html")).ShouldBe("/new/");
+	}
+
+	[Fact]
+	public void Find_EncodedPercentSign_IsDecodedOnce()
+	{
+		var table = new RedirectTable([To("/100%25", "/all/"), To("/100%2520", "/encoded/")]);
+
+		Find(table, "/100%25").ShouldBe("/all/");
+		Find(table, "/100%2520").ShouldBe("/encoded/");
+	}
+
+	[Theory]
+	[InlineData("^/café/(.*)$")]
+	[InlineData("^/caf%C3%A9/(.*)$")]
+	public void Find_Regex_MatchesTheDecodedOrEncodedPath(string pattern) =>
+		Find(new RedirectTable([To(pattern, "/new/$1/", isRegex: true)]), "/caf%C3%A9/menu/").ShouldBe("/new/menu/");
+
+	[Theory]
+	[InlineData("^/old/(.*)$", "/old/50%25%3F%23/")]
+	[InlineData("^/café/(.*)$", "/caf%C3%A9/50%25%3F%23/")]
+	public void Find_RegexGroupWithReservedCharacters_KeepsThemEncoded(string pattern, string path) =>
+		Find(new RedirectTable([To(pattern, "/new/$1/", isRegex: true)]), path).ShouldBe("/new/50%25%3F%23/");
 }

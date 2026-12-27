@@ -26,4 +26,7 @@ public static class SchemaIds
 
 	/// <summary>A reference to the item with the <c>@id</c>, as a property's value.</summary>
 	public static JsonObject Reference(string id) => new() { ["@id"] = id };
+
+	/// <summary>A reference to the site's <c>Organization</c>, or null when the page has no home page with a URL.</summary>
+	internal static JsonObject? OrganizationReference(string? homeUrl) => homeUrl is null ? null : Reference(Organization(homeUrl));
 }

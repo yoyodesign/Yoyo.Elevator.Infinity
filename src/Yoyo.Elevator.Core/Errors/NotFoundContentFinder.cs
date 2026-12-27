@@ -1,6 +1,5 @@
-using Umbraco.Cms.Core.PublishedCache;
 using Umbraco.Cms.Core.Routing;
-using Umbraco.Cms.Core.Services.Navigation;
+using Yoyo.Elevator.Sites;
 
 namespace Yoyo.Elevator.Errors;
 
@@ -8,13 +7,11 @@ namespace Yoyo.Elevator.Errors;
 /// When nothing matches the requested URL, shows the requested site's Not found page (see <see cref="IErrorSettings"/>),
 /// with a 404 status. Without one, Umbraco shows its own.
 /// </summary>
-public sealed class NotFoundContentFinder(
-	IPublishedContentCache contentCache,
-	IDocumentNavigationQueryService navigation) : IContentLastChanceFinder
+public sealed class NotFoundContentFinder(SiteResolver sites) : IContentLastChanceFinder
 {
 	public Task<bool> TryFindContent(IPublishedRequestBuilder request)
 	{
-		if (request.GetErrorSettings(contentCache, navigation)?.NotFoundPage is not { } page)
+		if (request.GetErrorSettings(sites)?.NotFoundPage is not { } page)
 		{
 			return Task.FromResult(false);
 		}

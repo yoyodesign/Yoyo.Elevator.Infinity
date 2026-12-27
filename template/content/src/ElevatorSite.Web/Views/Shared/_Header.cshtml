@@ -7,14 +7,14 @@
 *@
 @inherits UmbracoViewPage
 @{
-	var home = Model.Root();
+	var home = Model.GetHomePage();
 	var settings = Model.GetSettings();
 	var siteName = Model.GetSiteName();
 }
 
 <header class="site-header">
 	<div class="site-header__inner">
-		<a class="site-header__logo" href="@home.Url()">
+		<a class="site-header__logo" href="@(home?.Url() ?? "/")">
 			@switch (settings?.Logo?.Content)
 			{
 				case Image image:

@@ -103,14 +103,14 @@ Elevator's tag helpers are available in every view (registered in `Views/_ViewIm
 @* <a href="…"><svg role="img" aria-label="LinkedIn" class="size-6"><use href="/assets/social.svg#linkedin"></use></svg></a> *@
 ```
 
-**`<elevator-rich-text>`** renders a Rich Text Editor property as the editor wrote it, in a `<div class="rich-text">` to style it by. Other attributes are passed through, a `class` is added after `rich-text`, and nothing is rendered when the text is empty, including when it has tags but no words (`<p></p>`):
+**`<elevator-rich-text>`** renders a Rich Text Editor property as the editor wrote it, in a `<div class="rich-text">` to style it by. Other attributes are passed through, a `class` is added after `rich-text`, and nothing is rendered when the text is empty, including when it has tags but no words, image, video, audio or iframe (`<p></p>`):
 
 ```cshtml
 <elevator-rich-text value="@Model.Text" class="max-w-prose" />
 @* <div class="rich-text max-w-prose"><h2>About us</h2><p>…</p></div> *@
 ```
 
-To check for rich text yourself, use `IsEmpty()` and `IsNotEmpty()`, which work on the property the same way (`@if (Model.Content.Text.IsNotEmpty())`) and treat `<p></p>` and `<p>&nbsp;</p>` as empty. Wrap `<elevator-rich-text>` in that check when other markup around it, such as `<elevator-component>`, should disappear too.
+To check for rich text yourself, use `IsEmpty()` and `IsNotEmpty()`, which work on the property the same way (`@if (Model.Content.Text.IsNotEmpty())`) and treat `<p></p>` and `<p>&nbsp;</p>` as empty, but not an image without any text. Wrap `<elevator-rich-text>` in that check when other markup around it, such as `<elevator-component>`, should disappear too.
 
 **`<elevator-link>`** renders one of a Multi URL Picker's links (Umbraco's `Link`) as an `<a>` with its URL and target. The link's name is its text, unless the tag has content of its own. A link that opens in a new tab gets `rel="noopener noreferrer"`, unless you give a `rel`. Other attributes are passed through, and nothing is rendered when the link has no URL, such as a page that has since been unpublished:
 
@@ -231,7 +231,7 @@ Every page type except the Error and Search Pages has two compositions, from the
 
 - **Content Page** (`contentPage`) is a page built from components. It can sit under the home page and under other Content Pages, to any depth.
 - **Article Listing Page** (`articleListingPage`), such as News, holds **Article Pages** (`articlePage`), which the backoffice shows as a list view. An Article Page has an **Article title** (its title wherever it's shown, or the page's name when empty, from `ArticlePage.Title`), a **Date** (shown to readers, and the order articles are listed in; an article saved without one gets today's, from `ArticleDateDefault` in `ElevatorSite.Core/Articles`), **Authors** and **Tags**. Its view starts with a fixed header showing all four, the title as the page's `h1`, so articles don't need a Page Heading component. The header's styles are in `src/ElevatorSite.UI/src/styles/article.css`: the date and authors in small print, and the tags as small grey pills, like a card's. The listing page shows its articles with an [Article List](#article-list) component.
-- **Settings** (`settings`), under Home, holds the site's own settings, such as its **Site name**, in tabs by feature. It has no page of its own. Read it from any page with `GetSettings()` (in `ElevatorSite.Core/Models/SettingsExtensions.cs`), which finds the first Settings under that page's Home, so each site in a multi-site install has its own: `Umbraco.AssignedContentItem.GetSettings()?.SiteName`.
+- **Settings** (`settings`), under Home, holds the site's own settings, such as its **Site name**, in tabs by feature. It has no page of its own. Read it from any page with `GetSettings()` (in `ElevatorSite.Core/Models/SettingsExtensions.cs`), which finds the first Settings under that page's Home, so each site in a multi-site install has its own: `Umbraco.AssignedContentItem.GetSettings()?.SiteName`. A site can have one for all its home pages instead (see [Home pages and settings](#home-pages-and-settings)).
 - **Error Page** (`errorPage`), under Home, is a page built from components, like a Content Page, shown when something goes wrong. It has no Listing or SEO tab: it always has `noindex` and is never in the sitemap. The **Not found page** on Settings' **Errors** tab (the **Error Page Picker** data type, which only picks Error Pages) is shown, with a 404 status, whenever nothing matches the requested URL, for the requested domain's site. Without one, Umbraco shows its own "Page Not Found". The **Error page** on the same tab is shown, with a 500 status, when a page fails, such as from a bug in one component. The failed request is handled again at `/__error`, and the address bar keeps the original URL. When there's no Error page, or it fails too, the static `wwwroot/errors/500.html` is shown instead, so keep that page self-contained. Error pages only apply outside Development, where ASP.NET Core shows the exception. All of this comes from Yoyo.Elevator.Core (see [Core features](#core-features)), which reads both pickers through `IErrorSettings`. The starter content's are "Page not found" and "Something went wrong".
 - **Search Page** (`searchPage`), under Home, is a page built from components, like a Content Page, with a search form and results below them (see [Search](#search)). It has an SEO tab but no Listing tab, and always has `noindex`. The starter content's is "Search", at `/search/`.
 - **Shared** (`sharedFolder`), at the root next to Home, holds content that's used across the site rather than shown as pages: **People** (a People Folder of `person`s, picked as authors) and **Tags** (Tag Folders of `tag`s, which can be nested to group them, such as Tags > Article tags). The Person Picker and Tag Picker data types only pick those types.
@@ -397,7 +397,9 @@ The `_Metadata` partial also renders the page's [schema.org](https://schema.org)
 - **Organization**, on the home page, and on any other page whose **Structured data** has an Organisation, such as About, merged with it: the Site name and the home page's URL, the Settings **Logo**, and the Settings **Social links** as `sameAs`. Other pages refer to it by its `@id`.
 - **WebPage**, on every page: its title (as in its `<title>`), description and sharing image, with the same fallbacks as its metadata, its URL, its language and when it was last updated, part of the WebSite, with the Organization as its `publisher` and, below Home, its BreadcrumbList. A Search Page's is a `SearchResultsPage`, and a page whose model takes on Core's `ICollectionPage`, such as the Article Listing Page, a `CollectionPage`.
 - **Article**, on Article Pages: the title as the headline, the page's URL, the Date and when it was last updated (in UTC), the Sharing image or else the Listing image (images only, not SVGs), and each of the Authors as a `Person`, with the Organization as its `publisher`, and its WebPage as the page it's the main entity of.
-- **BreadcrumbList**, for every page below Home: each page from Home down to the page, with its name and absolute URL.
+- **BreadcrumbList**, for every page below Home: each page from Home down to the page, with its name and absolute URL. Pages without a URL are left out.
+
+A page's home page is the one [`SiteResolver`](#home-pages-and-settings) gives, so a page outside the home pages can still be part of a site. When there's none, or it has no URL, the page's items don't refer to a WebSite, Organization or BreadcrumbList. A page without a URL of its own has no WebPage, Article or BreadcrumbList.
 
 A provider is a class implementing `ISchemaProvider` (in `Yoyo.Elevator.Schema`), which returns a page's items made with `SchemaItem.Create`. Each of Core's items has an `@id`, a URL naming it, such as `https://example.com/#organization`, so items refer to each other rather than repeating themselves: `{"@id": "https://example.com/#organization"}`. Core's `SchemaIds` makes them, so your own items can refer to Core's, e.g. `["publisher"] = SchemaIds.Reference(SchemaIds.Organization(homeUrl))`. Register your own in a composer with `builder.Services.AddTransient<ISchemaProvider, MyProvider>()`. To turn one of Core's off, remove it in a composer that composes after Core's:
 
@@ -424,7 +426,7 @@ Views add items for what they render, so the items match the page, with Core's `
 
 **Turn off `Elevator:Seo:AllowIndexing` on QA and UAT**, in their own settings or with `Elevator__Seo__AllowIndexing=false`, so test sites stay out of search engines.
 
-**`/sitemap.xml`** lists every published page of the site with a template, so Settings and the Shared folder's people and tags are left out, and so are pages hidden from search engines. Each has its absolute URL and the date it was last updated. It's empty when `AllowIndexing` is off. It's a route, Core's `Sitemap`, so it needs no page or template. In a multi-site install, each domain gets its own site's pages, in the domain's language, or the default language without a domain.
+**`/sitemap.xml`** lists every published page of the site with a template, so Settings and the Shared folder's people and tags are left out, and so are pages hidden from search engines. Each has its absolute URL and the date it was last updated. It's empty when `AllowIndexing` is off. It's a route, Core's `Sitemap`, so it needs no page or template. In a multi-site install, each host gets the pages of every home page with a domain on it, in each domain's language, so a site with regions or languages on paths, such as `example.com/` and `example.com/fr/`, lists them all. A domain that's only a path, such as `/fr/`, is on every host. When none of the domains is at the host's root, the home page that's there without one is listed too, in the default language. A host that no domain names, such as localhost, gets the first home page's pages when they all have domains. To list pages outside the home pages too, override its `Pages`, and register your class after `SeoComposer`.
 
 **`/robots.txt`** lets search engines crawl everything and points them to `/sitemap.xml` on the same domain. When `AllowIndexing` is off, it disallows everything instead. It's a route too, Core's `RobotsTxt`.
 
@@ -432,7 +434,7 @@ Views add items for what they render, so the items match the page, with Core's `
 
 The Content section's **Redirects** dashboard redirects original URLs that aren't pages, such as the old site's after a move, to a page, a media item or any other URL. Umbraco already redirects a page's own old URLs when it's renamed or moved (its **Redirect URL Management** dashboard). Redirects can be added one by one, or imported from a CSV, and the dashboard lists the newest first. Tick redirects to delete them together: the box at the top ticks every redirect the search finds, on every page. Each redirect has:
 
-- **Original URL:** a path on the site, such as `/old-page`, or the old site's full URL, whose domain is ignored. Letter case and a trailing slash don't matter, and it applies on every site. Or a **regular expression** matched against the path without its trailing slash, such as `^/old-news/(.*)$`, whose groups a URL to redirect to can use, such as `/news/$1/`.
+- **Original URL:** a path on the site, such as `/old-page`, or the old site's full URL, whose domain is ignored. Letter case and a trailing slash don't matter, nor whether accents and spaces are encoded (`/café` is the same as `/caf%C3%A9`), and it applies on every site. Or a **regular expression** matched against the path without its trailing slash, such as `^/old-news/(.*)$`, whose groups a URL to redirect to can use, such as `/news/$1/`.
 - **Match the query string:** only redirect when the query string is the original URL's, so `/page.php?id=1` and `/page.php?id=2` can go to different places. Otherwise it's ignored.
 - **Exclude the query string:** leave the visitor's query string off the URL they're redirected to. Otherwise it's added, so UTM parameters and the like still attribute the visit.
 - **Redirect to:** a page or media item, picked, whose URL is worked out on each visit so it survives renames and moves (a deleted or unpublished one stops the redirect), or a URL, on this site (`/news/`) or another (`https://…`).
@@ -527,6 +529,7 @@ The model already has the interface's properties by name, so there's nothing to 
 | [Scripts](#scripts) | `IScript` (`ScriptName`, `ScriptCode`, `ScriptPosition`, `ApplyToDescendants`) | Script |
 | | `IScriptsPage` (`Scripts`) | `IScriptsComposition`, so every page type with the Scripts tab |
 | [Language picker](#layout-and-header) | None: override `LanguageLinks` to change it | |
+| [Home pages and settings](#home-pages-and-settings) | None: override `SiteResolver` to change them | |
 | [Search](#search) | `ISearchPage` (`PageSize`; never indexed or found), and `SearchOptions` for its filters | Search Page |
 
 A composition's interface (`ISeoComposition`) re-declares its properties, which "hides" the same ones on Core's interface. That's harmless, since both are the same property, so `.editorconfig` turns off that warning (CS0108) for the generated models.
@@ -535,6 +538,36 @@ To change a feature, from lightest to heaviest:
 
 - **Replace a part.** Compose after Core's composer and swap in your own class, e.g. `[ComposeAfter(typeof(ErrorsComposer))]` then `builder.SetContentLastChanceFinder<MyNotFoundFinder>()`.
 - **Turn a feature off.** Put `[Disable(typeof(ErrorsComposer))]` on one of this site's composers.
+
+### Home pages and settings
+
+Core's `SiteResolver` says which home page and settings a page belongs to: its root, and the first Settings under that. The error pages, page metadata, structured data, sitemap, search and language picker all ask it, and so do `GetHomePage()`, `GetSettings()` and `GetSiteName()` in views. A site built another way overrides it once, for all of them, such as one whose home pages share a Settings page at the root, with pages they share outside them:
+
+```csharp
+public class SharedSettingsResolver(IPublishedContentCache contentCache, IDocumentNavigationQueryService navigation, IUmbracoContextAccessor umbracoContextAccessor)
+	: SiteResolver(contentCache, navigation)
+{
+	/// <summary>A page outside the home pages belongs to the home page of the domain it's requested on.</summary>
+	public override IPublishedContent? Home(IPublishedContent page) =>
+		base.Home(page) is HomePage home ? home
+		: umbracoContextAccessor.TryGetUmbracoContext(out var context) && context.PublishedRequest?.Domain is { } domain ? Home(domain)
+		: Homes().FirstOrDefault();
+
+	/// <summary>The home pages, for requests without a domain.</summary>
+	public override IEnumerable<IPublishedContent> Homes() => base.Homes().OfType<HomePage>();
+
+	/// <summary>The Settings page at the root, for every home page.</summary>
+	public override T? Settings<T>(IPublishedContent home) where T : class => base.Homes().OfType<T>().FirstOrDefault();
+}
+
+[ComposeAfter(typeof(SitesComposer))]
+public sealed class SharedSettingsComposer : IComposer
+{
+	public void Compose(IUmbracoBuilder builder) => builder.Services.AddSingleton<SiteResolver, SharedSettingsResolver>();
+}
+```
+
+It's a singleton, so it can't take scoped services.
 
 ## Schema and Umbraco Deploy
 

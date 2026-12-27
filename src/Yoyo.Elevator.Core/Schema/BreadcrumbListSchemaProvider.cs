@@ -3,27 +3,39 @@ using Umbraco.Cms.Core.Models.PublishedContent;
 using Umbraco.Cms.Core.Routing;
 using Umbraco.Cms.Core.Services.Navigation;
 using Umbraco.Extensions;
+using Yoyo.Elevator.Extensions;
+using Yoyo.Elevator.Sites;
 
 namespace Yoyo.Elevator.Schema;
 
 /// <summary>
-/// Makes a page's <c>BreadcrumbList</c>: each page from the root (usually Home) down to the page itself, with its name and
-/// absolute URL, so search engines can show where it is in the site. Makes nothing for a root page, whose trail would be
-/// itself alone.
+/// Makes a page's <c>BreadcrumbList</c>: its home page, then each page down to the page itself, with its name and absolute
+/// URL, so search engines can show where it is in the site. Pages without a URL are left out. Makes nothing for a home page,
+/// whose trail would be itself alone, or for a page whose home page has no URL.
 /// </summary>
 public sealed class BreadcrumbListSchemaProvider(
 	IDocumentNavigationQueryService navigationQueryService,
 	IPublishedContentStatusFilteringService publishedStatusFilteringService,
 	IPublishedUrlProvider urlProvider,
-	IVariationContextAccessor variationContextAccessor) : ISchemaProvider
+	IVariationContextAccessor variationContextAccessor,
+	SiteResolver sites) : ISchemaProvider
 {
 	public IEnumerable<SchemaItem> GetSchema(IPublishedContent content)
 	{
-		// Nearest first, so reversed to start at the root.
+		if (sites.Home(content) is not { } home || urlProvider.GetAbsoluteUrl(home) is null || urlProvider.GetAbsoluteUrl(content) is null)
+		{
+			return [];
+		}
+
+		// Nearest first, up to the home page, which isn't always above the page, so reversed to start there.
 		var trail = content
 			.AncestorsOrSelf(navigationQueryService, publishedStatusFilteringService)
+			.TakeWhile(page => page.Key != home.Key)
+			.Append(home)
 			.Reverse()
-			.Select(page => (page.Name(variationContextAccessor), urlProvider.GetUrl(page, UrlMode.Absolute)));
+			.Select(page => (Name: page.Name(variationContextAccessor), Url: urlProvider.GetAbsoluteUrl(page)))
+			.Where(page => page.Url is not null)
+			.Select(page => (page.Name, page.Url!));
 
 		return Create(trail) is { } item ? [item] : [];
 	}

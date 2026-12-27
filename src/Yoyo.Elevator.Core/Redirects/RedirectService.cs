@@ -1,3 +1,4 @@
+using System.Text;
 using System.Text.RegularExpressions;
 using Umbraco.Cms.Core.Routing;
 using Umbraco.Cms.Core.Web;
@@ -97,7 +98,22 @@ internal sealed class RedirectService(IScopeProvider scopeProvider, IUmbracoCont
 			url += (url.Contains('?') ? "&" : "?") + passed;
 		}
 
-		return (url, redirect.Permanent);
+		return (Encode(url), redirect.Permanent);
+	}
+
+	/// <summary>
+	/// The URL with its spaces and anything that isn't ASCII encoded, for a <c>Location</c> header, where the web server fails
+	/// a request with anything but ASCII. What's encoded already stays as it is.
+	/// </summary>
+	private static string Encode(string url)
+	{
+		var encoded = new StringBuilder(url.Length);
+		foreach (var rune in url.EnumerateRunes())
+		{
+			encoded.Append(rune.Value is > ' ' and < 0x7F ? rune.ToString() : Uri.EscapeDataString(rune.ToString()));
+		}
+
+		return encoded.ToString();
 	}
 
 	/// <summary>What's wrong with the redirect, for an editor to fix, or null when it can be saved beside the others.</summary>

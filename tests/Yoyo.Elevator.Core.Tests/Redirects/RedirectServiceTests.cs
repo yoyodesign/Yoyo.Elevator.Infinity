@@ -1,3 +1,7 @@
+using Umbraco.Cms.Core.Routing;
+using Umbraco.Cms.Core.Web;
+using Umbraco.Cms.Infrastructure.Persistence;
+using Umbraco.Cms.Infrastructure.Scoping;
 using Yoyo.Elevator.Redirects;
 
 namespace Yoyo.Elevator.Core.Tests.Redirects;
@@ -38,4 +42,29 @@ public class RedirectServiceTests
 		RedirectService.Problem(new Redirect { OriginalUrl = "/page?id=2", TargetUrl = "/two/", MatchQueryString = true }, others).ShouldBeNull();
 		RedirectService.Problem(new Redirect { OriginalUrl = "/page", TargetUrl = "/any/" }, others).ShouldBeNull();
 	}
+
+	/// <summary>The service, with the redirects in its database.</summary>
+	private static RedirectService Service(params Redirect[] redirects)
+	{
+		var database = Stub.Of<IUmbracoDatabase>((method, _) => method.Name == "Fetch" ? redirects.Select(RedirectDto.From).ToList() : null);
+		var scope = Stub.Of<IScope>(("Database", database));
+		return new(
+			Stub.Of<IScopeProvider>((method, _) => method.Name == "CreateScope" ? scope : null),
+			Stub.Of<IUmbracoContextFactory>(),
+			Stub.Of<IPublishedUrlProvider>(),
+			TimeProvider.System);
+	}
+
+	// A Location header can only be ASCII: the web server fails the request otherwise.
+	[Theory]
+	[InlineData("/new/?a=1&b=%20#c", "/new/?a=1&b=%20#c")]
+	[InlineData("/crème brûlée/", "/cr%C3%A8me%20br%C3%BBl%C3%A9e/")]
+	[InlineData("https://example.com/🎉/", "https://example.com/%F0%9F%8E%89/")]
+	public void Find_TargetUrl_IsEncodedForALocationHeader(string target, string location) =>
+		Service(Valid with { TargetUrl = target }).Find("/old-page/", "").ShouldBe((location, true));
+
+	[Fact]
+	public void Find_RegexGroupFromTheDecodedPath_IsEncodedForALocationHeader() =>
+		Service(new Redirect { OriginalUrl = "^/café/(.*)$", TargetUrl = "/new/$1/", IsRegex = true })
+			.Find("/caf%C3%A9/th%C3%A9/", "?utm_source=x").ShouldBe(("/new/th%C3%A9/?utm_source=x", true));
 }

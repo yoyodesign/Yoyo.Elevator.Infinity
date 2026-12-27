@@ -20,7 +20,8 @@ public interface IRedirectService
 
 	/// <summary>
 	/// The URL to redirect a request for the path and query string to, and whether it's permanent, or null when no
-	/// redirect matches, or its page or media item has no URL (e.g. it's unpublished or deleted).
+	/// redirect matches, or its page or media item has no URL (e.g. it's unpublished or deleted). The path is as it is in the
+	/// request's URL, encoded (<c>/caf%C3%A9</c>), and so is the URL to redirect to.
 	/// </summary>
 	(string Url, bool Permanent)? Find(string path, string? query);
 }

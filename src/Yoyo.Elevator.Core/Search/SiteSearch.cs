@@ -9,6 +9,7 @@ using Umbraco.Cms.Search.Core.Models.Searching.Filtering;
 using Umbraco.Cms.Search.Core.Services;
 using Umbraco.Extensions;
 using Yoyo.Elevator.Errors;
+using Yoyo.Elevator.Extensions;
 using SearchConstants = Umbraco.Cms.Search.Core.Constants;
 
 namespace Yoyo.Elevator.Search;
@@ -98,7 +99,7 @@ public class SiteSearch(
 	];
 
 	/// <summary>The search page's site: its home page.</summary>
-	protected virtual IPublishedContent Root(IPublishedContent page) => page.Root();
+	protected virtual IPublishedContent Root(IPublishedContent page) => page.GetHomePage() ?? page.Root();
 
 	/// <summary>
 	/// The property that hides a page from search engines (<see cref="Seo.ISeoPage.NoIndex"/>), as Umbraco Search names
